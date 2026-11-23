@@ -7,24 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Growpaths.Item
 {
+    /// <summary>
+    /// Replacement stage fields. ID comes from the URL. name and color are required; omitting sortKey resets it to 0, unlike the comment-viewer update endpoint.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GrowpathsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Color of the growth path (must be a valid CTColor enum value)</summary>
+        /// <summary>Color key accepted by the growth-path validator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Color { get; set; }
+        public global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color? Color { get; set; }
 #nullable restore
 #else
-        public string Color { get; set; }
+        public global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color Color { get; set; }
 #endif
-        /// <summary>ID of the growth path</summary>
-        public int? Id { get; set; }
-        /// <summary>Name of the growth path</summary>
+        /// <summary>Trimmed stage name or translation key, 1–100 characters. Duplicate names are allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -32,7 +31,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Sort order of the growth path</summary>
+        /// <summary>Nonnegative display order and calculation priority; defaults to 0. Larger values take precedence when a person qualifies for several stages.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody"/> and sets the default values.
@@ -60,8 +59,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "color", n => { Color = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
+                { "color", n => { Color = n.GetObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color>(global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
@@ -73,11 +71,60 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("color", Color);
-            writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color>("color", Color);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GrowpathsPutRequestBody_color : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody.GrowpathsPutRequestBody_color();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

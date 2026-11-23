@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
 {
-    [Obsolete("This class is obsolete. Use WithItemPutResponse instead.")]
+    [Obsolete("This class is obsolete. Use WithItemPatchResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WithItemResponse : global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse, IParsable
+    public partial class WithItemResponse : global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

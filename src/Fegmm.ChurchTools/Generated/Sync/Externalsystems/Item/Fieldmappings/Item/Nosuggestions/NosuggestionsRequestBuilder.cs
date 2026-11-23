@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\fieldmappings\{domainType}\nosuggestions
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\fieldmappings\{domainType}\nosuggestions
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class NosuggestionsRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosugge
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public NosuggestionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/fieldmappings/{domainType}/nosuggestions", pathParameters)
+        public NosuggestionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/fieldmappings/{domainType}/nosuggestions", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,18 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosugge
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public NosuggestionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/fieldmappings/{domainType}/nosuggestions", rawUrl)
+        public NosuggestionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/fieldmappings/{domainType}/nosuggestions", rawUrl)
         {
         }
         /// <summary>
-        /// Get fields for which no suggestions should be shown, for an external system of a specific domain type.
+        /// Returns source fields whose adapter preset has no target suggestion, grouped by system. This reports preset coverage, not all unselected job fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse?> GetAsNosuggestionsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosugge
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get fields for which no suggestions should be shown, for an external system of a specific domain type.
+        /// Returns source fields whose adapter preset has no target suggestion, grouped by system. This reports preset coverage, not all unselected job fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsNosuggestionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosugge
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.Nosuggestions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.Nosuggestions.NosuggestionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get fields for which no suggestions should be shown, for an external system of a specific domain type.
+        /// Returns source fields whose adapter preset has no target suggestion, grouped by system. This reports preset coverage, not all unselected job fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -12,7 +12,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts
     public partial class AccountsPutRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>List of account IDs to add as additional accounts</summary>
+        /// <summary>Complete additional-account selection for this submission-period row. Duplicates are deduplicated; unknown IDs are ignored. [] removes additional selections.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountIds { get; set; }

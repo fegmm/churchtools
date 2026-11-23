@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions
     public partial class VersionsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.wiki.categories.item.pages.item.versions.item collection</summary>
-        /// <param name="position">Version number of the wiki page</param>
+        /// <param name="position">Requested revision; 0 selects the latest revision for legacy compatibility.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Item.WithVersionItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Item.WithVersionItemRequestBuilder this[int position]
         {
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.wiki.categories.item.pages.item.versions.item collection</summary>
-        /// <param name="position">Version number of the wiki page</param>
+        /// <param name="position">Requested revision; 0 selects the latest revision for legacy compatibility.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Item.WithVersionItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Item.WithVersionItemRequestBuilder this[string position]
@@ -59,11 +59,13 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions
         {
         }
         /// <summary>
-        /// Returns all versions of the wiki page identified by the given GUID (or legacy title), ordered by version descending (latest first).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns all revisions for the GUID or legacy title, newest version first, including each revision’s text. Missing pages return an empty list rather than 404. The list is not paginated; meta.count is the number of versions. Metadata and current permission hints are included for each revision. Title identifiers are deprecated for this history endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse?> GetAsVersionsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all versions of the wiki page identified by the given GUID (or legacy title), ordered by version descending (latest first).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns all revisions for the GUID or legacy title, newest version first, including each revision’s text. Missing pages return an empty list rather than 404. The list is not paginated; meta.count is the number of versions. Metadata and current permission hints are included for each revision. Title identifiers are deprecated for this history endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsVersionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,10 +102,15 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.Versions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.Versions.VersionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all versions of the wiki page identified by the given GUID (or legacy title), ordered by version descending (latest first).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns all revisions for the GUID or legacy title, newest version first, including each revision’s text. Missing pages return an empty list rather than 404. The list is not paginated; meta.count is the number of versions. Metadata and current permission hints are included for each revision. Title identifiers are deprecated for this history endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

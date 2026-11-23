@@ -33,42 +33,117 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item
         {
         }
         /// <summary>
-        /// Decline a service exchange request
+        /// Declines the exchange by setting its status to `DECLINED` and sending a notification. The request remains stored and its archive flag is unchanged; the assignments are not swapped. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons. Already answered requests are returned unchanged.
         /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestDeleteResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestDeleteResponse?> DeleteAsWithRequestDeleteResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestDeleteResponse> DeleteAsWithRequestDeleteResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestDeleteResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Accept a service exchange request
+        /// Declines the exchange by setting its status to `DECLINED` and sending a notification. The request remains stored and its archive flag is unchanged; the assignments are not swapped. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons. Already answered requests are returned unchanged.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use DeleteAsWithRequestDeleteResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Accepts the exchange and swaps the persons assigned to the two event-service assignments, confirming both assignments. The workflow archives the accepted exchange and other active exchanges from the same source assignment, and sends notifications. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestPutResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestPutResponse?> PutAsWithRequestPutResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestPutResponse> PutAsWithRequestPutResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToPutRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestPutResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Decline a service exchange request
+        /// Accepts the exchange and swaps the persons assigned to the two event-service assignments, confirming both assignments. The workflow archives the accepted exchange and other active exchanges from the same source assignment, and sends notifications. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PutAsWithRequestPutResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse?> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToPutRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Declines the exchange by setting its status to `DECLINED` and sending a notification. The request remains stored and its archive flag is unchanged; the assignments are not swapped. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons. Already answered requests are returned unchanged.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -83,10 +158,11 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Accept a service exchange request
+        /// Accepts the exchange and swaps the persons assigned to the two event-service assignments, confirming both assignments. The workflow archives the accepted exchange and other active exchanges from the same source assignment, and sends notifications. Requires `personId` to identify the current user and the person assigned to the requested assignment. Returns the updated exchange request without enriching events or persons.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -101,6 +177,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item
 #endif
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

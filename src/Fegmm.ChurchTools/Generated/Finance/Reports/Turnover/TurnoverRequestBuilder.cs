@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
         {
         }
         /// <summary>
-        /// Issue new turnover report. _Monthly_ and _Quarterly_ reports are available. The result provides the URI to the generated PDF file.
+        /// Creates monthly or quarterly account turnover columns. Columns use the calendar year of the accounting period’s start date; the total reflects the selected accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse?> PostAsTurnoverPostResponseAsync(global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Issue new turnover report. _Monthly_ and _Quarterly_ reports are available. The result provides the URI to the generated PDF file.
+        /// Creates monthly or quarterly account turnover columns. Columns use the calendar year of the accounting period’s start date; the total reflects the selected accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTurnoverPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Reports.Turnover.Turnover404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Issue new turnover report. _Monthly_ and _Quarterly_ reports are available. The result provides the URI to the generated PDF file.
+        /// Creates monthly or quarterly account turnover columns. Columns use the calendar year of the accounting period’s start date; the total reflects the selected accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

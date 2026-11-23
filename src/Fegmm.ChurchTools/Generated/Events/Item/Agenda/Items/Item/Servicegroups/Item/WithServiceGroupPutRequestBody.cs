@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups.Item
 {
+    /// <summary>
+    /// Update or remove the note for the service group in the path. Other service-group notes on the item remain unchanged.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithServiceGroupPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The note text for the service group</summary>
+        /// <summary>Note text for the service group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }

@@ -63,10 +63,12 @@ namespace Fegmm.ChurchTools.Followups.Item
         {
         }
         /// <summary>
-        /// Deletes the specified follow-up.
+        /// Deletes the follow-up and records deletion history in a transaction. Its specification is also deleted when it is not shared; a shared specification remains. Deletion requires access to the subject person and, for a group-associated follow-up, follow-up administration rights in that group. No dryRun/dependency-preview behavior is implemented. This removes the follow-up rather than marking it finished; it does not reverse group memberships or routine effects caused by earlier completion.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -77,14 +79,21 @@ namespace Fegmm.ChurchTools.Followups.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified follow-up.
+        /// Returns one follow-up, including its subject person/group context, responsible person, current/original due dates and configured completion group. The current owner may view it; a group-associated follow-up is also visible to users with that group’s follow-up execution or administration rights. This direct check is broader than the list selection: group follow-ups assigned to another person can be read by eligible group staff even when omitted from their list. The response does not include notes or history, nor indicate whether its underlying specification is shared.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse?> GetAsWithFollowUpGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -95,14 +104,21 @@ namespace Fegmm.ChurchTools.Followups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified follow-up.
+        /// Returns one follow-up, including its subject person/group context, responsible person, current/original due dates and configured completion group. The current owner may view it; a group-associated follow-up is also visible to users with that group’s follow-up execution or administration rights. This direct check is broader than the list selection: group follow-ups assigned to another person can be read by eligible group staff even when omitted from their list. The response does not include notes or history, nor indicate whether its underlying specification is shared.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithFollowUpGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -114,15 +130,22 @@ namespace Fegmm.ChurchTools.Followups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified follow-up.
+        /// Updates mutable fields of the specified follow-up.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse?> PutAsWithFollowUpPutResponseAsync(global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -134,15 +157,22 @@ namespace Fegmm.ChurchTools.Followups.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified follow-up.
+        /// Updates mutable fields of the specified follow-up.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithFollowUpPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,10 +185,15 @@ namespace Fegmm.ChurchTools.Followups.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.WithFollowUp404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.WithFollowUpResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the specified follow-up.
+        /// Deletes the follow-up and records deletion history in a transaction. Its specification is also deleted when it is not shared; a shared specification remains. Deletion requires access to the subject person and, for a group-associated follow-up, follow-up administration rights in that group. No dryRun/dependency-preview behavior is implemented. This removes the follow-up rather than marking it finished; it does not reverse group memberships or routine effects caused by earlier completion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -173,11 +208,11 @@ namespace Fegmm.ChurchTools.Followups.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified follow-up.
+        /// Returns one follow-up, including its subject person/group context, responsible person, current/original due dates and configured completion group. The current owner may view it; a group-associated follow-up is also visible to users with that group’s follow-up execution or administration rights. This direct check is broader than the list selection: group follow-ups assigned to another person can be read by eligible group staff even when omitted from their list. The response does not include notes or history, nor indicate whether its underlying specification is shared.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -196,7 +231,7 @@ namespace Fegmm.ChurchTools.Followups.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified follow-up.
+        /// Updates mutable fields of the specified follow-up.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

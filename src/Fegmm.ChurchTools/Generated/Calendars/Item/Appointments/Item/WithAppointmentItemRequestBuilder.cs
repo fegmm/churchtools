@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             get => new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.calendars.item.appointments.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Local start date (YYYY-MM-DD) of the occurrence, not its UTC timestamp or the base date of the series.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateItemRequestBuilder this[Date position]
         {
@@ -48,7 +48,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.calendars.item.appointments.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Local start date (YYYY-MM-DD) of the occurrence, not its UTC timestamp or the base date of the series.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateItemRequestBuilder this[string position]
@@ -65,7 +65,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAppointmentItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}", pathParameters)
+        public WithAppointmentItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}{?include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -73,14 +73,17 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAppointmentItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}", rawUrl)
+        public WithAppointmentItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}{?include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete an appointment
+        /// Deletes the stored appointment and triggers the cleanup of linked resources. For recurring appointments this removes the whole series. To remove only one occurrence, update the complete series with that local date in exceptions. This requires calendar editing permission or being the appointment’s last editor.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -91,52 +94,79 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get an appointment
+        /// Returns the stored appointment and all dates calculated from its recurrence settings. calculatedDates is keyed by local start date and contains UTC start/end timestamps even for all-day appointments. This differs from the date-or-timestamp format used by occurrence endpoints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse?> GetAsWithAppointmentGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse?> GetAsWithAppointmentGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse> GetAsWithAppointmentGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse> GetAsWithAppointmentGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get an appointment
+        /// Returns the stored appointment and all dates calculated from its recurrence settings. calculatedDates is keyed by local start date and contains UTC start/end timestamps even for all-day appointments. This differs from the date-or-timestamp format used by occurrence endpoints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithAppointmentGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Splits an appointment series at the given split date and creates the updated appointment part from the request body. Events in the request body are created for the split appointment if they match one of its calculated dates.
+        /// Creates a new stored appointment from the supplied complete data and removes the selected scope from the original. splitUntilEnd=true cuts the original off before splitDate and requires a split after the original start. false excludes only splitDate and allows splitting the first occurrence. The returned data.id belongs to the new appointment. The new recurrence must describe the intended replacement; splitting does not automatically restrict it to one date. Linked resources are adjusted by their respective workflows.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">New appointment data plus the scope removed from the original series. The response identifies the newly created appointment; the original retains the unaffected dates.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse?> PostAsWithAppointmentPostResponseAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -148,15 +178,24 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Splits an appointment series at the given split date and creates the updated appointment part from the request body. Events in the request body are created for the split appointment if they match one of its calculated dates.
+        /// Creates a new stored appointment from the supplied complete data and removes the selected scope from the original. splitUntilEnd=true cuts the original off before splitDate and requires a split after the original start. false excludes only splitDate and allows splitting the first occurrence. The returned data.id belongs to the new appointment. The new recurrence must describe the intended replacement; splitting does not automatically restrict it to one date. Linked resources are adjusted by their respective workflows.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">New appointment data plus the scope removed from the original series. The response identifies the newly created appointment; the original retains the unaffected dates.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithAppointmentPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -169,15 +208,24 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an appointment
+        /// Replaces editable base fields and the schedule of the stored appointment. This affects the entire series. Existing events and bookings follow the changed schedule. Use changeimpact to inspect supported consequences before submitting a schedule change.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full update of an appointment or series. Existing linked bookings and events follow the new schedule. The events list contains only new events; meetingrequests has separate replacement semantics.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse?> PutAsWithAppointmentPutResponseAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -189,15 +237,24 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an appointment
+        /// Replaces editable base fields and the schedule of the stored appointment. This affects the entire series. Existing events and bookings follow the changed schedule. Use changeimpact to inspect supported consequences before submitting a schedule change.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full update of an appointment or series. Existing linked bookings and events follow the new schedule. The events list contains only new events; meetingrequests has separate replacement semantics.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithAppointmentPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -210,10 +267,16 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointment404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an appointment
+        /// Deletes the stored appointment and triggers the cleanup of linked resources. For recurring appointments this removes the whole series. To remove only one occurrence, update the complete series with that local date in exceptions. This requires calendar editing permission or being the appointment’s last editor.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -228,21 +291,21 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get an appointment
+        /// Returns the stored appointment and all dates calculated from its recurrence settings. calculatedDates is keyed by local start date and contains UTC start/end timestamps even for all-day appointments. This differs from the date-or-timestamp format used by occurrence endpoints.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -251,10 +314,10 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             return requestInfo;
         }
         /// <summary>
-        /// Splits an appointment series at the given split date and creates the updated appointment part from the request body. Events in the request body are created for the split appointment if they match one of its calculated dates.
+        /// Creates a new stored appointment from the supplied complete data and removes the selected scope from the original. splitUntilEnd=true cuts the original off before splitDate and requires a split after the original start. false excludes only splitDate and allows splitting the first occurrence. The returned data.id belongs to the new appointment. The new recurrence must describe the intended replacement; splitting does not automatically restrict it to one date. Linked resources are adjusted by their respective workflows.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">New appointment data plus the scope removed from the original series. The response identifies the newly created appointment; the original retains the unaffected dates.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -273,10 +336,10 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an appointment
+        /// Replaces editable base fields and the schedule of the stored appointment. This affects the entire series. Existing events and bookings follow the changed schedule. Use changeimpact to inspect supported consequences before submitting a schedule change.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full update of an appointment or series. Existing linked bookings and events follow the new schedule. The events list contains only new events; meetingrequests has separate replacement semantics.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -312,11 +375,39 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
         {
         }
         /// <summary>
+        /// Returns the stored appointment and all dates calculated from its recurrence settings. calculatedDates is keyed by local start date and contains UTC start/end timestamps even for all-day appointments. This differs from the date-or-timestamp format used by occurrence endpoints.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithAppointmentItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Additional series data: event, group, bookings and titleSuffix enrich calculatedDates; tags enriches additionalInfos.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public string[]? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public string[] Include { get; set; }
+#endif
+            /// <summary>Additional series data: event, group, bookings and titleSuffix enrich calculatedDates; tags enriches additionalInfos.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithAppointmentItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithAppointmentItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentItemRequestBuilder.WithAppointmentItemRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

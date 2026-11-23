@@ -14,13 +14,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A person’s membership in one group. The membership has its own record ID, a role defined by the group type, and an independent membership status. Use person.domainIdentifier as personId in membership endpoint URLs; id identifies the membership record. Field visibility depends on the current user’s permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_data? Data { get; set; }
 #nullable restore
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_data Data { get; set; }
+#endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse"/> and sets the default values.
@@ -48,6 +56,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_data.CreateFromDiscriminatorValue); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_meta>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,6 +67,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

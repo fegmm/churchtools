@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Appointment template returned immediately after a write.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse_data? Data { get; set; }
+        public UntypedNode? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse_data Data { get; set; }
+        public UntypedNode Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse_data>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse_data.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplatePutResponse_data>("data", Data);
+            writer.WriteObjectValue<UntypedNode>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

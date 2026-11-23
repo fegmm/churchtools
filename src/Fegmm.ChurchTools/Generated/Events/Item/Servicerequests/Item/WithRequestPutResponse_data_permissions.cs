@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item
 {
+    /// <summary>
+    /// Optional computed assignment permissions. These request endpoints do not populate them and normally return null.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithRequestPutResponse_data_permissions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

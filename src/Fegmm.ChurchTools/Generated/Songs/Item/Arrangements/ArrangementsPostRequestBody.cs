@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 {
     /// <summary>
-    /// Details about a song&apos;s arrangement.
+    /// A new musical version of a song, optionally assigning existing files.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ArrangementsPostRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The beat property</summary>
+        /// <summary>Free-text time signature, such as `4/4` or `6/8`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Beat { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #else
         public string Beat { get; set; }
 #endif
-        /// <summary>The description property</summary>
+        /// <summary>Notes about performing this arrangement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -31,9 +31,19 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Duration in seconds</summary>
+        /// <summary>Expected duration in seconds.</summary>
         public int? Duration { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>IDs of existing files to assign to the arrangement.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? FileIds { get; set; }
+#nullable restore
+#else
+        public List<int?> FileIds { get; set; }
+#endif
+        /// <summary>`true` makes this the song&apos;s only default arrangement. The first arrangement of a song becomes the default regardless of this value.</summary>
+        public bool? IsDefault { get; set; }
+        /// <summary>Musical key using the API spelling.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody.ArrangementsPostRequestBody_key? Key { get; set; }
@@ -41,7 +51,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #else
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody.ArrangementsPostRequestBody_key Key { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Name distinguishing this version from other arrangements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -49,9 +59,9 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sourceId property</summary>
+        /// <summary>ID of a song source, such as a hymnal or songbook, from GET /song/sources.</summary>
         public int? SourceId { get; set; }
-        /// <summary>The sourceReference property</summary>
+        /// <summary>Location within the selected source, such as a song number or page. Only used with sourceId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceReference { get; set; }
@@ -59,7 +69,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #else
         public string SourceReference { get; set; }
 #endif
-        /// <summary>The tempo property</summary>
+        /// <summary>Tempo in beats per minute.</summary>
         public int? Tempo { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody"/> and sets the default values.
@@ -67,6 +77,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
         public ArrangementsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsDefault = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -89,6 +100,8 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
                 { "beat", n => { Beat = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetIntValue(); } },
+                { "fileIds", n => { FileIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
                 { "key", n => { Key = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody.ArrangementsPostRequestBody_key>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody.ArrangementsPostRequestBody_key.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sourceId", n => { SourceId = n.GetIntValue(); } },
@@ -106,6 +119,8 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
             writer.WriteStringValue("beat", Beat);
             writer.WriteStringValue("description", Description);
             writer.WriteIntValue("duration", Duration);
+            writer.WriteCollectionOfPrimitiveValues<int?>("fileIds", FileIds);
+            writer.WriteBoolValue("isDefault", IsDefault);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody.ArrangementsPostRequestBody_key>("key", Key);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sourceId", SourceId);

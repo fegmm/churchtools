@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Login.Twofactor.Setup
 {
+    /// <summary>
+    /// New authenticator enrollment material. Both fields contain the same sensitive TOTP secret; initialize once and keep the result for activation.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SetupPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The qrcode property</summary>
+        /// <summary>QR-code image as a data URI, suitable for an image element. It is not an HTTP URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Qrcode { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Login.Twofactor.Setup
 #else
         public string Qrcode { get; set; }
 #endif
-        /// <summary>The secret property</summary>
+        /// <summary>New Base32 authenticator secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Secret { get; set; }

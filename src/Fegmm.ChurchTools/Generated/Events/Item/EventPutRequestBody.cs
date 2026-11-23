@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item
 {
+    /// <summary>
+    /// Update the event description, administrators and cancellation state. Event dates, the calendar appointment and service assignments are managed through their respective endpoints.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The adminIds property</summary>
+        /// <summary>Replace the administrator list. A change to the set of IDs additionally requires the &quot;edit masterdata&quot; permission for the service planning domain.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AdminIds { get; set; }
@@ -22,9 +23,27 @@ namespace Fegmm.ChurchTools.Events.Item
 #else
         public List<int?> AdminIds { get; set; }
 #endif
-        /// <summary>The isCanceled property</summary>
+        /// <summary>Event description.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>Legacy input alias for `adminIds`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? EventAdminIds { get; set; }
+#nullable restore
+#else
+        public List<int?> EventAdminIds { get; set; }
+#endif
+        /// <summary>Whether the service-planning event is cancelled. The deprecated PUT defaults to false.</summary>
         public bool? IsCanceled { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Deprecated alias for `description`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -58,6 +77,8 @@ namespace Fegmm.ChurchTools.Events.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "adminIds", n => { AdminIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "eventAdminIds", n => { EventAdminIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "isCanceled", n => { IsCanceled = n.GetBoolValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
             };
@@ -70,6 +91,8 @@ namespace Fegmm.ChurchTools.Events.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<int?>("adminIds", AdminIds);
+            writer.WriteStringValue("description", Description);
+            writer.WriteCollectionOfPrimitiveValues<int?>("eventAdminIds", EventAdminIds);
             writer.WriteBoolValue("isCanceled", IsCanceled);
             writer.WriteStringValue("note", Note);
             writer.WriteAdditionalData(AdditionalData);

@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate
         {
         }
         /// <summary>
-        /// Creates a duplicate of the transaction including bills.
+        /// Copies a standalone booking into its original open accounting period. Requires permission to create a booking with the source accounts and cost center. Copies document date, accounts, note, donor assignments, waiver and cash discount; recreates tax bookings and copies attached receipts/files. The document number receives the suffix -Kopie; this does not reserve or generate a unique number. The new booking starts mutable and non-synced and is not linked as a cancellation. Split children cannot be duplicated here. The response contains the new main booking; copied bills can be retrieved with include[]=bills.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse?> PostAsDuplicatePostResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a duplicate of the transaction including bills.
+        /// Copies a standalone booking into its original open accounting period. Requires permission to create a booking with the source accounts and cost center. Copies document date, accounts, note, donor assignments, waiver and cash discount; recreates tax bookings and copies attached receipts/files. The document number receives the suffix -Kopie; this does not reserve or generate a unique number. The new booking starts mutable and non-synced and is not linked as a cancellation. Split children cannot be duplicated here. The response contains the new main booking; copied bills can be retrieved with include[]=bills.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicateResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDuplicatePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a duplicate of the transaction including bills.
+        /// Copies a standalone booking into its original open accounting period. Requires permission to create a booking with the source accounts and cost center. Copies document date, accounts, note, donor assignments, waiver and cash discount; recreates tax bookings and copies attached receipts/files. The document number receives the suffix -Kopie; this does not reserve or generate a unique number. The new booking starts mutable and non-synced and is not linked as a cancellation. Split children cannot be duplicated here. The response contains the new main booking; copied bills can be retrieved with include[]=bills.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

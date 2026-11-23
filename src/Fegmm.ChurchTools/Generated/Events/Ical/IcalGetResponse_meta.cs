@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Events.Ical
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The iCalUrl property</summary>
+        /// <summary>Subscribe to this URL in an external calendar application. The URL itself grants access to the personal roster; fetching it does not require an API login.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ICalUrl { get; set; }

@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Absence for a person, like vacation or sickness.</summary>
+        /// <summary>An absence from service planning for one person, such as vacation or sickness. Both boundaries are stored in the application time zone. If both are midnight, startTime and endTime are `null`; otherwise both contain full UTC timestamps. startDate and endDate always contain the local calendar dates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse_data? Data { get; set; }

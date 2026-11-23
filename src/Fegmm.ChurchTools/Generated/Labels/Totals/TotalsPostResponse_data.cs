@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Labels.Totals
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ignoreAddress property</summary>
+        /// <summary>Counts regardless of missing address fields; PDF generation uses this population.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Labels.Totals.TotalsPostResponse_data_ignoreAddress? IgnoreAddress { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Labels.Totals
 #else
         public global::Fegmm.ChurchTools.Labels.Totals.TotalsPostResponse_data_ignoreAddress IgnoreAddress { get; set; }
 #endif
-        /// <summary>The onlyCompleteAddress property</summary>
+        /// <summary>Counts requiring nonempty street, postal code and city after optional spouse grouping. Completeness uses stored fields, not the requesting user’s field-level visibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Labels.Totals.TotalsPostResponse_data_onlyCompleteAddress? OnlyCompleteAddress { get; set; }

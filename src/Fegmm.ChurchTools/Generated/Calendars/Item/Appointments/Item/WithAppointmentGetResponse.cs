@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A stored appointment plus all calculated occurrence dates keyed by local YYYY-MM-DD. Unlike occurrence endpoints, dates inside calculatedDates are always UTC timestamps, including all-day appointments. Optional enrichments are attached to their occurrence; tags are returned in additionalInfos.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data? Data { get; set; }

@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Songs
 {
     /// <summary>
-    /// Song information
+    /// A song, optionally with initial arrangements and tags. A song is the composition; arrangements describe its musical versions and are selected by event agenda items.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SongsPostRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The arrangements property</summary>
+        /// <summary>Initial musical versions. The first arrangement becomes the default unless a later item has `isDefault: true`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Songs.SongsPostRequestBody_arrangements>? Arrangements { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Songs
 #else
         public List<global::Fegmm.ChurchTools.Songs.SongsPostRequestBody_arrangements> Arrangements { get; set; }
 #endif
-        /// <summary>The author property</summary>
+        /// <summary>Author or composer credits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Author { get; set; }
@@ -31,9 +31,9 @@ namespace Fegmm.ChurchTools.Songs
 #else
         public string Author { get; set; }
 #endif
-        /// <summary>The categoryId property</summary>
+        /// <summary>ID of an existing song category from GET /song/categories. Categories organize songs and determine access permissions. Changing it requires edit permission for both the old and the new category.</summary>
         public int? CategoryId { get; set; }
-        /// <summary>The ccli property</summary>
+        /// <summary>CCLI song number, stored as text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Ccli { get; set; }
@@ -41,7 +41,7 @@ namespace Fegmm.ChurchTools.Songs
 #else
         public string Ccli { get; set; }
 #endif
-        /// <summary>The copyright property</summary>
+        /// <summary>Copyright or licensing notice.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Copyright { get; set; }
@@ -49,7 +49,7 @@ namespace Fegmm.ChurchTools.Songs
 #else
         public string Copyright { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Song title.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -57,9 +57,9 @@ namespace Fegmm.ChurchTools.Songs
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The shouldPractice property</summary>
+        /// <summary>Marks the song for rehearsal.</summary>
         public bool? ShouldPractice { get; set; }
-        /// <summary>The tags property</summary>
+        /// <summary>Tag names to assign. Existing tags are reused by name; missing tags are created. During update, this replaces the song&apos;s tag set.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Tags { get; set; }

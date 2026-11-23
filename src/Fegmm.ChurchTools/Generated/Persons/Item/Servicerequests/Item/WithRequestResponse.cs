@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
 {
-    [Obsolete("This class is obsolete. Use WithRequestGetResponse instead.")]
+    [Obsolete("This class is obsolete. Use WithRequestDeleteResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WithRequestResponse : global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.WithRequestGetResponse, IParsable
+    public partial class WithRequestResponse : global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.WithRequestDeleteResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

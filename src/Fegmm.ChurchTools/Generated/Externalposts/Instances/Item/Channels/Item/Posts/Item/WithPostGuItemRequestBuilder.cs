@@ -38,6 +38,8 @@ namespace Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Ite
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse?> GetAsWithPostGuGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +50,12 @@ namespace Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Ite
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get one external Post
@@ -56,6 +63,8 @@ namespace Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Ite
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithPostGuGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,12 @@ namespace Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Ite
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.Instances.Item.Channels.Item.Posts.Item.WithPostGuResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get one external Post

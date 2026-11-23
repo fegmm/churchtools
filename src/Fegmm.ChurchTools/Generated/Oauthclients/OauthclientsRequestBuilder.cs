@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Oauthclients
     public partial class OauthclientsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.oauthclients.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">OAuth client_id, not the internal numeric id. Visible clients only.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierItemRequestBuilder this[string position]
         {
@@ -46,11 +46,12 @@ namespace Fegmm.ChurchTools.Oauthclients
         {
         }
         /// <summary>
-        /// Get all OAuth client entities
+        /// Lists visible OAuth clients registered in this ChurchTools installation, without pagination or an explicit sort order. Requires &quot;churchcore administer settings&quot; permission. Client secrets and hashes are not included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse?> GetAsOauthclientsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +62,19 @@ namespace Fegmm.ChurchTools.Oauthclients
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all OAuth client entities
+        /// Lists visible OAuth clients registered in this ChurchTools installation, without pagination or an explicit sort order. Requires &quot;churchcore administer settings&quot; permission. Client secrets and hashes are not included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsOauthclientsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +86,21 @@ namespace Fegmm.ChurchTools.Oauthclients
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new OAuth client entity
+        /// Registers a visible OAuth client for an application that uses ChurchTools as its authorization server. Requires &quot;churchcore administer settings&quot; permission. The name must be unique, including hidden clients. Confidential clients receive a generated secret exactly once. Logo discovery can contact the redirect origin or configured metadata service.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a client application. The client identifier and any secret are generated by ChurchTools. Input accepts one redirect URI string; responses use an array.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse?> PostAsOauthclientsPostResponseAsync(global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +112,22 @@ namespace Fegmm.ChurchTools.Oauthclients
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Oauthclients.Oauthclients400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new OAuth client entity
+        /// Registers a visible OAuth client for an application that uses ChurchTools as its authorization server. Requires &quot;churchcore administer settings&quot; permission. The name must be unique, including hidden clients. Confidential clients receive a generated secret exactly once. Logo discovery can contact the redirect origin or configured metadata service.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a client application. The client identifier and any secret are generated by ChurchTools. Input accepts one redirect URI string; responses use an array.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsOauthclientsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +140,15 @@ namespace Fegmm.ChurchTools.Oauthclients
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Oauthclients.Oauthclients400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Oauthclients403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.OauthclientsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all OAuth client entities
+        /// Lists visible OAuth clients registered in this ChurchTools installation, without pagination or an explicit sort order. Requires &quot;churchcore administer settings&quot; permission. Client secrets and hashes are not included.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +167,10 @@ namespace Fegmm.ChurchTools.Oauthclients
             return requestInfo;
         }
         /// <summary>
-        /// Create a new OAuth client entity
+        /// Registers a visible OAuth client for an application that uses ChurchTools as its authorization server. Requires &quot;churchcore administer settings&quot; permission. The name must be unique, including hidden clients. Confidential clients receive a generated secret exactly once. Logo discovery can contact the redirect origin or configured metadata service.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a client application. The client identifier and any secret are generated by ChurchTools. Input accepts one redirect URI string; responses use an array.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

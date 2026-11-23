@@ -8,17 +8,9 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
     public enum PreviewGetResponse_data_warnings_severity
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "error")]
-        #pragma warning disable CS1591
-        Error,
-        #pragma warning restore CS1591
         [EnumMember(Value = "info")]
         #pragma warning disable CS1591
         Info,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "warning")]
-        #pragma warning disable CS1591
-        Warning,
         #pragma warning restore CS1591
     }
 }

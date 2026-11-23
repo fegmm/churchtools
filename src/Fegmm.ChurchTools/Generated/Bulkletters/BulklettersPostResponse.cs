@@ -7,71 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters
 {
+    /// <summary>
+    /// Acknowledges the newly scheduled job. Read its Location URL for status and the eventual ZIP download.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BulklettersPostResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>HTML content of the bulkletter, may contain placeholders.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Content { get; set; }
-#nullable restore
-#else
-        public string Content { get; set; }
-#endif
-        /// <summary>Date the bulkletter was created (`Y-m-d H:i:s`).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Created { get; set; }
-#nullable restore
-#else
-        public string Created { get; set; }
-#endif
-        /// <summary>ID of the person that created the bulkletter (returned as string).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreatedPid { get; set; }
-#nullable restore
-#else
-        public string CreatedPid { get; set; }
-#endif
-        /// <summary>ID of the generated PDF file. `0` until the worker has finished building the bulkletter.</summary>
-        public int? FileId { get; set; }
-        /// <summary>Optional group the bulkletter is associated with. `0` if no group is set.</summary>
-        public int? GroupId { get; set; }
-        /// <summary>ID of the HTML template used to render the bulkletter.</summary>
-        public int? HtmlTemplateId { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Name { get; set; }
-#nullable restore
-#else
-        public string Name { get; set; }
-#endif
-        /// <summary>Processing status of the bulkletter. `TODO` is the initial status, `DONE` when the PDF is generated.</summary>
-        public global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse_status? Status { get; set; }
-        /// <summary>Date the bulkletter was last updated (`Y-m-d H:i:s`).</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Updated { get; set; }
-#nullable restore
-#else
-        public string Updated { get; set; }
-#endif
-        /// <summary>Public download URL of the generated PDF file (relative to the ChurchTools base URL). `null` until the worker has finished.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Url { get; set; }
-#nullable restore
-#else
-        public string Url { get; set; }
-#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse"/> and sets the default values.
         /// </summary>
@@ -97,17 +42,7 @@ namespace Fegmm.ChurchTools.Bulkletters
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "content", n => { Content = n.GetStringValue(); } },
-                { "created", n => { Created = n.GetStringValue(); } },
-                { "created_pid", n => { CreatedPid = n.GetStringValue(); } },
-                { "fileId", n => { FileId = n.GetIntValue(); } },
-                { "groupId", n => { GroupId = n.GetIntValue(); } },
-                { "htmlTemplateId", n => { HtmlTemplateId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse_status>(); } },
-                { "updated", n => { Updated = n.GetStringValue(); } },
-                { "url", n => { Url = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -117,17 +52,7 @@ namespace Fegmm.ChurchTools.Bulkletters
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("content", Content);
-            writer.WriteStringValue("created", Created);
-            writer.WriteStringValue("created_pid", CreatedPid);
-            writer.WriteIntValue("fileId", FileId);
-            writer.WriteIntValue("groupId", GroupId);
-            writer.WriteIntValue("htmlTemplateId", HtmlTemplateId);
             writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("name", Name);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse_status>("status", Status);
-            writer.WriteStringValue("updated", Updated);
-            writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

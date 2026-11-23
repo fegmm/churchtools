@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Subscriptions.Item
     public partial class WithPersonItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.subscriptions.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Notification subject. Prefer canonical singular meetingrequest/servicerequest; plural names are legacy aliases.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.WithSubjectItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Subscriptions.Item.Item.WithSubjectItemRequestBuilder this[string position]
         {
@@ -46,11 +46,13 @@ namespace Fegmm.ChurchTools.Subscriptions.Item
         {
         }
         /// <summary>
-        /// Get all subscriptions of a person
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Results are not paginated; meta.count includes compatibility aliases. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse?> GetAsWithPersonGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +63,21 @@ namespace Fegmm.ChurchTools.Subscriptions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all subscriptions of a person
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Results are not paginated; meta.count includes compatibility aliases. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithPersonGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,10 +89,15 @@ namespace Fegmm.ChurchTools.Subscriptions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.WithPerson403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.WithPersonResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all subscriptions of a person
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Results are not paginated; meta.count includes compatibility aliases. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

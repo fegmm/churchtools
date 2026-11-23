@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 {
+    /// <summary>
+    /// Replacement period settings. All AccountingPeriodBase fields are required. Optional balance transfer and transaction immutability are applied after saving the period.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AccountingperiodsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The balances property</summary>
+        /// <summary>Optional opening-balance transfer. Both an openingBalanceAccount and a nonempty from list are needed to start a transfer. The previous period must have the same client and a start date exactly one year earlier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody_balances? Balances { get; set; }
@@ -23,15 +24,17 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody_balances Balances { get; set; }
 #endif
-        /// <summary>The clientId property</summary>
+        /// <summary>Finance client owning this period.</summary>
         public int? ClientId { get; set; }
-        /// <summary>The endDate property</summary>
+        /// <summary>Last date of the period.</summary>
         public Date? EndDate { get; set; }
-        /// <summary>The isClosed property</summary>
+        /// <summary>Whether document numbers are incremented automatically. Required in both creation and update.</summary>
+        public bool? IncrementDocumentNumber { get; set; }
+        /// <summary>Whether the period is closed for ordinary accounting changes. This flag alone does not make transactions immutable.</summary>
         public bool? IsClosed { get; set; }
-        /// <summary>If `true` all mutable transactions will be set to immutable. Hence no transaction will be editable or deletebale afterward.</summary>
-        public bool? SetImmutable { get; set; }
-        /// <summary>The startDate property</summary>
+        /// <summary>When isClosed=true, make currently mutable transactions in the period immutable. Ignored when isClosed=false. Reopening the period does not undo transaction immutability.</summary>
+        public bool? SetImmutability { get; set; }
+        /// <summary>First date of the period. Used to match the previous period by subtracting exactly one year.</summary>
         public Date? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody"/> and sets the default values.
@@ -39,7 +42,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
         public AccountingperiodsPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            SetImmutable = false;
+            SetImmutability = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -62,8 +65,9 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
                 { "balances", n => { Balances = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody_balances>(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody_balances.CreateFromDiscriminatorValue); } },
                 { "clientId", n => { ClientId = n.GetIntValue(); } },
                 { "endDate", n => { EndDate = n.GetDateValue(); } },
+                { "incrementDocumentNumber", n => { IncrementDocumentNumber = n.GetBoolValue(); } },
                 { "isClosed", n => { IsClosed = n.GetBoolValue(); } },
-                { "setImmutable", n => { SetImmutable = n.GetBoolValue(); } },
+                { "setImmutability", n => { SetImmutability = n.GetBoolValue(); } },
                 { "startDate", n => { StartDate = n.GetDateValue(); } },
             };
         }
@@ -77,8 +81,9 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody_balances>("balances", Balances);
             writer.WriteIntValue("clientId", ClientId);
             writer.WriteDateValue("endDate", EndDate);
+            writer.WriteBoolValue("incrementDocumentNumber", IncrementDocumentNumber);
             writer.WriteBoolValue("isClosed", IsClosed);
-            writer.WriteBoolValue("setImmutable", SetImmutable);
+            writer.WriteBoolValue("setImmutability", SetImmutability);
             writer.WriteDateValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }

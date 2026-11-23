@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Events.Item.Facts
     public partial class FactsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.facts.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the reusable fact definition from /facts, not a separate event-fact record ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("factId", position);
+                return new global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.facts.item collection</summary>
+        /// <param name="position">ID of the reusable fact definition from /facts, not a separate event-fact record ID.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("factId", position);
                 return new global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,14 @@ namespace Fegmm.ChurchTools.Events.Item.Facts
         {
         }
         /// <summary>
-        /// Returns all fact values stored for the specified event that are visible to the current user. The response contains the fact definition, event reference, and the saved value for each matching fact.
+        /// Returns the event&apos;s stored fact values whose definitions the user may view or edit. `eventId` identifies the service-planning event, while `factId` identifies a reusable definition from `/facts`. Requires access to the event and at least one fact definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse?> GetAsFactsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +77,23 @@ namespace Fegmm.ChurchTools.Events.Item.Facts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Facts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Facts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Facts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.FactsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all fact values stored for the specified event that are visible to the current user. The response contains the fact definition, event reference, and the saved value for each matching fact.
+        /// Returns the event&apos;s stored fact values whose definitions the user may view or edit. `eventId` identifies the service-planning event, while `factId` identifies a reusable definition from `/facts`. Requires access to the event and at least one fact definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.FactsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Facts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsFactsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,10 +105,16 @@ namespace Fegmm.ChurchTools.Events.Item.Facts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.FactsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.FactsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Facts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Facts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Facts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.FactsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.FactsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all fact values stored for the specified event that are visible to the current user. The response contains the fact definition, event reference, and the saved value for each matching fact.
+        /// Returns the event&apos;s stored fact values whose definitions the user may view or edit. `eventId` identifies the service-planning event, while `factId` identifies a reusable definition from `/facts`. Requires access to the event and at least one fact definition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

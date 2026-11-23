@@ -7,14 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Agendas.Send
 {
+    /// <summary>
+    /// Legacy agenda-email request. Prefer `POST /events/send` with EventMailCreate.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SendPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>E-Mail body.</summary>
+        /// <summary>Append links for supplied events that have an agenda and for whose calendar the sender has &quot;view agenda&quot; permission.</summary>
+        public bool? AppendAgendaButton { get; set; }
+        /// <summary>HTML email body. ChurchTools appends buttons for all supplied events and any requested, available agenda and file links.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Body { get; set; }
@@ -22,7 +25,7 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #else
         public string Body { get; set; }
 #endif
-        /// <summary>Array of event IDs. Multiple event IDs MUST be integrated events, i.e. all events share the same agenda.</summary>
+        /// <summary>Events used to resolve participating recipients and message links. Every supplied event must exist. Events are not required to share an agenda.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? EventIds { get; set; }
@@ -30,7 +33,15 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #else
         public List<int?> EventIds { get; set; }
 #endif
-        /// <summary>Array of person IDs.</summary>
+        /// <summary>File IDs to list as links in the message body. Only files associated with one of the supplied events are used. These are links, not binary email attachments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? Files { get; set; }
+#nullable restore
+#else
+        public List<int?> Files { get; set; }
+#endif
+        /// <summary>Selected person IDs. Only selected participants in visible service groups of the loaded events, or selected people the sender may otherwise view, receive the message. The response reports other IDs as rejected. Participants are not added automatically.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Recipients { get; set; }
@@ -38,9 +49,9 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #else
         public List<int?> Recipients { get; set; }
 #endif
-        /// <summary>Flag if a mail should be send to the user sending the request.</summary>
+        /// <summary>Also include the currently logged-in person as a recipient, even if their ID is absent from recipients.</summary>
         public bool? SendCopyToMe { get; set; }
-        /// <summary>E-Mail subject.</summary>
+        /// <summary>Email subject.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Subject { get; set; }
@@ -54,6 +65,7 @@ namespace Fegmm.ChurchTools.Agendas.Send
         public SendPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            AppendAgendaButton = true;
             SendCopyToMe = false;
         }
         /// <summary>
@@ -74,8 +86,10 @@ namespace Fegmm.ChurchTools.Agendas.Send
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "appendAgendaButton", n => { AppendAgendaButton = n.GetBoolValue(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "eventIds", n => { EventIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "files", n => { Files = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "recipients", n => { Recipients = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "sendCopyToMe", n => { SendCopyToMe = n.GetBoolValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
@@ -88,8 +102,10 @@ namespace Fegmm.ChurchTools.Agendas.Send
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("appendAgendaButton", AppendAgendaButton);
             writer.WriteStringValue("body", Body);
             writer.WriteCollectionOfPrimitiveValues<int?>("eventIds", EventIds);
+            writer.WriteCollectionOfPrimitiveValues<int?>("files", Files);
             writer.WriteCollectionOfPrimitiveValues<int?>("recipients", Recipients);
             writer.WriteBoolValue("sendCopyToMe", SendCopyToMe);
             writer.WriteStringValue("subject", Subject);

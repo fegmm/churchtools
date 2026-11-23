@@ -44,9 +44,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item
         public WithPersonItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/qrcodecheckin/{personId}", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns the stored ticket for this person and group, without generating one or recording attendance. The current user may retrieve their own ticket. Retrieving another person’s ticket requires group/group-type membership editing permission or internal edit basic group memberships. Returns 404 when no matching ticket exists. The lookup does not recheck current ticket eligibility, expiry, use or QR-check-in activation; inspect the lifecycle fields separately. No meta envelope is returned.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse?> GetAsWithPersonGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -57,11 +63,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns the stored ticket for this person and group, without generating one or recording attendance. The current user may retrieve their own ticket. Retrieving another person’s ticket requires group/group-type membership editing permission or internal edit basic group memberships. Returns 404 when no matching ticket exists. The lookup does not recheck current ticket eligibility, expiry, use or QR-check-in activation; inspect the lifecycle fields separately. No meta envelope is returned.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithPersonGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,8 +91,17 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPerson404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns the stored ticket for this person and group, without generating one or recording attendance. The current user may retrieve their own ticket. Retrieving another person’s ticket requires group/group-type membership editing permission or internal edit basic group memberships. Returns 404 when no matching ticket exists. The lookup does not recheck current ticket eligibility, expiry, use or QR-check-in activation; inspect the lifecycle fields separately. No meta envelope is returned.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

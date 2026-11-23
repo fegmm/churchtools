@@ -7,29 +7,38 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
 {
+    /// <summary>
+    /// Download URLs for an individual donation receipt: cover letter and attachment. This representation has no receipt ID, sum or metadata.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ReceiptsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
+        /// <summary>The accountingPeriodId property</summary>
+        public int? AccountingPeriodId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>URL to the attachment of the donation receipt</summary>
+        /// <summary>Download URL of the attachment PDF, possibly a temporary watermarked copy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Attachments { get; set; }
+        public string? Attachment { get; set; }
 #nullable restore
 #else
-        public string Attachments { get; set; }
+        public string Attachment { get; set; }
 #endif
-        /// <summary>URL to the cover letter of the donation receipt</summary>
+        /// <summary>Download URL of the cover letter PDF, possibly a temporary watermarked copy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? CoverLetters { get; set; }
+        public string? CoverLetter { get; set; }
 #nullable restore
 #else
-        public string CoverLetters { get; set; }
+        public string CoverLetter { get; set; }
 #endif
+        /// <summary>The donatorId property</summary>
+        public int? DonatorId { get; set; }
+        /// <summary>The donatorSpouseId property</summary>
+        public int? DonatorSpouseId { get; set; }
+        /// <summary>Stored or newly generated receipt type. Requested watermarking does not change the stored type in this response.</summary>
+        public global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -55,8 +64,12 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "attachments", n => { Attachments = n.GetStringValue(); } },
-                { "coverLetters", n => { CoverLetters = n.GetStringValue(); } },
+                { "accountingPeriodId", n => { AccountingPeriodId = n.GetIntValue(); } },
+                { "attachment", n => { Attachment = n.GetStringValue(); } },
+                { "coverLetter", n => { CoverLetter = n.GetStringValue(); } },
+                { "donatorId", n => { DonatorId = n.GetIntValue(); } },
+                { "donatorSpouseId", n => { DonatorSpouseId = n.GetIntValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type>(); } },
             };
         }
         /// <summary>
@@ -66,8 +79,12 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("attachments", Attachments);
-            writer.WriteStringValue("coverLetters", CoverLetters);
+            writer.WriteIntValue("accountingPeriodId", AccountingPeriodId);
+            writer.WriteStringValue("attachment", Attachment);
+            writer.WriteStringValue("coverLetter", CoverLetter);
+            writer.WriteIntValue("donatorId", DonatorId);
+            writer.WriteIntValue("donatorSpouseId", DonatorSpouseId);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

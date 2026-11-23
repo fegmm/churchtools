@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Labels.Totals
 {
+    /// <summary>
+    /// Counts requiring nonempty street, postal code and city after optional spouse grouping. Completeness uses stored fields, not the requesting user’s field-level visibility.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TotalsPostResponse_data_onlyCompleteAddress : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The combinedLabels property</summary>
+        /// <summary>Count after combining selected visible spouses. It is the resulting label count, not the number of couples.</summary>
         public int? CombinedLabels { get; set; }
-        /// <summary>The totalLabels property</summary>
+        /// <summary>Count with one label per visible selected person.</summary>
         public int? TotalLabels { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Labels.Totals.TotalsPostResponse_data_onlyCompleteAddress"/> and sets the default values.

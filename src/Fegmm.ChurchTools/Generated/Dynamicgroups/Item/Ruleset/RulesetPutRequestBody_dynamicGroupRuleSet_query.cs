@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 {
+    /// <summary>
+    /// ChurchQuery definition evaluated by the dynamic-group engine. params.responseFields must include the field named by personIdFieldName.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RulesetPutRequestBody_dynamicGroupRuleSet_query : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

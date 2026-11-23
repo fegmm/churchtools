@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bookings.Item
 {
+    /// <summary>
+    /// Stored resource booking, which may represent a recurring series. A booking reserves one resource. `appointment` links it to a calendar appointment; `null` identifies an independent booking. Use calculated occurrence dates when displaying a series in a date range.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithBookingPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -25,14 +26,22 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #endif
         /// <summary>The allDay property</summary>
         public bool? AllDay { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>When the current approval or rejection was recorded; null while unanswered.</summary>
         public DateTimeOffset? AnsweredDate { get; set; }
-        /// <summary>The answeredPid property</summary>
+        /// <summary>Person who recorded the answer, including the system user for automatic approval; null while unanswered.</summary>
         public int? AnsweredPid { get; set; }
-        /// <summary>The appointmentId property</summary>
+        /// <summary>Linked calendar appointment, or null for an independent booking.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment? Appointment { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment Appointment { get; set; }
+#endif
+        /// <summary>Use `appointment` instead.</summary>
         [Obsolete("")]
         public int? AppointmentId { get; set; }
-        /// <summary>Use &apos;title&apos; instead</summary>
+        /// <summary>Use `title` instead.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The involvedPersonsDomainObjects property</summary>
+        /// <summary>Included with `include[]=involvedPersonsDomainObjects`. The person for whom the booking was made and the person who answered can be null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_involvedPersonsDomainObjects? InvolvedPersonsDomainObjects { get; set; }
@@ -75,9 +84,9 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_involvedPersonsDomainObjects InvolvedPersonsDomainObjects { get; set; }
 #endif
-        /// <summary>If true, the booking details (title, subtitle, description) are anonymized because the user lacks calendar access</summary>
+        /// <summary>True when the reader may see availability but booking title, subtitle and description are hidden. This can result from missing access to the linked calendar or public-user anonymization settings.</summary>
         public bool? IsAnonymized { get; set; }
-        /// <summary>Use &apos;subtitle&apos; instead</summary>
+        /// <summary>Use `subtitle` instead.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,7 +103,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>Use &apos;description&apos; instead</summary>
+        /// <summary>Use `description` instead.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,17 +112,19 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The onBehalfOfPid property</summary>
+        /// <summary>Person for whom the booking is made.</summary>
         public int? OnBehalfOfPid { get; set; }
-        /// <summary>The repeatFrequency property</summary>
+        /// <summary>The quantity property</summary>
+        public int? Quantity { get; set; }
+        /// <summary>Interval between repetitions; use a positive integer for automatic patterns, for example 2 with repeatId=7 for every two weeks. Irrelevant for once/manual patterns.</summary>
         public int? RepeatFrequency { get; set; }
-        /// <summary>The repeatId property</summary>
+        /// <summary>Recurrence pattern: 0 = once, 1 = daily, 7 = weekly, 31 = monthly by date, 32 = monthly by weekday, 365 = yearly, 999 = manually selected dates. Automatic patterns use repeatFrequency and repeatUntil; manual dates use additionals.</summary>
         public int? RepeatId { get; set; }
-        /// <summary>The repeatOption property</summary>
+        /// <summary>For repeatId=32, ordinal of the weekday within the month: 1–5 for first through fifth, 6 for last. The weekday comes from startDate.</summary>
         public int? RepeatOption { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Inclusive last date of an automatic series. Supply this with automatic recurrence; omission does not represent an unlimited series in these write endpoints.</summary>
         public Date? RepeatUntil { get; set; }
-        /// <summary>The resource property</summary>
+        /// <summary>Use `resourceId` instead.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,18 +133,10 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public UntypedNode Resource { get; set; }
 #endif
-        /// <summary>The resourceId property</summary>
+        /// <summary>Resource to reserve, such as a room, vehicle or piece of equipment.</summary>
         public int? ResourceId { get; set; }
-        /// <summary>The showInCal property</summary>
+        /// <summary>Whether the booking is marked for display in the calendar. This does not create or link a calendar appointment.</summary>
         public bool? ShowInCal { get; set; }
-        /// <summary>The simpleAppointment property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment? SimpleAppointment { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment SimpleAppointment { get; set; }
-#endif
         /// <summary>The startDate property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -142,7 +145,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_startDate StartDate { get; set; }
 #endif
-        /// <summary>The statusId property</summary>
+        /// <summary>Booking status: 1 = pending approval, 2 = approved, 3 = rejected. Rejected bookings are excluded from conflict checks.</summary>
         public int? StatusId { get; set; }
         /// <summary>The subtitle property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -160,7 +163,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>Version counter increased by booking updates and status changes.</summary>
         public int? Version { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data"/> and sets the default values.
@@ -168,7 +171,6 @@ namespace Fegmm.ChurchTools.Bookings.Item
         public WithBookingPutResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
-            RepeatId = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -192,6 +194,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
                 { "allDay", n => { AllDay = n.GetBoolValue(); } },
                 { "answeredDate", n => { AnsweredDate = n.GetDateTimeOffsetValue(); } },
                 { "answeredPid", n => { AnsweredPid = n.GetIntValue(); } },
+                { "appointment", n => { Appointment = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment.CreateFromDiscriminatorValue); } },
                 { "appointmentId", n => { AppointmentId = n.GetIntValue(); } },
                 { "caption", n => { Caption = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -204,6 +207,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_meta>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "onBehalfOfPid", n => { OnBehalfOfPid = n.GetIntValue(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "repeatFrequency", n => { RepeatFrequency = n.GetIntValue(); } },
                 { "repeatId", n => { RepeatId = n.GetIntValue(); } },
                 { "repeatOption", n => { RepeatOption = n.GetIntValue(); } },
@@ -211,7 +215,6 @@ namespace Fegmm.ChurchTools.Bookings.Item
                 { "resource", n => { Resource = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "resourceId", n => { ResourceId = n.GetIntValue(); } },
                 { "showInCal", n => { ShowInCal = n.GetBoolValue(); } },
-                { "simpleAppointment", n => { SimpleAppointment = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment.CreateFromDiscriminatorValue); } },
                 { "startDate", n => { StartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_startDate>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_startDate.CreateFromDiscriminatorValue); } },
                 { "statusId", n => { StatusId = n.GetIntValue(); } },
                 { "subtitle", n => { Subtitle = n.GetStringValue(); } },
@@ -230,6 +233,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
             writer.WriteBoolValue("allDay", AllDay);
             writer.WriteDateTimeOffsetValue("answeredDate", AnsweredDate);
             writer.WriteIntValue("answeredPid", AnsweredPid);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment>("appointment", Appointment);
             writer.WriteIntValue("appointmentId", AppointmentId);
             writer.WriteStringValue("caption", Caption);
             writer.WriteStringValue("description", Description);
@@ -242,6 +246,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("note", Note);
             writer.WriteIntValue("onBehalfOfPid", OnBehalfOfPid);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteIntValue("repeatFrequency", RepeatFrequency);
             writer.WriteIntValue("repeatId", RepeatId);
             writer.WriteIntValue("repeatOption", RepeatOption);
@@ -249,13 +254,69 @@ namespace Fegmm.ChurchTools.Bookings.Item
             writer.WriteObjectValue<UntypedNode>("resource", Resource);
             writer.WriteIntValue("resourceId", ResourceId);
             writer.WriteBoolValue("showInCal", ShowInCal);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment>("simpleAppointment", SimpleAppointment);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_startDate>("startDate", StartDate);
             writer.WriteIntValue("statusId", StatusId);
             writer.WriteStringValue("subtitle", Subtitle);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("version", Version);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1"/>, <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithBookingPutResponse_data_appointment : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1? WithBookingPutResponseDataAppointmentMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1 WithBookingPutResponseDataAppointmentMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember2? WithBookingPutResponseDataAppointmentMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember2 WithBookingPutResponseDataAppointmentMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_appointment();
+                result.WithBookingPutResponseDataAppointmentMember1 = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1();
+                result.WithBookingPutResponseDataAppointmentMember2 = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithBookingPutResponseDataAppointmentMember1 != null || WithBookingPutResponseDataAppointmentMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithBookingPutResponseDataAppointmentMember1, WithBookingPutResponseDataAppointmentMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_appointmentMember1>(null, WithBookingPutResponseDataAppointmentMember1, WithBookingPutResponseDataAppointmentMember2);
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="Date"/>, <see cref="DateTimeOffset"/>
@@ -309,73 +370,6 @@ namespace Fegmm.ChurchTools.Bookings.Item
                 else if(DateTimeOffset != null)
                 {
                     writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember1"/>, <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithBookingPutResponse_data_simpleAppointment : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember1? WithBookingPutResponseDataSimpleAppointmentMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember1 WithBookingPutResponseDataSimpleAppointmentMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember2? WithBookingPutResponseDataSimpleAppointmentMember2 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember2 WithBookingPutResponseDataSimpleAppointmentMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data.WithBookingPutResponse_data_simpleAppointment();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithBookingPutResponseDataSimpleAppointmentMember1 != null)
-                {
-                    return WithBookingPutResponseDataSimpleAppointmentMember1.GetFieldDeserializers();
-                }
-                else if(WithBookingPutResponseDataSimpleAppointmentMember2 != null)
-                {
-                    return WithBookingPutResponseDataSimpleAppointmentMember2.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(WithBookingPutResponseDataSimpleAppointmentMember1 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember1>(null, WithBookingPutResponseDataSimpleAppointmentMember1);
-                }
-                else if(WithBookingPutResponseDataSimpleAppointmentMember2 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse_data_simpleAppointmentMember2>(null, WithBookingPutResponseDataSimpleAppointmentMember2);
                 }
             }
         }

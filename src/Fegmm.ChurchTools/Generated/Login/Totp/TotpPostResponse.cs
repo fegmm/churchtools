@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Login.Totp
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Two-factor completion result. The legacy disabled-two-factor branch returns only status and does not complete login.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Login.Totp.TotpPostResponse_data? Data { get; set; }

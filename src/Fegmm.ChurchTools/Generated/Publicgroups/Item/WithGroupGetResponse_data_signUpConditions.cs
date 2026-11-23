@@ -7,43 +7,63 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Publicgroups.Item
 {
+    /// <summary>
+    /// Specifies conditions required to sign up in this group. Not all conditions apply to any user, e.g. some of the conditions only apply to users that are not logged in.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithGroupGetResponse_data_signUpConditions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The canContactLeader property</summary>
+        /// <summary>The atLeastOneLeaderCanCreateNewPerson property</summary>
+        public bool? AtLeastOneLeaderCanCreateNewPerson { get; set; }
+        /// <summary>If false, none of the group&apos;s leaders have an email address set. Only persons already signed in can sign up.</summary>
         public bool? CanContactLeader { get; set; }
+        /// <summary>The canSignUp property</summary>
+        public bool? CanSignUp { get; set; }
+        /// <summary>The canSignUpAsNewPerson property</summary>
+        public bool? CanSignUpAsNewPerson { get; set; }
         /// <summary>The defaultRoleSetInGroup property</summary>
+        [Obsolete("")]
         public bool? DefaultRoleSetInGroup { get; set; }
-        /// <summary>The endDateNotPassed property</summary>
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>If false, the group&apos;s end date has passed and nobody can sign up.</summary>
         public bool? EndDateNotPassed { get; set; }
         /// <summary>The groupAllowsWaitinglist property</summary>
         public bool? GroupAllowsWaitinglist { get; set; }
-        /// <summary>The groupHasLeader property</summary>
+        /// <summary>If false, no leader is set for the group and nobody can sign up.</summary>
         public bool? GroupHasLeader { get; set; }
         /// <summary>The groupHasSpaceForRequests property</summary>
         public bool? GroupHasSpaceForRequests { get; set; }
         /// <summary>The groupHasSpaceOnWaitinglist property</summary>
         public bool? GroupHasSpaceOnWaitinglist { get; set; }
-        /// <summary>The groupIsActive property</summary>
+        /// <summary>If false, the group is not in active state and nobody can sign up.</summary>
         public bool? GroupIsActive { get; set; }
-        /// <summary>The groupIsNotFull property</summary>
+        /// <summary>If false, the group&apos;s max number of members is reached and nobody can sign up.</summary>
         public bool? GroupIsNotFull { get; set; }
-        /// <summary>The groupIsNotHidden property</summary>
+        /// <summary>If false, the group is set to hidden and nobody can sign up.</summary>
         public bool? GroupIsNotHidden { get; set; }
-        /// <summary>The groupIsOpenForMembers property</summary>
+        /// <summary>If false, the group is not set to be open for members and nobody can sign up.</summary>
         public bool? GroupIsOpenForMembers { get; set; }
-        /// <summary>The groupIsPublic property</summary>
+        /// <summary>If false, the group is not public and only users already signed in are allowed to sign up.</summary>
         public bool? GroupIsPublic { get; set; }
-        /// <summary>The newPersonDepartmentIsSet property</summary>
+        /// <summary>The visibility of a group.</summary>
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_groupVisibility? GroupVisibility { get; set; }
+        /// <summary>If false, the default department for new users is not set. When persons without an account attempt to sign up, no new user accounts will be created but the group leader will be requested by mail.</summary>
         public bool? NewPersonDepartmentIsSet { get; set; }
-        /// <summary>The newPersonStationIsSet property</summary>
+        /// <summary>If false, the default station for new users is not set. When persons without an account attempt to sign up, no new user accounts will be created but the group leader will be requested by mail.</summary>
         public bool? NewPersonStationIsSet { get; set; }
-        /// <summary>The newPersonStatusIsSet property</summary>
+        /// <summary>If false, the default status for new users is not set. When persons without an account attempt to sign up, no new user accounts will be created but the group leader will be requested by mail.</summary>
         public bool? NewPersonStatusIsSet { get; set; }
+        /// <summary>If false, the sign-up role is not set for the group and nobody can sign up when that role is required.</summary>
+        public bool? SignUpRoleSetInGroup { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions"/> and sets the default values.
         /// </summary>
@@ -69,8 +89,12 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "atLeastOneLeaderCanCreateNewPerson", n => { AtLeastOneLeaderCanCreateNewPerson = n.GetBoolValue(); } },
                 { "canContactLeader", n => { CanContactLeader = n.GetBoolValue(); } },
+                { "canSignUp", n => { CanSignUp = n.GetBoolValue(); } },
+                { "canSignUpAsNewPerson", n => { CanSignUpAsNewPerson = n.GetBoolValue(); } },
                 { "defaultRoleSetInGroup", n => { DefaultRoleSetInGroup = n.GetBoolValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_Deprecated>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_Deprecated.CreateFromDiscriminatorValue); } },
                 { "endDateNotPassed", n => { EndDateNotPassed = n.GetBoolValue(); } },
                 { "groupAllowsWaitinglist", n => { GroupAllowsWaitinglist = n.GetBoolValue(); } },
                 { "groupHasLeader", n => { GroupHasLeader = n.GetBoolValue(); } },
@@ -81,9 +105,11 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
                 { "groupIsNotHidden", n => { GroupIsNotHidden = n.GetBoolValue(); } },
                 { "groupIsOpenForMembers", n => { GroupIsOpenForMembers = n.GetBoolValue(); } },
                 { "groupIsPublic", n => { GroupIsPublic = n.GetBoolValue(); } },
+                { "groupVisibility", n => { GroupVisibility = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_groupVisibility>(); } },
                 { "newPersonDepartmentIsSet", n => { NewPersonDepartmentIsSet = n.GetBoolValue(); } },
                 { "newPersonStationIsSet", n => { NewPersonStationIsSet = n.GetBoolValue(); } },
                 { "newPersonStatusIsSet", n => { NewPersonStatusIsSet = n.GetBoolValue(); } },
+                { "signUpRoleSetInGroup", n => { SignUpRoleSetInGroup = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -93,8 +119,12 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("atLeastOneLeaderCanCreateNewPerson", AtLeastOneLeaderCanCreateNewPerson);
             writer.WriteBoolValue("canContactLeader", CanContactLeader);
+            writer.WriteBoolValue("canSignUp", CanSignUp);
+            writer.WriteBoolValue("canSignUpAsNewPerson", CanSignUpAsNewPerson);
             writer.WriteBoolValue("defaultRoleSetInGroup", DefaultRoleSetInGroup);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_Deprecated>("@deprecated", Deprecated);
             writer.WriteBoolValue("endDateNotPassed", EndDateNotPassed);
             writer.WriteBoolValue("groupAllowsWaitinglist", GroupAllowsWaitinglist);
             writer.WriteBoolValue("groupHasLeader", GroupHasLeader);
@@ -105,9 +135,11 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             writer.WriteBoolValue("groupIsNotHidden", GroupIsNotHidden);
             writer.WriteBoolValue("groupIsOpenForMembers", GroupIsOpenForMembers);
             writer.WriteBoolValue("groupIsPublic", GroupIsPublic);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions_groupVisibility>("groupVisibility", GroupVisibility);
             writer.WriteBoolValue("newPersonDepartmentIsSet", NewPersonDepartmentIsSet);
             writer.WriteBoolValue("newPersonStationIsSet", NewPersonStationIsSet);
             writer.WriteBoolValue("newPersonStatusIsSet", NewPersonStatusIsSet);
+            writer.WriteBoolValue("signUpRoleSetInGroup", SignUpRoleSetInGroup);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

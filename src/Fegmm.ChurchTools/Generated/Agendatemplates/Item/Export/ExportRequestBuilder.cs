@@ -33,12 +33,13 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
         {
         }
         /// <summary>
-        /// Export the specified agenda template as a presenter import archive. The response contains a temporary download URL and a list of songs that have multiple files and may need manual handling after import.
+        /// Generates a presenter import archive from an agenda template. Requires a super administrator or &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for its calendar. Locked and unlocked agendas can be exported. Exports of unlocked agendas have a DRAFT label in the generated export name.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Options for generating a presenter archive.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Export.Export403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse?> PostAsExportPostResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportRequestBuilder.ExportRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +51,20 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Item.Export.Export403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Export the specified agenda template as a presenter import archive. The response contains a temporary download URL and a list of songs that have multiple files and may need manual handling after import.
+        /// Generates a presenter import archive from an agenda template. Requires a super administrator or &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for its calendar. Locked and unlocked agendas can be exported. Exports of unlocked agendas have a DRAFT label in the generated export name.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Options for generating a presenter archive.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Export.Export403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsExportPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +77,17 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Item.Export.Export403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Export the specified agenda template as a presenter import archive. The response contains a temporary download URL and a list of songs that have multiple files and may need manual handling after import.
+        /// Generates a presenter import archive from an agenda template. Requires a super administrator or &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for its calendar. Locked and unlocked agendas can be exported. Exports of unlocked agendas have a DRAFT label in the generated export name.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Options for generating a presenter archive.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,12 +115,12 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
             return new global::Fegmm.ChurchTools.Agendatemplates.Item.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Export the specified agenda template as a presenter import archive. The response contains a temporary download URL and a list of songs that have multiple files and may need manual handling after import.
+        /// Generates a presenter import archive from an agenda template. Requires a super administrator or &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for its calendar. Locked and unlocked agendas can be exported. Exports of unlocked agendas have a DRAFT label in the generated export name.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExportRequestBuilderPostQueryParameters 
         {
-            /// <summary>Presenter format to export the agenda template for.</summary>
+            /// <summary>Target presenter format. The generated archive is returned through a download URL in the JSON response.</summary>
             [Obsolete("This property is deprecated, use FormatAsPostFormatQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,7 +131,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
             [QueryParameter("format")]
             public string Format { get; set; }
 #endif
-            /// <summary>Presenter format to export the agenda template for.</summary>
+            /// <summary>Target presenter format. The generated archive is returned through a download URL in the JSON response.</summary>
             [QueryParameter("format")]
             public global::Fegmm.ChurchTools.Agendatemplates.Item.Export.PostFormatQueryParameterType? FormatAsPostFormatQueryParameterType { get; set; }
         }

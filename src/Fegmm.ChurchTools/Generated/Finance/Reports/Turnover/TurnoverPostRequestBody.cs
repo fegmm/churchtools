@@ -12,15 +12,25 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
     public partial class TurnoverPostRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>ID of Accounting Period</summary>
+        /// <summary>Accounting period owning the accounts. Requires finance edit masterdata or explicit view/edit permission for this period.</summary>
         public int? AccountingPeriodId { get; set; }
+        /// <summary>Account-type IDs. Omission, null or [] selects all types. Existing IDs must be JSON integers; numeric strings do not match. Unknown IDs are ignored. If no supplied ID matches, the turnover calculator falls back to all types.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? AccountTypes { get; set; }
+#nullable restore
+#else
+        public List<int?> AccountTypes { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Output format for the selected financial report</summary>
+        /// <summary>PDF creates a file and returns its URL with HTTP 201. CSV/XLSX return the file directly with HTTP 200. Accept: text/html overrides this selection.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_format? Format { get; set; }
-        /// <summary>Select monthly oder quarterly report</summary>
+        /// <summary>Use twelve calendar-month columns or four calendar-quarter columns for the year of the accounting period’s start date.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_period? Period { get; set; }
-        /// <summary>Show Accounts With No Transactions</summary>
+        /// <summary>Accepted by the shared validator but ignored by the turnover report.</summary>
+        public bool? ShowAccountGroups { get; set; }
+        /// <summary>Include zero-value accounts according to the selected report’s balance/activity calculation.</summary>
         public bool? ShowEmptyAccounts { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody"/> and sets the default values.
@@ -28,6 +38,8 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
         public TurnoverPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_format.Pdf;
+            ShowAccountGroups = false;
             ShowEmptyAccounts = false;
         }
         /// <summary>
@@ -48,9 +60,11 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "accountTypes", n => { AccountTypes = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "accountingPeriodId", n => { AccountingPeriodId = n.GetIntValue(); } },
                 { "format", n => { Format = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_format>(); } },
                 { "period", n => { Period = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_period>(); } },
+                { "showAccountGroups", n => { ShowAccountGroups = n.GetBoolValue(); } },
                 { "showEmptyAccounts", n => { ShowEmptyAccounts = n.GetBoolValue(); } },
             };
         }
@@ -62,8 +76,10 @@ namespace Fegmm.ChurchTools.Finance.Reports.Turnover
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accountingPeriodId", AccountingPeriodId);
+            writer.WriteCollectionOfPrimitiveValues<int?>("accountTypes", AccountTypes);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_format>("format", Format);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Turnover.TurnoverPostRequestBody_period>("period", Period);
+            writer.WriteBoolValue("showAccountGroups", ShowAccountGroups);
             writer.WriteBoolValue("showEmptyAccounts", ShowEmptyAccounts);
             writer.WriteAdditionalData(AdditionalData);
         }

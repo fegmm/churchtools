@@ -24,6 +24,10 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
         #pragma warning disable CS1591
         Paused,
         #pragma warning restore CS1591
+        [EnumMember(Value = "rerun-step")]
+        #pragma warning disable CS1591
+        RerunStep,
+        #pragma warning restore CS1591
         [EnumMember(Value = "started")]
         #pragma warning disable CS1591
         Started,

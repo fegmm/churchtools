@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Domainobjects
 {
+    /// <summary>
+    /// Pairs domain types and identifiers by array index. The arrays must have equal lengths. Empty arrays are allowed.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DomainobjectsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domain_identifiers property</summary>
+        /// <summary>For `person`, `group`, `song`, `event`, `group_membership`, and `appointment`, use a numeric database ID encoded as a string. `group_membership` uses the membership row ID, and `wiki_page` uses the page GUID. For `appointment_occurrence`, use `&lt;appointmentId&gt;-&lt;YYYY-MM-DD&gt;`, for example `23-2026-09-14`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? DomainIdentifiers { get; set; }
@@ -22,13 +23,13 @@ namespace Fegmm.ChurchTools.Domainobjects
 #else
         public List<string> DomainIdentifiers { get; set; }
 #endif
-        /// <summary>The domain_types property</summary>
+        /// <summary>Object types corresponding to the identifiers at the same indexes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? DomainTypes { get; set; }
+        public List<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody_domain_types?>? DomainTypes { get; set; }
 #nullable restore
 #else
-        public List<string> DomainTypes { get; set; }
+        public List<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody_domain_types?> DomainTypes { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody"/> and sets the default values.
@@ -56,7 +57,7 @@ namespace Fegmm.ChurchTools.Domainobjects
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "domain_identifiers", n => { DomainIdentifiers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "domain_types", n => { DomainTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "domain_types", n => { DomainTypes = n.GetCollectionOfEnumValues<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody_domain_types>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -67,7 +68,7 @@ namespace Fegmm.ChurchTools.Domainobjects
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("domain_identifiers", DomainIdentifiers);
-            writer.WriteCollectionOfPrimitiveValues<string>("domain_types", DomainTypes);
+            writer.WriteCollectionOfEnumValues<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody_domain_types>("domain_types", DomainTypes);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

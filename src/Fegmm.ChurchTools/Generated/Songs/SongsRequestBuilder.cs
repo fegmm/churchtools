@@ -59,11 +59,13 @@ namespace Fegmm.ChurchTools.Songs
         {
         }
         /// <summary>
-        /// Get all Songs. Only those songs are returned that the user has permission to view.
+        /// Returns songs in categories for which the caller has view songcategory or edit songcategory permission. Songs are sorted by name, then ID, both ascending. Filters are combined with AND; query matches title, author, or CCLI number. Category filters are intersected with permitted categories. No permitted or matching songs returns an empty list. Each song includes all arrangements, including those that do not match key_of_arrangement. Results are paginated.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.SongsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Songs.SongsGetResponse?> GetAsSongsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Songs.SongsRequestBuilder.SongsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Songs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all Songs. Only those songs are returned that the user has permission to view.
+        /// Returns songs in categories for which the caller has view songcategory or edit songcategory permission. Songs are sorted by name, then ID, both ascending. Filters are combined with AND; query matches title, author, or CCLI number. Category filters are intersected with permitted categories. No permitted or matching songs returns an empty list. Each song includes all arrangements, including those that do not match key_of_arrangement. Results are paginated.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.SongsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSongsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,22 @@ namespace Fegmm.ChurchTools.Songs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new song. Optionally, arrangements can be provided inline during creation.
+        /// Creates a song in an existing category. Requires edit songcategory permission for that category. Inline arrangements use the same contract as the arrangement creation endpoint, including source and file assignments. The first arrangement becomes the default unless a later item requests that role. The response does not enrich tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.SongsPostResponse"/></returns>
-        /// <param name="body">Song information</param>
+        /// <param name="body">A song, optionally with initial arrangements and tags. A song is the composition; arrangements describe its musical versions and are selected by event agenda items.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Songs.SongsPostResponse?> PostAsSongsPostResponseAsync(global::Fegmm.ChurchTools.Songs.SongsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +129,22 @@ namespace Fegmm.ChurchTools.Songs
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new song. Optionally, arrangements can be provided inline during creation.
+        /// Creates a song in an existing category. Requires edit songcategory permission for that category. Inline arrangements use the same contract as the arrangement creation endpoint, including source and file assignments. The first arrangement becomes the default unless a later item requests that role. The response does not enrich tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.SongsResponse"/></returns>
-        /// <param name="body">Song information</param>
+        /// <param name="body">A song, optionally with initial arrangements and tags. A song is the composition; arrangements describe its musical versions and are selected by event agenda items.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Songs403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSongsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +157,15 @@ namespace Fegmm.ChurchTools.Songs
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.SongsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all Songs. Only those songs are returned that the user has permission to view.
+        /// Returns songs in categories for which the caller has view songcategory or edit songcategory permission. Songs are sorted by name, then ID, both ascending. Filters are combined with AND; query matches title, author, or CCLI number. Category filters are intersected with permitted categories. No permitted or matching songs returns an empty list. Each song includes all arrangements, including those that do not match key_of_arrangement. Results are paginated.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +184,10 @@ namespace Fegmm.ChurchTools.Songs
             return requestInfo;
         }
         /// <summary>
-        /// Create a new song. Optionally, arrangements can be provided inline during creation.
+        /// Creates a song in an existing category. Requires edit songcategory permission for that category. Inline arrangements use the same contract as the arrangement creation endpoint, including source and file assignments. The first arrangement becomes the default unless a later item requests that role. The response does not enrich tags.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Song information</param>
+        /// <param name="body">A song, optionally with initial arrangements and tags. A song is the composition; arrangements describe its musical versions and are selected by event agenda items.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,12 +215,12 @@ namespace Fegmm.ChurchTools.Songs
             return new global::Fegmm.ChurchTools.Songs.SongsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all Songs. Only those songs are returned that the user has permission to view.
+        /// Returns songs in categories for which the caller has view songcategory or edit songcategory permission. Songs are sorted by name, then ID, both ascending. Filters are combined with AND; query matches title, author, or CCLI number. Category filters are intersected with permitted categories. No permitted or matching songs returns an empty list. Each song includes all arrangements, including those that do not match key_of_arrangement. Results are paginated.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SongsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter by Song IDs.</summary>
+            /// <summary>Restrict to these song IDs. An empty array matches no songs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ids%5B%5D")]
@@ -202,7 +230,7 @@ namespace Fegmm.ChurchTools.Songs
             [QueryParameter("ids%5B%5D")]
             public int?[] Ids { get; set; }
 #endif
-            /// <summary>Include additional information</summary>
+            /// <summary>Optional enrichments. Use include=tags for tags, or include[]=tags&amp;include[]=arrangements for multiple values. Use include=usage for usage in the current month and the preceding 11 calendar months. Requires &quot;view song statistics&quot; in churchservice; otherwise the request returns 403. Comma-separated values are not supported. Arrangements are already returned without this option by the current API, but this will change in a future release. Omitted requests no enrichment.</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -213,7 +241,7 @@ namespace Fegmm.ChurchTools.Songs
             [QueryParameter("include")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>Include additional information</summary>
+            /// <summary>Optional enrichments. Use include=tags for tags, or include[]=tags&amp;include[]=arrangements for multiple values. Use include=usage for usage in the current month and the preceding 11 calendar months. Requires &quot;view song statistics&quot; in churchservice; otherwise the request returns 403. Comma-separated values are not supported. Arrangements are already returned without this option by the current API, but this will change in a future release. Omitted requests no enrichment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include")]
@@ -237,10 +265,10 @@ namespace Fegmm.ChurchTools.Songs
             /// <summary>Filter by arrangement key. Song plus all its arrangements are returned if one arrangement meets the filter criterion.</summary>
             [QueryParameter("key_of_arrangement")]
             public global::Fegmm.ChurchTools.Songs.GetKey_of_arrangementQueryParameterType? KeyOfArrangementAsGetKeyOfArrangementQueryParameterType { get; set; }
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Number of songs per page, from 1 to 200.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Search by song title.</summary>
+            /// <summary>Substring filter on the song title, combined with query and the other filters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("name")]
@@ -253,10 +281,10 @@ namespace Fegmm.ChurchTools.Songs
             /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Filter by field `shouldPractice`.</summary>
+            /// <summary>Filter the rehearsal flag: `true` selects songs marked for practice, false selects those not marked.</summary>
             [QueryParameter("practice")]
             public bool? Practice { get; set; }
-            /// <summary>Search by song title or author.</summary>
+            /// <summary>Substring search in title, author, or CCLI number, combined with name and the other filters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]
@@ -266,7 +294,7 @@ namespace Fegmm.ChurchTools.Songs
             [QueryParameter("query")]
             public string Query { get; set; }
 #endif
-            /// <summary>Filter response by category IDs.</summary>
+            /// <summary>Restrict to these song category IDs, intersected with permitted categories.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("song_category_ids%5B%5D")]

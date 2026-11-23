@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Registrations.Item.Confirm
 #else
         public global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse_data_possibleMatches_domainObject DomainObject { get; set; }
 #endif
-        /// <summary>The formData property</summary>
+        /// <summary>Configured active person fields, keyed by person field name. Available for the email-verified applicant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse_data_possibleMatches_formData? FormData { get; set; }

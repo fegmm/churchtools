@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Files
     public partial class FilesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.files.item collection</summary>
-        /// <param name="position">The domain type. Currently supported are &apos;avatar&apos;, &apos;groupimage&apos;, &apos;appointment_image&apos;, &apos;logo&apos;, &apos;attachments&apos;, &apos;bulkletter_template&apos;, &apos;service&apos;, &apos;song_arrangement&apos;, &apos;importtable&apos;, &apos;person&apos;, &apos;familyavatar&apos;, &apos;post&apos;, &apos;wiki_.?&apos;.</param>
+        /// <param name="position">Attachment category; determines the file handler and permission checks.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.DomainTypeItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Files.Item.DomainTypeItemRequestBuilder this[string position]
         {

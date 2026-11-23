@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
 {
+    /// <summary>Attendance at one meeting, independent of membership status: present means recorded as attending; absent means recorded as not attending; unsure means attendance has not been decided. not-in-group is also used when no attendance record exists for that person and meeting, so it does not prove that the person is currently outside the group.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum MembersGetResponse_data_status
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "absent")]
         #pragma warning disable CS1591

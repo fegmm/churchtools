@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.SsoLogins
 {
+    /// <summary>
+    /// Public login-screen entry for a visible OAuth, OpenID Connect or SAML provider.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SsoLoginsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The hasRegistration property</summary>
+        /// <summary>Whether account registration is configured for this provider.</summary>
         public bool? HasRegistration { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>External login provider ID.</summary>
         public int? Id { get; set; }
-        /// <summary>The loginLink property</summary>
+        /// <summary>URL that starts authentication; navigate the browser to it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LoginLink { get; set; }
@@ -26,7 +27,7 @@ namespace Fegmm.ChurchTools.SsoLogins
 #else
         public string LoginLink { get; set; }
 #endif
-        /// <summary>The logoUrl property</summary>
+        /// <summary>Optional provider logo URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LogoUrl { get; set; }
@@ -34,7 +35,7 @@ namespace Fegmm.ChurchTools.SsoLogins
 #else
         public string LogoUrl { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Label shown for the provider.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -42,9 +43,9 @@ namespace Fegmm.ChurchTools.SsoLogins
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The primaryLogin property</summary>
+        /// <summary>Whether the provider is marked as the primary login option.</summary>
         public bool? PrimaryLogin { get; set; }
-        /// <summary>The subtitle property</summary>
+        /// <summary>Optional explanatory text for the login screen.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Subtitle { get; set; }
@@ -52,14 +53,8 @@ namespace Fegmm.ChurchTools.SsoLogins
 #else
         public string Subtitle { get; set; }
 #endif
-        /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
+        /// <summary>Authentication protocol implemented by the provider.</summary>
+        public global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse_data_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -92,7 +87,7 @@ namespace Fegmm.ChurchTools.SsoLogins
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "primaryLogin", n => { PrimaryLogin = n.GetBoolValue(); } },
                 { "subtitle", n => { Subtitle = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse_data_type>(); } },
             };
         }
         /// <summary>
@@ -109,7 +104,7 @@ namespace Fegmm.ChurchTools.SsoLogins
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("primaryLogin", PrimaryLogin);
             writer.WriteStringValue("subtitle", Subtitle);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse_data_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

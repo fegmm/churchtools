@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 {
+    /// <summary>
+    /// Attendance confirmation for an existing person. The embedded meeting contains refreshed attendance statistics.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithPersonPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_group Group { get; set; }
 #endif
-        /// <summary>The groupMeeting property</summary>
+        /// <summary>One dated occurrence of a group meeting, used to record attendance, guest counts and feedback. It is separate from the group itself and its memberships. No independent end time is stored. Cancellation and completion are separate flags; completion locks check-in changes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting? GroupMeeting { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_person Person { get; set; }
 #endif
-        /// <summary>The totalCheckedIn property</summary>
+        /// <summary>Number of participants currently checked in at this meeting.</summary>
         public int? TotalCheckedIn { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data"/> and sets the default values.

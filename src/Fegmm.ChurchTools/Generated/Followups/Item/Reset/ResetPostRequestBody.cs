@@ -15,7 +15,7 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>A future date overrides `effectiveDueDate`; otherwise it is restored from the original `dueDate`, which may be past or null.</summary>
         public Date? DueDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostRequestBody"/> and sets the default values.

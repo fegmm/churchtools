@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
     /// <summary>
-    /// Key-Value mapping of group member fields. Key: field Id; Value: Input
+    /// Group-member custom field values keyed by field ID. Definitions and allowed options belong to the selected group. Omitted fields use membership defaults. POST and PUT currently differ in validation, so clients should submit correctly typed values for the field definition.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PersonsPutRequestBody_group_fields : IAdditionalDataHolder, IParsable

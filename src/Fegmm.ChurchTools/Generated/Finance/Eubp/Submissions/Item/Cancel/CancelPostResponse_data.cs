@@ -2,14 +2,13 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
-using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 {
     /// <summary>
-    /// euBP submission for DRV audit
+    /// Submission of finance data for an electronically supported audit (euBP), transmitted through the eXTra service to Deutsche Rentenversicherung (DRV). One submission groups a main finance client and optionally related clients across calendar years. Period rows link these years to CT accounting periods; they are not accounting periods themselves.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CancelPostResponse_data : IAdditionalDataHolder, IParsable
@@ -42,8 +41,8 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 #else
         public string CompanyNumber { get; set; }
 #endif
-        /// <summary>Delivery deadline for the audit data</summary>
-        public Date? DeliveryDate { get; set; }
+        /// <summary>Delivery deadline for the audit data Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date. Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
+        public DateTimeOffset? DeliveryDate { get; set; }
         /// <summary>URL to download the generated export ZIP file</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -68,6 +67,22 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 #else
         public string DrvStatusMessage { get; set; }
 #endif
+        /// <summary>Most recent eXTra transport/status code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExtraStatusCode { get; set; }
+#nullable restore
+#else
+        public string ExtraStatusCode { get; set; }
+#endif
+        /// <summary>Most recent eXTra status message.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExtraStatusMessage { get; set; }
+#nullable restore
+#else
+        public string ExtraStatusMessage { get; set; }
+#endif
         /// <summary>ID of the generated export file in cc_file</summary>
         public int? FileId { get; set; }
         /// <summary>Submission ID</summary>
@@ -80,7 +95,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 #else
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>Submission periods</summary>
+        /// <summary>One row per affected client and requested year, including rows without a matching accounting period.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_periods>? Periods { get; set; }
@@ -88,8 +103,8 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 #else
         public List<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_periods> Periods { get; set; }
 #endif
-        /// <summary>Reference date for the audit (Stichtag der Prüfung)</summary>
-        public Date? ReferenceDate { get; set; }
+        /// <summary>Reference date for the audit (Stichtag der Prüfung) Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date. Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
+        public DateTimeOffset? ReferenceDate { get; set; }
         /// <summary>Timestamp when submission was sent</summary>
         public DateTimeOffset? SentDate { get; set; }
         /// <summary>Server message ID from eXTra service</summary>
@@ -100,7 +115,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
 #else
         public string ServerMessageId { get; set; }
 #endif
-        /// <summary>Submission status</summary>
+        /// <summary>Local workflow state. Accounts are editable in draft, rejected and response. pending means queued/in progress, not accepted by DRV.</summary>
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_status? Status { get; set; }
         /// <summary>Title of the submission</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -145,15 +160,17 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
                 { "clientRequestId", n => { ClientRequestId = n.GetStringValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
                 { "companyNumber", n => { CompanyNumber = n.GetStringValue(); } },
-                { "deliveryDate", n => { DeliveryDate = n.GetDateValue(); } },
+                { "deliveryDate", n => { DeliveryDate = n.GetDateTimeOffsetValue(); } },
                 { "downloadUrl", n => { DownloadUrl = n.GetStringValue(); } },
                 { "drvStatusCode", n => { DrvStatusCode = n.GetStringValue(); } },
                 { "drvStatusMessage", n => { DrvStatusMessage = n.GetStringValue(); } },
+                { "extraStatusCode", n => { ExtraStatusCode = n.GetStringValue(); } },
+                { "extraStatusMessage", n => { ExtraStatusMessage = n.GetStringValue(); } },
                 { "fileId", n => { FileId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_meta>(global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "periods", n => { Periods = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_periods>(global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_periods.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "referenceDate", n => { ReferenceDate = n.GetDateValue(); } },
+                { "referenceDate", n => { ReferenceDate = n.GetDateTimeOffsetValue(); } },
                 { "sentDate", n => { SentDate = n.GetDateTimeOffsetValue(); } },
                 { "serverMessageId", n => { ServerMessageId = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_status>(); } },
@@ -174,15 +191,17 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel
             writer.WriteStringValue("clientRequestId", ClientRequestId);
             writer.WriteStringValue("companyName", CompanyName);
             writer.WriteStringValue("companyNumber", CompanyNumber);
-            writer.WriteDateValue("deliveryDate", DeliveryDate);
+            writer.WriteDateTimeOffsetValue("deliveryDate", DeliveryDate);
             writer.WriteStringValue("downloadUrl", DownloadUrl);
             writer.WriteStringValue("drvStatusCode", DrvStatusCode);
             writer.WriteStringValue("drvStatusMessage", DrvStatusMessage);
+            writer.WriteStringValue("extraStatusCode", ExtraStatusCode);
+            writer.WriteStringValue("extraStatusMessage", ExtraStatusMessage);
             writer.WriteIntValue("fileId", FileId);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_meta>("meta", Meta);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_periods>("periods", Periods);
-            writer.WriteDateValue("referenceDate", ReferenceDate);
+            writer.WriteDateTimeOffsetValue("referenceDate", ReferenceDate);
             writer.WriteDateTimeOffsetValue("sentDate", SentDate);
             writer.WriteStringValue("serverMessageId", ServerMessageId);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Cancel.CancelPostResponse_data_status>("status", Status);

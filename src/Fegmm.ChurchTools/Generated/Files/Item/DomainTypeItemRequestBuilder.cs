@@ -25,12 +25,13 @@ namespace Fegmm.ChurchTools.Files.Item
             get => new global::Fegmm.ChurchTools.Files.Item.Meta.MetaRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The metadata property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataRequestBuilder Metadata
         {
             get => new global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.files.item.item collection</summary>
-        /// <param name="position">the domain identifier</param>
+        /// <param name="position">Identifier of the target within the file category, such as a person ID for `avatar` or a page identifier for `wiki_&lt;categoryId&gt;`.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.Item.WithDomainIdentifierItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Files.Item.Item.WithDomainIdentifierItemRequestBuilder this[string position]
         {
@@ -58,10 +59,12 @@ namespace Fegmm.ChurchTools.Files.Item
         {
         }
         /// <summary>
-        /// Deletes the file with the given ID.
+        /// Deletes one file or URL attachment. Requires update permission for its owning object and runs category-specific delete hooks.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -72,14 +75,21 @@ namespace Fegmm.ChurchTools.Files.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all files for the given domain type that are visible to the current user. Files marked as visible only while editable are omitted if the current user cannot edit files of that domain type.
+        /// Returns file and URL-attachment metadata for one attachment category. Files hidden by view permissions or `showOnlyWhenEditable` are omitted.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse?> GetAsDomainTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -90,14 +100,21 @@ namespace Fegmm.ChurchTools.Files.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.DomainTypeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all files for the given domain type that are visible to the current user. Files marked as visible only while editable are omitted if the current user cannot edit files of that domain type.
+        /// Returns file and URL-attachment metadata for one attachment category. Files hidden by view permissions or `showOnlyWhenEditable` are omitted.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.DomainTypeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDomainTypeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,14 +126,21 @@ namespace Fegmm.ChurchTools.Files.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.DomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.DomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates metadata for the file with the given ID. Provide `name` to rename the file, `sortKey` to change its sort order, or `copyTo` to copy the file to another domain object.
+        /// Updates a file&apos;s display metadata and optionally copies it to another attachment context. Updating requires source update permission; copying requires source view permission and target update permission.
         /// </summary>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates one file and optionally copies it to another attachment context.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.DomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PatchAsync(global::Fegmm.ChurchTools.Files.Item.DomainTypePatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -128,10 +152,15 @@ namespace Fegmm.ChurchTools.Files.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the file with the given ID.
+        /// Deletes one file or URL attachment. Requires update permission for its owning object and runs category-specific delete hooks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -146,11 +175,11 @@ namespace Fegmm.ChurchTools.Files.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Returns all files for the given domain type that are visible to the current user. Files marked as visible only while editable are omitted if the current user cannot edit files of that domain type.
+        /// Returns file and URL-attachment metadata for one attachment category. Files hidden by view permissions or `showOnlyWhenEditable` are omitted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -169,10 +198,10 @@ namespace Fegmm.ChurchTools.Files.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates metadata for the file with the given ID. Provide `name` to rename the file, `sortKey` to change its sort order, or `copyTo` to copy the file to another domain object.
+        /// Updates a file&apos;s display metadata and optionally copies it to another attachment context. Updating requires source update permission; copying requires source view permission and target update permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates one file and optionally copies it to another attachment context.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -186,7 +215,7 @@ namespace Fegmm.ChurchTools.Files.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

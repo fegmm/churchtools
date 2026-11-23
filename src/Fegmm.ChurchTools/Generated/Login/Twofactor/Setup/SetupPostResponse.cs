@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Login.Twofactor.Setup
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>New authenticator enrollment material. Both fields contain the same sensitive TOTP secret; initialize once and keep the result for activation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Login.Twofactor.Setup.SetupPostResponse_data? Data { get; set; }

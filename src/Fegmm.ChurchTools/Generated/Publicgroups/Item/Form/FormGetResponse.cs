@@ -14,47 +14,13 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Form
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>If the user is not yet signed in, this specifies the email address the user has provided.</summary>
+        /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Email { get; set; }
+        public global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public string Email { get; set; }
-#endif
-        /// <summary>List of form fields.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_form>? Form { get; set; }
-#nullable restore
-#else
-        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_form> Form { get; set; }
-#endif
-        /// <summary>Information about a public group, e.g. to be displayed on a group homepage.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_group? Group { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_group Group { get; set; }
-#endif
-        /// <summary>If the user is signed in, this specifies the user ID of the requester.</summary>
-        public int? RequesterId { get; set; }
-        /// <summary>Lists all persons the current user is allowed to sign up. This includes spouses, children below the age of 16 and all persons with the same email address.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_signUpPersons>? SignUpPersons { get; set; }
-#nullable restore
-#else
-        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_signUpPersons> SignUpPersons { get; set; }
-#endif
-        /// <summary>The sign up token.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Token { get; set; }
-#nullable restore
-#else
-        public string Token { get; set; }
+        public global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse"/> and sets the default values.
@@ -81,12 +47,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Form
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "email", n => { Email = n.GetStringValue(); } },
-                { "form", n => { Form = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_form>(global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_form.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "group", n => { Group = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_group>(global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_group.CreateFromDiscriminatorValue); } },
-                { "requesterId", n => { RequesterId = n.GetIntValue(); } },
-                { "signUpPersons", n => { SignUpPersons = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_signUpPersons>(global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_signUpPersons.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "token", n => { Token = n.GetStringValue(); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_data>(global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -96,12 +57,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Form
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("email", Email);
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_form>("form", Form);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_group>("group", Group);
-            writer.WriteIntValue("requesterId", RequesterId);
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_signUpPersons>("signUpPersons", SignUpPersons);
-            writer.WriteStringValue("token", Token);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.Form.FormGetResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Registrationconfig.Item
 {
+    /// <summary>
+    /// Expanded database-field definition when resolvable.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RegistrationconfigGetResponse_data_fields_field : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The column property</summary>
+        /// <summary>Underlying database column; prefer key for API requests.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,11 +24,11 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string Column { get; set; }
 #endif
-        /// <summary>The createdByChurch property</summary>
+        /// <summary>True for a custom field created by this ChurchTools installation.</summary>
         public bool? CreatedByChurch { get; set; }
-        /// <summary>The deleteOnArchive property</summary>
+        /// <summary>Whether a person field’s value is cleared on archiving. Cannot be true for a non-nullable field.</summary>
         public bool? DeleteOnArchive { get; set; }
-        /// <summary>The Deprecated property</summary>
+        /// <summary>Compatibility mappings emitted by the backend.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_Deprecated? Deprecated { get; set; }
@@ -35,7 +36,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>The fieldCategory property</summary>
+        /// <summary>Stored field category and its underlying entity table. Use internCode when creating a field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_fieldCategory? FieldCategory { get; set; }
@@ -43,7 +44,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_fieldCategory FieldCategory { get; set; }
 #endif
-        /// <summary>The fieldType property</summary>
+        /// <summary>Database-field type definition. internCode selects the input/validation behavior; the numeric ID is referenced by field definitions. The name can be a translation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_fieldType? FieldType { get; set; }
@@ -51,21 +52,23 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_fieldType FieldType { get; set; }
 #endif
-        /// <summary>The hideInFrontend property</summary>
+        /// <summary>Stored flag controlling frontend visibility; current updates reset it to false.</summary>
         public bool? HideInFrontend { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Field-definition ID used in /dbfields paths.</summary>
         public int? Id { get; set; }
-        /// <summary>The isActive property</summary>
+        /// <summary>Whether the field is enabled for normal use.</summary>
         public bool? IsActive { get; set; }
-        /// <summary>The isBasicInfo property</summary>
+        /// <summary>Whether routines may use this field.</summary>
+        public bool? IsAvailableInRoutines { get; set; }
+        /// <summary>Whether the field is marked as basic information; current updates reset it to false.</summary>
         public bool? IsBasicInfo { get; set; }
-        /// <summary>The isNewPersonField property</summary>
+        /// <summary>Whether the field is available on new-person forms; primarily relevant to person categories.</summary>
         public bool? IsNewPersonField { get; set; }
-        /// <summary>The isNotConfigurable property</summary>
+        /// <summary>Whether the field is marked as non-configurable; current updates reset it to false.</summary>
         public bool? IsNotConfigurable { get; set; }
-        /// <summary>The isNullable property</summary>
+        /// <summary>Whether stored field values may be null. Custom checkbox fields are non-nullable.</summary>
         public bool? IsNullable { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>API property name. Built-in columns are mapped to API names; custom fields normally retain their generated column name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get; set; }
@@ -73,9 +76,9 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string Key { get; set; }
 #endif
-        /// <summary>The length property</summary>
+        /// <summary>Configured field length; null for field types without a length setting.</summary>
         public int? Length { get; set; }
-        /// <summary>The lineEnding property</summary>
+        /// <summary>Legacy display-layout setting, retained for compatibility.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,7 +87,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string LineEnding { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Stored display name or translation key. nameTranslated is its localized display text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -92,7 +95,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Localized display name for the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -100,23 +103,23 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The notConfigurable property</summary>
+        /// <summary>Deprecated alias of isNotConfigurable.</summary>
         [Obsolete("")]
         public bool? NotConfigurable { get; set; }
-        /// <summary>The nullable property</summary>
+        /// <summary>Deprecated alias of isNullable.</summary>
         [Obsolete("")]
         public bool? Nullable { get; set; }
-        /// <summary>The options property</summary>
+        /// <summary>Optional choices, included by an unfiltered list with include[]=options. The row shape depends on the field. Campus and group-visibility fields use specialized representations in this expansion.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_options>? Options { get; set; }
 #nullable restore
 #else
-        public UntypedNode Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_options> Options { get; set; }
 #endif
-        /// <summary>The securityLevel property</summary>
+        /// <summary>Security-level ID governing access to this field, resolved from installation masterdata.</summary>
         public int? SecurityLevel { get; set; }
-        /// <summary>The shorty property</summary>
+        /// <summary>Optional abbreviated label; null when unset.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -124,9 +127,9 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value within its category.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The useAsPlaceholder property</summary>
+        /// <summary>Whether the field may be used as a placeholder.</summary>
         public bool? UseAsPlaceholder { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field"/> and sets the default values.
@@ -162,6 +165,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
                 { "hideInFrontend", n => { HideInFrontend = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isAvailableInRoutines", n => { IsAvailableInRoutines = n.GetBoolValue(); } },
                 { "isBasicInfo", n => { IsBasicInfo = n.GetBoolValue(); } },
                 { "isNewPersonField", n => { IsNewPersonField = n.GetBoolValue(); } },
                 { "isNotConfigurable", n => { IsNotConfigurable = n.GetBoolValue(); } },
@@ -173,7 +177,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "notConfigurable", n => { NotConfigurable = n.GetBoolValue(); } },
                 { "nullable", n => { Nullable = n.GetBoolValue(); } },
-                { "options", n => { Options = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_options>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_options.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "securityLevel", n => { SecurityLevel = n.GetIntValue(); } },
                 { "shorty", n => { Shorty = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
@@ -196,6 +200,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             writer.WriteBoolValue("hideInFrontend", HideInFrontend);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isAvailableInRoutines", IsAvailableInRoutines);
             writer.WriteBoolValue("isBasicInfo", IsBasicInfo);
             writer.WriteBoolValue("isNewPersonField", IsNewPersonField);
             writer.WriteBoolValue("isNotConfigurable", IsNotConfigurable);
@@ -207,7 +212,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteBoolValue("notConfigurable", NotConfigurable);
             writer.WriteBoolValue("nullable", Nullable);
-            writer.WriteObjectValue<UntypedNode>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_fields_field_options>("options", Options);
             writer.WriteIntValue("securityLevel", SecurityLevel);
             writer.WriteStringValue("shorty", Shorty);
             writer.WriteIntValue("sortKey", SortKey);

@@ -8,26 +8,37 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 {
+    /// <summary>
+    /// A single accounting transaction (a booking). Every transaction posts a given `amount` between a debit account (`accountId`) and a credit account (`contraAccountId`) within one accounting period. Equal account IDs represent a transfer from `costCenterId` to `contraCostCenterId`. Monetary values are always integers in the currency&apos;s smallest denomination (e.g. cents). A transaction that belongs to a split transaction references its parent via `splitTransactionId` and cannot be edited or deleted on its own.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SplittransactionsGetResponse_data_splitChildren : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the debit account the amount is posted to.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Stored booking amount in minor currency units. When this is the main booking of a tax split, it excludes the separate taxTransactionId amount; add both amounts to obtain the gross input amount.</summary>
         public int? Amount { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Receipts attached to this booking, included when include[]=bills is requested.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_bills>? Bills { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_bills> Bills { get; set; }
+#endif
+        /// <summary>Granted cash discount in the currency&apos;s smallest denomination (e.g. cents). `null` if no cash discount applies.</summary>
         public int? CashDiscountAmount { get; set; }
-        /// <summary>The cashDiscountId property</summary>
+        /// <summary>ID of the applied cash discount, or `null` if none.</summary>
         public int? CashDiscountId { get; set; }
-        /// <summary>The contraAccountId property</summary>
+        /// <summary>ID of the credit (contra) account the amount is posted from.</summary>
         public int? ContraAccountId { get; set; }
-        /// <summary>The costCenterId property</summary>
+        /// <summary>ID of the target cost center for a cost center transfer. Required when `accountId` and `contraAccountId` are equal, otherwise it must be `null`.</summary>
+        public int? ContraCostCenterId { get; set; }
+        /// <summary>ID of the assigned cost center, or `null` if none. For a cost center transfer this is the source cost center.</summary>
         public int? CostCenterId { get; set; }
-        /// <summary>The Deprecated property</summary>
+        /// <summary>Compatibility marker mapping the deprecated donor ID fields to their replacements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_Deprecated? Deprecated { get; set; }
@@ -35,9 +46,9 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>The documentDate property</summary>
+        /// <summary>Document date of the booking. Used for accounting-period validation, date filters and accounting reports.</summary>
         public Date? DocumentDate { get; set; }
-        /// <summary>The documentNumber property</summary>
+        /// <summary>Document number of the transaction. Auto-generated when the accounting period increments document numbers, otherwise required on creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentNumber { get; set; }
@@ -45,7 +56,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public string DocumentNumber { get; set; }
 #endif
-        /// <summary>The donator property</summary>
+        /// <summary>Resolved donor person, or null when no person has been resolved. Without donor visibility the response contains a censored person placeholder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Donator { get; set; }
@@ -53,10 +64,10 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public UntypedNode Donator { get; set; }
 #endif
-        /// <summary>The donatorId property</summary>
+        /// <summary>Deprecated: use `donator` instead.</summary>
         [Obsolete("")]
         public int? DonatorId { get; set; }
-        /// <summary>The donatorSpouse property</summary>
+        /// <summary>Resolved spouse for joint donation receipts, or null. Without donor visibility the response contains a censored person placeholder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? DonatorSpouse { get; set; }
@@ -64,16 +75,16 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public UntypedNode DonatorSpouse { get; set; }
 #endif
-        /// <summary>The donatorSpouseId property</summary>
+        /// <summary>Deprecated: use `donatorSpouse` instead.</summary>
         [Obsolete("")]
         public int? DonatorSpouseId { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Unique ID of the transaction.</summary>
         public int? Id { get; set; }
-        /// <summary>If a transaction is immutable, no field can be change or deleted.</summary>
+        /// <summary>If a transaction is immutable, none of its fields can be changed and it cannot be deleted (it has been finalized/locked).</summary>
         public bool? IsImmutable { get; set; }
         /// <summary>True, if the transaction has been created through a sync.</summary>
         public bool? IsSynced { get; set; }
-        /// <summary>The isWaiverOfReimbursementOfExpenses property</summary>
+        /// <summary>True, if this transaction is a waiver of reimbursement of expenses (&quot;Aufwandsspende&quot;).</summary>
         public bool? IsWaiverOfReimbursementOfExpenses { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,7 +94,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_meta Meta { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Free-text booking note. Null when unset or hidden because the current user may view the transaction but not its donor information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -91,7 +102,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
+        /// <summary>Permissions calculated for the current caller, or null when this booking was serialized without a permission collection, for example a newly generated tax child.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_permissions? Permissions { get; set; }
@@ -99,7 +110,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_permissions Permissions { get; set; }
 #endif
-        /// <summary>The splitTransactionId property</summary>
+        /// <summary>ID of the parent split transaction, or `null` if this is a normal standalone transaction.</summary>
         public int? SplitTransactionId { get; set; }
         /// <summary>Reference to the transaction which gets stornoed by this transaction.</summary>
         public int? StornoBaseId { get; set; }
@@ -111,7 +122,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         public int? TaxRateId { get; set; }
         /// <summary>Reference to the transaction which is a split booking for taxes.</summary>
         public int? TaxTransactionId { get; set; }
-        /// <summary>Date of the transaction. This is the date which counts for the booking, not the document date.</summary>
+        /// <summary>Date on which the transaction was created, derived from meta.createdDate. Date filters and accounting reports use documentDate.</summary>
         public Date? TransactionDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren"/> and sets the default values.
@@ -140,9 +151,11 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             {
                 { "accountId", n => { AccountId = n.GetIntValue(); } },
                 { "amount", n => { Amount = n.GetIntValue(); } },
+                { "bills", n => { Bills = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_bills>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_bills.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "cashDiscountAmount", n => { CashDiscountAmount = n.GetIntValue(); } },
                 { "cashDiscountId", n => { CashDiscountId = n.GetIntValue(); } },
                 { "contraAccountId", n => { ContraAccountId = n.GetIntValue(); } },
+                { "contraCostCenterId", n => { ContraCostCenterId = n.GetIntValue(); } },
                 { "costCenterId", n => { CostCenterId = n.GetIntValue(); } },
                 { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_Deprecated>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_Deprecated.CreateFromDiscriminatorValue); } },
                 { "documentDate", n => { DocumentDate = n.GetDateValue(); } },
@@ -176,9 +189,11 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accountId", AccountId);
             writer.WriteIntValue("amount", Amount);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_bills>("bills", Bills);
             writer.WriteIntValue("cashDiscountAmount", CashDiscountAmount);
             writer.WriteIntValue("cashDiscountId", CashDiscountId);
             writer.WriteIntValue("contraAccountId", ContraAccountId);
+            writer.WriteIntValue("contraCostCenterId", ContraCostCenterId);
             writer.WriteIntValue("costCenterId", CostCenterId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse_data_splitChildren_Deprecated>("@deprecated", Deprecated);
             writer.WriteDateValue("documentDate", DocumentDate);

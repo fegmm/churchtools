@@ -18,9 +18,9 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
     public partial class MovementsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item.statements.item.movements.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the movement to update.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder this[int position]
         {
             get
             {
@@ -29,12 +29,25 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
                 return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item.statements.item.movements.item collection</summary>
+        /// <param name="position">ID of the movement to update.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("movementId", position);
+                return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MovementsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/accounts/{accountId}/statements/{statementId}/movements{?include*,limit*,state*}", pathParameters)
+        public MovementsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/accounts/{accountId}/statements/{statementId}/movements{?include%5B%5D*,limit*,page*,query*,state*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,12 +55,18 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MovementsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/accounts/{accountId}/statements/{statementId}/movements{?include*,limit*,state*}", rawUrl)
+        public MovementsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/accounts/{accountId}/statements/{statementId}/movements{?include%5B%5D*,limit*,page*,query*,state*}", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns a page of imported movements, ordered by documentDate and then numberInStatement ascending. Requires edit accounting period permission for the actual account. Suggestions are always serialized; include[]=bills expands their attached documents. The statement must belong to the URL period (otherwise HTTP 404); the URL accountId is not cross-checked.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse?> GetAsMovementsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsRequestBuilder.MovementsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -58,11 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns a page of imported movements, ordered by documentDate and then numberInStatement ascending. Requires edit accounting period permission for the actual account. Suggestions are always serialized; include[]=bills expands their attached documents. The statement must belong to the URL period (otherwise HTTP 404); the URL accountId is not cross-checked.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMovementsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,8 +105,17 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Movements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns a page of imported movements, ordered by documentDate and then numberInStatement ascending. Requires edit accounting period permission for the actual account. Suggestions are always serialized; include[]=bills expands their attached documents. The statement must belong to the URL period (otherwise HTTP 404); the URL accountId is not cross-checked.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -101,53 +141,63 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
             return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsRequestBuilder(rawUrl, RequestAdapter);
         }
+        /// <summary>
+        /// Returns a page of imported movements, ordered by documentDate and then numberInStatement ascending. Requires edit accounting period permission for the actual account. Suggestions are always serialized; include[]=bills expands their attached documents. The statement must belong to the URL period (otherwise HTTP 404); the URL accountId is not cross-checked.
+        /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        #pragma warning disable CS1591
         public partial class MovementsRequestBuilderGetQueryParameters 
-        #pragma warning restore CS1591
         {
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Additional suggestion details.</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Additional suggestion details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Positive number of results per page. No upper bound is enforced.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            /// <summary>Positive page number.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Substring search across purpose, account identifier and person name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("query")]
+            public string? Query { get; set; }
+#nullable restore
+#else
+            [QueryParameter("query")]
+            public string Query { get; set; }
+#endif
+            /// <summary>Restrict to a stored movement state.</summary>
             [Obsolete("This property is deprecated, use StateAsGetStateQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("state")]
             public string? State { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("state")]
             public string State { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Restrict to a stored movement state.</summary>
             [QueryParameter("state")]
             public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.GetStateQueryParameterType? StateAsGetStateQueryParameterType { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

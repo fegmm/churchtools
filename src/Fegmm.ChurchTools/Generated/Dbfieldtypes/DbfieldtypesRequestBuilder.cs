@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Dbfieldtypes
         {
         }
         /// <summary>
-        /// Returns the available field types for use in custom db fields.
+        /// Returns registered database-field types, ordered by sortKey and then name. These types describe the value and input behavior of configurable fields. Names are returned as stored and can be translation keys.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfieldtypes.Dbfieldtypes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse?> GetAsDbfieldtypesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +49,19 @@ namespace Fegmm.ChurchTools.Dbfieldtypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfieldtypes.Dbfieldtypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the available field types for use in custom db fields.
+        /// Returns registered database-field types, ordered by sortKey and then name. These types describe the value and input behavior of configurable fields. Names are returned as stored and can be translation keys.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfieldtypes.Dbfieldtypes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDbfieldtypesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +73,14 @@ namespace Fegmm.ChurchTools.Dbfieldtypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfieldtypes.Dbfieldtypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfieldtypes.DbfieldtypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the available field types for use in custom db fields.
+        /// Returns registered database-field types, ordered by sortKey and then name. These types describe the value and input behavior of configurable fields. Names are returned as stored and can be translation keys.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

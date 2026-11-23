@@ -16,6 +16,8 @@ namespace Fegmm.ChurchTools.Groups.Item
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The reminder property</summary>
         public bool? Reminder { get; set; }
+        /// <summary>The typeId property</summary>
+        public int? TypeId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_followUp"/> and sets the default values.
         /// </summary>
@@ -42,6 +44,7 @@ namespace Fegmm.ChurchTools.Groups.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "reminder", n => { Reminder = n.GetBoolValue(); } },
+                { "typeId", n => { TypeId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -52,6 +55,7 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("reminder", Reminder);
+            writer.WriteIntValue("typeId", TypeId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

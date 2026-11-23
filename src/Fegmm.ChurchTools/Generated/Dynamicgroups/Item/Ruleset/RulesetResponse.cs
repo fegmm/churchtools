@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 {
-    [Obsolete("This class is obsolete. Use RulesetGetResponse instead.")]
+    [Obsolete("This class is obsolete. Use RulesetPutResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class RulesetResponse : global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse, IParsable
+    public partial class RulesetResponse : global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

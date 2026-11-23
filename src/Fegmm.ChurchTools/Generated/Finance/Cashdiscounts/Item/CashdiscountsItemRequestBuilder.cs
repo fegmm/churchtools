@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
         {
         }
         /// <summary>
-        /// Delete cash discount
+        /// Deletes this cash discount if no transactions reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +52,21 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a cash discount
+        /// A cash discount defines a percentage for early-payment discounts and the ledger account to which the discount is posted. Its accounting period is determined by that account. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse?> GetAsCashdiscountsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a cash discount
+        /// A cash discount defines a percentage for early-payment discounts and the ledger account to which the discount is posted. Its accounting period is determined by that account. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCashdiscountsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +105,24 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update cash discount
+        /// Replaces this cash discount. Requires finance “edit masterdata”. All required creation fields must be supplied again.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this cash discount. </param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse?> PutAsCashdiscountsPutResponseAsync(global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +134,24 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update cash discount
+        /// Replaces this cash discount. Requires finance “edit masterdata”. All required creation fields must be supplied again.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this cash discount. </param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsCashdiscountsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +164,16 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.Cashdiscounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete cash discount
+        /// Deletes this cash discount if no transactions reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +192,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a cash discount
+        /// A cash discount defines a percentage for early-payment discounts and the ledger account to which the discount is posted. Its accounting period is determined by that account. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +211,10 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update cash discount
+        /// Replaces this cash discount. Requires finance “edit masterdata”. All required creation fields must be supplied again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this cash discount. </param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +242,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts.Item
             return new global::Fegmm.ChurchTools.Finance.Cashdiscounts.Item.CashdiscountsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete cash discount
+        /// Deletes this cash discount if no transactions reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CashdiscountsItemRequestBuilderDeleteQueryParameters 

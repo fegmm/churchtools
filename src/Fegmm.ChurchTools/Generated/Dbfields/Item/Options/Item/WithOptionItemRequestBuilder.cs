@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
         {
         }
         /// <summary>
-        /// Delete the specified db field option. Use the `dryRun` query parameter to simulate the deletion and check for blocking references without actually deleting the option.
+        /// Deletes an option row from the selected field’s backing masterdata table through the shared deletion service. References can block deletion. `dryRun=true` returns the deletion preview with HTTP 409 without removing the row.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,17 +52,21 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Updates an option row using all non-auto-increment columns from the metadata endpoint. This operation replaces the complete metadata-defined row and supports only fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full option-row update based on the selected field’s metadata. All non-auto-increment columns are required, even if only one value changes. The option ID comes from the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse?> PutAsWithOptionPutResponseAsync(global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -72,15 +78,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Updates an option row using all non-auto-increment columns from the metadata endpoint. This operation replaces the complete metadata-defined row and supports only fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full option-row update based on the selected field’s metadata. All non-auto-increment columns are required, even if only one value changes. The option ID comes from the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithOptionPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,10 +106,15 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specified db field option. Use the `dryRun` query parameter to simulate the deletion and check for blocking references without actually deleting the option.
+        /// Deletes an option row from the selected field’s backing masterdata table through the shared deletion service. References can block deletion. `dryRun=true` returns the deletion preview with HTTP 409 without removing the row.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -115,10 +133,10 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
             return requestInfo;
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Updates an option row using all non-auto-increment columns from the metadata endpoint. This operation replaces the complete metadata-defined row and supports only fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Full option-row update based on the selected field’s metadata. All non-auto-increment columns are required, even if only one value changes. The option ID comes from the path.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,7 +164,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
             return new global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete the specified db field option. Use the `dryRun` query parameter to simulate the deletion and check for blocking references without actually deleting the option.
+        /// Deletes an option row from the selected field’s backing masterdata table through the shared deletion service. References can block deletion. `dryRun=true` returns the deletion preview with HTTP 409 without removing the row.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithOptionItemRequestBuilderDeleteQueryParameters 

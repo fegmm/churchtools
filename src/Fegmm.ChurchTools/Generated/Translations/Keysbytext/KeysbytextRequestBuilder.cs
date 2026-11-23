@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysbytextRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/translations/keysbytext{?query*}", pathParameters)
+        public KeysbytextRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/translations/keysbytext?query={query}", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,17 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysbytextRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/translations/keysbytext{?query*}", rawUrl)
+        public KeysbytextRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/translations/keysbytext?query={query}", rawUrl)
         {
         }
         /// <summary>
-        /// The response is a list of the translation keys
+        /// Finds keys whose non-deleted translation text exactly matches the trimmed query in any language. This is not a substring search. Keys are returned in a nested array: data always contains one array, which is empty when nothing matches; meta.count is therefore always 1. A key can appear more than once if multiple languages match. No global ordering or pagination is applied.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse?> GetAsKeysbytextGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextRequestBuilder.KeysbytextRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response is a list of the translation keys
+        /// Finds keys whose non-deleted translation text exactly matches the trimmed query in any language. This is not a substring search. Keys are returned in a nested array: data always contains one array, which is empty when nothing matches; meta.count is therefore always 1. A key can appear more than once if multiple languages match. No global ordering or pagination is applied.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsKeysbytextGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Translations.Keysbytext.Keysbytext403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response is a list of the translation keys
+        /// Finds keys whose non-deleted translation text exactly matches the trimmed query in any language. This is not a substring search. Keys are returned in a nested array: data always contains one array, which is empty when nothing matches; meta.count is therefore always 1. A key can appear more than once if multiple languages match. No global ordering or pagination is applied.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +112,7 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
             return new global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The response is a list of the translation keys
+        /// Finds keys whose non-deleted translation text exactly matches the trimmed query in any language. This is not a substring search. Keys are returned in a nested array: data always contains one array, which is empty when nothing matches; meta.count is therefore always 1. A key can appear more than once if multiple languages match. No global ordering or pagination is applied.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class KeysbytextRequestBuilderGetQueryParameters 

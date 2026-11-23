@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields
 {
+    /// <summary>
+    /// Database-field type definition. internCode selects the input/validation behavior; the numeric ID is referenced by field definitions. The name can be a translation key.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DbfieldsPostResponse_data_fieldType : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
+        /// <summary>Input/storage type. select and radioselect use one option, multiselect uses multiple options. text and textarea require a configured length when created. api identifies an application-specific field type.</summary>
         public global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse_data_fieldType_internCode? InternCode { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -26,7 +27,7 @@ namespace Fegmm.ChurchTools.Dbfields
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse_data_fieldType"/> and sets the default values.

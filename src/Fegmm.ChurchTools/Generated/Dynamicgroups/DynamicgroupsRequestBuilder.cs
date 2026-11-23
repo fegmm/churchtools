@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups
             get => new global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.dynamicgroups.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.WithGroupItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Dynamicgroups.Item.WithGroupItemRequestBuilder this[int position]
         {
@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.dynamicgroups.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.WithGroupItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Dynamicgroups.Item.WithGroupItemRequestBuilder this[string position]
@@ -65,11 +65,12 @@ namespace Fegmm.ChurchTools.Dynamicgroups
         {
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. Retuns the id of all dynamic groups
+        /// Returns IDs of groups whose dynamicGroupStatus is active. A dynamic group is an ordinary ChurchTools group whose memberships can be maintained by a set of query rules. Groups in manual, inactive or none status are excluded, even when a rule set is stored. Conversely, active groups without a valid rule set are included and may fail during refresh. Requires churchcore administer persons. Results are not paginated and no ordering is guaranteed. This preliminary API may change.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Dynamicgroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse?> GetAsDynamicgroupsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,14 +81,19 @@ namespace Fegmm.ChurchTools.Dynamicgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Dynamicgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. Retuns the id of all dynamic groups
+        /// Returns IDs of groups whose dynamicGroupStatus is active. A dynamic group is an ordinary ChurchTools group whose memberships can be maintained by a set of query rules. Groups in manual, inactive or none status are excluded, even when a rule set is stored. Conversely, active groups without a valid rule set are included and may fail during refresh. Requires churchcore administer persons. Results are not paginated and no ordering is guaranteed. This preliminary API may change.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Dynamicgroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDynamicgroupsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,10 +105,14 @@ namespace Fegmm.ChurchTools.Dynamicgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Dynamicgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. Retuns the id of all dynamic groups
+        /// Returns IDs of groups whose dynamicGroupStatus is active. A dynamic group is an ordinary ChurchTools group whose memberships can be maintained by a set of query rules. Groups in manual, inactive or none status are excluded, even when a rule set is stored. Conversely, active groups without a valid rule set are included and may fail during refresh. Requires churchcore administer persons. Results are not paginated and no ordering is guaranteed. This preliminary API may change.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

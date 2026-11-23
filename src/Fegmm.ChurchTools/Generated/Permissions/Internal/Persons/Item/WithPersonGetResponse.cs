@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Current user’s internal permission values toward a target person. Combines grants over the target person’s non-archived groups, including pending/waiting/to-delete memberships in the target group selection. This is not the target person’s own permissions or a full authorization decision.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse_data? Data { get; set; }

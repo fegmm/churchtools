@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Externallogins
 {
+    /// <summary>
+    /// OAuth provider configuration.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class ExternalloginsPostRequestBody_configMember1 : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class ExternalloginsPostRequestBody_configMember1 : IParsable
     {
         /// <summary>The accessTokenUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -20,8 +21,6 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public string AccessTokenUrl { get; set; }
 #endif
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The authorizeUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -30,6 +29,8 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public string AuthorizeUrl { get; set; }
 #endif
+        /// <summary>Version 2 uses the stable /oauthclients/login/callback URL. Existing providers without this value retain their provider-specific callback URL. New OAuth providers default to version 2.</summary>
+        public int? CallbackUrlVersion { get; set; }
         /// <summary>The clientId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public string ClientId { get; set; }
 #endif
-        /// <summary>The clientSecret property</summary>
+        /// <summary>OAuth client secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ClientSecret { get; set; }
@@ -63,13 +64,6 @@ namespace Fegmm.ChurchTools.Externallogins
         public string UrlResourceOwnerDetails { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember1"/> and sets the default values.
-        /// </summary>
-        public ExternalloginsPostRequestBody_configMember1()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
-        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember1"/></returns>
@@ -89,6 +83,7 @@ namespace Fegmm.ChurchTools.Externallogins
             {
                 { "accessTokenUrl", n => { AccessTokenUrl = n.GetStringValue(); } },
                 { "authorizeUrl", n => { AuthorizeUrl = n.GetStringValue(); } },
+                { "callbackUrlVersion", n => { CallbackUrlVersion = n.GetIntValue(); } },
                 { "clientId", n => { ClientId = n.GetStringValue(); } },
                 { "clientSecret", n => { ClientSecret = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
@@ -104,11 +99,11 @@ namespace Fegmm.ChurchTools.Externallogins
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accessTokenUrl", AccessTokenUrl);
             writer.WriteStringValue("authorizeUrl", AuthorizeUrl);
+            writer.WriteIntValue("callbackUrlVersion", CallbackUrlVersion);
             writer.WriteStringValue("clientId", ClientId);
             writer.WriteStringValue("clientSecret", ClientSecret);
             writer.WriteStringValue("scope", Scope);
             writer.WriteStringValue("urlResourceOwnerDetails", UrlResourceOwnerDetails);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

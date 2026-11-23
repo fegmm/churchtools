@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Dbfields
     public partial class DbfieldsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.dbfields.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Database-field definition ID returned by GET /dbfields.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("fieldId", position);
+                return new global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.dbfields.item collection</summary>
+        /// <param name="position">Database-field definition ID returned by GET /dbfields.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("fieldId", position);
                 return new global::Fegmm.ChurchTools.Dbfields.Item.WithFieldItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,13 @@ namespace Fegmm.ChurchTools.Dbfields
         {
         }
         /// <summary>
-        /// GET DB Fields
+        /// Lists built-in and custom field definitions, not the values stored on individual persons or groups. Use `categories[]` to restrict the result and `include[]=options` to expand available choices.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse?> GetAsDbfieldsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Dbfields.DbfieldsRequestBuilder.DbfieldsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +76,21 @@ namespace Fegmm.ChurchTools.Dbfields
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Dbfields.Dbfields400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Dbfields.Dbfields403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET DB Fields
+        /// Lists built-in and custom field definitions, not the values stored on individual persons or groups. Use `categories[]` to restrict the result and `include[]=options` to expand available choices.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDbfieldsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +102,22 @@ namespace Fegmm.ChurchTools.Dbfields
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Dbfields.Dbfields400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Dbfields.Dbfields403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create DB Field
+        /// Creates an installation-specific field definition and database column. Selection types also create an option table with one initial choice. Checkbox fields are non-nullable and cannot be cleared on archive.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a custom database column and field definition, plus an option table for selection types. Checkbox fields require `deleteOnArchive=false`. Column names are generated from the label and may receive a numeric suffix.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse?> PostAsDbfieldsPostResponseAsync(global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +129,22 @@ namespace Fegmm.ChurchTools.Dbfields
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Dbfields403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Dbfields404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create DB Field
+        /// Creates an installation-specific field definition and database column. Selection types also create an option table with one initial choice. Checkbox fields are non-nullable and cannot be cleared on archive.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a custom database column and field definition, plus an option table for selection types. Checkbox fields require `deleteOnArchive=false`. Column names are generated from the label and may receive a numeric suffix.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Dbfields404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDbfieldsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +157,15 @@ namespace Fegmm.ChurchTools.Dbfields
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Dbfields403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Dbfields404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.DbfieldsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET DB Fields
+        /// Lists built-in and custom field definitions, not the values stored on individual persons or groups. Use `categories[]` to restrict the result and `include[]=options` to expand available choices.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +184,10 @@ namespace Fegmm.ChurchTools.Dbfields
             return requestInfo;
         }
         /// <summary>
-        /// Create DB Field
+        /// Creates an installation-specific field definition and database column. Selection types also create an option table with one initial choice. Checkbox fields are non-nullable and cannot be cleared on archive.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a custom database column and field definition, plus an option table for selection types. Checkbox fields require `deleteOnArchive=false`. Column names are generated from the label and may receive a numeric suffix.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -174,12 +215,12 @@ namespace Fegmm.ChurchTools.Dbfields
             return new global::Fegmm.ChurchTools.Dbfields.DbfieldsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// GET DB Fields
+        /// Lists built-in and custom field definitions, not the values stored on individual persons or groups. Use `categories[]` to restrict the result and `include[]=options` to expand available choices.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DbfieldsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filters the result to the given field category intern codes</summary>
+            /// <summary>Limit results to database-field categories.</summary>
             [Obsolete("This property is deprecated, use CategoriesAsGetCategoriesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -190,7 +231,7 @@ namespace Fegmm.ChurchTools.Dbfields
             [QueryParameter("categories%5B%5D")]
             public string[] Categories { get; set; }
 #endif
-            /// <summary>Filters the result to the given field category intern codes</summary>
+            /// <summary>Limit results to database-field categories.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("categories%5B%5D")]
@@ -200,7 +241,7 @@ namespace Fegmm.ChurchTools.Dbfields
             [QueryParameter("categories%5B%5D")]
             public global::Fegmm.ChurchTools.Dbfields.GetCategoriesQueryParameterType[] CategoriesAsGetCategoriesQueryParameterType { get; set; }
 #endif
-            /// <summary>Includes additional data in the response</summary>
+            /// <summary>Expand selection choices for each field.</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -211,7 +252,7 @@ namespace Fegmm.ChurchTools.Dbfields
             [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>Includes additional data in the response</summary>
+            /// <summary>Expand selection choices for each field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include%5B%5D")]

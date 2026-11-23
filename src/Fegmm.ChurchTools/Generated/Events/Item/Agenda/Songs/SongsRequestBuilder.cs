@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Songs
         {
         }
         /// <summary>
-        /// Get all songs of agenda for this event. Only those songs are returned, which the user may see. The user may see that the song is on the agenda, but s/he may not view all its details.
+        /// Returns the distinct songs referenced by song items with an assigned arrangement in the event&apos;s agenda. Includes songs from positions hidden for this event because the complete shared agenda is inspected. Multiple positions or arrangements referring to one song produce one song record. Each record includes all arrangements of that song, not only the arrangement selected in the agenda.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse?> GetAsSongsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Songs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all songs of agenda for this event. Only those songs are returned, which the user may see. The user may see that the song is on the agenda, but s/he may not view all its details.
+        /// Returns the distinct songs referenced by song items with an assigned arrangement in the event&apos;s agenda. Includes songs from positions hidden for this event because the complete shared agenda is inspected. Multiple positions or arrangements referring to one song produce one song record. Each record includes all arrangements of that song, not only the arrangement selected in the agenda.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSongsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Songs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.Songs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all songs of agenda for this event. Only those songs are returned, which the user may see. The user may see that the song is on the agenda, but s/he may not view all its details.
+        /// Returns the distinct songs referenced by song items with an assigned arrangement in the event&apos;s agenda. Includes songs from positions hidden for this event because the complete shared agenda is inspected. Multiple positions or arrangements referring to one song produce one song record. Each record includes all arrangements of that song, not only the arrangement selected in the agenda.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

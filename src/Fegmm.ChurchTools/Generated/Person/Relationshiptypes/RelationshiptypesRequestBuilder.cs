@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
     public partial class RelationshiptypesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.person.relationshiptypes.item collection</summary>
-        /// <param name="position">ID of Entity</param>
+        /// <param name="position">Relationship-type catalog ID, not the ID of a relationship between two persons.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesItemRequestBuilder this[int position]
         {
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.person.relationshiptypes.item collection</summary>
-        /// <param name="position">ID of Entity</param>
+        /// <param name="position">Relationship-type catalog ID, not the ID of a relationship between two persons.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesItemRequestBuilder this[string position]
@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
         {
         }
         /// <summary>
-        /// Fetch all relationship types.
+        /// Lists relationship-type definitions, ordered by `sortKey` and stored name. This is a catalog, not the relationships between individual persons.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse?> GetAsRelationshiptypesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all relationship types.
+        /// Lists relationship-type definitions, ordered by `sortKey` and stored name. This is a catalog, not the relationships between individual persons.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRelationshiptypesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,21 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new relationship type.
+        /// Creates a relationship-type catalog definition. Requires &quot;edit masterdata&quot; permission in `churchdb`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a relationship-type catalog definition, not a relationship between persons.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse?> PostAsRelationshiptypesPostResponseAsync(global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +125,22 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new relationship type.
+        /// Creates a relationship-type catalog definition. Requires &quot;edit masterdata&quot; permission in `churchdb`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a relationship-type catalog definition, not a relationship between persons.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRelationshiptypesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +153,15 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Relationshiptypes.Relationshiptypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all relationship types.
+        /// Lists relationship-type definitions, ordered by `sortKey` and stored name. This is a catalog, not the relationships between individual persons.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +180,10 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
             return requestInfo;
         }
         /// <summary>
-        /// Create a new relationship type.
+        /// Creates a relationship-type catalog definition. Requires &quot;edit masterdata&quot; permission in `churchdb`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a relationship-type catalog definition, not a relationship between persons.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

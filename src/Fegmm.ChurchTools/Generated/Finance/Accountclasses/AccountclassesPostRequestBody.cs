@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountclasses
 {
+    /// <summary>
+    /// Account classes group account groups within one account type. The hierarchy is account type → account class → account group → account.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AccountclassesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>ID of the related account type.</summary>
         public int? AccountTypeId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>If true, an additional row is added to that class in the report, which lists the profit-loss sum.</summary>
+        /// <summary>Adds the profit-and-loss total to this class in reports. At most one account class in the installation may enable this flag; it is not restricted by account type. Omitted values default to false, including on update.</summary>
         public bool? IncludeProfitLoss { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Unique account-class name. The controller does not trim the name or enforce a length limit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }

@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         {
         }
         /// <summary>
-        /// Delete the specified comment viewer if it is not in use.
+        /// Deletes an unused visibility category. Requires edit masterdata in churchdb. Legacy person comments and note links referencing this category block deletion with 409. Successful deletion also removes explicit churchdb view comments assignments for this category and invalidates the permission cache. dry_run=true only checks references and returns 409 with the deletion report even when deletion would be allowed; it never returns 204. A missing category is not explicitly loaded before deletion, so a real delete can return 204 without having removed a row.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +52,21 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified comment viewer.
+        /// Returns one category used to classify the visibility of person comments and person-linked notes. Requires authentication; no master-data-edit or view-comments grant for this category is checked. Reading this catalog entry does not authorize reading comments assigned to it. Includes its stored name, translated display name and sort key. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse?> GetAsCommentviewersGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +77,23 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified comment viewer.
+        /// Returns one category used to classify the visibility of person comments and person-linked notes. Requires authentication; no master-data-edit or view-comments grant for this category is checked. Reading this catalog entry does not authorize reading comments assigned to it. Includes its stored name, translated display name and sort key. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCommentviewersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +105,23 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified comment viewer.
+        /// Updates a category’s name and optionally its sort key. Requires edit masterdata in churchdb. The ID is taken from the path; no duplicate ID is required in the body. name is required, trimmed to 1–50 characters, and need not be unique. Unlike create, an omitted sortKey preserves the existing value. Explicit null currently passes validation but fails the integer setter, so omit the field to preserve it. Existing comment/note assignments and permission selections keep referencing the same category ID. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates a visibility category. The category ID comes from the URL. name is required; sortKey is optional and preserves its value when omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse?> PutAsCommentviewersPutResponseAsync(global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +133,22 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified comment viewer.
+        /// Updates a category’s name and optionally its sort key. Requires edit masterdata in churchdb. The ID is taken from the path; no duplicate ID is required in the body. name is required, trimmed to 1–50 characters, and need not be unique. Unlike create, an omitted sortKey preserves the existing value. Explicit null currently passes validation but fails the integer setter, so omit the field to preserve it. Existing comment/note assignments and permission selections keep referencing the same category ID. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates a visibility category. The category ID comes from the URL. name is required; sortKey is optional and preserves its value when omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsCommentviewersPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +161,15 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Commentviewers.Item.Commentviewers404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specified comment viewer if it is not in use.
+        /// Deletes an unused visibility category. Requires edit masterdata in churchdb. Legacy person comments and note links referencing this category block deletion with 409. Successful deletion also removes explicit churchdb view comments assignments for this category and invalidates the permission cache. dry_run=true only checks references and returns 409 with the deletion report even when deletion would be allowed; it never returns 204. A missing category is not explicitly loaded before deletion, so a real delete can return 204 without having removed a row.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +188,7 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified comment viewer.
+        /// Returns one category used to classify the visibility of person comments and person-linked notes. Requires authentication; no master-data-edit or view-comments grant for this category is checked. Reading this catalog entry does not authorize reading comments assigned to it. Includes its stored name, translated display name and sort key. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +207,10 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified comment viewer.
+        /// Updates a category’s name and optionally its sort key. Requires edit masterdata in churchdb. The ID is taken from the path; no duplicate ID is required in the body. name is required, trimmed to 1–50 characters, and need not be unique. Unlike create, an omitted sortKey preserves the existing value. Explicit null currently passes validation but fails the integer setter, so omit the field to preserve it. Existing comment/note assignments and permission selections keep referencing the same category ID. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates a visibility category. The category ID comes from the URL. name is required; sortKey is optional and preserves its value when omitted.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +238,7 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
             return new global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete the specified comment viewer if it is not in use.
+        /// Deletes an unused visibility category. Requires edit masterdata in churchdb. Legacy person comments and note links referencing this category block deletion with 409. Successful deletion also removes explicit churchdb view comments assignments for this category and invalidates the permission cache. dry_run=true only checks references and returns 409 with the deletion report even when deletion would be allowed; it never returns 204. A missing category is not explicitly loaded before deletion, so a real delete can return 204 without having removed a row.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CommentviewersItemRequestBuilderDeleteQueryParameters 

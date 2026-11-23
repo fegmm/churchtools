@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Printers
         {
         }
         /// <summary>
-        /// Returns all printers that can be used for check-in code printing.
+        /// Lists all configured check-in code printers, including inactive printers. active indicates whether a printer is enabled; the endpoint does not check online status or submit a print job. Requires authentication but no additional printer/check-in permission in this handler. Results have no pagination or guaranteed order, and meta.count is the number of returned printers.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Printers.PrintersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.Printers
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Printers.PrintersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Printers.PrintersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all printers that can be used for check-in code printing.
+        /// Lists all configured check-in code printers, including inactive printers. active indicates whether a printer is enabled; the endpoint does not check online status or submit a print job. Requires authentication but no additional printer/check-in permission in this handler. Results have no pagination or guaranteed order, and meta.count is the number of returned printers.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Printers.PrintersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.Printers
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Printers.PrintersResponse>(requestInfo, global::Fegmm.ChurchTools.Printers.PrintersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all printers that can be used for check-in code printing.
+        /// Lists all configured check-in code printers, including inactive printers. active indicates whether a printer is enabled; the endpoint does not check online status or submit a print job. Requires authentication but no additional printer/check-in permission in this handler. Results have no pagination or guaranteed order, and meta.count is the number of returned printers.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The base property</summary>
+        /// <summary>Stored calendar appointment defining a single occurrence or a series. id identifies the whole stored appointment; pair it with a local occurrence start date to address a particular occurrence. startDate/endDate are the base occurrence, not necessarily the occurrence currently being displayed. Service-planning events, registration groups, bookings and meeting requests are separate linked resources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsGetResponse_data_appointment_base? Base { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsGetResponse_data_appointment_base Base { get; set; }
 #endif
-        /// <summary>The calculated property</summary>
+        /// <summary>Calculated start/end for one occurrence. All-day dates use YYYY-MM-DD with an inclusive end; timed dates use UTC timestamps.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsGetResponse_data_appointment_calculated? Calculated { get; set; }

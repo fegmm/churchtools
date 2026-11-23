@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate
         {
         }
         /// <summary>
-        /// Creates a duplicate of the split transaction including all split children and bills.
+        /// Creates a new split group from the source children, regenerating tax bookings and copying parent receipts/files. Requires permission to create each child using its source accounts and cost center; periods must be open and dates valid. Copies the original date, notes, donor assignments, waiver and cash discount. Uses the parent number plus -Kopie and numbered child suffixes, without guaranteeing uniqueness. New children are mutable and non-synced. Unlike ordinary duplicate, child donor/spouse consistency is checked during creation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse?> PostAsDuplicatePostResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a duplicate of the split transaction including all split children and bills.
+        /// Creates a new split group from the source children, regenerating tax bookings and copying parent receipts/files. Requires permission to create each child using its source accounts and cost center; periods must be open and dates valid. Copies the original date, notes, donor assignments, waiver and cash discount. Uses the parent number plus -Kopie and numbered child suffixes, without guaranteeing uniqueness. New children are mutable and non-synced. Unlike ordinary duplicate, child donor/spouse consistency is checked during creation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicateResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDuplicatePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a duplicate of the split transaction including all split children and bills.
+        /// Creates a new split group from the source children, regenerating tax bookings and copying parent receipts/files. Requires permission to create each child using its source accounts and cost center; periods must be open and dates valid. Copies the original date, notes, donor assignments, waiver and cash discount. Uses the parent number plus -Kopie and numbered child suffixes, without guaranteeing uniqueness. New children are mutable and non-synced. Unlike ordinary duplicate, child donor/spouse consistency is checked during creation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

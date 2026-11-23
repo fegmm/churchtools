@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Services
 {
+    /// <summary>
+    /// A reusable role in event planning, such as Lead vocals. It belongs to a service group. A person assigned to this role at a particular event is a separate service assignment.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ServicesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allowChat property</summary>
+        /// <summary>Enable chat for this service.</summary>
         public bool? AllowChat { get; set; }
-        /// <summary>The allowCommentOnConfirmation property</summary>
+        /// <summary>Allow a comment when confirming a service request.</summary>
         public bool? AllowCommentOnConfirmation { get; set; }
-        /// <summary>The allowControlLiveAgenda property</summary>
+        /// <summary>Allow persons assigned to this service to control the live agenda.</summary>
         public bool? AllowControlLiveAgenda { get; set; }
-        /// <summary>The allowDecline property</summary>
+        /// <summary>Allow assigned persons to decline service requests.</summary>
         public bool? AllowDecline { get; set; }
-        /// <summary>The allowExchange property</summary>
+        /// <summary>Allow assigned persons to request an exchange of their service assignment.</summary>
         public bool? AllowExchange { get; set; }
-        /// <summary>The calTextTemplate property</summary>
+        /// <summary>Template for the calendar text of this service.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CalTextTemplate { get; set; }
@@ -32,7 +33,8 @@ namespace Fegmm.ChurchTools.Services
 #else
         public string CalTextTemplate { get; set; }
 #endif
-        /// <summary>The comment property</summary>
+        /// <summary>Use `description` instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -51,7 +53,15 @@ namespace Fegmm.ChurchTools.Services
 #else
         public global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>The groupIds property</summary>
+        /// <summary>Description of the role.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>IDs of connected person groups used for service planning.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? GroupIds { get; set; }
@@ -59,11 +69,19 @@ namespace Fegmm.ChurchTools.Services
 #else
         public List<int?> GroupIds { get; set; }
 #endif
-        /// <summary>The hidePersonName property</summary>
+        /// <summary>Hide assigned persons from viewers without the service or service-group permissions needed to see them.</summary>
         public bool? HidePersonName { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_meta Meta { get; set; }
+#endif
+        /// <summary>Name of the planning role, for example Lead vocals. A service is reusable master data; the assignment of a person to this role belongs to an event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -71,7 +89,7 @@ namespace Fegmm.ChurchTools.Services
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Name translated for the current language; falls back to the stored name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -79,19 +97,19 @@ namespace Fegmm.ChurchTools.Services
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The onlyAssignFromGroups property</summary>
+        /// <summary>Restrict assignment candidates to the connected person groups.</summary>
         public bool? OnlyAssignFromGroups { get; set; }
-        /// <summary>The sendReminderMails property</summary>
+        /// <summary>Enable reminder emails for service assignments.</summary>
         public bool? SendReminderMails { get; set; }
-        /// <summary>The sendServiceRequestEmails property</summary>
+        /// <summary>Enable emails for service requests.</summary>
         public bool? SendServiceRequestEmails { get; set; }
-        /// <summary>The serviceGroupId property</summary>
+        /// <summary>ID of the existing service group that organizes this role, for example Music or Technical team. This is not a person group.</summary>
         public int? ServiceGroupId { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order. Lists are sorted by `sortKey` and then name, both ascending.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The standard property</summary>
+        /// <summary>Whether this service is marked as a standard service for event planning.</summary>
         public bool? Standard { get; set; }
-        /// <summary>The tagIds property</summary>
+        /// <summary>IDs of connected tags used for service planning.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? TagIds { get; set; }
@@ -133,9 +151,11 @@ namespace Fegmm.ChurchTools.Services
                 { "comment", n => { Comment = n.GetStringValue(); } },
                 { "commentOnConfirmation", n => { CommentOnConfirmation = n.GetBoolValue(); } },
                 { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "groupIds", n => { GroupIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "hidePersonName", n => { HidePersonName = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_meta>(global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "onlyAssignFromGroups", n => { OnlyAssignFromGroups = n.GetBoolValue(); } },
@@ -163,9 +183,11 @@ namespace Fegmm.ChurchTools.Services
             writer.WriteStringValue("comment", Comment);
             writer.WriteBoolValue("commentOnConfirmation", CommentOnConfirmation);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_Deprecated>("@deprecated", Deprecated);
+            writer.WriteStringValue("description", Description);
             writer.WriteCollectionOfPrimitiveValues<int?>("groupIds", GroupIds);
             writer.WriteBoolValue("hidePersonName", HidePersonName);
             writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Services.ServicesGetResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteBoolValue("onlyAssignFromGroups", OnlyAssignFromGroups);

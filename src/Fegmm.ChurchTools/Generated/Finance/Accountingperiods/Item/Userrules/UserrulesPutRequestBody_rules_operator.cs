@@ -3,18 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 {
+    /// <summary>contains and = compare case-insensitively. regex uses PHP preg_match with the supplied pattern and flags.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum UserrulesPutRequestBody_rules_operator
-    #pragma warning restore CS1591
     {
+        [EnumMember(Value = "=")]
+        #pragma warning disable CS1591
+        Equal,
+        #pragma warning restore CS1591
         [EnumMember(Value = "contains")]
         #pragma warning disable CS1591
         Contains,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "equals")]
-        #pragma warning disable CS1591
-        Equals,
         #pragma warning restore CS1591
         [EnumMember(Value = "regex")]
         #pragma warning disable CS1591

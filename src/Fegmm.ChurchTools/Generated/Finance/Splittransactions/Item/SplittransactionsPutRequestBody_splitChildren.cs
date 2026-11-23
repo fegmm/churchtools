@@ -2,88 +2,42 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
-using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 {
+    /// <summary>
+    /// One non-tax part of a split booking. Parent documentDate/documentNumber are applied automatically. Supply its gross amount when taxRateId is present. Do not copy generated tax rows from a read response into a new request; they are created from their main rows. Use real JSON numbers and booleans because child normalization is currently discarded.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SplittransactionsPutRequestBody_splitChildren : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the debit account the amount is posted to.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Gross booking amount in integer minor currency units. With taxRateId, tax is calculated from this amount and split into a separate booking; the returned main booking contains the remaining net amount.</summary>
         public int? Amount { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Cash discount in the smallest currency unit. Used only together with cashDiscountId.</summary>
         public int? CashDiscountAmount { get; set; }
-        /// <summary>The cashDiscountId property</summary>
+        /// <summary>Cash-discount definition from the same accounting period. When supplied, cashDiscountAmount must also be non-null.</summary>
         public int? CashDiscountId { get; set; }
-        /// <summary>The contraAccountId property</summary>
+        /// <summary>ID of the credit (contra) account the amount is posted from. Must differ from `accountId`.</summary>
         public int? ContraAccountId { get; set; }
-        /// <summary>The costCenterId property</summary>
+        /// <summary>Cost center from the same accounting period. Omission or null clears the assignment on update.</summary>
         public int? CostCenterId { get; set; }
-        /// <summary>The Deprecated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_Deprecated? Deprecated { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_Deprecated Deprecated { get; set; }
-#endif
-        /// <summary>The documentDate property</summary>
-        public Date? DocumentDate { get; set; }
-        /// <summary>The documentNumber property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DocumentNumber { get; set; }
-#nullable restore
-#else
-        public string DocumentNumber { get; set; }
-#endif
-        /// <summary>The donator property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public UntypedNode? Donator { get; set; }
-#nullable restore
-#else
-        public UntypedNode Donator { get; set; }
-#endif
-        /// <summary>The donatorId property</summary>
-        [Obsolete("")]
+        /// <summary>Donor person ID. Normally required when only the credit account is a donation account. Donor assignments are retained only when exactly one side is a donation account.</summary>
         public int? DonatorId { get; set; }
-        /// <summary>The donatorSpouse property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public UntypedNode? DonatorSpouse { get; set; }
-#nullable restore
-#else
-        public UntypedNode DonatorSpouse { get; set; }
-#endif
-        /// <summary>The donatorSpouseId property</summary>
-        [Obsolete("")]
+        /// <summary>Spouse for joint donation receipts. Requires a different donor person and an existing spouse relationship; inconsistent assignments return 422.</summary>
         public int? DonatorSpouseId { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Existing ordinary booking to update/adopt. Omit or use null for a new booking. Existing children from another split cannot be moved through the regular multi-child update.</summary>
         public int? Id { get; set; }
-        /// <summary>If a transaction is immutable, no field can be change or deleted.</summary>
-        public bool? IsImmutable { get; set; }
-        /// <summary>True, if the transaction has been created through a sync.</summary>
+        /// <summary>Sync marker used for newly created children; existing children retain their marker.</summary>
         public bool? IsSynced { get; set; }
-        /// <summary>The isWaiverOfReimbursementOfExpenses property</summary>
+        /// <summary>Whether this is a donation through waived reimbursement of expenses. Defaults to false, including on update.</summary>
         public bool? IsWaiverOfReimbursementOfExpenses { get; set; }
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_meta? Meta { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_meta Meta { get; set; }
-#endif
-        /// <summary>The note property</summary>
+        /// <summary>Child booking note. Validation checks the trimmed length, but the current implementation writes the original child value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -91,34 +45,16 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_permissions? Permissions { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_permissions Permissions { get; set; }
-#endif
-        /// <summary>The splitTransactionId property</summary>
-        public int? SplitTransactionId { get; set; }
-        /// <summary>Reference to the transaction which gets stornoed by this transaction.</summary>
-        public int? StornoBaseId { get; set; }
-        /// <summary>Reference to the transaction which stornoed this transaction.</summary>
-        public int? StornoTransactionId { get; set; }
-        /// <summary>Reference to the transaction which is the base for a tax split booking.</summary>
-        public int? TaxBaseId { get; set; }
-        /// <summary>If a tax rate is set for the transaction, the corresponding tax transaction is returned in the field taxTransactionId.</summary>
+        /// <summary>Tax rate from the same period. On update an explicit null removes the existing tax booking; omission currently retains it because child defaults are discarded.</summary>
         public int? TaxRateId { get; set; }
-        /// <summary>Reference to the transaction which is a split booking for taxes.</summary>
-        public int? TaxTransactionId { get; set; }
-        /// <summary>Date of the transaction. This is the date which counts for the booking, not the document date.</summary>
-        public Date? TransactionDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren"/> and sets the default values.
         /// </summary>
         public SplittransactionsPutRequestBody_splitChildren()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsSynced = false;
+            IsWaiverOfReimbursementOfExpenses = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -144,27 +80,13 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
                 { "cashDiscountId", n => { CashDiscountId = n.GetIntValue(); } },
                 { "contraAccountId", n => { ContraAccountId = n.GetIntValue(); } },
                 { "costCenterId", n => { CostCenterId = n.GetIntValue(); } },
-                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_Deprecated>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_Deprecated.CreateFromDiscriminatorValue); } },
-                { "documentDate", n => { DocumentDate = n.GetDateValue(); } },
-                { "documentNumber", n => { DocumentNumber = n.GetStringValue(); } },
-                { "donator", n => { Donator = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "donatorId", n => { DonatorId = n.GetIntValue(); } },
-                { "donatorSpouse", n => { DonatorSpouse = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "donatorSpouseId", n => { DonatorSpouseId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "isImmutable", n => { IsImmutable = n.GetBoolValue(); } },
                 { "isSynced", n => { IsSynced = n.GetBoolValue(); } },
                 { "isWaiverOfReimbursementOfExpenses", n => { IsWaiverOfReimbursementOfExpenses = n.GetBoolValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_meta>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_meta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "permissions", n => { Permissions = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_permissions>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_permissions.CreateFromDiscriminatorValue); } },
-                { "splitTransactionId", n => { SplitTransactionId = n.GetIntValue(); } },
-                { "stornoBaseId", n => { StornoBaseId = n.GetIntValue(); } },
-                { "stornoTransactionId", n => { StornoTransactionId = n.GetIntValue(); } },
-                { "taxBaseId", n => { TaxBaseId = n.GetIntValue(); } },
                 { "taxRateId", n => { TaxRateId = n.GetIntValue(); } },
-                { "taxTransactionId", n => { TaxTransactionId = n.GetIntValue(); } },
-                { "transactionDate", n => { TransactionDate = n.GetDateValue(); } },
             };
         }
         /// <summary>
@@ -180,27 +102,13 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             writer.WriteIntValue("cashDiscountId", CashDiscountId);
             writer.WriteIntValue("contraAccountId", ContraAccountId);
             writer.WriteIntValue("costCenterId", CostCenterId);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_Deprecated>("@deprecated", Deprecated);
-            writer.WriteDateValue("documentDate", DocumentDate);
-            writer.WriteStringValue("documentNumber", DocumentNumber);
-            writer.WriteObjectValue<UntypedNode>("donator", Donator);
             writer.WriteIntValue("donatorId", DonatorId);
-            writer.WriteObjectValue<UntypedNode>("donatorSpouse", DonatorSpouse);
             writer.WriteIntValue("donatorSpouseId", DonatorSpouseId);
             writer.WriteIntValue("id", Id);
-            writer.WriteBoolValue("isImmutable", IsImmutable);
             writer.WriteBoolValue("isSynced", IsSynced);
             writer.WriteBoolValue("isWaiverOfReimbursementOfExpenses", IsWaiverOfReimbursementOfExpenses);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_meta>("meta", Meta);
             writer.WriteStringValue("note", Note);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody_splitChildren_permissions>("permissions", Permissions);
-            writer.WriteIntValue("splitTransactionId", SplitTransactionId);
-            writer.WriteIntValue("stornoBaseId", StornoBaseId);
-            writer.WriteIntValue("stornoTransactionId", StornoTransactionId);
-            writer.WriteIntValue("taxBaseId", TaxBaseId);
             writer.WriteIntValue("taxRateId", TaxRateId);
-            writer.WriteIntValue("taxTransactionId", TaxTransactionId);
-            writer.WriteDateValue("transactionDate", TransactionDate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

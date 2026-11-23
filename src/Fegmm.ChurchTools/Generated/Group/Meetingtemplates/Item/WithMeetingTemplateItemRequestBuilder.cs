@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithMeetingTemplateItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/meetingtemplates/{meetingTemplateId}{?dryRun*}", pathParameters)
+        public WithMeetingTemplateItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/meetingtemplates/{meetingTemplateId}", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,17 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithMeetingTemplateItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/meetingtemplates/{meetingTemplateId}{?dryRun*}", rawUrl)
+        public WithMeetingTemplateItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/meetingtemplates/{meetingTemplateId}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete group meeting template
+        /// Deletes a feedback template when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Groups using this template block deletion; change their template assignment before deleting it.The dryRun query parameter is required. Send true to inspect deletion dependencies without changing records; the report is returned with 409 even when deletion would be possible. Send false to delete. Successful deletion returns 204 without a response body.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +53,22 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get meeting template by id
+        /// Returns one feedback template by its ID from GET /group/meetingtemplates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance. Requires authentication, but no master-data editing permission. Returns the template in data, including its ordered fields and metadata. An unknown ID returns 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse?> GetAsWithMeetingTemplateGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +79,23 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get meeting template by id
+        /// Returns one feedback template by its ID from GET /group/meetingtemplates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance. Requires authentication, but no master-data editing permission. Returns the template in data, including its ordered fields and metadata. An unknown ID returns 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithMeetingTemplateGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,14 +107,23 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update group meeting template
+        /// Replaces the name and complete field list of a feedback template. The template ID comes from the URL; no body id is required. Existing group assignments continue to reference this template.Requires the churchgroup permission &quot;edit masterdata&quot;. Send name and the complete template array. Each field requires label and type. select fields also require non-empty options, preferably an array of non-blank strings; legacy comma-separated strings are accepted. Other field types must omit options or use null. An empty template array is allowed. Names and labels are trimmed. Omitted fields in the array are removed from the template. Returns 204 without a response body; retrieve the template again to read its updated contents. When displaying existing feedback, the ChurchTools UI matches saved answers to template fields by label and type, so changing either can affect that display.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PutAsync(global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,10 +135,16 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete group meeting template
+        /// Deletes a feedback template when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Groups using this template block deletion; change their template assignment before deleting it.The dryRun query parameter is required. Send true to inspect deletion dependencies without changing records; the report is returned with 409 even when deletion would be possible. Send false to delete. Successful deletion returns 204 without a response body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,13 +157,13 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder.WithMeetingTemplateItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/group/meetingtemplates/{meetingTemplateId}?dryRun={dryRun}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get meeting template by id
+        /// Returns one feedback template by its ID from GET /group/meetingtemplates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance. Requires authentication, but no master-data editing permission. Returns the template in data, including its ordered fields and metadata. An unknown ID returns 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,7 +182,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update group meeting template
+        /// Replaces the name and complete field list of a feedback template. The template ID comes from the URL; no body id is required. Existing group assignments continue to reference this template.Requires the churchgroup permission &quot;edit masterdata&quot;. Send name and the complete template array. Each field requires label and type. select fields also require non-empty options, preferably an array of non-blank strings; legacy comma-separated strings are accepted. Other field types must omit options or use null. An empty template array is allowed. Names and labels are trimmed. Omitted fields in the array are removed from the template. Returns 204 without a response body; retrieve the template again to read its updated contents. When displaying existing feedback, the ChurchTools UI matches saved answers to template fields by label and type, so changing either can affect that display.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -166,7 +199,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
@@ -180,15 +213,14 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             return new global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete group meeting template
+        /// Deletes a feedback template when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Groups using this template block deletion; change their template assignment before deleting it.The dryRun query parameter is required. Send true to inspect deletion dependencies without changing records; the report is returned with 409 even when deletion would be possible. Send false to delete. Successful deletion returns 204 without a response body.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithMeetingTemplateItemRequestBuilderDeleteQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Required; true returns a 409 deletion report without deleting, false performs deletion.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

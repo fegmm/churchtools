@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
         }
         /// <summary>
-        /// Delete the group homepage information for the specified group
+        /// Permanently removes the homepage configuration attached to this parent group, including its public URL hash. The group, child groups and their memberships are retained. Requires permission to edit the parent group’s basic settings. If that group has no homepage configuration, the request still returns 204. There is no delete-preview workflow; use PUT with isEnabled=false to keep the configuration while disabling the public page.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +50,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the group homepage information for the specified group
+        /// Returns the homepage configuration attached to this parent group, including disabled homepages. Requires permission to edit the parent group’s basic settings; ordinary group visibility is insufficient. A group without a homepage returns 404. This settings lookup does not populate the child groups or filter option catalogs: groups is empty and filter entries omit options. For the public page with its child groups and catalogs, use GET /grouphomepages/{hash}. showMap is combined with the global OpenStreetMap setting, so it can be false even when the stored page flag is true.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse?> GetAsGrouphomepageGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +77,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the group homepage information for the specified group
+        /// Returns the homepage configuration attached to this parent group, including disabled homepages. Requires permission to edit the parent group’s basic settings; ordinary group visibility is insufficient. A group without a homepage returns 404. This settings lookup does not populate the child groups or filter option catalogs: groups is empty and filter entries omit options. For the public page with its child groups and catalogs, use GET /grouphomepages/{hash}. showMap is combined with the global OpenStreetMap setting, so it can be false even when the stored page flag is true.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGrouphomepageGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +105,24 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the group homepage information for the specified group
+        /// Creates the homepage configuration if none exists, otherwise updates it. Requires permission to edit the parent group’s basic settings. Existing URL hashes are preserved; newly created pages receive a random hash. Supply all five enabled/display flags. Omitted header modes and custom text preserve existing values; omitted layout, ordering, collapse and depth settings reset to defaults, and omitted filters disables all filters. Returns 200 with an empty JSON object for both create and update. Read GET /groups/{groupId}/grouphomepage afterwards to obtain the saved configuration and URL hash.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Upsert settings. Omitted header modes/custom text are preserved, but omitted layout/order/collapse/depth fields reset to their defaults and omitted filters disables all filters.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse?> PutAsGrouphomepagePutResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +134,24 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the group homepage information for the specified group
+        /// Creates the homepage configuration if none exists, otherwise updates it. Requires permission to edit the parent group’s basic settings. Existing URL hashes are preserved; newly created pages receive a random hash. Supply all five enabled/display flags. Omitted header modes and custom text preserve existing values; omitted layout, ordering, collapse and depth settings reset to defaults, and omitted filters disables all filters. Returns 200 with an empty JSON object for both create and update. Read GET /groups/{groupId}/grouphomepage afterwards to obtain the saved configuration and URL hash.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Upsert settings. Omitted header modes/custom text are preserved, but omitted layout/order/collapse/depth fields reset to their defaults and omitted filters disables all filters.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsGrouphomepagePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +164,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.Grouphomepage404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the group homepage information for the specified group
+        /// Permanently removes the homepage configuration attached to this parent group, including its public URL hash. The group, child groups and their memberships are retained. Requires permission to edit the parent group’s basic settings. If that group has no homepage configuration, the request still returns 204. There is no delete-preview workflow; use PUT with isEnabled=false to keep the configuration while disabling the public page.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +188,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the group homepage information for the specified group
+        /// Returns the homepage configuration attached to this parent group, including disabled homepages. Requires permission to edit the parent group’s basic settings; ordinary group visibility is insufficient. A group without a homepage returns 404. This settings lookup does not populate the child groups or filter option catalogs: groups is empty and filter entries omit options. For the public page with its child groups and catalogs, use GET /grouphomepages/{hash}. showMap is combined with the global OpenStreetMap setting, so it can be false even when the stored page flag is true.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,10 +211,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             return requestInfo;
         }
         /// <summary>
-        /// Update the group homepage information for the specified group
+        /// Creates the homepage configuration if none exists, otherwise updates it. Requires permission to edit the parent group’s basic settings. Existing URL hashes are preserved; newly created pages receive a random hash. Supply all five enabled/display flags. Omitted header modes and custom text preserve existing values; omitted layout, ordering, collapse and depth settings reset to defaults, and omitted filters disables all filters. Returns 200 with an empty JSON object for both create and update. Read GET /groups/{groupId}/grouphomepage afterwards to obtain the saved configuration and URL hash.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Upsert settings. Omitted header modes/custom text are preserved, but omitted layout/order/collapse/depth fields reset to their defaults and omitted filters disables all filters.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

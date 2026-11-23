@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events
     public partial class EventsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.permissions.internal.events.item collection</summary>
-        /// <param name="position">ID of the event.</param>
+        /// <param name="position">ID of Event</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventItemRequestBuilder this[int position]
         {
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.permissions.internal.events.item collection</summary>
-        /// <param name="position">ID of the event.</param>
+        /// <param name="position">ID of Event</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventItemRequestBuilder this[string position]

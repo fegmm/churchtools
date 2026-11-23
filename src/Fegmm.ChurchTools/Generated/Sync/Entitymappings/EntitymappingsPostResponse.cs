@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Mapping information between a ChurchTools entity and its corresponding entity in a third party system.</summary>
+        /// <summary>Stored link between a ChurchTools entity and an external record; deleting it does not delete either record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse_data? Data { get; set; }

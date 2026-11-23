@@ -64,6 +64,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse?> GetAsRelationshipsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,7 +75,11 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns all relationships of the specified person. The result is sorted by 1. the `sortkey` of the relationship type, 2. last name, and 3. first name of a person.
@@ -82,6 +87,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRelationshipsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,7 +99,11 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a new relationship between the specified person and another person.
@@ -102,6 +112,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse?> PostAsRelationshipsPostResponseAsync(global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,7 +125,12 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a new relationship between the specified person and another person.
@@ -122,6 +139,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRelationshipsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,7 +153,12 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Relationships.Relationships404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns all relationships of the specified person. The result is sorted by 1. the `sortkey` of the relationship type, 2. last name, and 3. first name of a person.

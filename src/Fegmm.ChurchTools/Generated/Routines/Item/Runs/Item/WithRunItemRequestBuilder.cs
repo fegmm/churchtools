@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item
     public partial class WithRunItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.routines.item.runs.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Run transition; some actions may immediately continue execution.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionItemRequestBuilder this[string position]
         {

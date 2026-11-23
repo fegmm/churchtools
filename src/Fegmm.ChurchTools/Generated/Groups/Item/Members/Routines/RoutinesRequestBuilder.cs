@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
     public partial class RoutinesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.members.routines.item collection</summary>
-        /// <param name="position">ID of group role. This is not the group type role. The group role has a reference to the group type role and sets specific settings for the role in this group.</param>
+        /// <param name="position">Group-type role ID, not the ID of a group-role configuration row.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.WithRoleItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.WithRoleItemRequestBuilder this[int position]
         {
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.members.routines.item collection</summary>
-        /// <param name="position">ID of group role. This is not the group type role. The group role has a reference to the group type role and sets specific settings for the role in this group.</param>
+        /// <param name="position">Group-type role ID, not the ID of a group-role configuration row.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.WithRoleItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.WithRoleItemRequestBuilder this[string position]
@@ -59,11 +59,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
         {
         }
         /// <summary>
-        /// Get all membership routines for the specified group
+        /// Lists the routines bound to role/status combinations in this group, including disabled routines and their nested steps. A binding selects which automation applies to matching memberships; it is separate from the execution progress of any individual member. The list is not paginated and has no guaranteed ordering. Requires authentication; the current controller/service do not perform an additional group-specific permission check. A group with no bindings returns an empty list. Action data is converted from its stored form by the registered action handler before being returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse?> GetAsRoutinesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all membership routines for the specified group
+        /// Lists the routines bound to role/status combinations in this group, including disabled routines and their nested steps. A binding selects which automation applies to matching memberships; it is separate from the execution progress of any individual member. The list is not paginated and has no guaranteed ordering. Requires authentication; the current controller/service do not perform an additional group-specific permission check. A group with no bindings returns an empty list. Action data is converted from its stored form by the registered action handler before being returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRoutinesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,10 +102,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Routines403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all membership routines for the specified group
+        /// Lists the routines bound to role/status combinations in this group, including disabled routines and their nested steps. A binding selects which automation applies to matching memberships; it is separate from the execution progress of any individual member. The list is not paginated and has no guaranteed ordering. Requires authentication; the current controller/service do not perform an additional group-specific permission check. A group with no bindings returns an empty list. Action data is converted from its stored form by the registered action handler before being returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

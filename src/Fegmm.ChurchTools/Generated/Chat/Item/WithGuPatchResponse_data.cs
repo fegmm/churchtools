@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Chat.Item
 {
+    /// <summary>
+    /// Group or event chat room synchronized with Matrix.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithGuPatchResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The creator property</summary>
+        /// <summary>Person ID recorded as the room creator. `0` represents a system user.</summary>
         public int? Creator { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>ID of the group (`ctg`) or service-planning event (`cte`) associated with the room.</summary>
         public int? DomainId { get; set; }
-        /// <summary>The guid property</summary>
+        /// <summary>Stable ChurchTools chat identifier, not a Matrix room ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Guid { get; set; }
@@ -26,15 +27,9 @@ namespace Fegmm.ChurchTools.Chat.Item
 #else
         public string Guid { get; set; }
 #endif
-        /// <summary>The prefix property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Prefix { get; set; }
-#nullable restore
-#else
-        public string Prefix { get; set; }
-#endif
-        /// <summary>The roomname property</summary>
+        /// <summary>`ctg` identifies a group and `cte` identifies a service-planning event.</summary>
+        public global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_prefix? Prefix { get; set; }
+        /// <summary>Display name of the room.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Roomname { get; set; }
@@ -42,7 +37,7 @@ namespace Fegmm.ChurchTools.Chat.Item
 #else
         public string Roomname { get; set; }
 #endif
-        /// <summary>status of chat room</summary>
+        /// <summary>Room lifecycle status. `STARTING` awaits confirmation from the central chat service.</summary>
         public global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data"/> and sets the default values.
@@ -72,7 +67,7 @@ namespace Fegmm.ChurchTools.Chat.Item
                 { "creator", n => { Creator = n.GetIntValue(); } },
                 { "domainId", n => { DomainId = n.GetIntValue(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
-                { "prefix", n => { Prefix = n.GetStringValue(); } },
+                { "prefix", n => { Prefix = n.GetEnumValue<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_prefix>(); } },
                 { "roomname", n => { Roomname = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_status>(); } },
             };
@@ -87,7 +82,7 @@ namespace Fegmm.ChurchTools.Chat.Item
             writer.WriteIntValue("creator", Creator);
             writer.WriteIntValue("domainId", DomainId);
             writer.WriteStringValue("guid", Guid);
-            writer.WriteStringValue("prefix", Prefix);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_prefix>("prefix", Prefix);
             writer.WriteStringValue("roomname", Roomname);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);

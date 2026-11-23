@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Htmltemplates
 {
+    /// <summary>
+    /// Creates template metadata owned by the current user, with independently optional HTML and MJML source files. The API stores both sources as supplied; it does not compile MJML into HTML. Membership-document and donation-receipt purposes require isGlobal=true.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class HtmltemplatesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of an existing template whose image assets should be copied to the new template.</summary>
+        /// <summary>Copy image asset files from this template ID after creating the new template. Does not copy HTML/MJML or rewrite embedded URLs; omit/null to copy none.</summary>
         public int? CopyAssetsFromId { get; set; }
-        /// <summary>The domainType property</summary>
+        /// <summary>Template purpose: email for group-member emails, bulkletter for mail-merged letters, groupmember-document for membership documents, and donation-receipt-letter/attachment for donation receipt output.</summary>
         public global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostRequestBody_domainType? DomainType { get; set; }
-        /// <summary>Initial HTML content to store for the template.</summary>
+        /// <summary>HTML source; omitted/null stores no HTML file. The nonempty string 0 is also treated as absent by the current service.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Html { get; set; }
@@ -26,9 +27,9 @@ namespace Fegmm.ChurchTools.Htmltemplates
 #else
         public string Html { get; set; }
 #endif
-        /// <summary>Whether the template is globally available for the domain type.</summary>
+        /// <summary>Whether the template is shared for its domain. Shared availability still depends on template/domain permissions; ownership is retained even for global templates.</summary>
         public bool? IsGlobal { get; set; }
-        /// <summary>Initial MJML content to store for the template.</summary>
+        /// <summary>MJML editor source; omitted/null stores no MJML file. This input is not compiled or validated as MJML by this endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mjml { get; set; }

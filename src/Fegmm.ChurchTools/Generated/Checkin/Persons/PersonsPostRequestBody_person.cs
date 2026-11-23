@@ -2,19 +2,281 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
     /// <summary>
-    /// See `POST /persons`
+    /// Person fields for creation during check-in admission. Uses the normal new-person field validation, including installation-specific masterdata and custom fields. Unlike ordinary creation, this flow forces duplicate creation and ignores visibility. Optional fields depend on configured field security and new-person settings.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PersonsPostRequestBody_person : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The addressAddition property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AddressAddition { get; set; }
+#nullable restore
+#else
+        public string AddressAddition { get; set; }
+#endif
+        /// <summary>The baptisedBy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BaptisedBy { get; set; }
+#nullable restore
+#else
+        public string BaptisedBy { get; set; }
+#endif
+        /// <summary>The birthday property</summary>
+        public Date? Birthday { get; set; }
+        /// <summary>The birthName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BirthName { get; set; }
+#nullable restore
+#else
+        public string BirthName { get; set; }
+#endif
+        /// <summary>The birthplace property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Birthplace { get; set; }
+#nullable restore
+#else
+        public string Birthplace { get; set; }
+#endif
+        /// <summary>ID of a campus returned by `GET /person/masterdata`.</summary>
+        public int? CampusId { get; set; }
+        /// <summary>The city property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? City { get; set; }
+#nullable restore
+#else
+        public string City { get; set; }
+#endif
+        /// <summary>The cmsUserId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CmsUserId { get; set; }
+#nullable restore
+#else
+        public string CmsUserId { get; set; }
+#endif
+        /// <summary>The country property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Country { get; set; }
+#nullable restore
+#else
+        public string Country { get; set; }
+#endif
+        /// <summary>The dateOfBaptism property</summary>
+        public Date? DateOfBaptism { get; set; }
+        /// <summary>The dateOfBelonging property</summary>
+        public Date? DateOfBelonging { get; set; }
+        /// <summary>The dateOfDeath property</summary>
+        public Date? DateOfDeath { get; set; }
+        /// <summary>The dateOfEntry property</summary>
+        public DateTimeOffset? DateOfEntry { get; set; }
+        /// <summary>The dateOfResign property</summary>
+        public DateTimeOffset? DateOfResign { get; set; }
+        /// <summary>Department IDs returned by `GET /person/masterdata`. At least one department must be set.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? DepartmentIds { get; set; }
+#nullable restore
+#else
+        public List<int?> DepartmentIds { get; set; }
+#endif
+        /// <summary>The email property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Email { get; set; }
+#nullable restore
+#else
+        public string Email { get; set; }
+#endif
+        /// <summary>Save many eMail addresses for person. If `emails` is present in request `email` is ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_emails>? Emails { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_emails> Emails { get; set; }
+#endif
+        /// <summary>The familyStatusId property</summary>
+        public int? FamilyStatusId { get; set; }
+        /// <summary>The fax property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Fax { get; set; }
+#nullable restore
+#else
+        public string Fax { get; set; }
+#endif
+        /// <summary>The firstContact property</summary>
+        public DateTimeOffset? FirstContact { get; set; }
+        /// <summary>Required field; surrounding whitespace is removed, blank text becomes null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FirstName { get; set; }
+#nullable restore
+#else
+        public string FirstName { get; set; }
+#endif
+        /// <summary>The growPathId property</summary>
+        public int? GrowPathId { get; set; }
+        /// <summary>Optional unique person GUID. Generated when omitted.</summary>
+        public Guid? Guid { get; set; }
+        /// <summary>The job property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Job { get; set; }
+#nullable restore
+#else
+        public string Job { get; set; }
+#endif
+        /// <summary>Required nonblank surname, trimmed before use.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LastName { get; set; }
+#nullable restore
+#else
+        public string LastName { get; set; }
+#endif
+        /// <summary>The latitude property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude? Latitude { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude Latitude { get; set; }
+#endif
+        /// <summary>The longitude property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude? Longitude { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude Longitude { get; set; }
+#endif
+        /// <summary>The mobile property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Mobile { get; set; }
+#nullable restore
+#else
+        public string Mobile { get; set; }
+#endif
+        /// <summary>The nationalityId property</summary>
+        public int? NationalityId { get; set; }
+        /// <summary>The nickname property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Nickname { get; set; }
+#nullable restore
+#else
+        public string Nickname { get; set; }
+#endif
+        /// <summary>The optigemId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OptigemId { get; set; }
+#nullable restore
+#else
+        public string OptigemId { get; set; }
+#endif
+        /// <summary>The phonePrivate property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PhonePrivate { get; set; }
+#nullable restore
+#else
+        public string PhonePrivate { get; set; }
+#endif
+        /// <summary>The phoneWork property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PhoneWork { get; set; }
+#nullable restore
+#else
+        public string PhoneWork { get; set; }
+#endif
+        /// <summary>The placeOfBaptism property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PlaceOfBaptism { get; set; }
+#nullable restore
+#else
+        public string PlaceOfBaptism { get; set; }
+#endif
+        /// <summary>Legacy representation of the privacy agreement. Use the three flat `privacyPolicyAgreement*` fields instead. When this object is used, all three values must be provided if privacy agreement fields are mandatory.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_privacyPolicyAgreement? PrivacyPolicyAgreement { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_privacyPolicyAgreement PrivacyPolicyAgreement { get; set; }
+#endif
+        /// <summary>Date of the privacy policy agreement. Required together with agreement type and person when `privacy_policy_fields_mandatory` is enabled.</summary>
+        public Date? PrivacyPolicyAgreementDate { get; set; }
+        /// <summary>ID of the configured agreement type describing how the agreement was obtained. This is independent from who gave the agreement. Required together with agreement date and person when `privacy_policy_fields_mandatory` is enabled.</summary>
+        public int? PrivacyPolicyAgreementTypeId { get; set; }
+        /// <summary>ID of the configured agreement source describing who gave the agreement. This is independent from how the agreement was obtained. Required together with agreement date and type when `privacy_policy_fields_mandatory` is enabled.</summary>
+        public int? PrivacyPolicyAgreementWhoId { get; set; }
+        /// <summary>The referredBy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReferredBy { get; set; }
+#nullable restore
+#else
+        public string ReferredBy { get; set; }
+#endif
+        /// <summary>The referredTo property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ReferredTo { get; set; }
+#nullable restore
+#else
+        public string ReferredTo { get; set; }
+#endif
+        /// <summary>The sexId property</summary>
+        public int? SexId { get; set; }
+        /// <summary>ID of a person status returned by `GET /person/masterdata`.</summary>
+        public int? StatusId { get; set; }
+        /// <summary>The street property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Street { get; set; }
+#nullable restore
+#else
+        public string Street { get; set; }
+#endif
+        /// <summary>The title property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Title { get; set; }
+#nullable restore
+#else
+        public string Title { get; set; }
+#endif
+        /// <summary>The weddingDate property</summary>
+        public Date? WeddingDate { get; set; }
+        /// <summary>The zip property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Zip { get; set; }
+#nullable restore
+#else
+        public string Zip { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person"/> and sets the default values.
         /// </summary>
@@ -40,6 +302,52 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "addressAddition", n => { AddressAddition = n.GetStringValue(); } },
+                { "baptisedBy", n => { BaptisedBy = n.GetStringValue(); } },
+                { "birthName", n => { BirthName = n.GetStringValue(); } },
+                { "birthday", n => { Birthday = n.GetDateValue(); } },
+                { "birthplace", n => { Birthplace = n.GetStringValue(); } },
+                { "campusId", n => { CampusId = n.GetIntValue(); } },
+                { "city", n => { City = n.GetStringValue(); } },
+                { "cmsUserId", n => { CmsUserId = n.GetStringValue(); } },
+                { "country", n => { Country = n.GetStringValue(); } },
+                { "dateOfBaptism", n => { DateOfBaptism = n.GetDateValue(); } },
+                { "dateOfBelonging", n => { DateOfBelonging = n.GetDateValue(); } },
+                { "dateOfDeath", n => { DateOfDeath = n.GetDateValue(); } },
+                { "dateOfEntry", n => { DateOfEntry = n.GetDateTimeOffsetValue(); } },
+                { "dateOfResign", n => { DateOfResign = n.GetDateTimeOffsetValue(); } },
+                { "departmentIds", n => { DepartmentIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "email", n => { Email = n.GetStringValue(); } },
+                { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_emails>(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_emails.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "familyStatusId", n => { FamilyStatusId = n.GetIntValue(); } },
+                { "fax", n => { Fax = n.GetStringValue(); } },
+                { "firstContact", n => { FirstContact = n.GetDateTimeOffsetValue(); } },
+                { "firstName", n => { FirstName = n.GetStringValue(); } },
+                { "growPathId", n => { GrowPathId = n.GetIntValue(); } },
+                { "guid", n => { Guid = n.GetGuidValue(); } },
+                { "job", n => { Job = n.GetStringValue(); } },
+                { "lastName", n => { LastName = n.GetStringValue(); } },
+                { "latitude", n => { Latitude = n.GetObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude>(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude.CreateFromDiscriminatorValue); } },
+                { "longitude", n => { Longitude = n.GetObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude>(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude.CreateFromDiscriminatorValue); } },
+                { "mobile", n => { Mobile = n.GetStringValue(); } },
+                { "nationalityId", n => { NationalityId = n.GetIntValue(); } },
+                { "nickname", n => { Nickname = n.GetStringValue(); } },
+                { "optigemId", n => { OptigemId = n.GetStringValue(); } },
+                { "phonePrivate", n => { PhonePrivate = n.GetStringValue(); } },
+                { "phoneWork", n => { PhoneWork = n.GetStringValue(); } },
+                { "placeOfBaptism", n => { PlaceOfBaptism = n.GetStringValue(); } },
+                { "privacyPolicyAgreement", n => { PrivacyPolicyAgreement = n.GetObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_privacyPolicyAgreement>(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_privacyPolicyAgreement.CreateFromDiscriminatorValue); } },
+                { "privacyPolicyAgreementDate", n => { PrivacyPolicyAgreementDate = n.GetDateValue(); } },
+                { "privacyPolicyAgreementTypeId", n => { PrivacyPolicyAgreementTypeId = n.GetIntValue(); } },
+                { "privacyPolicyAgreementWhoId", n => { PrivacyPolicyAgreementWhoId = n.GetIntValue(); } },
+                { "referredBy", n => { ReferredBy = n.GetStringValue(); } },
+                { "referredTo", n => { ReferredTo = n.GetStringValue(); } },
+                { "sexId", n => { SexId = n.GetIntValue(); } },
+                { "statusId", n => { StatusId = n.GetIntValue(); } },
+                { "street", n => { Street = n.GetStringValue(); } },
+                { "title", n => { Title = n.GetStringValue(); } },
+                { "weddingDate", n => { WeddingDate = n.GetDateValue(); } },
+                { "zip", n => { Zip = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -49,7 +357,209 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("addressAddition", AddressAddition);
+            writer.WriteStringValue("baptisedBy", BaptisedBy);
+            writer.WriteDateValue("birthday", Birthday);
+            writer.WriteStringValue("birthName", BirthName);
+            writer.WriteStringValue("birthplace", Birthplace);
+            writer.WriteIntValue("campusId", CampusId);
+            writer.WriteStringValue("city", City);
+            writer.WriteStringValue("cmsUserId", CmsUserId);
+            writer.WriteStringValue("country", Country);
+            writer.WriteDateValue("dateOfBaptism", DateOfBaptism);
+            writer.WriteDateValue("dateOfBelonging", DateOfBelonging);
+            writer.WriteDateValue("dateOfDeath", DateOfDeath);
+            writer.WriteDateTimeOffsetValue("dateOfEntry", DateOfEntry);
+            writer.WriteDateTimeOffsetValue("dateOfResign", DateOfResign);
+            writer.WriteCollectionOfPrimitiveValues<int?>("departmentIds", DepartmentIds);
+            writer.WriteStringValue("email", Email);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_emails>("emails", Emails);
+            writer.WriteIntValue("familyStatusId", FamilyStatusId);
+            writer.WriteStringValue("fax", Fax);
+            writer.WriteDateTimeOffsetValue("firstContact", FirstContact);
+            writer.WriteStringValue("firstName", FirstName);
+            writer.WriteIntValue("growPathId", GrowPathId);
+            writer.WriteGuidValue("guid", Guid);
+            writer.WriteStringValue("job", Job);
+            writer.WriteStringValue("lastName", LastName);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude>("latitude", Latitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude>("longitude", Longitude);
+            writer.WriteStringValue("mobile", Mobile);
+            writer.WriteIntValue("nationalityId", NationalityId);
+            writer.WriteStringValue("nickname", Nickname);
+            writer.WriteStringValue("optigemId", OptigemId);
+            writer.WriteStringValue("phonePrivate", PhonePrivate);
+            writer.WriteStringValue("phoneWork", PhoneWork);
+            writer.WriteStringValue("placeOfBaptism", PlaceOfBaptism);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_privacyPolicyAgreement>("privacyPolicyAgreement", PrivacyPolicyAgreement);
+            writer.WriteDateValue("privacyPolicyAgreementDate", PrivacyPolicyAgreementDate);
+            writer.WriteIntValue("privacyPolicyAgreementTypeId", PrivacyPolicyAgreementTypeId);
+            writer.WriteIntValue("privacyPolicyAgreementWhoId", PrivacyPolicyAgreementWhoId);
+            writer.WriteStringValue("referredBy", ReferredBy);
+            writer.WriteStringValue("referredTo", ReferredTo);
+            writer.WriteIntValue("sexId", SexId);
+            writer.WriteIntValue("statusId", StatusId);
+            writer.WriteStringValue("street", Street);
+            writer.WriteStringValue("title", Title);
+            writer.WriteDateValue("weddingDate", WeddingDate);
+            writer.WriteStringValue("zip", Zip);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PersonsPostRequestBody_person_latitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1? PersonsPostRequestBodyPersonLatitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1 PersonsPostRequestBodyPersonLatitudeMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_latitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.PersonsPostRequestBodyPersonLatitudeMember1 = new global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PersonsPostRequestBodyPersonLatitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PersonsPostRequestBodyPersonLatitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_latitudeMember1>(null, PersonsPostRequestBodyPersonLatitudeMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PersonsPostRequestBody_person_longitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1? PersonsPostRequestBodyPersonLongitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1 PersonsPostRequestBodyPersonLongitudeMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person.PersonsPostRequestBody_person_longitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.PersonsPostRequestBodyPersonLongitudeMember1 = new global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PersonsPostRequestBodyPersonLongitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PersonsPostRequestBodyPersonLongitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person_longitudeMember1>(null, PersonsPostRequestBodyPersonLongitudeMember1);
+                }
+            }
         }
     }
 }

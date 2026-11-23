@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Oauthclients.Item
         {
         }
         /// <summary>
-        /// Delete an existing client entity
+        /// Permanently deletes a visible OAuth client. Requires &quot;churchcore administer settings&quot; permission. Database cascades remove associated authorization codes, access tokens and consents. Hidden clients cannot be managed through this endpoint.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,15 +50,24 @@ namespace Fegmm.ChurchTools.Oauthclients.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an existing client entity
+        /// Replaces the name and registered redirect URI of a visible OAuth client. Requires &quot;churchcore administer settings&quot; permission. The URI replaces all previously registered URI entries. The name must remain unique across visible and hidden clients. Logo discovery runs again from the new URI origin.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement name and single redirect URI for a visible OAuth client. identifier comes from the URL. This endpoint does not change confidentiality or rotate a secret.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse?> PutAsWithIdentifierPutResponseAsync(global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +79,24 @@ namespace Fegmm.ChurchTools.Oauthclients.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an existing client entity
+        /// Replaces the name and registered redirect URI of a visible OAuth client. Requires &quot;churchcore administer settings&quot; permission. The URI replaces all previously registered URI entries. The name must remain unique across visible and hidden clients. Logo discovery runs again from the new URI origin.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement name and single redirect URI for a visible OAuth client. identifier comes from the URL. This endpoint does not change confidentiality or rotate a secret.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithIdentifierPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,10 +109,16 @@ namespace Fegmm.ChurchTools.Oauthclients.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Oauthclients.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an existing client entity
+        /// Permanently deletes a visible OAuth client. Requires &quot;churchcore administer settings&quot; permission. Database cascades remove associated authorization codes, access tokens and consents. Hidden clients cannot be managed through this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,13 +133,14 @@ namespace Fegmm.ChurchTools.Oauthclients.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Update an existing client entity
+        /// Replaces the name and registered redirect URI of a visible OAuth client. Requires &quot;churchcore administer settings&quot; permission. The URI replaces all previously registered URI entries. The name must remain unique across visible and hidden clients. Logo discovery runs again from the new URI origin.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement name and single redirect URI for a visible OAuth client. identifier comes from the URL. This endpoint does not change confidentiality or rotate a secret.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

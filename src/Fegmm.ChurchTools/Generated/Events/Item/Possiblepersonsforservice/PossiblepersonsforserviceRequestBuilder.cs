@@ -33,11 +33,15 @@ namespace Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice
         {
         }
         /// <summary>
-        /// Gets all persons that can potentially serve in the specified service, independent of a concrete event. Use this endpoint for service-level candidate lists where event-specific availability and conflicts are not needed.
+        /// Deprecated alias for `/events/{serviceId}/candidates`. Returns the same service candidates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice404Error">When receiving a 404 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse?> GetAsPossiblepersonsforserviceGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +52,23 @@ namespace Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets all persons that can potentially serve in the specified service, independent of a concrete event. Use this endpoint for service-level candidate lists where event-specific availability and conflicts are not needed.
+        /// Deprecated alias for `/events/{serviceId}/candidates`. Returns the same service candidates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsPossiblepersonsforserviceGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,13 +80,20 @@ namespace Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.Possiblepersonsforservice404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets all persons that can potentially serve in the specified service, independent of a concrete event. Use this endpoint for service-level candidate lists where event-specific availability and conflicts are not needed.
+        /// Deprecated alias for `/events/{serviceId}/candidates`. Returns the same service candidates.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -93,6 +113,7 @@ namespace Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Fegmm.ChurchTools.Events.Item.Possiblepersonsforservice.PossiblepersonsforserviceRequestBuilder(rawUrl, RequestAdapter);

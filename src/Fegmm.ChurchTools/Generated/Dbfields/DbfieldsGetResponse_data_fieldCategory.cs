@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields
 {
+    /// <summary>
+    /// Stored field category and its underlying entity table. Use internCode when creating a field.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DbfieldsGetResponse_data_fieldCategory : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The intern code of the field category the field belongs to. This is used to define the category of the field.</summary>
+        /// <summary>Field category: f_address (person address/contact), f_church (person church information), f_category (person categories), f_group (group data), f_dep (departments), f_growpath (person growth-path data), or f_datasecurity (person privacy information). These are category codes, not entity IDs.</summary>
         public global::Fegmm.ChurchTools.Dbfields.DbfieldsGetResponse_data_fieldCategory_internCode? InternCode { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

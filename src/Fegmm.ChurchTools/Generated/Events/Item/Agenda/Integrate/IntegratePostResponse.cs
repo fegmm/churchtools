@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Integrate
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Ordered running plan for an event, such as a worship service, or a reusable agenda template. Several events can share the same agenda and item IDs. Their dates and hidden items can differ, so item `startTimes` are calculated separately for each event. Changes to shared content and the lock state affect every linked event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse_data? Data { get; set; }

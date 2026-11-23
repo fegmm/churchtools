@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAgeGroupItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/agegroups/{ageGroupId}{?dryRun*}", pathParameters)
+        public WithAgeGroupItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/agegroups/{ageGroupId}", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,17 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithAgeGroupItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/agegroups/{ageGroupId}{?dryRun*}", rawUrl)
+        public WithAgeGroupItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/agegroups/{ageGroupId}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete agegroup
+        /// Deletes a age range. Removing an age range also removes its ID from the ageGroupIds assignments of existing groups. The groups and their memberships remain.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +53,22 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get agegroup
+        /// Returns one age range using its ID from GET /group/agegroups. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse?> GetAsWithAgeGroupGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +79,23 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get agegroup
+        /// Returns one age range using its ID from GET /group/agegroups. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithAgeGroupGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,14 +107,23 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update agegroup
+        /// Updates the shared age range identified by ageGroupId. Existing group assignments continue to reference the same record. This is a full update, not a partial update.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, sortKey, start and end. Age boundaries are expressed in years. The name is trimmed. The endpoint validates integer boundaries but does not check that start is less than or equal to end; send a meaningful range. The ID comes from the URL; no body id is required. Returns 204 without a response body. Use GET /group/agegroups/{ageGroupId} to read the updated record.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PutAsync(global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,10 +135,16 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroup404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete agegroup
+        /// Deletes a age range. Removing an age range also removes its ID from the ageGroupIds assignments of existing groups. The groups and their memberships remain.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,13 +157,13 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder.WithAgeGroupItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/group/agegroups/{ageGroupId}?dryRun={dryRun}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get agegroup
+        /// Returns one age range using its ID from GET /group/agegroups. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,7 +182,7 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update agegroup
+        /// Updates the shared age range identified by ageGroupId. Existing group assignments continue to reference the same record. This is a full update, not a partial update.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, sortKey, start and end. Age boundaries are expressed in years. The name is trimmed. The endpoint validates integer boundaries but does not check that start is less than or equal to end; send a meaningful range. The ID comes from the URL; no body id is required. Returns 204 without a response body. Use GET /group/agegroups/{ageGroupId} to read the updated record.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -166,7 +199,7 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
@@ -180,15 +213,14 @@ namespace Fegmm.ChurchTools.Group.Agegroups.Item
             return new global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete agegroup
+        /// Deletes a age range. Removing an age range also removes its ID from the ageGroupIds assignments of existing groups. The groups and their memberships remain.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithAgeGroupItemRequestBuilderDeleteQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Required; true returns a 409 deletion report without deleting, false performs deletion.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

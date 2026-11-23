@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Eventtypes
         {
         }
         /// <summary>
-        /// Get all event types from Evangelische Termine.
+        /// Fetches the eventtype parameter values from the configured Evangelische Termine SOAP service. Use the returned keys and labels when selecting an external event classification. ChurchTools forwards the external list without adding pagination or meta. Synchronization must already be enabled and its stored connection settings must work. The controller has no additional settings-administration permission check beyond API authentication.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Eventtypes
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all event types from Evangelische Termine.
+        /// Fetches the eventtype parameter values from the configured Evangelische Termine SOAP service. Use the returned keys and labels when selecting an external event classification. ChurchTools forwards the external list without adding pagination or meta. Synchronization must already be enabled and its stored connection settings must work. The controller has no additional settings-administration permission check beyond API authentication.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Eventtypes
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Evangelischetermine.Eventtypes.EventtypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all event types from Evangelische Termine.
+        /// Fetches the eventtype parameter values from the configured Evangelische Termine SOAP service. Use the returned keys and labels when selecting an external event classification. ChurchTools forwards the external list without adding pagination or meta. Synchronization must already be enabled and its stored connection settings must work. The controller has no additional settings-administration permission check beyond API authentication.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

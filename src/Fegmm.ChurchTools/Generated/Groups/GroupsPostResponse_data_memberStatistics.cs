@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Groups
         public double? Participants { get; set; }
         /// <summary>The requested property</summary>
         public double? Requested { get; set; }
-        /// <summary>The seatsTaken property</summary>
+        /// <summary>Members in counted roles with a status selected in settings.statusesCountedTowardsSeats.</summary>
         public double? SeatsTaken { get; set; }
         /// <summary>The to_delete property</summary>
         public double? ToDelete { get; set; }

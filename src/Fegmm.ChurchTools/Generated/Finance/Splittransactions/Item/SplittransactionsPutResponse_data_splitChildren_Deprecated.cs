@@ -7,13 +7,18 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 {
+    /// <summary>
+    /// Compatibility marker mapping the deprecated donor ID fields to their replacements.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SplittransactionsPutResponse_data_splitChildren_Deprecated : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The donatorId property</summary>
+        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorId? DonatorId { get; set; }
+        /// <summary>The donatorSpouseId property</summary>
+        public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorSpouseId? DonatorSpouseId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated"/> and sets the default values.
         /// </summary>
@@ -39,6 +44,8 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "donatorId", n => { DonatorId = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorId>(); } },
+                { "donatorSpouseId", n => { DonatorSpouseId = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorSpouseId>(); } },
             };
         }
         /// <summary>
@@ -48,6 +55,8 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorId>("donatorId", DonatorId);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren_Deprecated_donatorSpouseId>("donatorSpouseId", DonatorSpouseId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

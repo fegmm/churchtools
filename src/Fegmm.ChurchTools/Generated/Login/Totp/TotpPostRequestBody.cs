@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Login.Totp
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>the 6-digit verification code</summary>
+        /// <summary>Six-digit current authenticator code. Send it as a string to preserve leading zeroes. A code already accepted recently for this person cannot be reused.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Login.Totp
 #else
         public string Code { get; set; }
 #endif
-        /// <summary>The personId property</summary>
+        /// <summary>Person ID from the password step; must match the pending two-factor session.</summary>
         public int? PersonId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Login.Totp.TotpPostRequestBody"/> and sets the default values.

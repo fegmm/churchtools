@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Songs
 {
-    /// <summary>Possible keys that the song is arranged in</summary>
+    /// <summary>Supported musical keys. A–G use international note names (B is German H); `b` means flat, `#` means sharp, and `m` means minor. Values without `m` are major. Enharmonic spellings are accepted as separate values.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetKey_of_arrangementQueryParameterType
     {
@@ -11,17 +11,25 @@ namespace Fegmm.ChurchTools.Songs
         #pragma warning disable CS1591
         A,
         #pragma warning restore CS1591
+        [EnumMember(Value = "A#m")]
+        #pragma warning disable CS1591
+        AM,
+        #pragma warning restore CS1591
         [EnumMember(Value = "Ab")]
         #pragma warning disable CS1591
         Ab,
         #pragma warning restore CS1591
-        [EnumMember(Value = "Am")]
+        [EnumMember(Value = "Abm")]
         #pragma warning disable CS1591
-        Am,
+        Abm,
         #pragma warning restore CS1591
         [EnumMember(Value = "B")]
         #pragma warning disable CS1591
         B,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "B#m")]
+        #pragma warning disable CS1591
+        BM,
         #pragma warning restore CS1591
         [EnumMember(Value = "Bb")]
         #pragma warning disable CS1591
@@ -31,10 +39,6 @@ namespace Fegmm.ChurchTools.Songs
         #pragma warning disable CS1591
         Bbm,
         #pragma warning restore CS1591
-        [EnumMember(Value = "Bm")]
-        #pragma warning disable CS1591
-        Bm,
-        #pragma warning restore CS1591
         [EnumMember(Value = "C")]
         #pragma warning disable CS1591
         C,
@@ -42,6 +46,14 @@ namespace Fegmm.ChurchTools.Songs
         [EnumMember(Value = "C#m")]
         #pragma warning disable CS1591
         CM,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Cb")]
+        #pragma warning disable CS1591
+        Cb,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Cbm")]
+        #pragma warning disable CS1591
+        Cbm,
         #pragma warning restore CS1591
         [EnumMember(Value = "D")]
         #pragma warning disable CS1591
@@ -55,9 +67,17 @@ namespace Fegmm.ChurchTools.Songs
         #pragma warning disable CS1591
         Db,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Dbm")]
+        #pragma warning disable CS1591
+        Dbm,
+        #pragma warning restore CS1591
         [EnumMember(Value = "E")]
         #pragma warning disable CS1591
         E,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "E#m")]
+        #pragma warning disable CS1591
+        EM,
         #pragma warning restore CS1591
         [EnumMember(Value = "Eb")]
         #pragma warning disable CS1591
@@ -67,10 +87,6 @@ namespace Fegmm.ChurchTools.Songs
         #pragma warning disable CS1591
         Ebm,
         #pragma warning restore CS1591
-        [EnumMember(Value = "Em")]
-        #pragma warning disable CS1591
-        Em,
-        #pragma warning restore CS1591
         [EnumMember(Value = "F")]
         #pragma warning disable CS1591
         F,
@@ -78,6 +94,14 @@ namespace Fegmm.ChurchTools.Songs
         [EnumMember(Value = "F#m")]
         #pragma warning disable CS1591
         FM,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Fb")]
+        #pragma warning disable CS1591
+        Fb,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Fbm")]
+        #pragma warning disable CS1591
+        Fbm,
         #pragma warning restore CS1591
         [EnumMember(Value = "G")]
         #pragma warning disable CS1591
@@ -90,6 +114,10 @@ namespace Fegmm.ChurchTools.Songs
         [EnumMember(Value = "Gb")]
         #pragma warning disable CS1591
         Gb,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Gbm")]
+        #pragma warning disable CS1591
+        Gbm,
         #pragma warning restore CS1591
     }
 }

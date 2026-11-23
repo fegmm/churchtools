@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The count property</summary>
+        /// <summary>Desired total number of active slots for this service, including occupied slots. Use 0 to remove all slots, which succeeds only when all are unassigned.</summary>
         public int? Count { get; set; }
-        /// <summary>The serviceId property</summary>
+        /// <summary>ID of the reusable service role from /services.</summary>
         public int? ServiceId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.EventservicesPutRequestBody_services"/> and sets the default values.

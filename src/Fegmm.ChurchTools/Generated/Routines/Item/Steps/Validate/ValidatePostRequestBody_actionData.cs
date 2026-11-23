@@ -7,15 +7,14 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
 {
+    /// <summary>
+    /// Action-specific data. Omission defaults to an empty PHP array.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ValidatePostRequestBody_actionData : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The count property</summary>
-        public int? Count { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData"/> and sets the default values.
         /// </summary>
@@ -41,7 +40,6 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "count", n => { Count = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -51,7 +49,6 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("count", Count);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

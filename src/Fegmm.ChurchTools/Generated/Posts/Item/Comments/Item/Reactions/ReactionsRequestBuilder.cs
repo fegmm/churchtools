@@ -51,6 +51,8 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse?> GetAsReactionsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,7 +63,12 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a list of reactions for a post comment.
@@ -69,6 +76,8 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsReactionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,7 +89,12 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a new reaction of the current person for a post comment.
@@ -89,6 +103,8 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutResponse?> PutAsReactionsPutResponseAsync(global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,7 +116,12 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a new reaction of the current person for a post comment.
@@ -109,6 +130,8 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsReactionsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,7 +144,12 @@ namespace Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.Reactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.Comments.Item.Reactions.ReactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a list of reactions for a post comment.

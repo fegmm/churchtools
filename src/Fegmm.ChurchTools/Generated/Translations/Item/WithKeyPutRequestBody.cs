@@ -8,16 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Translations.Item
 {
     /// <summary>
-    /// Translation key object
+    /// Rename or move a locally created translation key to a module. Both fields are required; translation texts are unchanged.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithKeyPutRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>Translation key, trimmed before validation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get; set; }
@@ -25,7 +23,7 @@ namespace Fegmm.ChurchTools.Translations.Item
 #else
         public string Key { get; set; }
 #endif
-        /// <summary>The module property</summary>
+        /// <summary>Module grouping, trimmed before validation. This value is stored as text rather than checked against a fixed module enum.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Module { get; set; }
@@ -33,16 +31,6 @@ namespace Fegmm.ChurchTools.Translations.Item
 #else
         public string Module { get; set; }
 #endif
-        /// <summary>The translations property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody_translations? Translations { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody_translations Translations { get; set; }
-#endif
-        /// <summary>Last updated</summary>
-        public DateTimeOffset? Updated { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody"/> and sets the default values.
         /// </summary>
@@ -68,11 +56,8 @@ namespace Fegmm.ChurchTools.Translations.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "module", n => { Module = n.GetStringValue(); } },
-                { "translations", n => { Translations = n.GetObjectValue<global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody_translations>(global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody_translations.CreateFromDiscriminatorValue); } },
-                { "updated", n => { Updated = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -82,11 +67,8 @@ namespace Fegmm.ChurchTools.Translations.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("module", Module);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Translations.Item.WithKeyPutRequestBody_translations>("translations", Translations);
-            writer.WriteDateTimeOffsetValue("updated", Updated);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

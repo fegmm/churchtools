@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Meeting notes; omitted, null or blank text clears them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -22,21 +22,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The endDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EndDate { get; set; }
-#nullable restore
-#else
-        public string EndDate { get; set; }
-#endif
-        /// <summary>The isCanceled property</summary>
+        /// <summary>Whether the meeting was canceled. Canceling retains the meeting record.</summary>
         public bool? IsCanceled { get; set; }
-        /// <summary>The isCompleted property</summary>
+        /// <summary>Whether attendance and feedback have been marked as completed. Attendance changes through check-in endpoints are rejected while this is true.</summary>
         public bool? IsCompleted { get; set; }
-        /// <summary>The numGuests property</summary>
+        /// <summary>Additional guest headcount entered for the meeting, or null when unspecified. This does not create person or attendance records.</summary>
         public int? NumGuests { get; set; }
-        /// <summary>The pollResult property</summary>
+        /// <summary>Feedback data to store for this meeting, typically MeetingTemplateField objects with answer values. The endpoint validates the outer array but not individual field contents. Omit or send null to clear.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? PollResult { get; set; }
@@ -44,22 +36,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item
 #else
         public UntypedNode PollResult { get; set; }
 #endif
-        /// <summary>The startDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? StartDate { get; set; }
-#nullable restore
-#else
-        public string StartDate { get; set; }
-#endif
+        /// <summary>New start timestamp in UTC; dateFrom is a legacy alias.</summary>
+        public DateTimeOffset? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.WithMeetingPutRequestBody"/> and sets the default values.
         /// </summary>
         public WithMeetingPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsCanceled = false;
-            IsCompleted = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -80,12 +64,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "comment", n => { Comment = n.GetStringValue(); } },
-                { "endDate", n => { EndDate = n.GetStringValue(); } },
                 { "isCanceled", n => { IsCanceled = n.GetBoolValue(); } },
                 { "isCompleted", n => { IsCompleted = n.GetBoolValue(); } },
                 { "numGuests", n => { NumGuests = n.GetIntValue(); } },
                 { "pollResult", n => { PollResult = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "startDate", n => { StartDate = n.GetStringValue(); } },
+                { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -96,12 +79,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("comment", Comment);
-            writer.WriteStringValue("endDate", EndDate);
             writer.WriteBoolValue("isCanceled", IsCanceled);
             writer.WriteBoolValue("isCompleted", IsCompleted);
             writer.WriteIntValue("numGuests", NumGuests);
             writer.WriteObjectValue<UntypedNode>("pollResult", PollResult);
-            writer.WriteStringValue("startDate", StartDate);
+            writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

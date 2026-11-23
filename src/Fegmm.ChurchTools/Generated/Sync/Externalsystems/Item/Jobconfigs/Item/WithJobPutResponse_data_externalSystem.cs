@@ -7,20 +7,35 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
 {
+    /// <summary>
+    /// Configured external connection with masked access credentials.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithJobPutResponse_data_externalSystem : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The adapter property</summary>
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobPutResponse_data_externalSystem_adapter? Adapter { get; set; }
+        /// <summary>Adapter-specific HTTP header values used to access the external system.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? AccessHeaderValues { get; set; }
+#nullable restore
+#else
+        public UntypedNode AccessHeaderValues { get; set; }
+#endif
+        /// <summary>Name of a registered adapter from `/sync/adapters`. Custom adapter names are supported.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Adapter { get; set; }
+#nullable restore
+#else
+        public string Adapter { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>External system ID</summary>
         public int? Id { get; set; }
-        /// <summary>The jobConfigsCount property</summary>
+        /// <summary>Number of configured sync jobs.</summary>
         public int? JobConfigsCount { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Display name of the external connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -53,7 +68,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "adapter", n => { Adapter = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobPutResponse_data_externalSystem_adapter>(); } },
+                { "accessHeaderValues", n => { AccessHeaderValues = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "adapter", n => { Adapter = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "jobConfigsCount", n => { JobConfigsCount = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -66,7 +82,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobPutResponse_data_externalSystem_adapter>("adapter", Adapter);
+            writer.WriteObjectValue<UntypedNode>("accessHeaderValues", AccessHeaderValues);
+            writer.WriteStringValue("adapter", Adapter);
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("jobConfigsCount", JobConfigsCount);
             writer.WriteStringValue("name", Name);

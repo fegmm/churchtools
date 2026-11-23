@@ -64,6 +64,7 @@ namespace Fegmm.ChurchTools.Campuses
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.CampusesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Campuses403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Campuses.CampusesGetResponse?> GetAsCampusesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,7 +75,11 @@ namespace Fegmm.ChurchTools.Campuses
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Campuses403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns an array of all campuses defined in ChurchTools. Campuses are sorted by its `sortKey` by default.
@@ -82,6 +87,7 @@ namespace Fegmm.ChurchTools.Campuses
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.CampusesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Campuses403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCampusesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,20 @@ namespace Fegmm.ChurchTools.Campuses
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Campuses403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Save new campus
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.CampusesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a campus (a location or congregation within the same ChurchTools installation). Name and abbreviation are required. Other profile details are managed separately.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Campuses403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Campuses.CampusesPostResponse?> PostAsCampusesPostResponseAsync(global::Fegmm.ChurchTools.Campuses.CampusesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +124,20 @@ namespace Fegmm.ChurchTools.Campuses
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Campuses403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Save new campus
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.CampusesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a campus (a location or congregation within the same ChurchTools installation). Name and abbreviation are required. Other profile details are managed separately.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Campuses403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsCampusesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,7 +150,11 @@ namespace Fegmm.ChurchTools.Campuses
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Campuses403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.CampusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns an array of all campuses defined in ChurchTools. Campuses are sorted by its `sortKey` by default.
@@ -159,7 +179,7 @@ namespace Fegmm.ChurchTools.Campuses
         /// Save new campus
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a campus (a location or congregation within the same ChurchTools installation). Name and abbreviation are required. Other profile details are managed separately.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Permissions.Global
 {
     /// <summary>
-    /// Permissions grouped by known modules and user-defined modules.
+    /// Current user’s global permission values, keyed by active module and registered permission key. Missing grants are false for flags and [] for selections. Maximum-level permissions return a single-element array containing the maximum (99999 for unrestricted); multiple-selection permissions expand unrestricted grants into current IDs, losing the distinction from explicit grants to all current values. Compatibility aliases can be null when their source module is absent.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GlobalGetResponse_data : IAdditionalDataHolder, IParsable

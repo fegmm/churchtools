@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 {
+    /// <summary>
+    /// A stored appointment plus all calculated occurrence dates keyed by local YYYY-MM-DD. Unlike occurrence endpoints, dates inside calculatedDates are always UTC timestamps, including all-day appointments. Optional enrichments are attached to their occurrence; tags are returned in additionalInfos.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithAppointmentGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The additionalInfos property</summary>
+        /// <summary>Series-level enrichments, currently tags when requested.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? AdditionalInfos { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #else
         public UntypedNode AdditionalInfos { get; set; }
 #endif
-        /// <summary>The appointment property</summary>
+        /// <summary>Stored calendar appointment defining a single occurrence or a series. id identifies the whole stored appointment; pair it with a local occurrence start date to address a particular occurrence. startDate/endDate are the base occurrence, not necessarily the occurrence currently being displayed. Service-planning events, registration groups, bookings and meeting requests are separate linked resources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_appointment? Appointment { get; set; }
@@ -30,13 +31,13 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_appointment Appointment { get; set; }
 #endif
-        /// <summary>The calculatedDates property</summary>
+        /// <summary>Occurrences keyed by their local start date.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_calculatedDates? CalculatedDates { get; set; }
+        public UntypedNode? CalculatedDates { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_calculatedDates CalculatedDates { get; set; }
+        public UntypedNode CalculatedDates { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data"/> and sets the default values.
@@ -65,7 +66,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             {
                 { "additionalInfos", n => { AdditionalInfos = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "appointment", n => { Appointment = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_appointment>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_appointment.CreateFromDiscriminatorValue); } },
-                { "calculatedDates", n => { CalculatedDates = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_calculatedDates>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_calculatedDates.CreateFromDiscriminatorValue); } },
+                { "calculatedDates", n => { CalculatedDates = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -77,7 +78,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("additionalInfos", AdditionalInfos);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_appointment>("appointment", Appointment);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.WithAppointmentGetResponse_data_calculatedDates>("calculatedDates", CalculatedDates);
+            writer.WriteObjectValue<UntypedNode>("calculatedDates", CalculatedDates);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

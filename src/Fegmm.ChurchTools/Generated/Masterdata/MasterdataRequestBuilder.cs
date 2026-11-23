@@ -16,6 +16,7 @@ namespace Fegmm.ChurchTools.Masterdata
     public partial class MasterdataRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The person property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Masterdata.Person.PersonRequestBuilder Person
         {
             get => new global::Fegmm.ChurchTools.Masterdata.Person.PersonRequestBuilder(PathParameters, RequestAdapter);

@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
         {
         }
         /// <summary>
-        /// Delete account type
+        /// Deletes this definition if no account classes reference it. Requires finance “edit masterdata”. With dry_run=true no deletion occurs and HTTP 409 returns the conflict report, including when deletion would be allowed.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +52,21 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a account type
+        /// Account types are the top level of the finance chart of accounts. They distinguish assets, liabilities and profit-and-loss accounts. Each account class belongs to one account type. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse?> GetAsAccounttypesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a account type
+        /// Account types are the top level of the finance chart of accounts. They distinguish assets, liabilities and profit-and-loss accounts. Each account class belongs to one account type. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAccounttypesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +105,24 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update account type
+        /// Replaces the editable fields of this definition. Requires finance “edit masterdata”. Names must remain unique. Omitted optional fields are reset to their defaults. Omitting balanceType changes the type to profit-and-loss.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for an existing account type. Optional fields use the creation defaults when omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse?> PutAsAccounttypesPutResponseAsync(global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +134,24 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update account type
+        /// Replaces the editable fields of this definition. Requires finance “edit masterdata”. Names must remain unique. Omitted optional fields are reset to their defaults. Omitting balanceType changes the type to profit-and-loss.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for an existing account type. Optional fields use the creation defaults when omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsAccounttypesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +164,16 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accounttypes.Item.Accounttypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete account type
+        /// Deletes this definition if no account classes reference it. Requires finance “edit masterdata”. With dry_run=true no deletion occurs and HTTP 409 returns the conflict report, including when deletion would be allowed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +192,7 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a account type
+        /// Account types are the top level of the finance chart of accounts. They distinguish assets, liabilities and profit-and-loss accounts. Each account class belongs to one account type. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +211,10 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update account type
+        /// Replaces the editable fields of this definition. Requires finance “edit masterdata”. Names must remain unique. Omitted optional fields are reset to their defaults. Omitting balanceType changes the type to profit-and-loss.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for an existing account type. Optional fields use the creation defaults when omitted.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +242,7 @@ namespace Fegmm.ChurchTools.Finance.Accounttypes.Item
             return new global::Fegmm.ChurchTools.Finance.Accounttypes.Item.AccounttypesItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete account type
+        /// Deletes this definition if no account classes reference it. Requires finance “edit masterdata”. With dry_run=true no deletion occurs and HTTP 409 returns the conflict report, including when deletion would be allowed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccounttypesItemRequestBuilderDeleteQueryParameters 

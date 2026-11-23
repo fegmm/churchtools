@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ItemsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items{?after_id*,before_id*}", pathParameters)
+        public ItemsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items{?after_id*,before_id*,sortKey*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,23 +55,23 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ItemsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items{?after_id*,before_id*}", rawUrl)
+        public ItemsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items{?after_id*,before_id*,sortKey*}", rawUrl)
         {
         }
         /// <summary>
-        /// Create a new agenda item for the specified agenda template.
+        /// Adds a header, text or song item to an existing agenda template. Without `before_id` or `after_id`, the new item is appended. Use at most one of `before_id` and `after_id`, referring to an item in the same template. Relative positioning can adjust `eventStartPosition`. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <param name="body">Fields for a new agenda item. Header, text and song are the supported item types. Song items require `arrangementId`, which may be `null`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse?> PostAsItemsPostResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse?> PostAsItemsPostResponseAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse> PostAsItemsPostResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse> PostAsItemsPostResponseAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -79,20 +79,20 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new agenda item for the specified agenda template.
+        /// Adds a header, text or song item to an existing agenda template. Without `before_id` or `after_id`, the new item is appended. Use at most one of `before_id` and `after_id`, referring to an item in the same template. Relative positioning can adjust `eventStartPosition`. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <param name="body">Fields for a new agenda item. Header, text and song are the supported item types. Song items require `arrangementId`, which may be `null`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("This method is obsolete. Use PostAsItemsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse?> PostAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse?> PostAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse> PostAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse> PostAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -100,18 +100,18 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new agenda item for the specified agenda template.
+        /// Adds a header, text or song item to an existing agenda template. Without `before_id` or `after_id`, the new item is appended. Use at most one of `before_id` and `after_id`, referring to an item in the same template. Relative positioning can adjust `eventStartPosition`. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <param name="body">Fields for a new agenda item. Header, text and song are the supported item types. Song items require `arrangementId`, which may be `null`.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder.ItemsRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -131,17 +131,21 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items
             return new global::Fegmm.ChurchTools.Agendatemplates.Item.Items.ItemsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Create a new agenda item for the specified agenda template.
+        /// Adds a header, text or song item to an existing agenda template. Without `before_id` or `after_id`, the new item is appended. Use at most one of `before_id` and `after_id`, referring to an item in the same template. Relative positioning can adjust `eventStartPosition`. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ItemsRequestBuilderPostQueryParameters 
         {
-            /// <summary>Insert the new item after the item with this ID. Cannot be used together with `before_id`.</summary>
+            /// <summary>Place the item after this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
             [QueryParameter("after_id")]
             public int? AfterId { get; set; }
-            /// <summary>Insert the new item before the item with this ID. Cannot be used together with `after_id`.</summary>
+            /// <summary>Place the item before this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
             [QueryParameter("before_id")]
             public int? BeforeId { get; set; }
+            /// <summary>Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.</summary>
+            [Obsolete("")]
+            [QueryParameter("sortKey")]
+            public int? SortKey { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

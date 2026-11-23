@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Preview data for an euBP submission</summary>
+        /// <summary>Structural client/year preview and missing-period warnings. This is not a validation of the complete generated transmission file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data? Data { get; set; }

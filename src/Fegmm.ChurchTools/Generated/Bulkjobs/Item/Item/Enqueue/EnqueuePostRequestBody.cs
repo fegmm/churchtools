@@ -7,28 +7,37 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
 {
+    /// <summary>
+    /// Request body for permission previews and queued bulk operations. The `domainType` and `jobKey` URL parameters determine the required `jobData` schema; use the exact mapping below. Send `{}` for operations without additional data. Target identifiers retain their request order and duplicates. Built-in bulk jobs cast target identifiers to integers; action-based operations expect integer identifiers.Built-in bulk jobs:| domainType | jobKey | jobData schema || --- | --- | --- || group | addParentGroup | BulkGroupAddParentGroupUpdate || group | addTag | BulkTagCreate || group | delete | BulkEmptyData || group | delTag | BulkGroupDelTagUpdate || group | setAgeGroups | BulkGroupAgeGroupsUpdate || group | setCampus | BulkGroupSetCampusUpdate || group | setGroupCategory | BulkGroupSetGroupCategoryUpdate || group | setInformLeader | BulkGroupSetInformLeaderUpdate || group | setMaxMembers | BulkGroupSetMaxMembersUpdate || group | setMeetingTime | BulkGroupMeetingTimeUpdate || group | setShowInMemberStatistic | BulkGroupSetShowInMemberStatisticUpdate || group | setSignUpOpen | BulkGroupSetSignUpOpenUpdate || group | setStatus | BulkGroupStatusUpdate || group | setTargetGroup | BulkGroupSetTargetGroupUpdate || group | setVisibility | BulkGroupVisibilityUpdate || group | setWeekday | BulkGroupWeekdayUpdate || group | setWeeklyMeeting | BulkGroupSetWeeklyMeetingUpdate || person | addPersonAuth | BulkPersonAddPersonAuthUpdate || person | addDepartment | BulkPersonAddDepartmentUpdate || person | addPersonTag | BulkTagCreate || person | addToGroup | BulkPersonMembershipCreate || person | archivePerson | BulkEmptyData || person | changeCampus | BulkPersonChangeCampusUpdate || person | changeFamilyStatus | BulkPersonChangeFamilyStatusUpdate || person | changeGroupRoleAndStatus | BulkPersonMembershipUpdate || person | changeNationality | BulkPersonChangeNationalityUpdate || person | changeSex | BulkPersonChangeSexUpdate || person | changeStatus | BulkPersonChangeStatusUpdate || person | deleteDepartment | BulkPersonDeleteDepartmentUpdate || person | deleteFromGroup | BulkPersonDeleteFromGroupUpdate || person | deletePerson | BulkEmptyData || person | delPersonTag | BulkPersonDelPersonTagUpdate || person | forceTwoFactor | BulkEmptyData || person | invitePerson | BulkEmptyData || person | changeGroupMemberField | BulkPersonMembershipFieldUpdate || person | deactivateForceTwoFactor | BulkEmptyData || person | undoArchivePerson | BulkEmptyData || event | addPersonToService | BulkEventServiceAssignmentCreate || event | declineEvent | BulkEventDeclineUpdate |Actions (discoverable through `POST /actions`):| domainType | jobKey | jobData schema || --- | --- | --- || group_membership | add-member-to-group | BulkMembershipActionCreate || group_membership | archive-member | BulkEmptyData || group_membership | change-member-status-active-requested | BulkEmptyData || group_membership | change-member-status-active-to_delete | BulkEmptyData || group_membership | change-member-status-requested-active | BulkEmptyData || group_membership | change-member-status-requested-to_delete | BulkEmptyData || group_membership | change-member-status-requested-waiting | BulkEmptyData || group_membership | change-member-status-to_delete-active | BulkEmptyData || group_membership | change-member-status-to_delete-requested | BulkEmptyData || group_membership | change-member-status-waiting-active | BulkEmptyData || group_membership | change-member-status-waiting-requested | BulkEmptyData || group_membership | change-member-status-waiting-to_delete | BulkEmptyData || group_membership | create-follow-up | BulkFollowUpActionCreate || group_membership | edit-group-membership | BulkMembershipActionUpdate || group_membership | edit-member | BulkPersonActionUpdate || group_membership | edit-tags-for-member | BulkPersonTagsActionUpdate || group_membership | invite-member | BulkEmptyData || group_membership | remove-member | BulkEmptyData || group_membership | send-member-email | BulkMemberEmailActionCreate || person | add-person-to-group | BulkMembershipActionCreate || person | edit-person | BulkPersonActionUpdate || person | invite-person | BulkEmptyData || person | archive-person | BulkEmptyData || person | edit-tags-for-person | BulkPersonTagsActionUpdate |
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EnqueuePostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
+        /// <summary>Context for action-based operations. Membership actions commonly require `groupId`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_actionContext? ActionContext { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_actionContext ActionContext { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainObjectIdentifiers property</summary>
+        /// <summary>Targets to check or queue, in request order. Empty arrays are accepted. Prefer integer IDs for the registered jobs/actions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? DomainObjectIdentifiers { get; set; }
+        public List<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers>? DomainObjectIdentifiers { get; set; }
 #nullable restore
 #else
-        public UntypedNode DomainObjectIdentifiers { get; set; }
+        public List<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers> DomainObjectIdentifiers { get; set; }
 #endif
-        /// <summary>The data that should be used for the bulk job. Example for the setMaxMembers Job: {&quot;maxMembers&quot;: 10}</summary>
+        /// <summary>Payload selected by the domain/key table.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? JobData { get; set; }
+        public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData? JobData { get; set; }
 #nullable restore
 #else
-        public UntypedNode JobData { get; set; }
+        public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData JobData { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody"/> and sets the default values.
@@ -55,8 +64,9 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "domainObjectIdentifiers", n => { DomainObjectIdentifiers = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "jobData", n => { JobData = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "actionContext", n => { ActionContext = n.GetObjectValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_actionContext>(global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_actionContext.CreateFromDiscriminatorValue); } },
+                { "domainObjectIdentifiers", n => { DomainObjectIdentifiers = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers>(global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "jobData", n => { JobData = n.GetObjectValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData>(global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -66,9 +76,452 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("domainObjectIdentifiers", DomainObjectIdentifiers);
-            writer.WriteObjectValue<UntypedNode>("jobData", JobData);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_actionContext>("actionContext", ActionContext);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers>("domainObjectIdentifiers", DomainObjectIdentifiers);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData>("jobData", JobData);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EnqueuePostRequestBody_domainObjectIdentifiers : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_domainObjectIdentifiers();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember10"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember11"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember12"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember13"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember14"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember15"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember16"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember17"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember18"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember19"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember2"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember20"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember21"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember22"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember23"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember24"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember25"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember26"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember27"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember28"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember29"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember3"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember30"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember31"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember32"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember33"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember35"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember36"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember37"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember38"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember4"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember5"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember6"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember7"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember8"/>, <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember9"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EnqueuePostRequestBody_jobData : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1? EnqueuePostRequestBodyJobDataMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1 EnqueuePostRequestBodyJobDataMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember10"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember10? EnqueuePostRequestBodyJobDataMember10 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember10 EnqueuePostRequestBodyJobDataMember10 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember11"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember11? EnqueuePostRequestBodyJobDataMember11 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember11 EnqueuePostRequestBodyJobDataMember11 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember12"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember12? EnqueuePostRequestBodyJobDataMember12 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember12 EnqueuePostRequestBodyJobDataMember12 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember13"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember13? EnqueuePostRequestBodyJobDataMember13 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember13 EnqueuePostRequestBodyJobDataMember13 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember14"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember14? EnqueuePostRequestBodyJobDataMember14 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember14 EnqueuePostRequestBodyJobDataMember14 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember15"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember15? EnqueuePostRequestBodyJobDataMember15 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember15 EnqueuePostRequestBodyJobDataMember15 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember16"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember16? EnqueuePostRequestBodyJobDataMember16 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember16 EnqueuePostRequestBodyJobDataMember16 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember17"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember17? EnqueuePostRequestBodyJobDataMember17 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember17 EnqueuePostRequestBodyJobDataMember17 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember18"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember18? EnqueuePostRequestBodyJobDataMember18 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember18 EnqueuePostRequestBodyJobDataMember18 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember19"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember19? EnqueuePostRequestBodyJobDataMember19 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember19 EnqueuePostRequestBodyJobDataMember19 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember2? EnqueuePostRequestBodyJobDataMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember2 EnqueuePostRequestBodyJobDataMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember20"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember20? EnqueuePostRequestBodyJobDataMember20 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember20 EnqueuePostRequestBodyJobDataMember20 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember21"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember21? EnqueuePostRequestBodyJobDataMember21 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember21 EnqueuePostRequestBodyJobDataMember21 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember22"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember22? EnqueuePostRequestBodyJobDataMember22 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember22 EnqueuePostRequestBodyJobDataMember22 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember23"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember23? EnqueuePostRequestBodyJobDataMember23 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember23 EnqueuePostRequestBodyJobDataMember23 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember24"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember24? EnqueuePostRequestBodyJobDataMember24 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember24 EnqueuePostRequestBodyJobDataMember24 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember25"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember25? EnqueuePostRequestBodyJobDataMember25 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember25 EnqueuePostRequestBodyJobDataMember25 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember26"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember26? EnqueuePostRequestBodyJobDataMember26 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember26 EnqueuePostRequestBodyJobDataMember26 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember27"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember27? EnqueuePostRequestBodyJobDataMember27 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember27 EnqueuePostRequestBodyJobDataMember27 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember28"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember28? EnqueuePostRequestBodyJobDataMember28 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember28 EnqueuePostRequestBodyJobDataMember28 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember29"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember29? EnqueuePostRequestBodyJobDataMember29 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember29 EnqueuePostRequestBodyJobDataMember29 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember3? EnqueuePostRequestBodyJobDataMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember3 EnqueuePostRequestBodyJobDataMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember30"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember30? EnqueuePostRequestBodyJobDataMember30 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember30 EnqueuePostRequestBodyJobDataMember30 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember31"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember31? EnqueuePostRequestBodyJobDataMember31 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember31 EnqueuePostRequestBodyJobDataMember31 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember32"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember32? EnqueuePostRequestBodyJobDataMember32 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember32 EnqueuePostRequestBodyJobDataMember32 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember33"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember33? EnqueuePostRequestBodyJobDataMember33 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember33 EnqueuePostRequestBodyJobDataMember33 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34? EnqueuePostRequestBodyJobDataMember34 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34 EnqueuePostRequestBodyJobDataMember34 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember35"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember35? EnqueuePostRequestBodyJobDataMember35 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember35 EnqueuePostRequestBodyJobDataMember35 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember36"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember36? EnqueuePostRequestBodyJobDataMember36 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember36 EnqueuePostRequestBodyJobDataMember36 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember37"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember37? EnqueuePostRequestBodyJobDataMember37 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember37 EnqueuePostRequestBodyJobDataMember37 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember38"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember38? EnqueuePostRequestBodyJobDataMember38 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember38 EnqueuePostRequestBodyJobDataMember38 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember4? EnqueuePostRequestBodyJobDataMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember4 EnqueuePostRequestBodyJobDataMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember5? EnqueuePostRequestBodyJobDataMember5 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember5 EnqueuePostRequestBodyJobDataMember5 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember6? EnqueuePostRequestBodyJobDataMember6 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember6 EnqueuePostRequestBodyJobDataMember6 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember7"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember7? EnqueuePostRequestBodyJobDataMember7 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember7 EnqueuePostRequestBodyJobDataMember7 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember8"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember8? EnqueuePostRequestBodyJobDataMember8 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember8 EnqueuePostRequestBodyJobDataMember8 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember9"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember9? EnqueuePostRequestBodyJobDataMember9 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember9 EnqueuePostRequestBodyJobDataMember9 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody.EnqueuePostRequestBody_jobData();
+                result.EnqueuePostRequestBodyJobDataMember1 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1();
+                result.EnqueuePostRequestBodyJobDataMember10 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember10();
+                result.EnqueuePostRequestBodyJobDataMember11 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember11();
+                result.EnqueuePostRequestBodyJobDataMember12 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember12();
+                result.EnqueuePostRequestBodyJobDataMember13 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember13();
+                result.EnqueuePostRequestBodyJobDataMember14 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember14();
+                result.EnqueuePostRequestBodyJobDataMember15 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember15();
+                result.EnqueuePostRequestBodyJobDataMember16 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember16();
+                result.EnqueuePostRequestBodyJobDataMember17 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember17();
+                result.EnqueuePostRequestBodyJobDataMember18 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember18();
+                result.EnqueuePostRequestBodyJobDataMember19 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember19();
+                result.EnqueuePostRequestBodyJobDataMember2 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember2();
+                result.EnqueuePostRequestBodyJobDataMember20 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember20();
+                result.EnqueuePostRequestBodyJobDataMember21 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember21();
+                result.EnqueuePostRequestBodyJobDataMember22 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember22();
+                result.EnqueuePostRequestBodyJobDataMember23 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember23();
+                result.EnqueuePostRequestBodyJobDataMember24 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember24();
+                result.EnqueuePostRequestBodyJobDataMember25 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember25();
+                result.EnqueuePostRequestBodyJobDataMember26 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember26();
+                result.EnqueuePostRequestBodyJobDataMember27 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember27();
+                result.EnqueuePostRequestBodyJobDataMember28 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember28();
+                result.EnqueuePostRequestBodyJobDataMember29 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember29();
+                result.EnqueuePostRequestBodyJobDataMember3 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember3();
+                result.EnqueuePostRequestBodyJobDataMember30 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember30();
+                result.EnqueuePostRequestBodyJobDataMember31 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember31();
+                result.EnqueuePostRequestBodyJobDataMember32 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember32();
+                result.EnqueuePostRequestBodyJobDataMember33 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember33();
+                result.EnqueuePostRequestBodyJobDataMember34 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34();
+                result.EnqueuePostRequestBodyJobDataMember35 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember35();
+                result.EnqueuePostRequestBodyJobDataMember36 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember36();
+                result.EnqueuePostRequestBodyJobDataMember37 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember37();
+                result.EnqueuePostRequestBodyJobDataMember38 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember38();
+                result.EnqueuePostRequestBodyJobDataMember4 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember4();
+                result.EnqueuePostRequestBodyJobDataMember5 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember5();
+                result.EnqueuePostRequestBodyJobDataMember6 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember6();
+                result.EnqueuePostRequestBodyJobDataMember7 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember7();
+                result.EnqueuePostRequestBodyJobDataMember8 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember8();
+                result.EnqueuePostRequestBodyJobDataMember9 = new global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember9();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(EnqueuePostRequestBodyJobDataMember1 != null || EnqueuePostRequestBodyJobDataMember10 != null || EnqueuePostRequestBodyJobDataMember11 != null || EnqueuePostRequestBodyJobDataMember12 != null || EnqueuePostRequestBodyJobDataMember13 != null || EnqueuePostRequestBodyJobDataMember14 != null || EnqueuePostRequestBodyJobDataMember15 != null || EnqueuePostRequestBodyJobDataMember16 != null || EnqueuePostRequestBodyJobDataMember17 != null || EnqueuePostRequestBodyJobDataMember18 != null || EnqueuePostRequestBodyJobDataMember19 != null || EnqueuePostRequestBodyJobDataMember2 != null || EnqueuePostRequestBodyJobDataMember20 != null || EnqueuePostRequestBodyJobDataMember21 != null || EnqueuePostRequestBodyJobDataMember22 != null || EnqueuePostRequestBodyJobDataMember23 != null || EnqueuePostRequestBodyJobDataMember24 != null || EnqueuePostRequestBodyJobDataMember25 != null || EnqueuePostRequestBodyJobDataMember26 != null || EnqueuePostRequestBodyJobDataMember27 != null || EnqueuePostRequestBodyJobDataMember28 != null || EnqueuePostRequestBodyJobDataMember29 != null || EnqueuePostRequestBodyJobDataMember3 != null || EnqueuePostRequestBodyJobDataMember30 != null || EnqueuePostRequestBodyJobDataMember31 != null || EnqueuePostRequestBodyJobDataMember32 != null || EnqueuePostRequestBodyJobDataMember33 != null || EnqueuePostRequestBodyJobDataMember34 != null || EnqueuePostRequestBodyJobDataMember35 != null || EnqueuePostRequestBodyJobDataMember36 != null || EnqueuePostRequestBodyJobDataMember37 != null || EnqueuePostRequestBodyJobDataMember38 != null || EnqueuePostRequestBodyJobDataMember4 != null || EnqueuePostRequestBodyJobDataMember5 != null || EnqueuePostRequestBodyJobDataMember6 != null || EnqueuePostRequestBodyJobDataMember7 != null || EnqueuePostRequestBodyJobDataMember8 != null || EnqueuePostRequestBodyJobDataMember9 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(EnqueuePostRequestBodyJobDataMember1, EnqueuePostRequestBodyJobDataMember10, EnqueuePostRequestBodyJobDataMember11, EnqueuePostRequestBodyJobDataMember12, EnqueuePostRequestBodyJobDataMember13, EnqueuePostRequestBodyJobDataMember14, EnqueuePostRequestBodyJobDataMember15, EnqueuePostRequestBodyJobDataMember16, EnqueuePostRequestBodyJobDataMember17, EnqueuePostRequestBodyJobDataMember18, EnqueuePostRequestBodyJobDataMember19, EnqueuePostRequestBodyJobDataMember2, EnqueuePostRequestBodyJobDataMember20, EnqueuePostRequestBodyJobDataMember21, EnqueuePostRequestBodyJobDataMember22, EnqueuePostRequestBodyJobDataMember23, EnqueuePostRequestBodyJobDataMember24, EnqueuePostRequestBodyJobDataMember25, EnqueuePostRequestBodyJobDataMember26, EnqueuePostRequestBodyJobDataMember27, EnqueuePostRequestBodyJobDataMember28, EnqueuePostRequestBodyJobDataMember29, EnqueuePostRequestBodyJobDataMember3, EnqueuePostRequestBodyJobDataMember30, EnqueuePostRequestBodyJobDataMember31, EnqueuePostRequestBodyJobDataMember32, EnqueuePostRequestBodyJobDataMember33, EnqueuePostRequestBodyJobDataMember34, EnqueuePostRequestBodyJobDataMember35, EnqueuePostRequestBodyJobDataMember36, EnqueuePostRequestBodyJobDataMember37, EnqueuePostRequestBodyJobDataMember38, EnqueuePostRequestBodyJobDataMember4, EnqueuePostRequestBodyJobDataMember5, EnqueuePostRequestBodyJobDataMember6, EnqueuePostRequestBodyJobDataMember7, EnqueuePostRequestBodyJobDataMember8, EnqueuePostRequestBodyJobDataMember9);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember1>(null, EnqueuePostRequestBodyJobDataMember1, EnqueuePostRequestBodyJobDataMember10, EnqueuePostRequestBodyJobDataMember11, EnqueuePostRequestBodyJobDataMember12, EnqueuePostRequestBodyJobDataMember13, EnqueuePostRequestBodyJobDataMember14, EnqueuePostRequestBodyJobDataMember15, EnqueuePostRequestBodyJobDataMember16, EnqueuePostRequestBodyJobDataMember17, EnqueuePostRequestBodyJobDataMember18, EnqueuePostRequestBodyJobDataMember19, EnqueuePostRequestBodyJobDataMember2, EnqueuePostRequestBodyJobDataMember20, EnqueuePostRequestBodyJobDataMember21, EnqueuePostRequestBodyJobDataMember22, EnqueuePostRequestBodyJobDataMember23, EnqueuePostRequestBodyJobDataMember24, EnqueuePostRequestBodyJobDataMember25, EnqueuePostRequestBodyJobDataMember26, EnqueuePostRequestBodyJobDataMember27, EnqueuePostRequestBodyJobDataMember28, EnqueuePostRequestBodyJobDataMember29, EnqueuePostRequestBodyJobDataMember3, EnqueuePostRequestBodyJobDataMember30, EnqueuePostRequestBodyJobDataMember31, EnqueuePostRequestBodyJobDataMember32, EnqueuePostRequestBodyJobDataMember33, EnqueuePostRequestBodyJobDataMember34, EnqueuePostRequestBodyJobDataMember35, EnqueuePostRequestBodyJobDataMember36, EnqueuePostRequestBodyJobDataMember37, EnqueuePostRequestBodyJobDataMember38, EnqueuePostRequestBodyJobDataMember4, EnqueuePostRequestBodyJobDataMember5, EnqueuePostRequestBodyJobDataMember6, EnqueuePostRequestBodyJobDataMember7, EnqueuePostRequestBodyJobDataMember8, EnqueuePostRequestBodyJobDataMember9);
+            }
         }
     }
 }

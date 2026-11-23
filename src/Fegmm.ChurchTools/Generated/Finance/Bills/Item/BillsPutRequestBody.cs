@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Bills.Item
 {
+    /// <summary>
+    /// Updates submission details and optionally changes the booking link. Omitted or null link IDs retain the current link. Supply at most one new link: when multiple IDs are supplied, the service gives splitTransactionId precedence over transactionId over transactionSuggestionId. Setting only a suggestion currently does not clear existing transaction links. The accounting period and attached file cannot be replaced here.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BillsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The filename property</summary>
+        /// <summary>Optional new display name for the attached file. Omission or null retains its name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Filename { get; set; }
@@ -23,15 +24,15 @@ namespace Fegmm.ChurchTools.Finance.Bills.Item
 #else
         public string Filename { get; set; }
 #endif
-        /// <summary>The splitTransactionId property</summary>
+        /// <summary>Linked split transaction, covering its component transactions.</summary>
         public int? SplitTransactionId { get; set; }
-        /// <summary>The submittedDate property</summary>
+        /// <summary>Date the supporting document was submitted, independently of the booking date.</summary>
         public Date? SubmittedDate { get; set; }
-        /// <summary>The submittedPid property</summary>
+        /// <summary>Person who submitted the document. Must exist and be visible to the caller.</summary>
         public int? SubmittedPid { get; set; }
-        /// <summary>The transactionId property</summary>
+        /// <summary>Linked ordinary transaction.</summary>
         public int? TransactionId { get; set; }
-        /// <summary>The transactionSuggestionId property</summary>
+        /// <summary>Linked booking suggestion from an account statement.</summary>
         public int? TransactionSuggestionId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Bills.Item.BillsPutRequestBody"/> and sets the default values.

@@ -38,6 +38,14 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Required when normal group signup access is unavailable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Token { get; set; }
+#nullable restore
+#else
+        public string Token { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -66,6 +74,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "token", n => { Token = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -78,6 +87,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("token", Token);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

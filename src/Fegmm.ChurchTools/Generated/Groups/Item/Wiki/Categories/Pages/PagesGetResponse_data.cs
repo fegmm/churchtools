@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages
 {
+    /// <summary>
+    /// One wiki category made available through the current user’s role in this group, with a limited list of latest page versions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PagesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The category property</summary>
+        /// <summary>Category metadata with edit/delete permissions for the current user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages.PagesGetResponse_data_category? Category { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages.PagesGetResponse_data_category Category { get; set; }
 #endif
-        /// <summary>The pages property</summary>
+        /// <summary>Latest page versions ordered by most recent modification then title; contains no text or previews.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages.PagesGetResponse_data_pages>? Pages { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages
 #else
         public List<global::Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages.PagesGetResponse_data_pages> Pages { get; set; }
 #endif
-        /// <summary>The total property</summary>
+        /// <summary>Total eligible latest-version pages in this category, before the per-category limit.</summary>
         public int? Total { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Wiki.Categories.Pages.PagesGetResponse_data"/> and sets the default values.

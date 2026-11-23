@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReceiptsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators/receipts?accounting_period_id={accounting_period_id}{&cleardoublepage*,mode*}", pathParameters)
+        public ReceiptsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators/receipts{?cleardoublepage*,mode*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,17 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReceiptsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators/receipts?accounting_period_id={accounting_period_id}{&cleardoublepage*,mode*}", rawUrl)
+        public ReceiptsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators/receipts{?cleardoublepage*,mode*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete all donation receipts such that you can regenerate the same.
+        /// Deletes all stored donation receipts and their files for the accounting period, then clears its batch-generation timestamp so generation can be repeated. Requires finance edit masterdata. Active generation jobs prevent deletion. Processing is synchronous, but the endpoint returns HTTP 202 without a body. Each receipt is deleted in its own transaction.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +50,23 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Download all donation receipts.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse?> GetAsReceiptsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Download all donation receipts.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsReceiptsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,27 +105,75 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create all donation receipts for an accounting period.
+        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
         /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse?> PostAsReceiptsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse> PostAsReceiptsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete all donation receipts such that you can regenerate the same.
+        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PostAsReceiptsPostResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Donators.Receipts.Receipts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deletes all stored donation receipts and their files for the accounting period, then clears its batch-generation timestamp so generation can be repeated. Requires finance edit masterdata. Active generation jobs prevent deletion. Processing is synchronous, but the endpoint returns HTTP 202 without a body. Each receipt is deleted in its own transaction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -117,12 +186,13 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/finance/donators/receipts?accounting_period_id={accounting_period_id}", PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Download all donation receipts.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -135,27 +205,31 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/donators/receipts?accounting_period_id={accounting_period_id}{&cleardoublepage*,mode*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Create all donation receipts for an accounting period.
+        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
@@ -168,12 +242,12 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return new global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete all donation receipts such that you can regenerate the same.
+        /// Deletes all stored donation receipts and their files for the accounting period, then clears its batch-generation timestamp so generation can be repeated. Requires finance edit masterdata. Active generation jobs prevent deletion. Processing is synchronous, but the endpoint returns HTTP 202 without a body. Each receipt is deleted in its own transaction.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReceiptsRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>ID of accounting period to get master data for</summary>
+            /// <summary>Accounting period for these donation receipts.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
         }
@@ -186,15 +260,15 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
         }
         /// <summary>
-        /// Download all donation receipts.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReceiptsRequestBuilderGetQueryParameters 
         {
-            /// <summary>ID of accounting period to get master data for</summary>
+            /// <summary>Accounting period for these donation receipts.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
-            /// <summary>add empty pages to clear double page for  &apos;all&apos;, &apos;letter&apos;, &apos;attachment&apos;</summary>
+            /// <summary>Insert blank pages for duplex printing: all, only cover letters, only attachments, or none. In onefile mode donation_attachment alone has no effect.</summary>
             [Obsolete("This property is deprecated, use CleardoublepageAsGetCleardoublepageQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -205,10 +279,10 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             [QueryParameter("cleardoublepage")]
             public string Cleardoublepage { get; set; }
 #endif
-            /// <summary>add empty pages to clear double page for  &apos;all&apos;, &apos;letter&apos;, &apos;attachment&apos;</summary>
+            /// <summary>Insert blank pages for duplex printing: all, only cover letters, only attachments, or none. In onefile mode donation_attachment alone has no effect.</summary>
             [QueryParameter("cleardoublepage")]
             public global::Fegmm.ChurchTools.Finance.Donators.Receipts.GetCleardoublepageQueryParameterType? CleardoublepageAsGetCleardoublepageQueryParameterType { get; set; }
-            /// <summary>mode: seperate letter and attachtment in two files</summary>
+            /// <summary>Combine letters and attachments separately (twofiles), or interleave them by recipient into one PDF (onefile).</summary>
             [Obsolete("This property is deprecated, use ModeAsGetModeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -219,7 +293,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             [QueryParameter("mode")]
             public string Mode { get; set; }
 #endif
-            /// <summary>mode: seperate letter and attachtment in two files</summary>
+            /// <summary>Combine letters and attachments separately (twofiles), or interleave them by recipient into one PDF (onefile).</summary>
             [QueryParameter("mode")]
             public global::Fegmm.ChurchTools.Finance.Donators.Receipts.GetModeQueryParameterType? ModeAsGetModeQueryParameterType { get; set; }
         }
@@ -232,21 +306,11 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
         }
         /// <summary>
-        /// Create all donation receipts for an accounting period.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ReceiptsRequestBuilderPostQueryParameters 
-        {
-            /// <summary>ID of accounting period to get master data for</summary>
-            [QueryParameter("accounting_period_id")]
-            public int? AccountingPeriodId { get; set; }
-        }
-        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ReceiptsRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder.ReceiptsRequestBuilderPostQueryParameters>
+        public partial class ReceiptsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

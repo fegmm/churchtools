@@ -14,11 +14,11 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The isMarkdown property</summary>
+        /// <summary>Whether text is Markdown. False selects legacy HTML, sanitized on normal text reads.</summary>
         public bool? IsMarkdown { get; set; }
-        /// <summary>The onStartpage property</summary>
+        /// <summary>Whether this page is marked for display on the wiki start page.</summary>
         public bool? OnStartpage { get; set; }
-        /// <summary>The text property</summary>
+        /// <summary>Trimmed Markdown or legacy HTML according to isMarkdown. Omitted, null or blank content is stored as null and read back as an empty string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }
@@ -26,7 +26,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
 #else
         public string Text { get; set; }
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Trimmed unique page title; Unicode ellipsis is normalized to three periods.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

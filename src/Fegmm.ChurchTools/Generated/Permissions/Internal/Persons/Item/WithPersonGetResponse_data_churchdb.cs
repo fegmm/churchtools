@@ -17,13 +17,14 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
         /// <summary>The plus_doFollowup property</summary>
         public bool? PlusDoFollowup { get; set; }
         /// <summary>The plus_editPersonFieldsOfGroupMembers property</summary>
-        public double? PlusEditPersonFieldsOfGroupMembers { get; set; }
-        /// <summary>The plus_editPersons property</summary>
+        public int? PlusEditPersonFieldsOfGroupMembers { get; set; }
+        /// <summary>Compatibility flag derived from +edit person fields of group members &gt; 0.</summary>
+        [Obsolete("")]
         public bool? PlusEditPersons { get; set; }
         /// <summary>The plus_invitePerson property</summary>
         public bool? PlusInvitePerson { get; set; }
         /// <summary>The plus_seePersons property</summary>
-        public double? PlusSeePersons { get; set; }
+        public int? PlusSeePersons { get; set; }
         /// <summary>The plus_seeTags property</summary>
         public bool? PlusSeeTags { get; set; }
         /// <summary>
@@ -52,10 +53,10 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "+do followup", n => { PlusDoFollowup = n.GetBoolValue(); } },
-                { "+edit person fields of group members", n => { PlusEditPersonFieldsOfGroupMembers = n.GetDoubleValue(); } },
+                { "+edit person fields of group members", n => { PlusEditPersonFieldsOfGroupMembers = n.GetIntValue(); } },
                 { "+edit persons", n => { PlusEditPersons = n.GetBoolValue(); } },
                 { "+invite person", n => { PlusInvitePerson = n.GetBoolValue(); } },
-                { "+see persons", n => { PlusSeePersons = n.GetDoubleValue(); } },
+                { "+see persons", n => { PlusSeePersons = n.GetIntValue(); } },
                 { "+see tags", n => { PlusSeeTags = n.GetBoolValue(); } },
             };
         }
@@ -67,10 +68,10 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("+do followup", PlusDoFollowup);
-            writer.WriteDoubleValue("+edit person fields of group members", PlusEditPersonFieldsOfGroupMembers);
+            writer.WriteIntValue("+edit person fields of group members", PlusEditPersonFieldsOfGroupMembers);
             writer.WriteBoolValue("+edit persons", PlusEditPersons);
             writer.WriteBoolValue("+invite person", PlusInvitePerson);
-            writer.WriteDoubleValue("+see persons", PlusSeePersons);
+            writer.WriteIntValue("+see persons", PlusSeePersons);
             writer.WriteBoolValue("+see tags", PlusSeeTags);
             writer.WriteAdditionalData(AdditionalData);
         }

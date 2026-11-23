@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
-    /// <summary>Determines which content is displayed in a group homepage header field.</summary>
+    /// <summary>Header content source. Omission uses group for a new page and preserves the current setting on update.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GrouphomepagePutRequestBody_descriptionMode
     {

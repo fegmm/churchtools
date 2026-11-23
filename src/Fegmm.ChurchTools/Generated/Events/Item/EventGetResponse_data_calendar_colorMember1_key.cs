@@ -51,6 +51,10 @@ namespace Fegmm.ChurchTools.Events.Item
         #pragma warning disable CS1591
         Fuchsia,
         #pragma warning restore CS1591
+        [EnumMember(Value = "gray")]
+        #pragma warning disable CS1591
+        Gray,
+        #pragma warning restore CS1591
         [EnumMember(Value = "green")]
         #pragma warning disable CS1591
         Green,

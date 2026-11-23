@@ -62,8 +62,6 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         public bool? NewPersonStationIsSet { get; set; }
         /// <summary>If false, the default status for new users is not set. When persons without an account attempt to sign up, no new user accounts will be created but the group leader will be requested by mail.</summary>
         public bool? NewPersonStatusIsSet { get; set; }
-        /// <summary>If false, the standard role and requester role are not set for the group and nobody can sign up.</summary>
-        public bool? RolesSetInGroup { get; set; }
         /// <summary>If false, the sign-up role is not set for the group and nobody can sign up when that role is required.</summary>
         public bool? SignUpRoleSetInGroup { get; set; }
         /// <summary>
@@ -111,7 +109,6 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
                 { "newPersonDepartmentIsSet", n => { NewPersonDepartmentIsSet = n.GetBoolValue(); } },
                 { "newPersonStationIsSet", n => { NewPersonStationIsSet = n.GetBoolValue(); } },
                 { "newPersonStatusIsSet", n => { NewPersonStatusIsSet = n.GetBoolValue(); } },
-                { "rolesSetInGroup", n => { RolesSetInGroup = n.GetBoolValue(); } },
                 { "signUpRoleSetInGroup", n => { SignUpRoleSetInGroup = n.GetBoolValue(); } },
             };
         }
@@ -142,7 +139,6 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
             writer.WriteBoolValue("newPersonDepartmentIsSet", NewPersonDepartmentIsSet);
             writer.WriteBoolValue("newPersonStationIsSet", NewPersonStationIsSet);
             writer.WriteBoolValue("newPersonStatusIsSet", NewPersonStatusIsSet);
-            writer.WriteBoolValue("rolesSetInGroup", RolesSetInGroup);
             writer.WriteBoolValue("signUpRoleSetInGroup", SignUpRoleSetInGroup);
             writer.WriteAdditionalData(AdditionalData);
         }

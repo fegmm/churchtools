@@ -14,23 +14,21 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The compareIdentical property</summary>
-        public bool? CompareIdentical { get; set; }
-        /// <summary>The haystack property</summary>
+        /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Haystack { get; set; }
+        public string? Name { get; set; }
 #nullable restore
 #else
-        public List<string> Haystack { get; set; }
+        public string Name { get; set; }
 #endif
-        /// <summary>The input property</summary>
+        /// <summary>The value property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Input { get; set; }
+        public string? Value { get; set; }
 #nullable restore
 #else
-        public string Input { get; set; }
+        public string Value { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors_args"/> and sets the default values.
@@ -57,9 +55,8 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "compareIdentical", n => { CompareIdentical = n.GetBoolValue(); } },
-                { "haystack", n => { Haystack = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "input", n => { Input = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "value", n => { Value = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -69,9 +66,8 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("compareIdentical", CompareIdentical);
-            writer.WriteCollectionOfPrimitiveValues<string>("haystack", Haystack);
-            writer.WriteStringValue("input", Input);
+            writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
+    /// <summary>
+    /// Creates a new person, adds a check-in creation note, optionally tags the person and creates a group membership.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PersonsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The group property</summary>
+        /// <summary>Membership to create before a separate attendance check-in. The group’s default role and normal active membership status are used; the origin is check-in. No meeting attendance or label printing is performed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_group? Group { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Checkin.Persons
 #else
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_group Group { get; set; }
 #endif
-        /// <summary>See `POST /persons`</summary>
+        /// <summary>Person fields for creation during check-in admission. Uses the normal new-person field validation, including installation-specific masterdata and custom fields. Unlike ordinary creation, this flow forces duplicate creation and ignores visibility. Optional fields depend on configured field security and new-person settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person? Person { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Checkin.Persons
 #else
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_person Person { get; set; }
 #endif
-        /// <summary>The tagId property</summary>
+        /// <summary>Optional person-tag ID. Omitted/null behaves as 0 and normally adds no tag. Nonexistent IDs are silently ignored; use a tag belonging to the person domain.</summary>
         public int? TagId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody"/> and sets the default values.

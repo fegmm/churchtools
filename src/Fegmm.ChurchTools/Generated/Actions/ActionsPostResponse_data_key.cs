@@ -12,17 +12,9 @@ namespace Fegmm.ChurchTools.Actions
         #pragma warning disable CS1591
         AddMemberToGroup,
         #pragma warning restore CS1591
-        [EnumMember(Value = "add-person-to-group")]
-        #pragma warning disable CS1591
-        AddPersonToGroup,
-        #pragma warning restore CS1591
         [EnumMember(Value = "archive-member")]
         #pragma warning disable CS1591
         ArchiveMember,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "archive-person")]
-        #pragma warning disable CS1591
-        ArchivePerson,
         #pragma warning restore CS1591
         [EnumMember(Value = "change-member-status-active-requested")]
         #pragma warning disable CS1591
@@ -72,6 +64,10 @@ namespace Fegmm.ChurchTools.Actions
         #pragma warning disable CS1591
         EditGroupMembership,
         #pragma warning restore CS1591
+        [EnumMember(Value = "edit-member")]
+        #pragma warning disable CS1591
+        EditMember,
+        #pragma warning restore CS1591
         [EnumMember(Value = "edit-tags-for-member")]
         #pragma warning disable CS1591
         EditTagsForMember,
@@ -79,10 +75,6 @@ namespace Fegmm.ChurchTools.Actions
         [EnumMember(Value = "invite-member")]
         #pragma warning disable CS1591
         InviteMember,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "invite-person")]
-        #pragma warning disable CS1591
-        InvitePerson,
         #pragma warning restore CS1591
         [EnumMember(Value = "remove-member")]
         #pragma warning disable CS1591

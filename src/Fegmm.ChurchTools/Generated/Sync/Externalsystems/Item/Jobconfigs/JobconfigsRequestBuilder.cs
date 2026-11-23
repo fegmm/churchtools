@@ -12,15 +12,15 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\jobconfigs
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\jobconfigs
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class JobconfigsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.sync.externalsystems.item.jobconfigs.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Numeric job configuration ID, distinct from an execution ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder this[int position]
         {
             get
             {
@@ -29,12 +29,25 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
                 return new global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.sync.externalsystems.item.jobconfigs.item collection</summary>
+        /// <param name="position">Numeric job configuration ID, distinct from an execution ID.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("jobId", position);
+                return new global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public JobconfigsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs", pathParameters)
+        public JobconfigsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs", pathParameters)
         {
         }
         /// <summary>
@@ -42,15 +55,17 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public JobconfigsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs", rawUrl)
+        public JobconfigsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs", rawUrl)
         {
         }
         /// <summary>
-        /// Get all job configurations for an external system
+        /// Lists job configurations belonging to the external connection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse?> GetAsJobconfigsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +76,21 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all job configurations for an external system
+        /// Lists job configurations belonging to the external connection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsJobconfigsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +102,23 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create job configuration
+        /// Selected fields and record filters are managed through the properties and filter endpoints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse?> PostAsJobconfigsPostResponseAsync(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +130,24 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create job configuration
+        /// Selected fields and record filters are managed through the properties and filter endpoints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsJobconfigsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +160,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Jobconfigs404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all job configurations for an external system
+        /// Lists job configurations belonging to the external connection.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +188,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
             return requestInfo;
         }
         /// <summary>
-        /// Create job configuration
+        /// Selected fields and record filters are managed through the properties and filter endpoints.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

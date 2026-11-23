@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Group.Roles
 {
+    /// <summary>Functional classification of the role. Multiple roles with different names can share the same classification.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum RolesPostRequestBody_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "leader")]
         #pragma warning disable CS1591

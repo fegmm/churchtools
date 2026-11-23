@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             get => new global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.finance.donators.item collection</summary>
-        /// <param name="position">ID of Donator or Couple</param>
+        /// <param name="position">One person ID (42) or two person IDs joined with a hyphen (42-43). A pair and a single donor are separate receipt recipients.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Item.WithDonatorCoupleItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Finance.Donators.Item.WithDonatorCoupleItemRequestBuilder this[string position]
         {
@@ -40,7 +40,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DonatorsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,order_by*,order_direction*,page*,query*}", pathParameters)
+        public DonatorsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*}", pathParameters)
         {
         }
         /// <summary>
@@ -48,15 +48,17 @@ namespace Fegmm.ChurchTools.Finance.Donators
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DonatorsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,order_by*,order_direction*,page*,query*}", rawUrl)
+        public DonatorsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get all donators including their donation information (e.g. donation amount)
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Donators400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Donators403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse?> GetAsDonatorsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Donators.DonatorsRequestBuilder.DonatorsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,14 +69,21 @@ namespace Fegmm.ChurchTools.Finance.Donators
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Donators400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Donators403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all donators including their donation information (e.g. donation amount)
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Donators400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Donators.Donators403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDonatorsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,10 +95,15 @@ namespace Fegmm.ChurchTools.Finance.Donators
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Donators.Donators400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Donators.Donators403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all donators including their donation information (e.g. donation amount)
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -117,18 +131,21 @@ namespace Fegmm.ChurchTools.Finance.Donators
             return new global::Fegmm.ChurchTools.Finance.Donators.DonatorsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all donators including their donation information (e.g. donation amount)
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DonatorsRequestBuilderGetQueryParameters 
         {
-            /// <summary>ID of accounting period to get master data for</summary>
+            /// <summary>Accounting period to aggregate.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Maximum households per page. No upper bound is enforced.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Default is `name`.</summary>
+            /// <summary>Return only households missing at least one required name/address field.</summary>
+            [QueryParameter("only_incomplete")]
+            public bool? OnlyIncomplete { get; set; }
+            /// <summary>Sort by primary last name, donation count, latest donation date or net sum.</summary>
             [Obsolete("This property is deprecated, use OrderByAsGetOrderByQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,10 +156,10 @@ namespace Fegmm.ChurchTools.Finance.Donators
             [QueryParameter("order_by")]
             public string OrderBy { get; set; }
 #endif
-            /// <summary>Default is `name`.</summary>
+            /// <summary>Sort by primary last name, donation count, latest donation date or net sum.</summary>
             [QueryParameter("order_by")]
             public global::Fegmm.ChurchTools.Finance.Donators.GetOrder_byQueryParameterType? OrderByAsGetOrderByQueryParameterType { get; set; }
-            /// <summary>Way of direction: ascending or descending</summary>
+            /// <summary>Sort direction; upper- and lower-case values are accepted.</summary>
             [Obsolete("This property is deprecated, use OrderDirectionAsGetOrderDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -153,13 +170,13 @@ namespace Fegmm.ChurchTools.Finance.Donators
             [QueryParameter("order_direction")]
             public string OrderDirection { get; set; }
 #endif
-            /// <summary>Way of direction: ascending or descending</summary>
+            /// <summary>Sort direction; upper- and lower-case values are accepted.</summary>
             [QueryParameter("order_direction")]
             public global::Fegmm.ChurchTools.Finance.Donators.GetOrder_directionQueryParameterType? OrderDirectionAsGetOrderDirectionQueryParameterType { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>Page number.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>String to be included in donator&apos;s first name or last name</summary>
+            /// <summary>Substring search on the primary first or last name. No minimum length is enforced; SQL LIKE wildcards are not escaped.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]

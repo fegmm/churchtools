@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Checkin.Persons
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A person object includes all fields the logged in user may see depending on the security level. Additional DB fields, created by the admin, are also part of the response. Those fields have the same name as the column name.</summary>
+        /// <summary>Legacy person-model response used only by check-in admission. It differs from the regular, permission-filtered Person API resource: emails currently serialize as an object, and security-level properties are absent. Additional implementation properties may be present; clients should consume only the fields needed for admission and use the regular person endpoint for subsequent reads.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutResponse_data? Data { get; set; }

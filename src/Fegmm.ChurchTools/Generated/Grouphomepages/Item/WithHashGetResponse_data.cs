@@ -41,7 +41,7 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
 #else
         public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>The depth of the group hierarchy that should be displayed on the group homepage.</summary>
+        /// <summary>Stored hierarchy depth. A request depth override changes loaded groups without changing this returned setting.</summary>
         public int? Depth { get; set; }
         /// <summary>Description of the group that owns the group homepage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Selects whether the header description is hidden, inherited from the group, or custom.</summary>
+        /// <summary>Header rendering choice: none hides the description, group uses description, custom uses customDescription. The API retains both stored texts regardless of this choice.</summary>
         public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_descriptionMode? DescriptionMode { get; set; }
         /// <summary>Deprecated alias of filters.</summary>
         [Obsolete("")]
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
 #else
         public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filters> Filters { get; set; }
 #endif
-        /// <summary>Array of groups to be displayed on the group homepage.</summary>
+        /// <summary>Eligible descendant groups after hierarchy loading and the current session’s public-group feature check. Parent group itself is excluded; clients may construct nesting from children IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_groups>? Groups { get; set; }
@@ -126,12 +126,12 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         public bool? ShowLeader { get; set; }
         /// <summary>If true, the group homepage is set to display the leaders of each group.</summary>
         public bool? ShowLeaders { get; set; }
-        /// <summary>If true, the group homepage is set to display an overview map of all groups.</summary>
+        /// <summary>Effective map-display setting: true only when both the homepage setting and the installation openstreetmaps_enabled flag are true. Meeting-place data remains in groups when false.</summary>
         public bool? ShowMap { get; set; }
         /// <summary>Use &apos;orderBy&apos; instead.</summary>
         [Obsolete("")]
         public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_sortBy? SortBy { get; set; }
-        /// <summary>Selects whether the header title is hidden, inherited from the group, or custom.</summary>
+        /// <summary>Header rendering choice: none hides the heading, group uses name, custom uses customTitle. The API returns the individual fields rather than a resolved display title.</summary>
         public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_titleMode? TitleMode { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data"/> and sets the default values.

@@ -15,7 +15,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The balances property</summary>
+        /// <summary>Optional opening-balance transfer. Both an openingBalanceAccount and a nonempty from list are needed to start a transfer. The previous period must have the same client and a start date exactly one year earlier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.AccountingperiodsPostRequestBody_balances? Balances { get; set; }
@@ -23,17 +23,17 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods
 #else
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.AccountingperiodsPostRequestBody_balances Balances { get; set; }
 #endif
-        /// <summary>The clientId property</summary>
+        /// <summary>Finance client owning this period.</summary>
         public int? ClientId { get; set; }
-        /// <summary>Copy all master data from previous accounting period.</summary>
+        /// <summary>Copy the previous period’s accounts, cost centers and related finance master data. The previous period is matched by client and a start date exactly one year earlier. Without a match, an empty period is created. Ordinary transactions are not copied. The current copy implementation retains the previous incrementDocumentNumber setting.</summary>
         public bool? CopyMasterData { get; set; }
-        /// <summary>The endDate property</summary>
+        /// <summary>Last date of the period.</summary>
         public Date? EndDate { get; set; }
-        /// <summary>The incrementDocumentNumber property</summary>
+        /// <summary>Whether document numbers are incremented automatically. Required in both creation and update.</summary>
         public bool? IncrementDocumentNumber { get; set; }
-        /// <summary>The isClosed property</summary>
+        /// <summary>Whether the period is closed for ordinary accounting changes. This flag alone does not make transactions immutable.</summary>
         public bool? IsClosed { get; set; }
-        /// <summary>The startDate property</summary>
+        /// <summary>First date of the period. Used to match the previous period by subtracting exactly one year.</summary>
         public Date? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.AccountingperiodsPostRequestBody"/> and sets the default values.

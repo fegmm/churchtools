@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         {
         }
         /// <summary>
-        /// Delete one entity mapping from database. The mapping will be delete but the entity, for example the person object, will remain as it is. This will break the relationship to an external system.If no entity mapping is found the endpoint will also return 204 No Content.
+        /// Removes only the stored relationship; neither the ChurchTools record nor the external record is deleted. A missing mapping also returns `204`. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +49,21 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch one entity mapping form database.
+        /// Returns a stored relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse?> GetAsEntitymappingsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +74,21 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch one entity mapping form database.
+        /// Returns a stored relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsEntitymappingsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +100,23 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update or Create New Entity Mapping.
+        /// Updates the relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces a record relationship.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse?> PutAsEntitymappingsPutResponseAsync(global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +128,24 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update or Create New Entity Mapping.
+        /// Updates the relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces a record relationship.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsEntitymappingsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +158,16 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Entitymappings.Item.Entitymappings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete one entity mapping from database. The mapping will be delete but the entity, for example the person object, will remain as it is. This will break the relationship to an external system.If no entity mapping is found the endpoint will also return 204 No Content.
+        /// Removes only the stored relationship; neither the ChurchTools record nor the external record is deleted. A missing mapping also returns `204`. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +182,11 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Fetch one entity mapping form database.
+        /// Returns a stored relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,10 +205,10 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update or Create New Entity Mapping.
+        /// Updates the relationship. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces a record relationship.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

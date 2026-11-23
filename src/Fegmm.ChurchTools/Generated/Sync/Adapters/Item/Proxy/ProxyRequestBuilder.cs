@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item.Proxy
     public partial class ProxyRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.sync.adapters.item.proxy.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Adapter-relative route below `/api/`, including any nested path segments.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.Proxy.Item.WithUriItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Sync.Adapters.Item.Proxy.Item.WithUriItemRequestBuilder this[string position]
         {

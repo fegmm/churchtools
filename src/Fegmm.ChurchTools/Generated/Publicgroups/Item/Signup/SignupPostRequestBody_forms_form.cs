@@ -14,29 +14,17 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the form field as returned from /publicgroups/{groupId}/form</summary>
+        /// <summary>Field ID paired with its type; use the IDs from the form response.</summary>
+        public int? Id { get; set; }
+        /// <summary>The type property</summary>
+        public global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms_form_type? Type { get; set; }
+        /// <summary>Value according to the dynamic field definition: scalar, null, or an array for multiple choices.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Id { get; set; }
+        public UntypedNode? Value { get; set; }
 #nullable restore
 #else
-        public string Id { get; set; }
-#endif
-        /// <summary>Type of the form field as returned from /publicgroups/{groupId}/form (should be one of: person, custom, relation, privacy, comment)</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
-        /// <summary>The value the user provided.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Value { get; set; }
-#nullable restore
-#else
-        public string Value { get; set; }
+        public UntypedNode Value { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms_form"/> and sets the default values.
@@ -63,9 +51,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
-                { "value", n => { Value = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms_form_type>(); } },
+                { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -75,9 +63,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("id", Id);
-            writer.WriteStringValue("type", Type);
-            writer.WriteStringValue("value", Value);
+            writer.WriteIntValue("id", Id);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms_form_type>("type", Type);
+            writer.WriteObjectValue<UntypedNode>("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

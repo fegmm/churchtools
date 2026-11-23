@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Htmltemplates
 {
+    /// <summary>Template purpose: email for group-member emails, bulkletter for mail-merged letters, groupmember-document for membership documents, and donation-receipt-letter/attachment for donation receipt output.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum HtmltemplatesGetResponse_data_domainType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "bulkletter")]
         #pragma warning disable CS1591

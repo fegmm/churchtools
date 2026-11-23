@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 {
+    /// <summary>
+    /// Rule for generating booking suggestions from imported statement movements. Rules belong to an accounting period, not to the currently logged-in person.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class UserrulesPutRequestBody_rules : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountIds property</summary>
+        /// <summary>Accounts whose statement movements are eligible when allAccounts is false. An empty list then matches no accounts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountIds { get; set; }
@@ -22,13 +23,13 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allAccounts property</summary>
+        /// <summary>Apply to all statement accounts in this accounting period instead of accountIds.</summary>
         public bool? AllAccounts { get; set; }
-        /// <summary>The isIncome property</summary>
+        /// <summary>True matches incoming movements, false matches outgoing movements.</summary>
         public bool? IsIncome { get; set; }
-        /// <summary>The operator property</summary>
+        /// <summary>contains and = compare case-insensitively. regex uses PHP preg_match with the supplied pattern and flags.</summary>
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutRequestBody_rules_operator? Operator { get; set; }
-        /// <summary>The searchString property</summary>
+        /// <summary>Text to match against the movement purpose, or a complete PHP regular expression including delimiters for regex (for example /donation/i).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SearchString { get; set; }
@@ -36,13 +37,13 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #else
         public string SearchString { get; set; }
 #endif
-        /// <summary>The searchType property</summary>
+        /// <summary>Movement field to search. Only purpose is implemented.</summary>
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutRequestBody_rules_searchType? SearchType { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending rule order. IDs are regenerated when the complete rule set is replaced.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The suggestionType property</summary>
+        /// <summary>Booking field for which a value is suggested.</summary>
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutRequestBody_rules_suggestionType? SuggestionType { get; set; }
-        /// <summary>The suggestionValue property</summary>
+        /// <summary>Suggested account or cost-center ID encoded as a string. Referenced IDs are not validated when saving the rules.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SuggestionValue { get; set; }

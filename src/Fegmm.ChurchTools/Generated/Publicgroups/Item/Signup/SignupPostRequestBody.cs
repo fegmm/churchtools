@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A list of form data containing a form object for each person that should be signed up.</summary>
+        /// <summary>One entry per signup person; the controller does not enforce a nonempty list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms>? Forms { get; set; }
@@ -22,6 +22,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
 #else
         public List<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms> Forms { get; set; }
 #endif
+        /// <summary>Required when any new spouse, child or other-person form is included.</summary>
+        public bool? HasAcceptedPrivacyForOther { get; set; }
         /// <summary>Url used in the mail sent to the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +66,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "forms", n => { Forms = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms>(global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "hasAcceptedPrivacyForOther", n => { HasAcceptedPrivacyForOther = n.GetBoolValue(); } },
                 { "signOutUrlTemplate", n => { SignOutUrlTemplate = n.GetStringValue(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
             };
@@ -76,6 +79,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody_forms>("forms", Forms);
+            writer.WriteBoolValue("hasAcceptedPrivacyForOther", HasAcceptedPrivacyForOther);
             writer.WriteStringValue("signOutUrlTemplate", SignOutUrlTemplate);
             writer.WriteStringValue("token", Token);
             writer.WriteAdditionalData(AdditionalData);

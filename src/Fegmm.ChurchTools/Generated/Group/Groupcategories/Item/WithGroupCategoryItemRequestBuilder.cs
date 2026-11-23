@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithGroupCategoryItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/groupcategories/{groupCategoryId}{?dryRun*}", pathParameters)
+        public WithGroupCategoryItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/groupcategories/{groupCategoryId}", pathParameters)
         {
         }
         /// <summary>
@@ -29,11 +29,17 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithGroupCategoryItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/groupcategories/{groupCategoryId}{?dryRun*}", rawUrl)
+        public WithGroupCategoryItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/groupcategories/{groupCategoryId}", rawUrl)
         {
         }
+        /// <summary>
+        /// Deletes a group category. The deletion report includes groups that reference this category. Deleting a category does not delete these groups or their memberships.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
+        /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,16 +53,22 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Group Category
+        /// Returns one group category using its ID from GET /group/groupcategories. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse?> GetAsWithGroupCategoryGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,14 +79,23 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Group Category
+        /// Returns one group category using its ID from GET /group/groupcategories. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithGroupCategoryGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,15 +107,24 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update Group Category
+        /// Updates the shared group category identified by groupCategoryId. Existing group assignments continue to reference the same record. This is a full update, not a partial update.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. The ID comes from the URL; no body id is required. Returns the updated record in data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse?> PutAsWithGroupCategoryPutResponseAsync(global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -106,15 +136,24 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update Group Category
+        /// Updates the shared group category identified by groupCategoryId. Existing group assignments continue to reference the same record. This is a full update, not a partial update.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. The ID comes from the URL; no body id is required. Returns the updated record in data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithGroupCategoryPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,8 +166,17 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Deletes a group category. The deletion report includes groups that reference this category. Deleting a category does not delete these groups or their memberships.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -140,13 +188,13 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder.WithGroupCategoryItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/group/groupcategories/{groupCategoryId}?dryRun={dryRun}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get Group Category
+        /// Returns one group category using its ID from GET /group/groupcategories. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. Returns a single object in data and no list metadata. Returns 404 when the record does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,7 +213,7 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update Group Category
+        /// Updates the shared group category identified by groupCategoryId. Existing group assignments continue to reference the same record. This is a full update, not a partial update.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. The ID comes from the URL; no body id is required. Returns the updated record in data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -195,15 +243,15 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
         {
             return new global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder(rawUrl, RequestAdapter);
         }
+        /// <summary>
+        /// Deletes a group category. The deletion report includes groups that reference this category. Deleting a category does not delete these groups or their memberships.Requires the churchgroup permission &quot;edit masterdata&quot;. The dryRun query parameter is required: send false to delete or true to inspect the deletion report. A dry run changes no records and returns 409 with the report, even when deletion would be possible. An actual successful deletion returns 204 without a body.
+        /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        #pragma warning disable CS1591
         public partial class WithGroupCategoryItemRequestBuilderDeleteQueryParameters 
-        #pragma warning restore CS1591
         {
-            #pragma warning disable CS1591
+            /// <summary>Required; true returns a 409 deletion report without deleting, false performs deletion.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

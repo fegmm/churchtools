@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 {
     /// <summary>
-    /// Request body for creating a group member field.
+    /// Creates a field on memberships of the path group. Its type is fixed after creation. The reference name is generated when omitted; defaults and choices are normalized to the field type.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GroupPostRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default value for the field. Select and radioselect fields accept an option id or option name. Multiselect fields accept a comma-separated string or an array of option ids/names. The stored response value is normalized to option ids for select-like fields.</summary>
+        /// <summary>Default value, validated according to fieldTypeCode. Checkbox accepts booleans and supported boolean strings; number accepts numbers or numeric strings. Date/datetime require date/Zulu date-time strings. Text and textarea accept up to 4000 characters; api accepts up to 255. Select/radioselect accept an option name or ID; multiselect accepts an array, comma-separated string or JSON-encoded array of option names/IDs. Responses normalize scalar values to strings and multiselect values to arrays of option-ID strings. Null clears the default.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody.GroupPostRequestBody_defaultValue? DefaultValue { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody.GroupPostRequestBody_defaultValue DefaultValue { get; set; }
 #endif
-        /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
+        /// <summary>One of the ten supported field types. Unlike global database fields, text/textarea member fields do not require a length parameter and have a fixed maximum value size of 4000.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_fieldTypeCode? FieldTypeCode { get; set; }
         /// <summary>Internal field name shown to administrators.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Optional field name shown in the signup form.</summary>
+        /// <summary>Optional field name shown in the signup form. Null or text identical to the internal name/note is stored as null, allowing the internal text to be used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameInSignupForm { get; set; }
@@ -49,7 +49,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>Optional field description shown in the signup form.</summary>
+        /// <summary>Optional field description shown in the signup form. Null or text identical to the internal name/note is stored as null, allowing the internal text to be used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NoteInSignupForm { get; set; }
@@ -57,13 +57,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 #else
         public string NoteInSignupForm { get; set; }
 #endif
-        /// <summary>Options for select, radioselect and multiselect fields. Create requests should send only names; if `id` is sent for compatibility it is ignored and new ids are assigned by the backend.</summary>
+        /// <summary>Choices for select, radioselect or multiselect, in display order. Only name is needed; submitted IDs are discarded and new IDs are allocated. Duplicate new names are deduplicated. Omitted/null/empty creates no choices; options for other field types are not retained.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_options>? Options { get; set; }
 #nullable restore
 #else
-        public List<string> Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_options> Options { get; set; }
 #endif
         /// <summary>Optional stable machine-readable key. If omitted, it is generated from the field name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,6 +87,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
         public GroupPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -112,7 +113,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
                 { "nameInSignupForm", n => { NameInSignupForm = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "noteInSignupForm", n => { NoteInSignupForm = n.GetStringValue(); } },
-                { "options", n => { Options = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_options>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_options.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "referenceName", n => { ReferenceName = n.GetStringValue(); } },
                 { "requiredInRegistrationForm", n => { RequiredInRegistrationForm = n.GetBoolValue(); } },
                 { "securityLevel", n => { SecurityLevel = n.GetIntValue(); } },
@@ -133,7 +134,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
             writer.WriteStringValue("nameInSignupForm", NameInSignupForm);
             writer.WriteStringValue("note", Note);
             writer.WriteStringValue("noteInSignupForm", NoteInSignupForm);
-            writer.WriteCollectionOfPrimitiveValues<string>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_options>("options", Options);
             writer.WriteStringValue("referenceName", ReferenceName);
             writer.WriteBoolValue("requiredInRegistrationForm", RequiredInRegistrationForm);
             writer.WriteIntValue("securityLevel", SecurityLevel);
@@ -142,11 +143,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember2"/>, <see cref="string"/>, List&lt;global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember1&gt;
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember2"/>, <see cref="string"/>, List&lt;global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember1&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GroupPostRequestBody_defaultValue : IComposedTypeWrapper, IParsable
         {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
             /// <summary>Composed type representation for type List&lt;global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember1&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -181,7 +186,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody.GroupPostRequestBody_defaultValue();
-                if(parseNode.GetStringValue() is string stringValue)
+                if(parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                else if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
                 {
                     result.String = stringValue;
                 }
@@ -213,6 +226,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
                 if(GroupPostRequestBodyDefaultValueMember2 != null)
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.GroupPostRequestBody_defaultValueMember2>(null, GroupPostRequestBodyDefaultValueMember2);
+                }
+                else if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+                else if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
                 }
                 else if(String != null)
                 {

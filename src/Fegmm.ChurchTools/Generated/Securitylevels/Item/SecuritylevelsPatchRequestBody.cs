@@ -14,7 +14,16 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The forcereorder property</summary>
+        /// <summary>Original name from the loaded level; a mismatch rejects the request with 409.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExpectedName { get; set; }
+#nullable restore
+#else
+        public string ExpectedName { get; set; }
+#endif
+        /// <summary>Ignored; changes to the hierarchy are always rejected.</summary>
+        [Obsolete("")]
         public bool? Forcereorder { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -24,7 +33,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The newid property</summary>
+        /// <summary>A free ID between 1 and 99997 that preserves the hierarchy.</summary>
         public int? Newid { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPatchRequestBody"/> and sets the default values.
@@ -51,6 +60,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "expectedName", n => { ExpectedName = n.GetStringValue(); } },
                 { "forcereorder", n => { Forcereorder = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "newid", n => { Newid = n.GetIntValue(); } },
@@ -63,6 +73,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("expectedName", ExpectedName);
             writer.WriteBoolValue("forcereorder", Forcereorder);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("newid", Newid);

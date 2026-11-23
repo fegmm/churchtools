@@ -7,21 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
 {
+    /// <summary>
+    /// Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatusPutResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_data? Data { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_data Data { get; set; }
-#endif
+        /// <summary>Controls automatic membership refresh: active participates in scheduled and manual refreshes; manual allows explicit refresh only; inactive blocks both; none disables dynamic-group behavior without deleting stored rules or existing memberships.</summary>
+        public global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_dynamicGroupStatus? DynamicGroupStatus { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse"/> and sets the default values.
         /// </summary>
@@ -47,7 +42,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_data>(global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_data.CreateFromDiscriminatorValue); } },
+                { "dynamicGroupStatus", n => { DynamicGroupStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_dynamicGroupStatus>(); } },
             };
         }
         /// <summary>
@@ -57,7 +52,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_data>("data", Data);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse_dynamicGroupStatus>("dynamicGroupStatus", DynamicGroupStatus);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

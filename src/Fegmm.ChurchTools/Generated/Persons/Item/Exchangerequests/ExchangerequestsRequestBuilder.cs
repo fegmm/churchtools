@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
     public partial class ExchangerequestsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.persons.item.exchangerequests.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a service exchange request</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("requestId", position);
+                return new global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.persons.item.exchangerequests.item collection</summary>
+        /// <param name="position">ID of a service exchange request</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("requestId", position);
                 return new global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Item.WithRequestItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         {
         }
         /// <summary>
-        /// Returns all exchange requests for a certain user
+        /// Returns an unpaginated list of incoming or outgoing exchanges for the current user; `personId` must identify that user. Both assignments must still be valid, the exchange must not be archived, and at least one event must start today or later. Status is not restricted to `UNANSWERED`. Event and person details are enriched where available.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse?> GetAsExchangerequestsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsRequestBuilder.ExchangerequestsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +76,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all exchange requests for a certain user
+        /// Returns an unpaginated list of incoming or outgoing exchanges for the current user; `personId` must identify that user. Both assignments must still be valid, the exchange must not be archived, and at least one event must start today or later. Status is not restricted to `UNANSWERED`. Event and person details are enriched where available.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsExchangerequestsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,10 +102,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.Exchangerequests403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all exchange requests for a certain user
+        /// Returns an unpaginated list of incoming or outgoing exchanges for the current user; `personId` must identify that user. Both assignments must still be valid, the exchange must not be archived, and at least one event must start today or later. Status is not restricted to `UNANSWERED`. Event and person details are enriched where available.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -111,12 +138,12 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
             return new global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns all exchange requests for a certain user
+        /// Returns an unpaginated list of incoming or outgoing exchanges for the current user; `personId` must identify that user. Both assignments must still be valid, the exchange must not be archived, and at least one event must start today or later. Status is not restricted to `UNANSWERED`. Event and person details are enriched where available.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExchangerequestsRequestBuilderGetQueryParameters 
         {
-            /// <summary>If set to true, service exchange requests that the user requested are returned. Otherwise (default) requests from other users for the user are returned.</summary>
+            /// <summary>`false` selects exchanges received by the person; `true` selects exchanges initiated by the person.</summary>
             [QueryParameter("personIsRequester")]
             public bool? PersonIsRequester { get; set; }
         }

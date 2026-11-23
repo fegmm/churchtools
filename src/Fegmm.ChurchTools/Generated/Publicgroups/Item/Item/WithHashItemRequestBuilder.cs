@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Item
         {
         }
         /// <summary>
-        /// Request a group for a group homepage. Only necessary fields for a public group homepage are returned.
+        /// Returns group details, signup conditions and eligible signUpPersons for the current user. Public access is supported, but normal group-view permission still applies. The hash identifies an enabled group homepage; the group must be included in that homepage. This endpoint returns one group, not the whole homepage. Seat counts include membership/role rules and need not equal the number of persons. Image and leader fields depend on the homepage display settings; signUpConditions explains why a signup is currently available or unavailable.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse?> GetAsWithHashGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Request a group for a group homepage. Only necessary fields for a public group homepage are returned.
+        /// Returns group details, signup conditions and eligible signUpPersons for the current user. Public access is supported, but normal group-view permission still applies. The hash identifies an enabled group homepage; the group must be included in that homepage. This endpoint returns one group, not the whole homepage. Seat counts include membership/role rules and need not equal the number of persons. Image and leader fields depend on the homepage display settings; signUpConditions explains why a signup is currently available or unavailable.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithHashGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHash404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Request a group for a group homepage. Only necessary fields for a public group homepage are returned.
+        /// Returns group details, signup conditions and eligible signUpPersons for the current user. Public access is supported, but normal group-view permission still applies. The hash identifies an enabled group homepage; the group must be included in that homepage. This endpoint returns one group, not the whole homepage. Seat counts include membership/role rules and need not equal the number of persons. Image and leader fields depend on the homepage display settings; signUpConditions explains why a signup is currently available or unavailable.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Costcenters
 {
+    /// <summary>
+    /// A cost center assigns income and expenses to a purpose, project or group within one accounting period. Budgets and balances use integer minor currency units (for example cents). Linking a group also enables access through group-internal finance permissions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CostcentersPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountingPeriodId property</summary>
+        /// <summary>Existing, open accounting period owning this cost center.</summary>
         public int? AccountingPeriodId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The annotation property</summary>
+        /// <summary>Optional trimmed note. Omitted, null or blank clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Annotation { get; set; }
@@ -24,9 +25,11 @@ namespace Fegmm.ChurchTools.Finance.Costcenters
 #else
         public string Annotation { get; set; }
 #endif
-        /// <summary>Budget is in cent.</summary>
+        /// <summary>Optional budget in minor currency units, for example 3200 for EUR 32.00. Omitted or null removes the budget.</summary>
         public int? Budget { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Optional linked group. Omitted or null removes the link, including on update.</summary>
+        public int? GroupId { get; set; }
+        /// <summary>Trimmed name, unique within the accounting period. Supply a nonblank name when creating.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -34,7 +37,7 @@ namespace Fegmm.ChurchTools.Finance.Costcenters
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The number property</summary>
+        /// <summary>Trimmed identifier, unique within the accounting period. Leading zeros are preserved; letters are accepted, although list ordering compares the integer value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Number { get; set; }
@@ -70,6 +73,7 @@ namespace Fegmm.ChurchTools.Finance.Costcenters
                 { "accountingPeriodId", n => { AccountingPeriodId = n.GetIntValue(); } },
                 { "annotation", n => { Annotation = n.GetStringValue(); } },
                 { "budget", n => { Budget = n.GetIntValue(); } },
+                { "groupId", n => { GroupId = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
             };
@@ -84,6 +88,7 @@ namespace Fegmm.ChurchTools.Finance.Costcenters
             writer.WriteIntValue("accountingPeriodId", AccountingPeriodId);
             writer.WriteStringValue("annotation", Annotation);
             writer.WriteIntValue("budget", Budget);
+            writer.WriteIntValue("groupId", GroupId);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
             writer.WriteAdditionalData(AdditionalData);

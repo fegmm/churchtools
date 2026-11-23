@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.SsoLogins
         {
         }
         /// <summary>
-        /// Get all Single Sign-On Logins
+        /// Returns visible external login providers that have a registered handler and login link. This public list is intended for the login screen and does not expose provider credentials or configuration. Providers are returned without pagination or a guaranteed order. Hidden providers are omitted. primaryLogin and hasRegistration are presentation/configuration flags, not a guarantee that an external login or account creation will succeed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.SsoLogins
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse>(requestInfo, global::Fegmm.ChurchTools.SsoLogins.SsoLoginsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all Single Sign-On Logins
+        /// Returns visible external login providers that have a registered handler and login link. This public list is intended for the login screen and does not expose provider credentials or configuration. Providers are returned without pagination or a guaranteed order. Hidden providers are omitted. primaryLogin and hasRegistration are presentation/configuration flags, not a guarantee that an external login or account creation will succeed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.SsoLogins.SsoLoginsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.SsoLogins
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.SsoLogins.SsoLoginsResponse>(requestInfo, global::Fegmm.ChurchTools.SsoLogins.SsoLoginsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all Single Sign-On Logins
+        /// Returns visible external login providers that have a registered handler and login link. This public list is intended for the login screen and does not expose provider credentials or configuration. Providers are returned without pagination or a guaranteed order. Hidden providers are omitted. primaryLogin and hasRegistration are presentation/configuration flags, not a guarantee that an external login or account creation will succeed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Registrations.Item.Resend
 {
     /// <summary>
-    /// Builds and executes requests for operations under \registrations\{guid}\resend
+    /// Builds and executes requests for operations under \registrations\{registrationGuid}\resend
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ResendRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Registrations.Item.Resend
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ResendRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/resend", pathParameters)
+        public ResendRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/resend", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,16 @@ namespace Fegmm.ChurchTools.Registrations.Item.Resend
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ResendRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/resend", rawUrl)
+        public ResendRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/resend", rawUrl)
         {
         }
         /// <summary>
-        /// Resend the e-mail to confirm the specified self-registration.
+        /// Resends the confirmation email for this registration.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Resend.Resend400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Resend.Resend404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,10 +49,15 @@ namespace Fegmm.ChurchTools.Registrations.Item.Resend
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Item.Resend.Resend400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Item.Resend.Resend404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resend the e-mail to confirm the specified self-registration.
+        /// Resends the confirmation email for this registration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -65,6 +72,7 @@ namespace Fegmm.ChurchTools.Registrations.Item.Resend
 #endif
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

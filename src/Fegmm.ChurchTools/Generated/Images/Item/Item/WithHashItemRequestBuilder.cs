@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Images.Item.Item
     public partial class WithHashItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.images.item.item.item collection</summary>
-        /// <param name="position">URL-encoded image manipulation query string. It is interpreted like the query parameters of `/images/{fileId}/{hash}`. Additional query parameters on this route are ignored.</param>
+        /// <param name="position">URL-encoded image manipulation query string.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Images.Item.Item.Item.WithQueryParamsItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Images.Item.Item.Item.WithQueryParamsItemRequestBuilder this[string position]
         {
@@ -34,7 +34,7 @@ namespace Fegmm.ChurchTools.Images.Item.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithHashItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/images/{file%2Did}/{hash}", pathParameters)
+        public WithHashItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/images/{file%2Did}/{hash}{?crop*,fit*,fm*,h*,p*,q*,w*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,45 +42,50 @@ namespace Fegmm.ChurchTools.Images.Item.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithHashItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/images/{file%2Did}/{hash}", rawUrl)
+        public WithHashItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/images/{file%2Did}/{hash}{?crop*,fit*,fm*,h*,p*,q*,w*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns the image with the given file ID and hash. Optional query parameters are passed to the League Glide image manipulation service; see the Glide documentation for supported manipulation parameters such as `w`, `h`, `fit`, `crop`, `fm`, and `q`. ChurchTools also supports `crop=original` to bypass the stored crop. The requested output format can also be supplied as a suffix on the hash, for example `{hash}.webp`.
+        /// Returns image bytes for a public image URL and applies Glide transformations. The hash grants access without a login. SVG content is returned without transformation as an attachment.
         /// League Glide manipulation parameters <see href="https://glide.thephpleague.com/3.0/api/quick-reference/" />
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Item.WithHash404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "404", global::Fegmm.ChurchTools.Images.Item.Item.WithHash404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the image with the given file ID and hash. Optional query parameters are passed to the League Glide image manipulation service; see the Glide documentation for supported manipulation parameters such as `w`, `h`, `fit`, `crop`, `fm`, and `q`. ChurchTools also supports `crop=original` to bypass the stored crop. The requested output format can also be supplied as a suffix on the hash, for example `{hash}.webp`.
+        /// Returns image bytes for a public image URL and applies Glide transformations. The hash grants access without a login. SVG content is returned without transformation as an attachment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "image/avif, image/gif, image/heic, image/jpeg, image/png, image/tiff, image/webp");
+            requestInfo.Headers.TryAdd("Accept", "application/octet-stream, image/avif, image/gif, image/heic, image/jpeg, image/png, image/tiff, image/webp, application/json");
             return requestInfo;
         }
         /// <summary>
@@ -93,11 +98,85 @@ namespace Fegmm.ChurchTools.Images.Item.Item
             return new global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns image bytes for a public image URL and applies Glide transformations. The hash grants access without a login. SVG content is returned without transformation as an attachment.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithHashItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Glide crop specification. `original` bypasses the stored crop.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("crop")]
+            public string? Crop { get; set; }
+#nullable restore
+#else
+            [QueryParameter("crop")]
+            public string Crop { get; set; }
+#endif
+            /// <summary>Glide fit mode. Raster images use their stored focus point by default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("fit")]
+            public string? Fit { get; set; }
+#nullable restore
+#else
+            [QueryParameter("fit")]
+            public string Fit { get; set; }
+#endif
+            /// <summary>Output format. A recognized hash suffix takes precedence.</summary>
+            [Obsolete("This property is deprecated, use FmAsGetFmQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("fm")]
+            public string? Fm { get; set; }
+#nullable restore
+#else
+            [QueryParameter("fm")]
+            public string Fm { get; set; }
+#endif
+            /// <summary>Output format. A recognized hash suffix takes precedence.</summary>
+            [QueryParameter("fm")]
+            public global::Fegmm.ChurchTools.Images.Item.Item.GetFmQueryParameterType? FmAsGetFmQueryParameterType { get; set; }
+            /// <summary>Output height in pixels, or `auto` to let Glide derive it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("h")]
+            public string? H { get; set; }
+#nullable restore
+#else
+            [QueryParameter("h")]
+            public string H { get; set; }
+#endif
+            /// <summary>Comma-separated preset names: `group-homepage`, `group-detail`, `group-list`, `group-tile`, `group-minitile`, `person-detail` and `avatar`. Explicit parameters take precedence over preset values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("p")]
+            public string? P { get; set; }
+#nullable restore
+#else
+            [QueryParameter("p")]
+            public string P { get; set; }
+#endif
+            /// <summary>Output quality.</summary>
+            [QueryParameter("q")]
+            public int? Q { get; set; }
+            /// <summary>Output width in pixels, or `auto` to let Glide derive it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("w")]
+            public string? W { get; set; }
+#nullable restore
+#else
+            [QueryParameter("w")]
+            public string W { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithHashItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithHashItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Images.Item.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>
         {
         }
     }

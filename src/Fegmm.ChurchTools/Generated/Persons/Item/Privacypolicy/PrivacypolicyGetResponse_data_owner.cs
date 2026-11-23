@@ -14,25 +14,31 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
     {
         /// <summary>The accepted property</summary>
         public bool? Accepted { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
-        public DateTimeOffset? AcceptedDate { get; set; }
-        /// <summary>The acceptedType property</summary>
+        /// <summary>Stored consent timestamp, or null. Not normalized to a UTC timestamp by this transformer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? AcceptedType { get; set; }
+        public string? AcceptedDate { get; set; }
 #nullable restore
 #else
-        public string AcceptedType { get; set; }
+        public string AcceptedDate { get; set; }
 #endif
-        /// <summary>The acceptedWho property</summary>
+        /// <summary>Stored label of the consent type, not its ID or a translated label; null without a type. A legacy zero ID can remain 0.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType? AcceptedType { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType AcceptedType { get; set; }
+#endif
+        /// <summary>Consent-giver category ID, or null.</summary>
         public int? AcceptedWho { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The age property</summary>
+        /// <summary>Age in years, or 0 when the birthday is unknown.</summary>
         public int? Age { get; set; }
-        /// <summary>The allowedToAccept property</summary>
+        /// <summary>UI flag based on enabled consent banner and the configured minimumAge; not a complete authorization decision.</summary>
         public bool? AllowedToAccept { get; set; }
-        /// <summary>The editBirthday property</summary>
+        /// <summary>True when no birthday is stored, independently of consent status.</summary>
         public bool? EditBirthday { get; set; }
         /// <summary>The firstName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -44,13 +50,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The imageUrl property</summary>
+        /// <summary>Image URL of the person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ImageUrl { get; set; }
+        public string? Image { get; set; }
 #nullable restore
 #else
-        public string ImageUrl { get; set; }
+        public string Image { get; set; }
 #endif
         /// <summary>The lastName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,15 +92,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accepted", n => { Accepted = n.GetBoolValue(); } },
-                { "acceptedDate", n => { AcceptedDate = n.GetDateTimeOffsetValue(); } },
-                { "acceptedType", n => { AcceptedType = n.GetStringValue(); } },
+                { "acceptedDate", n => { AcceptedDate = n.GetStringValue(); } },
+                { "acceptedType", n => { AcceptedType = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType>(global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType.CreateFromDiscriminatorValue); } },
                 { "acceptedWho", n => { AcceptedWho = n.GetIntValue(); } },
                 { "age", n => { Age = n.GetIntValue(); } },
                 { "allowedToAccept", n => { AllowedToAccept = n.GetBoolValue(); } },
                 { "editBirthday", n => { EditBirthday = n.GetBoolValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
+                { "image", n => { Image = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
             };
         }
@@ -106,17 +112,94 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("accepted", Accepted);
-            writer.WriteDateTimeOffsetValue("acceptedDate", AcceptedDate);
-            writer.WriteStringValue("acceptedType", AcceptedType);
+            writer.WriteStringValue("acceptedDate", AcceptedDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType>("acceptedType", AcceptedType);
             writer.WriteIntValue("acceptedWho", AcceptedWho);
             writer.WriteIntValue("age", Age);
             writer.WriteBoolValue("allowedToAccept", AllowedToAccept);
             writer.WriteBoolValue("editBirthday", EditBirthday);
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("imageUrl", ImageUrl);
+            writer.WriteStringValue("image", Image);
             writer.WriteStringValue("lastName", LastName);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner_acceptedTypeMember1"/>, <see cref="int"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PrivacypolicyGetResponse_data_owner_acceptedType : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner_acceptedTypeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner_acceptedTypeMember1? PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner_acceptedTypeMember1 PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.PrivacypolicyGetResponse_data_owner_acceptedType();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1 != null)
+                {
+                    return PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner_acceptedTypeMember1>(null, PrivacypolicyGetResponseDataOwnerAcceptedTypeMember1);
+                }
+                else if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

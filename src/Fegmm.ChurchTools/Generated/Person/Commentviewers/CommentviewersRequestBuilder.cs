@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
         {
         }
         /// <summary>
-        /// Get all comment viewers ordered by their sort key.
+        /// Lists all configured visibility categories for person comments and person-linked notes. A category is not a user group: assign churchdb view comments for its ID to control who may see matching content, subject to the content endpoint’s additional rules. Requires authentication, but no master-data-edit or per-category view-comments permission is checked here. The catalog is unpaginated and includes categories the caller cannot use to read content. Results are sorted by sortKey, then the stored name, both ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse?> GetAsCommentviewersGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all comment viewers ordered by their sort key.
+        /// Lists all configured visibility categories for person comments and person-linked notes. A category is not a user group: assign churchdb view comments for its ID to control who may see matching content, subject to the content endpoint’s additional rules. Requires authentication, but no master-data-edit or per-category view-comments permission is checked here. The catalog is unpaginated and includes categories the caller cannot use to read content. Results are sorted by sortKey, then the stored name, both ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCommentviewersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,20 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new comment viewer.
+        /// Creates a visibility category for person comments and person-linked notes. Requires edit masterdata in churchdb. name is trimmed and must contain 1–50 characters; duplicate names are allowed. sortKey defaults to 0. The returned category has a generated ID and a translated display name. Creating a category does not assign view comments permissions to any person or role.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse"/></returns>
-        /// <param name="body">Request body for creating a comment viewer</param>
+        /// <param name="body">Create a visibility category for person comments/notes. Creating the category does not grant anyone permission to read its content.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse?> PostAsCommentviewersPostResponseAsync(global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +124,20 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new comment viewer.
+        /// Creates a visibility category for person comments and person-linked notes. Requires edit masterdata in churchdb. name is trimmed and must contain 1–50 characters; duplicate names are allowed. sortKey defaults to 0. The returned category has a generated ID and a translated display name. Creating a category does not assign view comments permissions to any person or role.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse"/></returns>
-        /// <param name="body">Request body for creating a comment viewer</param>
+        /// <param name="body">Create a visibility category for person comments/notes. Creating the category does not grant anyone permission to read its content.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsCommentviewersPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +150,14 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Commentviewers.Commentviewers403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all comment viewers ordered by their sort key.
+        /// Lists all configured visibility categories for person comments and person-linked notes. A category is not a user group: assign churchdb view comments for its ID to control who may see matching content, subject to the content endpoint’s additional rules. Requires authentication, but no master-data-edit or per-category view-comments permission is checked here. The catalog is unpaginated and includes categories the caller cannot use to read content. Results are sorted by sortKey, then the stored name, both ascending.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +176,10 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
             return requestInfo;
         }
         /// <summary>
-        /// Create a new comment viewer.
+        /// Creates a visibility category for person comments and person-linked notes. Requires edit masterdata in churchdb. name is trimmed and must contain 1–50 characters; duplicate names are allowed. sortKey defaults to 0. The returned category has a generated ID and a translated display name. Creating a category does not assign view comments permissions to any person or role.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Request body for creating a comment viewer</param>
+        /// <param name="body">Create a visibility category for person comments/notes. Creating the category does not grant anyone permission to read its content.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

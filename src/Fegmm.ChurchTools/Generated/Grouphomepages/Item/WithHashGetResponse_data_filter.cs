@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Grouphomepages.Item
 {
+    /// <summary>
+    /// Filter definition for the homepage UI. All five types are returned, including hidden filters; options contain complete master-data catalogs rather than only options used by displayed groups.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithHashGetResponse_data_filter : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Available options for this filter type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_options>? Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options>? Options { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_options> Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options> Options { get; set; }
 #endif
         /// <summary>If true, this filter is enabled on the group homepage.</summary>
         public bool? Show { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Catalog used by this filter.</summary>
         public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter"/> and sets the default values.
@@ -51,7 +52,7 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_options>(global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_options.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options>(global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "show", n => { Show = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_type>(); } },
             };
@@ -63,10 +64,94 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_options>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options>("options", Options);
             writer.WriteBoolValue("show", Show);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1"/>, <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember2"/>, <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember3"/>, <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember4"/>, <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember5"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithHashGetResponse_data_filter_options : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1? WithHashGetResponseDataFilterOptionsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1 WithHashGetResponseDataFilterOptionsMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember2? WithHashGetResponseDataFilterOptionsMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember2 WithHashGetResponseDataFilterOptionsMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember3? WithHashGetResponseDataFilterOptionsMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember3 WithHashGetResponseDataFilterOptionsMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember4? WithHashGetResponseDataFilterOptionsMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember4 WithHashGetResponseDataFilterOptionsMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember5? WithHashGetResponseDataFilterOptionsMember5 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember5 WithHashGetResponseDataFilterOptionsMember5 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter.WithHashGetResponse_data_filter_options();
+                result.WithHashGetResponseDataFilterOptionsMember1 = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1();
+                result.WithHashGetResponseDataFilterOptionsMember2 = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember2();
+                result.WithHashGetResponseDataFilterOptionsMember3 = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember3();
+                result.WithHashGetResponseDataFilterOptionsMember4 = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember4();
+                result.WithHashGetResponseDataFilterOptionsMember5 = new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember5();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithHashGetResponseDataFilterOptionsMember1 != null || WithHashGetResponseDataFilterOptionsMember2 != null || WithHashGetResponseDataFilterOptionsMember3 != null || WithHashGetResponseDataFilterOptionsMember4 != null || WithHashGetResponseDataFilterOptionsMember5 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithHashGetResponseDataFilterOptionsMember1, WithHashGetResponseDataFilterOptionsMember2, WithHashGetResponseDataFilterOptionsMember3, WithHashGetResponseDataFilterOptionsMember4, WithHashGetResponseDataFilterOptionsMember5);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse_data_filter_optionsMember1>(null, WithHashGetResponseDataFilterOptionsMember1, WithHashGetResponseDataFilterOptionsMember2, WithHashGetResponseDataFilterOptionsMember3, WithHashGetResponseDataFilterOptionsMember4, WithHashGetResponseDataFilterOptionsMember5);
+            }
         }
     }
 }

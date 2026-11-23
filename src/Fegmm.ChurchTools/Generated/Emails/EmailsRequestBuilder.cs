@@ -2,7 +2,6 @@
 #pragma warning disable CS0618
 using Fegmm.ChurchTools.Emails.Placeholderstatistics;
 using Fegmm.ChurchTools.Emails.Preview;
-using Fegmm.ChurchTools.Emails.Test;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -26,11 +25,6 @@ namespace Fegmm.ChurchTools.Emails
         public global::Fegmm.ChurchTools.Emails.Preview.PreviewRequestBuilder Preview
         {
             get => new global::Fegmm.ChurchTools.Emails.Preview.PreviewRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The test property</summary>
-        public global::Fegmm.ChurchTools.Emails.Test.TestRequestBuilder Test
-        {
-            get => new global::Fegmm.ChurchTools.Emails.Test.TestRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Emails.EmailsRequestBuilder"/> and sets the default values.

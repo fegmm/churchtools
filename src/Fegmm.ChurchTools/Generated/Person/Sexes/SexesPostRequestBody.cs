@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Person.Sexes
 {
     /// <summary>
-    /// Request body for creating a sex.
+    /// Writable catalog values for a person’s sex and associated salutations. Text is trimmed; translation keys and literal display text are accepted.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SexesPostRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of the sex (translation key)</summary>
+        /// <summary>Stored name or translation key. Use nameTranslated for display in the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Person.Sexes
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Formal salutation for this sex entry (translation key)</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationFormal { get; set; }
@@ -31,7 +31,7 @@ namespace Fegmm.ChurchTools.Person.Sexes
 #else
         public string SalutationFormal { get; set; }
 #endif
-        /// <summary>Informal salutation for this sex entry (translation key)</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationInformal { get; set; }
@@ -39,7 +39,7 @@ namespace Fegmm.ChurchTools.Person.Sexes
 #else
         public string SalutationInformal { get; set; }
 #endif
-        /// <summary>Sort order of the sex</summary>
+        /// <summary>Sort order. Omission or null becomes 0.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Sexes.SexesPostRequestBody"/> and sets the default values.

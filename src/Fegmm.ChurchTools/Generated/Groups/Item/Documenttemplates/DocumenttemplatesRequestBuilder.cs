@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Documenttemplates
         {
         }
         /// <summary>
-        /// Get id and name for group document templates of the doucmemnts available for the current user in the group.
+        /// Lists the document templates assigned to the current user’s role in this group. The current user must have an active membership and that role must be configured in the group; administrative rights do not replace that membership. The result follows the role’s configured template order and is not paginated. An empty list means the role has no assigned templates. This endpoint returns template names only and does not generate PDFs. Unlike document generation, it does not check whether the group itself is active, so a listed template may still be unavailable for download.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse?> GetAsDocumenttemplatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Documenttemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get id and name for group document templates of the doucmemnts available for the current user in the group.
+        /// Lists the document templates assigned to the current user’s role in this group. The current user must have an active membership and that role must be configured in the group; administrative rights do not replace that membership. The result follows the role’s configured template order and is not paginated. An empty list means the role has no assigned templates. This endpoint returns template names only and does not generate PDFs. Unlike document generation, it does not check whether the group itself is active, so a listed template may still be unavailable for download.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDocumenttemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Documenttemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.Documenttemplates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Documenttemplates.DocumenttemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get id and name for group document templates of the doucmemnts available for the current user in the group.
+        /// Lists the document templates assigned to the current user’s role in this group. The current user must have an active membership and that role must be configured in the group; administrative rights do not replace that membership. The result follows the role’s configured template order and is not paginated. An empty list means the role has no assigned templates. This endpoint returns template names only and does not generate PDFs. Unlike document generation, it does not check whether the group itself is active, so a listed template may still be unavailable for download.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

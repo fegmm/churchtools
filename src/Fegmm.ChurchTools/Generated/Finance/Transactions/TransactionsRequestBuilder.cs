@@ -31,6 +31,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             get => new global::Fegmm.ChurchTools.Finance.Transactions.Bulkcreate.BulkcreateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The csv property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Finance.Transactions.CsvEscaped.CsvRequestBuilder Csv
         {
             get => new global::Fegmm.ChurchTools.Finance.Transactions.CsvEscaped.CsvRequestBuilder(PathParameters, RequestAdapter);
@@ -95,7 +96,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,include*,include_ids*,is_donation*,is_immutable*,is_income*,limit*,order_by*,order_direction*,page*,start_date*}", pathParameters)
+        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", pathParameters)
         {
         }
         /// <summary>
@@ -103,15 +104,17 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,include*,include_ids*,is_donation*,is_immutable*,is_income*,limit*,order_by*,order_direction*,page*,start_date*}", rawUrl)
+        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get all transaction
+        /// Lists bookings in one accounting period, including split children and generated tax or cancellation bookings. Both accounts must be visible to the caller. With no cost_center_ids and no permission for the entire period, the list is limited to accessible cost centers. Donor filtering is silently ignored unless the caller has view permission for the period or a group permission to see donors in cost centers. Donor details are independently censored per booking. All filters are combined; an empty ID array does not restrict results. Send array filters using bracket query syntax, for example account_ids[]=10&amp;account_ids[]=11. The pagination total describes the filtered result; meta.all ignores the optional filters except exclude_stornos and retains the visibility restrictions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse?> GetAsTransactionsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -122,14 +125,21 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all transaction
+        /// Lists bookings in one accounting period, including split children and generated tax or cancellation bookings. Both accounts must be visible to the caller. With no cost_center_ids and no permission for the entire period, the list is limited to accessible cost centers. Donor filtering is silently ignored unless the caller has view permission for the period or a group permission to see donors in cost centers. Donor details are independently censored per booking. All filters are combined; an empty ID array does not restrict results. Send array filters using bracket query syntax, for example account_ids[]=10&amp;account_ids[]=11. The pagination total describes the filtered result; meta.all ignores the optional filters except exclude_stornos and retains the visibility restrictions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTransactionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,15 +151,23 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Batch API for Transactions. The batch API needs two informations sets. Firstly the `changeset`, which holds the information for the batch command. Either a field that needs to be updated or a trigger keyword to start a command. Secondly, a set of `filters`. Filters are either transaction filters, which resolve to a list of transaction IDs, or you can explicitly state a list of IDs to include or exclude from the batch command.
+        /// Runs one batch action on bookings selected by a non-empty array of filters. Conditions within each filter are combined with AND and filters with OR. Requires edit permission for every specified accounting period. isImmutable=true finalizes selected bookings and expands the selection to related tax bookings, tax bases and originals of selected cancellations. All children of any affected split booking must be covered, otherwise HTTP 403 is returned. delete=true performs period cleanup: it can delete immutable bookings and does not apply the normal open-period or standalone-booking checks. Deletion removes related records through the deletion service and has no dry-run mode. If both actions are true, finalization wins. Always send a non-empty filters array; the current backend does not safely restrict an empty selection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A batch action and its non-empty list of accounting-period scopes. Always provide at least one filter: the current backend does not safely scope an empty filters array.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse?> PatchAsTransactionsPatchResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -161,15 +179,24 @@ namespace Fegmm.ChurchTools.Finance.Transactions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Finance.Transactions.Transactions409Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Batch API for Transactions. The batch API needs two informations sets. Firstly the `changeset`, which holds the information for the batch command. Either a field that needs to be updated or a trigger keyword to start a command. Secondly, a set of `filters`. Filters are either transaction filters, which resolve to a list of transaction IDs, or you can explicitly state a list of IDs to include or exclude from the batch command.
+        /// Runs one batch action on bookings selected by a non-empty array of filters. Conditions within each filter are combined with AND and filters with OR. Requires edit permission for every specified accounting period. isImmutable=true finalizes selected bookings and expands the selection to related tax bookings, tax bases and originals of selected cancellations. All children of any affected split booking must be covered, otherwise HTTP 403 is returned. delete=true performs period cleanup: it can delete immutable bookings and does not apply the normal open-period or standalone-booking checks. Deletion removes related records through the deletion service and has no dry-run mode. If both actions are true, finalization wins. Always send a non-empty filters array; the current backend does not safely restrict an empty selection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A batch action and its non-empty list of accounting-period scopes. Always provide at least one filter: the current backend does not safely scope an empty filters array.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions409Error">When receiving a 409 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsTransactionsPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -182,51 +209,75 @@ namespace Fegmm.ChurchTools.Finance.Transactions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Finance.Transactions.Transactions409Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates one booking and, if requested, its tax booking. Requires permission to post on both accounts and either edit permission for the period or a permitted booking purpose matching the accounts and cost center. The accounting period must be open and contain documentDate. Related finance objects must belong to that same period. Unless ignoreDonationConstraint=true is supplied in the query, crediting a donation account from a non-donation account requires a donor. Joint donors must have an existing spouse relationship. Returns the main booking; generated tax booking IDs are included in it.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates one booking. The document date must lie within the open accounting period. Supply documentNumber unless the period generates numbers; omission or null then requests an automatically suggested number. Donation-validation bypass for this endpoint is a query parameter.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse?> PostAsTransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse?> PostAsTransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse> PostAsTransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse> PostAsTransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates one booking and, if requested, its tax booking. Requires permission to post on both accounts and either edit permission for the period or a permitted booking purpose matching the accounts and cost center. The accounting period must be open and contain documentDate. Related finance objects must belong to that same period. Unless ignoreDonationConstraint=true is supplied in the query, crediting a donation account from a non-donation account requires a donor. Joint donors must have an existing spouse relationship. Returns the main booking; generated tax booking IDs are included in it.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates one booking. The document date must lie within the open accounting period. Supply documentNumber unless the period generates numbers; omission or null then requests an automatically suggested number. Donation-validation bypass for this endpoint is a query parameter.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Transactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTransactionsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all transaction
+        /// Lists bookings in one accounting period, including split children and generated tax or cancellation bookings. Both accounts must be visible to the caller. With no cost_center_ids and no permission for the entire period, the list is limited to accessible cost centers. Donor filtering is silently ignored unless the caller has view permission for the period or a group permission to see donors in cost centers. Donor details are independently censored per booking. All filters are combined; an empty ID array does not restrict results. Send array filters using bracket query syntax, for example account_ids[]=10&amp;account_ids[]=11. The pagination total describes the filtered result; meta.all ignores the optional filters except exclude_stornos and retains the visibility restrictions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -239,16 +290,16 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/transactions?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,include*,include_ids*,is_donation*,is_immutable*,is_income*,limit*,order_by*,order_direction*,page*,start_date*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/transactions?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Batch API for Transactions. The batch API needs two informations sets. Firstly the `changeset`, which holds the information for the batch command. Either a field that needs to be updated or a trigger keyword to start a command. Secondly, a set of `filters`. Filters are either transaction filters, which resolve to a list of transaction IDs, or you can explicitly state a list of IDs to include or exclude from the batch command.
+        /// Runs one batch action on bookings selected by a non-empty array of filters. Conditions within each filter are combined with AND and filters with OR. Requires edit permission for every specified accounting period. isImmutable=true finalizes selected bookings and expands the selection to related tax bookings, tax bases and originals of selected cancellations. All children of any affected split booking must be covered, otherwise HTTP 403 is returned. delete=true performs period cleanup: it can delete immutable bookings and does not apply the normal open-period or standalone-booking checks. Deletion removes related records through the deletion service and has no dry-run mode. If both actions are true, finalization wins. Always send a non-empty filters array; the current backend does not safely restrict an empty selection.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A batch action and its non-empty list of accounting-period scopes. Always provide at least one filter: the current backend does not safely scope an empty filters array.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -267,18 +318,18 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             return requestInfo;
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates one booking and, if requested, its tax booking. Requires permission to post on both accounts and either edit permission for the period or a permitted booking purpose matching the accounts and cost center. The accounting period must be open and contain documentDate. Related finance objects must belong to that same period. Unless ignoreDonationConstraint=true is supplied in the query, crediting a donation account from a non-donation account requires a donor. Joint donors must have an existing spouse relationship. Returns the main booking; generated tax booking IDs are included in it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates one booking. The document date must lie within the open accounting period. Supply documentNumber unless the period generates numbers; omission or null then requests an automatically suggested number. Donation-validation bypass for this endpoint is a query parameter.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -298,7 +349,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             return new global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all transaction
+        /// Lists bookings in one accounting period, including split children and generated tax or cancellation bookings. Both accounts must be visible to the caller. With no cost_center_ids and no permission for the entire period, the list is limited to accessible cost centers. Donor filtering is silently ignored unless the caller has view permission for the period or a group permission to see donors in cost centers. Donor details are independently censored per booking. All filters are combined; an empty ID array does not restrict results. Send array filters using bracket query syntax, for example account_ids[]=10&amp;account_ids[]=11. The pagination total describes the filtered result; meta.all ignores the optional filters except exclude_stornos and retains the visibility restrictions.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsRequestBuilderGetQueryParameters 
@@ -329,7 +380,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Filter by person ID. Get all transactions the person has created. But only show those the user can see.</summary>
             [QueryParameter("created_pid")]
             public int? CreatedPid { get; set; }
-            /// <summary>Filter by donator or donator spouse. Provide an array of person ids.</summary>
+            /// <summary>Person IDs matching either donor or spouse, including the original donation referenced by a cancellation booking. Subject to the donor-filter permission described above.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("donator_ids")]
@@ -339,7 +390,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             [QueryParameter("donator_ids")]
             public int?[] DonatorIds { get; set; }
 #endif
-            /// <summary>Show transactions before this date.</summary>
+            /// <summary>Inclusive upper bound for documentDate.</summary>
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
             /// <summary>Filter by ids to exclude.</summary>
@@ -352,31 +403,31 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             [QueryParameter("exclude_ids")]
             public int?[] ExcludeIds { get; set; }
 #endif
-            /// <summary>Exclude donation paybacks.</summary>
+            /// <summary>Exclude donor-linked bookings debiting a donation account and crediting a non-donation account (donation repayments).</summary>
             [QueryParameter("exclude_paybacks")]
             public bool? ExcludePaybacks { get; set; }
-            /// <summary>Exclude storno transactions.</summary>
+            /// <summary>Exclude both cancellation bookings and the original bookings they cancel.</summary>
             [QueryParameter("exclude_stornos")]
             public bool? ExcludeStornos { get; set; }
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
             /// <summary>Filter by ids to include.</summary>
@@ -389,19 +440,22 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             [QueryParameter("include_ids")]
             public int?[] IncludeIds { get; set; }
 #endif
-            /// <summary>Filter by donations. `true` = Only donations, `false` = Other than donation.</summary>
+            /// <summary>Currently, either true or false selects bookings with a positive donor ID. Omit this parameter to include both donations and other bookings.</summary>
             [QueryParameter("is_donation")]
             public bool? IsDonation { get; set; }
             /// <summary>Filter transactions, whether transaction is immutable.</summary>
             [QueryParameter("is_immutable")]
             public bool? IsImmutable { get; set; }
-            /// <summary>Filter transactions by income or outcome transactions. An account group has a flag `cash asset account` to indicate accounts for income/outcome.</summary>
+            /// <summary>True selects a cash-asset debit account and a non-cash-asset credit account (income); false selects the reverse (expense). Transfers between two cash-asset accounts or two non-cash-asset accounts match neither value.</summary>
             [QueryParameter("is_income")]
             public bool? IsIncome { get; set; }
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Filter by whether reimbursement of expenses was waived as a donation.</summary>
+            [QueryParameter("is_waiver_of_reimbursement_of_expenses")]
+            public bool? IsWaiverOfReimbursementOfExpenses { get; set; }
+            /// <summary>Maximum number of bookings per page. No explicit maximum is validated.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Default is `date`. Order transactions either by document date, amount, or modified date. For `date` and `amount` a second sorting happens by modified. The order direction for modified date is the same as for date and amount.</summary>
+            /// <summary>Sort by document date, amount, modification time, document number, note, account number, contra-account number, cost-center number, donor name or receipt count. Date and modification time plus ID break ties where applicable. Document numbers use their stored text, numeric and split suffix parts.</summary>
             [Obsolete("This property is deprecated, use OrderByAsGetOrderByQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -412,10 +466,10 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             [QueryParameter("order_by")]
             public string OrderBy { get; set; }
 #endif
-            /// <summary>Default is `date`. Order transactions either by document date, amount, or modified date. For `date` and `amount` a second sorting happens by modified. The order direction for modified date is the same as for date and amount.</summary>
+            /// <summary>Sort by document date, amount, modification time, document number, note, account number, contra-account number, cost-center number, donor name or receipt count. Date and modification time plus ID break ties where applicable. Document numbers use their stored text, numeric and split suffix parts.</summary>
             [QueryParameter("order_by")]
             public global::Fegmm.ChurchTools.Finance.Transactions.GetOrder_byQueryParameterType? OrderByAsGetOrderByQueryParameterType { get; set; }
-            /// <summary>Way of direction: ascending or descending</summary>
+            /// <summary>Primary sort direction. Prefer uppercase values for consistent secondary sorting.</summary>
             [Obsolete("This property is deprecated, use OrderDirectionAsGetOrderDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -426,13 +480,23 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             [QueryParameter("order_direction")]
             public string OrderDirection { get; set; }
 #endif
-            /// <summary>Way of direction: ascending or descending</summary>
+            /// <summary>Primary sort direction. Prefer uppercase values for consistent secondary sorting.</summary>
             [QueryParameter("order_direction")]
             public global::Fegmm.ChurchTools.Finance.Transactions.GetOrder_directionQueryParameterType? OrderDirectionAsGetOrderDirectionQueryParameterType { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>Page number, starting at 1.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Show transactions after this date.</summary>
+            /// <summary>Search note, document number or amount. For amount matching, leading zeros and decimal separators are removed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("query")]
+            public string? Query { get; set; }
+#nullable restore
+#else
+            [QueryParameter("query")]
+            public string Query { get; set; }
+#endif
+            /// <summary>Inclusive lower bound for documentDate.</summary>
             [QueryParameter("start_date")]
             public Date? StartDate { get; set; }
         }
@@ -453,11 +517,21 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         {
         }
         /// <summary>
+        /// Creates one booking and, if requested, its tax booking. Requires permission to post on both accounts and either edit permission for the period or a permitted booking purpose matching the accounts and cost center. The accounting period must be open and contain documentDate. Related finance objects must belong to that same period. Unless ignoreDonationConstraint=true is supplied in the query, crediting a donation account from a non-donation account requires a donor. Joint donors must have an existing spouse relationship. Returns the main booking; generated tax booking IDs are included in it.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class TransactionsRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Skip the donor/account constraint. For creation this must be a query parameter; a body-only value does not disable the constraint. Spouse consistency remains enforced.</summary>
+            [QueryParameter("ignoreDonationConstraint")]
+            public bool? IgnoreDonationConstraint { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TransactionsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class TransactionsRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderPostQueryParameters>
         {
         }
     }

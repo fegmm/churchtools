@@ -83,11 +83,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
         {
         }
         /// <summary>
-        /// This endpoint returns an array with all group members of one group. In addition to the documented query parameters, members can be filtered by group member fields (`&lt;fieldName&gt;=fieldValue`) and/or person fields (`person_&lt;fieldName&gt;=fieldValue`) as query parameters.
+        /// Returns one page of visible memberships in this group. Each entry links a person to the group and includes their role and membership status. Memberships in all visible statuses are included unless group_member_statuses filters them. Filters are combined. Additional filters can use a group member field’s reference name or display name (&lt;fieldName&gt;=fieldValue), or a person-field key (person_&lt;fieldName&gt;=fieldValue). meta.count counts entries on the current page, meta.pagination.total counts filtered memberships across all pages, and meta.all counts visible memberships before applying filters. Additional person fields and enrichments must be requested explicitly.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Members400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Members403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse?> GetAsMembersGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Members.MembersRequestBuilder.MembersRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -98,14 +100,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Members400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Members403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.MembersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns an array with all group members of one group. In addition to the documented query parameters, members can be filtered by group member fields (`&lt;fieldName&gt;=fieldValue`) and/or person fields (`person_&lt;fieldName&gt;=fieldValue`) as query parameters.
+        /// Returns one page of visible memberships in this group. Each entry links a person to the group and includes their role and membership status. Memberships in all visible statuses are included unless group_member_statuses filters them. Filters are combined. Additional filters can use a group member field’s reference name or display name (&lt;fieldName&gt;=fieldValue), or a person-field key (person_&lt;fieldName&gt;=fieldValue). meta.count counts entries on the current page, meta.pagination.total counts filtered memberships across all pages, and meta.all counts visible memberships before applying filters. Additional person fields and enrichments must be requested explicitly.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.MembersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Members400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Members403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMembersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,10 +126,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.MembersResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.MembersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Members400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Members403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.MembersResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.MembersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns an array with all group members of one group. In addition to the documented query parameters, members can be filtered by group member fields (`&lt;fieldName&gt;=fieldValue`) and/or person fields (`person_&lt;fieldName&gt;=fieldValue`) as query parameters.
+        /// Returns one page of visible memberships in this group. Each entry links a person to the group and includes their role and membership status. Memberships in all visible statuses are included unless group_member_statuses filters them. Filters are combined. Additional filters can use a group member field’s reference name or display name (&lt;fieldName&gt;=fieldValue), or a person-field key (person_&lt;fieldName&gt;=fieldValue). meta.count counts entries on the current page, meta.pagination.total counts filtered memberships across all pages, and meta.all counts visible memberships before applying filters. Additional person fields and enrichments must be requested explicitly.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -148,7 +162,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             return new global::Fegmm.ChurchTools.Groups.Item.Members.MembersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This endpoint returns an array with all group members of one group. In addition to the documented query parameters, members can be filtered by group member fields (`&lt;fieldName&gt;=fieldValue`) and/or person fields (`person_&lt;fieldName&gt;=fieldValue`) as query parameters.
+        /// Returns one page of visible memberships in this group. Each entry links a person to the group and includes their role and membership status. Memberships in all visible statuses are included unless group_member_statuses filters them. Filters are combined. Additional filters can use a group member field’s reference name or display name (&lt;fieldName&gt;=fieldValue), or a person-field key (person_&lt;fieldName&gt;=fieldValue). meta.count counts entries on the current page, meta.pagination.total counts filtered memberships across all pages, and meta.all counts visible memberships before applying filters. Additional person fields and enrichments must be requested explicitly.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MembersRequestBuilderGetQueryParameters 
@@ -159,7 +173,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             /// <summary>If true, return only group members that are allowed to write in the chat.</summary>
             [QueryParameter("allowed_chat_writers_only")]
             public bool? AllowedChatWritersOnly { get; set; }
-            /// <summary>Filter by comment</summary>
+            /// <summary>Return memberships whose comment contains the supplied text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("comment")]
@@ -169,7 +183,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("comment")]
             public string Comment { get; set; }
 #endif
-            /// <summary>Array of group member statuses to filter the members</summary>
+            /// <summary>Filter by membership status, independently of the member’s role. Multiple values match any selected status. Omit this filter to include all visible statuses.</summary>
             [Obsolete("This property is deprecated, use GroupMemberStatusesAsGetGroupMemberStatusesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -180,7 +194,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("group_member_statuses%5B%5D")]
             public string[] GroupMemberStatuses { get; set; }
 #endif
-            /// <summary>Array of group member statuses to filter the members</summary>
+            /// <summary>Filter by membership status, independently of the member’s role. Multiple values match any selected status. Omit this filter to include all visible statuses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("group_member_statuses%5B%5D")]
@@ -190,7 +204,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("group_member_statuses%5B%5D")]
             public global::Fegmm.ChurchTools.Groups.Item.Members.GetGroup_member_statusesQueryParameterType[] GroupMemberStatusesAsGetGroupMemberStatusesQueryParameterType { get; set; }
 #endif
-            /// <summary>Include additional information</summary>
+            /// <summary>Additional member-list data. newsletter and tags add properties to each member; aggregations adds meta.aggregations.fields with numeric group member field aggregates over all filtered members, across all pages.</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -201,7 +215,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("include")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>Include additional information</summary>
+            /// <summary>Additional member-list data. newsletter and tags add properties to each member; aggregations adds meta.aggregations.fields with numeric group member field aggregates over all filtered members, across all pages.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include")]
@@ -211,16 +225,30 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("include")]
             public global::Fegmm.ChurchTools.Groups.Item.Members.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Maximum number of memberships per page.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Filter by whether the membership began after the given date.</summary>
+            /// <summary>Filter by a membership start date strictly after this value. Memberships without a start date do not match. Use YYYY-MM-DD; UTC timestamps are also accepted for compatibility.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("member_start_date_after")]
-            public Date? MemberStartDateAfter { get; set; }
-            /// <summary>Filter by whether the membership began before the given date.</summary>
+            public string? MemberStartDateAfter { get; set; }
+#nullable restore
+#else
+            [QueryParameter("member_start_date_after")]
+            public string MemberStartDateAfter { get; set; }
+#endif
+            /// <summary>Filter by a membership start date strictly before this value. Memberships without a start date do not match. Use YYYY-MM-DD; UTC timestamps are also accepted for compatibility.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("member_start_date_before")]
-            public Date? MemberStartDateBefore { get; set; }
-            /// <summary>The order directions for the fields. Must be the same length as orderFields. Default is ASC. Possible values are ASC and DESC.</summary>
+            public string? MemberStartDateBefore { get; set; }
+#nullable restore
+#else
+            [QueryParameter("member_start_date_before")]
+            public string MemberStartDateBefore { get; set; }
+#endif
+            /// <summary>Sort directions corresponding by position to orderFields. Supply one direction per sort field. Built-in fields default to ASC when their direction is omitted.</summary>
             [Obsolete("This property is deprecated, use OrderDirectionsAsGetOrderDirectionsQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -231,7 +259,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("orderDirections%5B%5D")]
             public string[] OrderDirections { get; set; }
 #endif
-            /// <summary>The order directions for the fields. Must be the same length as orderFields. Default is ASC. Possible values are ASC and DESC.</summary>
+            /// <summary>Sort directions corresponding by position to orderFields. Supply one direction per sort field. Built-in fields default to ASC when their direction is omitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("orderDirections%5B%5D")]
@@ -241,7 +269,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("orderDirections%5B%5D")]
             public global::Fegmm.ChurchTools.Groups.Item.Members.GetOrderDirectionsQueryParameterType[] OrderDirectionsAsGetOrderDirectionsQueryParameterType { get; set; }
 #endif
-            /// <summary>The fields to order by. Person fields look like this: person_firstName. Group member fields look like this: member_groupTypeRoleId.</summary>
+            /// <summary>Fields used to sort the member list. Use person_&lt;fieldKey&gt; for person fields and member_&lt;fieldKey&gt; for membership properties or custom member fields. For example: person_lastName or member_groupTypeRoleId. Without this parameter, results are ordered by role type, role sort key, last name, first name and person ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("orderFields%5B%5D")]
@@ -251,10 +279,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("orderFields%5B%5D")]
             public string[] OrderFields { get; set; }
 #endif
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>Page number, starting at 1.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Additional person fields that should be returned by this endpoint. A person field is defined by its key. For example: firstName</summary>
+            /// <summary>Additional person-field keys to include in each member’s personFields object, for example firstName. Person-field permissions apply; membership-specific fields are returned separately in fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("personFields%5B%5D")]
@@ -264,7 +292,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("personFields%5B%5D")]
             public string[] PersonFields { get; set; }
 #endif
-            /// <summary>Array of person ids to filter the members</summary>
+            /// <summary>Filter by person IDs. These are the IDs in person.domainIdentifier, not membership record IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("person_id%5B%5D")]
@@ -274,7 +302,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("person_id%5B%5D")]
             public int?[] PersonId { get; set; }
 #endif
-            /// <summary>searches in first and second name of group member</summary>
+            /// <summary>Search the first and last names of the persons belonging to the group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]
@@ -284,7 +312,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members
             [QueryParameter("query")]
             public string Query { get; set; }
 #endif
-            /// <summary>Array of roles to filter the members</summary>
+            /// <summary>Filter by role definition IDs (Role.id from GET /roles), matching groupTypeRoleId on memberships. Multiple IDs match any of the selected roles.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("role_ids%5B%5D")]

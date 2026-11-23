@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 {
+    /// <summary>
+    /// Create the base appointment and optional linked resources in the calendar selected by the path.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -23,7 +24,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_additionals> Additionals { get; set; }
 #endif
-        /// <summary>The address property</summary>
+        /// <summary>Location entered with an appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_address? Address { get; set; }
@@ -31,7 +32,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_address Address { get; set; }
 #endif
-        /// <summary>The bookings property</summary>
+        /// <summary>Resource reservations matched by resourceId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings>? Bookings { get; set; }
@@ -39,9 +40,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings> Bookings { get; set; }
 #endif
-        /// <summary>The calendarId property</summary>
-        public int? CalendarId { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Description of the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -49,7 +48,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The endDate property</summary>
+        /// <summary>End of the base occurrence. For timed appointments it must be later than startDate. For all-day appointments this date is inclusive and may equal startDate for a one-day appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate? EndDate { get; set; }
@@ -57,7 +56,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate EndDate { get; set; }
 #endif
-        /// <summary>The events property</summary>
+        /// <summary>Only new service-planning events to create. Existing linked events are updated separately when the appointment changes; events no longer matching the series may be deleted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events>? Events { get; set; }
@@ -73,7 +72,9 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_exceptions> Exceptions { get; set; }
 #endif
-        /// <summary>The isInternal property</summary>
+        /// <summary>Send an information email to the person on whose behalf the appointment is managed, or its original creator. The workflow skips inactive recipients, the acting user and changes without notable differences.</summary>
+        public bool? InformOwner { get; set; }
+        /// <summary>Set `false` for a regular appointment. Use `true` only when the appointment is intended to be visible exclusively to signed-in users.</summary>
         public bool? IsInternal { get; set; }
         /// <summary>The link property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,7 +84,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public string Link { get; set; }
 #endif
-        /// <summary>The meetingrequests property</summary>
+        /// <summary>Invitees for the appointment or series. The field name is lowercase.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_meetingrequests>? Meetingrequests { get; set; }
@@ -91,17 +92,17 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_meetingrequests> Meetingrequests { get; set; }
 #endif
-        /// <summary>The onBehalfOfPid property</summary>
+        /// <summary>Person ID on whose behalf the appointment is created. This person is also used as inviter for meeting requests.</summary>
         public int? OnBehalfOfPid { get; set; }
-        /// <summary>The repeatFrequency property</summary>
+        /// <summary>Interval between repetitions; use a positive integer for automatic patterns, for example 2 with repeatId=7 for every two weeks. Irrelevant for once/manual patterns.</summary>
         public int? RepeatFrequency { get; set; }
-        /// <summary>ID of the repeat pattern, NONE = 0, DAILY = 1, WEEKLY = 7, MONTHLY_BY_DATE = 31, MONTHLY_BY_WEEKDAY = 32, YEARLY = 365, MANUALLY = 999</summary>
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_repeatId? RepeatId { get; set; }
-        /// <summary>The repeatOption property</summary>
+        /// <summary>Recurrence pattern: 0 = once, 1 = daily, 7 = weekly, 31 = monthly by date, 32 = monthly by weekday, 365 = yearly, 999 = manually selected dates. Automatic patterns use repeatFrequency and repeatUntil; manual dates use additionals.</summary>
+        public int? RepeatId { get; set; }
+        /// <summary>For repeatId=32, ordinal of the weekday within the month: 1–5 for first through fifth, 6 for last. The weekday comes from startDate.</summary>
         public int? RepeatOption { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Inclusive last date of an automatic series. Supply this with automatic recurrence; omission does not represent an unlimited series in these write endpoints.</summary>
         public Date? RepeatUntil { get; set; }
-        /// <summary>The signup property</summary>
+        /// <summary>Configure groups used to collect registrations for individual appointment occurrences. These are separate ChurchTools groups, not meeting invitations or service-planning events.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup? Signup { get; set; }
@@ -109,7 +110,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup Signup { get; set; }
 #endif
-        /// <summary>The startDate property</summary>
+        /// <summary>Start of the base occurrence. For all-day appointments, send YYYY-MM-DD.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate? StartDate { get; set; }
@@ -125,6 +126,14 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public string Subtitle { get; set; }
 #endif
+        /// <summary>Appointment tags to add, as IDs, names or objects containing id.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? Tags { get; set; }
+#nullable restore
+#else
+        public List<int?> Tags { get; set; }
+#endif
         /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,6 +148,8 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
         public AppointmentsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            InformOwner = false;
+            RepeatId = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -161,22 +172,23 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
                 { "additionals", n => { Additionals = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_additionals>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_additionals.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "address", n => { Address = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_address>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_address.CreateFromDiscriminatorValue); } },
                 { "bookings", n => { Bookings = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "calendarId", n => { CalendarId = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "endDate", n => { EndDate = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate.CreateFromDiscriminatorValue); } },
                 { "events", n => { Events = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "exceptions", n => { Exceptions = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_exceptions>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_exceptions.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "informOwner", n => { InformOwner = n.GetBoolValue(); } },
                 { "isInternal", n => { IsInternal = n.GetBoolValue(); } },
                 { "link", n => { Link = n.GetStringValue(); } },
                 { "meetingrequests", n => { Meetingrequests = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_meetingrequests>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_meetingrequests.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "onBehalfOfPid", n => { OnBehalfOfPid = n.GetIntValue(); } },
                 { "repeatFrequency", n => { RepeatFrequency = n.GetIntValue(); } },
-                { "repeatId", n => { RepeatId = n.GetEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_repeatId>(); } },
+                { "repeatId", n => { RepeatId = n.GetIntValue(); } },
                 { "repeatOption", n => { RepeatOption = n.GetIntValue(); } },
                 { "repeatUntil", n => { RepeatUntil = n.GetDateValue(); } },
                 { "signup", n => { Signup = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup.CreateFromDiscriminatorValue); } },
                 { "startDate", n => { StartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate.CreateFromDiscriminatorValue); } },
                 { "subtitle", n => { Subtitle = n.GetStringValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
         }
@@ -190,22 +202,23 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_additionals>("additionals", Additionals);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_address>("address", Address);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings>("bookings", Bookings);
-            writer.WriteIntValue("calendarId", CalendarId);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate>("endDate", EndDate);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events>("events", Events);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_exceptions>("exceptions", Exceptions);
+            writer.WriteBoolValue("informOwner", InformOwner);
             writer.WriteBoolValue("isInternal", IsInternal);
             writer.WriteStringValue("link", Link);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_meetingrequests>("meetingrequests", Meetingrequests);
             writer.WriteIntValue("onBehalfOfPid", OnBehalfOfPid);
             writer.WriteIntValue("repeatFrequency", RepeatFrequency);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_repeatId>("repeatId", RepeatId);
+            writer.WriteIntValue("repeatId", RepeatId);
             writer.WriteIntValue("repeatOption", RepeatOption);
             writer.WriteDateValue("repeatUntil", RepeatUntil);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup>("signup", Signup);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate>("startDate", StartDate);
             writer.WriteStringValue("subtitle", Subtitle);
+            writer.WriteCollectionOfPrimitiveValues<int?>("tags", Tags);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);
         }
@@ -227,6 +240,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_endDate();
                 if(parseNode.GetDateValue() is Date dateOnlyValue)
                 {
@@ -281,6 +295,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody.AppointmentsPostRequestBody_startDate();
                 if(parseNode.GetDateValue() is Date dateOnlyValue)
                 {

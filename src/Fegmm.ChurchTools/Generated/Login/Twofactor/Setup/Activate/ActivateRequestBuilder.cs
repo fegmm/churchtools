@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Login.Twofactor.Setup.Activate
         {
         }
         /// <summary>
-        /// Activates two-factor authentication for a user in pending two-factor setup and completes the login after verifying the provided code.
+        /// Verifies a code from the secret initialized through POST /login/twofactor/setup in the same pending login session. The session identifies the person. On success, blacklists the code, enables two-factor authentication, completes browser login using the original rememberMe choice, and clears the pending session. The response includes a navigation target from that session. Invalid/reused codes, missing secret or missing setup session return 400. Activation is saved before browser login finishes, so a later failure can leave two-factor authentication enabled. This endpoint is not an idempotent status-setting operation; after success the pending session is gone. Shares the login rate limit.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse?> PostAsActivatePostResponseAsync(global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Login.Twofactor.Setup.Activate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivatePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Activates two-factor authentication for a user in pending two-factor setup and completes the login after verifying the provided code.
+        /// Verifies a code from the secret initialized through POST /login/twofactor/setup in the same pending login session. The session identifies the person. On success, blacklists the code, enables two-factor authentication, completes browser login using the original rememberMe choice, and clears the pending session. The response includes a navigation target from that session. Invalid/reused codes, missing secret or missing setup session return 400. Activation is saved before browser login finishes, so a later failure can leave two-factor authentication enabled. This endpoint is not an idempotent status-setting operation; after success the pending session is gone. Shares the login rate limit.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivateResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsActivatePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Login.Twofactor.Setup.Activate
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivateResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.Activate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivateResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Twofactor.Setup.Activate.ActivateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Activates two-factor authentication for a user in pending two-factor setup and completes the login after verifying the provided code.
+        /// Verifies a code from the secret initialized through POST /login/twofactor/setup in the same pending login session. The session identifies the person. On success, blacklists the code, enables two-factor authentication, completes browser login using the original rememberMe choice, and clears the pending session. The response includes a navigation target from that session. Invalid/reused codes, missing secret or missing setup session return 400. Activation is saved before browser login finishes, so a later failure can leave two-factor authentication enabled. This endpoint is not an idempotent status-setting operation; after success the pending session is gone. Shares the login rate limit.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

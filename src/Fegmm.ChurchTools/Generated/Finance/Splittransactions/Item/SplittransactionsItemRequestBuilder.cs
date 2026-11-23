@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SplittransactionsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions/{id}{?dry_run*,include*}", pathParameters)
+        public SplittransactionsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions/{id}{?dry_run*,ignoreDonationConstraint*,include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -41,14 +41,18 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SplittransactionsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions/{id}{?dry_run*,include*}", rawUrl)
+        public SplittransactionsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions/{id}{?dry_run*,ignoreDonationConstraint*,include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete split transaction
+        /// Deletes the entire split parent, its ordinary and generated tax children, related cancellation group, and attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for every child’s period. Each child must be mutable and its period open. dry_run=true returns HTTP 409 with a deletion assessment without deleting, including when deletion is possible.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsItemRequestBuilder.SplittransactionsItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,14 +63,24 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a split transaction
+        /// Returns a split parent with its ordinary child bookings, including generated tax rows. The caller must be allowed to view every child; one inaccessible child rejects the entire request. Donor details and notes are censored per child according to donor visibility. include[]=bills adds receipts attached to the parent. The parent note is returned independently of the child notes.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse?> GetAsSplittransactionsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsItemRequestBuilder.SplittransactionsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -77,14 +91,23 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a split transaction
+        /// Returns a split parent with its ordinary child bookings, including generated tax rows. The caller must be allowed to view every child; one inaccessible child rejects the entire request. Donor details and notes are censored per child according to donor visibility. include[]=bills adds receipts attached to the parent. The parent note is returned independently of the child notes.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSplittransactionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,15 +119,24 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update split transaction, or convert to normal transaction, if only one split child is given,
+        /// Replaces a split parent and its complete child list. Existing children not included in the request are deleted. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of a split parent identified by the URL. Preserve IDs of existing children, omit IDs for new children and omit old rows to delete them. One remaining child converts the group to an ordinary booking and returns no body.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse?> PutAsSplittransactionsPutResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsItemRequestBuilder.SplittransactionsItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -116,15 +148,24 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update split transaction, or convert to normal transaction, if only one split child is given,
+        /// Replaces a split parent and its complete child list. Existing children not included in the request are deleted. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of a split parent identified by the URL. Preserve IDs of existing children, omit IDs for new children and omit old rows to delete them. One remaining child converts the group to an ordinary booking and returns no body.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsSplittransactionsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,10 +178,16 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete split transaction
+        /// Deletes the entire split parent, its ordinary and generated tax children, related cancellation group, and attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for every child’s period. Each child must be mutable and its period open. dry_run=true returns HTTP 409 with a deletion assessment without deleting, including when deletion is possible.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -155,11 +202,11 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get a split transaction
+        /// Returns a split parent with its ordinary child bookings, including generated tax rows. The caller must be allowed to view every child; one inaccessible child rejects the entire request. Donor details and notes are censored per child according to donor visibility. include[]=bills adds receipts attached to the parent. The parent note is returned independently of the child notes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -178,10 +225,10 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update split transaction, or convert to normal transaction, if only one split child is given,
+        /// Replaces a split parent and its complete child list. Existing children not included in the request are deleted. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of a split parent identified by the URL. Preserve IDs of existing children, omit IDs for new children and omit old rows to delete them. One remaining child converts the group to an ordinary booking and returns no body.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -209,7 +256,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             return new global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete split transaction
+        /// Deletes the entire split parent, its ordinary and generated tax children, related cancellation group, and attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for every child’s period. Each child must be mutable and its period open. dry_run=true returns HTTP 409 with a deletion assessment without deleting, including when deletion is possible.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SplittransactionsItemRequestBuilderDeleteQueryParameters 
@@ -217,25 +264,25 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             /// <summary>If set to true, the deletion is simulated but nothing will be deleted.</summary>
             [QueryParameter("dry_run")]
             public bool? DryRun { get; set; }
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsDeleteIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.DeleteIncludeQueryParameterType[]? IncludeAsDeleteIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.DeleteIncludeQueryParameterType[] IncludeAsDeleteIncludeQueryParameterType { get; set; }
 #endif
         }
@@ -248,30 +295,30 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
         }
         /// <summary>
-        /// Get a split transaction
+        /// Returns a split parent with its ordinary child bookings, including generated tax rows. The caller must be allowed to view every child; one inaccessible child rejects the entire request. Donor details and notes are censored per child according to donor visibility. include[]=bills adds receipts attached to the parent. The parent note is returned independently of the child notes.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SplittransactionsItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
         }
@@ -284,30 +331,33 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
         }
         /// <summary>
-        /// Update split transaction, or convert to normal transaction, if only one split child is given,
+        /// Replaces a split parent and its complete child list. Existing children not included in the request are deleted. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SplittransactionsItemRequestBuilderPutQueryParameters 
         {
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Skip the normal donation-account/donor constraint. Must be a query parameter. Joint-donor consistency checks still apply in the child service.</summary>
+            [QueryParameter("ignoreDonationConstraint")]
+            public bool? IgnoreDonationConstraint { get; set; }
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsPutIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.PutIncludeQueryParameterType[]? IncludeAsPutIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.PutIncludeQueryParameterType[] IncludeAsPutIncludeQueryParameterType { get; set; }
 #endif
         }

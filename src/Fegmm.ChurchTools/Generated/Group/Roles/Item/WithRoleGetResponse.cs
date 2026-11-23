@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A membership role defined for a group type, such as leader or participant. Groups of that type use this definition and add their own settings through GroupRole. A role describes a person&apos;s function; MemberStatus separately describes whether their membership is active, requested, waiting or pending removal.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse_data? Data { get; set; }

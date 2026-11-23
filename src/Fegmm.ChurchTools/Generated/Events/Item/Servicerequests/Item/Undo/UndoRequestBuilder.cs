@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo
         {
         }
         /// <summary>
-        /// Undo the specified service request which was previously accepted or declined.
+        /// Reverts the last acceptance or decline to an outstanding request. Only the assigned person may do this. The legacy history must identify this as the last action and its timestamp must be within the 10-minute undo window; otherwise `400` is returned. For a decline, use the original declined request ID, not the new unassigned record returned by the decline operation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse?> PostAsUndoPostResponseAsync(global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Undo the specified service request which was previously accepted or declined.
+        /// Reverts the last acceptance or decline to an outstanding request. Only the assigned person may do this. The legacy history must identify this as the last action and its timestamp must be within the 10-minute undo window; otherwise `400` is returned. For a decline, use the original declined request ID, not the new unassigned record returned by the decline operation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsUndoPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.Undo404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Undo.UndoResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Undo the specified service request which was previously accepted or declined.
+        /// Reverts the last acceptance or decline to an outstanding request. Only the assigned person may do this. The legacy history must identify this as the last action and its timestamp must be within the 10-minute undo window; otherwise `400` is returned. For a decline, use the original declined request ID, not the new unassigned record returned by the decline operation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

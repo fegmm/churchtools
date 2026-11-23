@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Wiki.Pages
         {
         }
         /// <summary>
-        /// Returns a paginated list of latest wiki page versions. The list can be filtered by a search query and wiki category. If `query` is provided, results are ordered by explicit order fields when present, otherwise by the same relevance rules as the wiki search endpoint. If no wiki category is provided, all wiki categories viewable by the current user are searched; categories the user cannot view are silently filtered out. Page content is omitted by default. Use `include[]=text` to request the full page text, or `include[]=preview` to request a bounded text preview.
+        /// Lists the latest revisions of non-system, non-redirect pages in viewable categories. Guest category permissions are supported. Omitted/empty wiki_category_ids selects every viewable category; inaccessible IDs are silently dropped. Without query, ordering defaults to display title, then GUID. With query, default ranking prefers matching category main pages, then title matches, exact-content matches and finally matches containing all query words. Explicit order_fields overrides ranking. Pagination is applied after finding and enriching all matching pages. Text is omitted unless include[]=text; include[]=preview returns an unrendered stored-text prefix, which may contain raw HTML. searchPreview is independently included when query is supplied. meta contains page count and pagination total/limit/current/lastPage; lastPage is 0 for no results.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Pages.Pages400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse?> GetAsPagesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Wiki.Pages.PagesRequestBuilder.PagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +49,19 @@ namespace Fegmm.ChurchTools.Wiki.Pages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Pages.Pages400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a paginated list of latest wiki page versions. The list can be filtered by a search query and wiki category. If `query` is provided, results are ordered by explicit order fields when present, otherwise by the same relevance rules as the wiki search endpoint. If no wiki category is provided, all wiki categories viewable by the current user are searched; categories the user cannot view are silently filtered out. Page content is omitted by default. Use `include[]=text` to request the full page text, or `include[]=preview` to request a bounded text preview.
+        /// Lists the latest revisions of non-system, non-redirect pages in viewable categories. Guest category permissions are supported. Omitted/empty wiki_category_ids selects every viewable category; inaccessible IDs are silently dropped. Without query, ordering defaults to display title, then GUID. With query, default ranking prefers matching category main pages, then title matches, exact-content matches and finally matches containing all query words. Explicit order_fields overrides ranking. Pagination is applied after finding and enriching all matching pages. Text is omitted unless include[]=text; include[]=preview returns an unrendered stored-text prefix, which may contain raw HTML. searchPreview is independently included when query is supplied. meta contains page count and pagination total/limit/current/lastPage; lastPage is 0 for no results.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Pages.PagesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Pages.Pages400Error">When receiving a 400 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsPagesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +73,14 @@ namespace Fegmm.ChurchTools.Wiki.Pages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Pages.PagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Pages.Pages400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Pages.PagesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a paginated list of latest wiki page versions. The list can be filtered by a search query and wiki category. If `query` is provided, results are ordered by explicit order fields when present, otherwise by the same relevance rules as the wiki search endpoint. If no wiki category is provided, all wiki categories viewable by the current user are searched; categories the user cannot view are silently filtered out. Page content is omitted by default. Use `include[]=text` to request the full page text, or `include[]=preview` to request a bounded text preview.
+        /// Lists the latest revisions of non-system, non-redirect pages in viewable categories. Guest category permissions are supported. Omitted/empty wiki_category_ids selects every viewable category; inaccessible IDs are silently dropped. Without query, ordering defaults to display title, then GUID. With query, default ranking prefers matching category main pages, then title matches, exact-content matches and finally matches containing all query words. Explicit order_fields overrides ranking. Pagination is applied after finding and enriching all matching pages. Text is omitted unless include[]=text; include[]=preview returns an unrendered stored-text prefix, which may contain raw HTML. searchPreview is independently included when query is supplied. meta contains page count and pagination total/limit/current/lastPage; lastPage is 0 for no results.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,12 +108,12 @@ namespace Fegmm.ChurchTools.Wiki.Pages
             return new global::Fegmm.ChurchTools.Wiki.Pages.PagesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a paginated list of latest wiki page versions. The list can be filtered by a search query and wiki category. If `query` is provided, results are ordered by explicit order fields when present, otherwise by the same relevance rules as the wiki search endpoint. If no wiki category is provided, all wiki categories viewable by the current user are searched; categories the user cannot view are silently filtered out. Page content is omitted by default. Use `include[]=text` to request the full page text, or `include[]=preview` to request a bounded text preview.
+        /// Lists the latest revisions of non-system, non-redirect pages in viewable categories. Guest category permissions are supported. Omitted/empty wiki_category_ids selects every viewable category; inaccessible IDs are silently dropped. Without query, ordering defaults to display title, then GUID. With query, default ranking prefers matching category main pages, then title matches, exact-content matches and finally matches containing all query words. Explicit order_fields overrides ranking. Pagination is applied after finding and enriching all matching pages. Text is omitted unless include[]=text; include[]=preview returns an unrendered stored-text prefix, which may contain raw HTML. searchPreview is independently included when query is supplied. meta contains page count and pagination total/limit/current/lastPage; lastPage is 0 for no results.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PagesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Optional content fields to include. Without this parameter, page content is omitted. Use `text` for full raw page text and `preview` for a bounded coarse text preview.</summary>
+            /// <summary>text returns Markdown or sanitized HTML; preview returns a raw stored-text prefix without HTML sanitization.</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -114,7 +124,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
             [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>Optional content fields to include. Without this parameter, page content is omitted. Use `text` for full raw page text and `preview` for a bounded coarse text preview.</summary>
+            /// <summary>text returns Markdown or sanitized HTML; preview returns a raw stored-text prefix without HTML sanitization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include%5B%5D")]
@@ -124,7 +134,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
             [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Wiki.Pages.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Maximum page size.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
             /// <summary>Sort directions matching `order_fields[]` by position. Missing directions default to `ASC`.</summary>
@@ -169,13 +179,13 @@ namespace Fegmm.ChurchTools.Wiki.Pages
             [QueryParameter("order_fields%5B%5D")]
             public global::Fegmm.ChurchTools.Wiki.Pages.GetOrder_fieldsQueryParameterType[] OrderFieldsAsGetOrderFieldsQueryParameterType { get; set; }
 #endif
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>One-based page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
             /// <summary>Maximum number of characters returned in `textPreview` when `include[]=preview` is requested. Ignored without `include[]=preview`.</summary>
             [QueryParameter("preview_length")]
             public int? PreviewLength { get; set; }
-            /// <summary>Search term for page titles and content. If provided, results are ordered by search relevance unless explicit order fields are given.</summary>
+            /// <summary>Trimmed search term. SQL LIKE wildcard characters % and _ are interpreted by the backend.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]

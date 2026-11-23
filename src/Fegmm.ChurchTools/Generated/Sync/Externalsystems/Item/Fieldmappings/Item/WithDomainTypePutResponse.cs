@@ -14,21 +14,13 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Field mapping for an external connection and domain. `GET` can return an unsaved mapping when none exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_data? Data { get; set; }
 #nullable restore
 #else
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_data Data { get; set; }
-#endif
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_meta? Meta { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse"/> and sets the default values.
@@ -56,7 +48,6 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_data>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_data.CreateFromDiscriminatorValue); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_meta>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -67,7 +58,6 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_data>("data", Data);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

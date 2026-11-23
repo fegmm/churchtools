@@ -52,11 +52,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings
         {
         }
         /// <summary>
-        /// Use this endpoint to get all person settings for this user.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns all stored preferences as a flat list of module/attribute/value records. No pagination, guaranteed order, or write-allowlist filtering is applied. An empty list means no stored settings were found; person existence is not checked separately.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Settings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Settings403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse?> GetAsSettingsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,14 +69,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Settings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Settings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to get all person settings for this user.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns all stored preferences as a flat list of module/attribute/value records. No pagination, guaranteed order, or write-allowlist filtering is applied. An empty list means no stored settings were found; person existence is not checked separately.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Settings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Settings403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSettingsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,10 +95,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Settings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Settings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.SettingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to get all person settings for this user.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns all stored preferences as a flat list of module/attribute/value records. No pagination, guaranteed order, or write-allowlist filtering is applied. An empty list means no stored settings were found; person existence is not checked separately.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

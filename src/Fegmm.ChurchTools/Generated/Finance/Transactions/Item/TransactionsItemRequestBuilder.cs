@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/{id}{?dry_run*,include*}", pathParameters)
+        public TransactionsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/{id}{?dry_run*,include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -41,14 +41,18 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/{id}{?dry_run*,include*}", rawUrl)
+        public TransactionsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/{id}{?dry_run*,include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete transaction
+        /// Deletes a standalone booking and its generated tax and cancellation bookings, together with attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for the accounting period, which must be open. Immutable bookings, generated tax bookings and split children cannot be deleted directly. A cancellation booking can be deleted to remove the cancellation link from its original booking. dry_run=true performs the same eligibility checks without deleting and returns HTTP 409 with the deletion assessment, including when deletion is possible.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsItemRequestBuilder.TransactionsItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,14 +63,24 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a transaction
+        /// Returns a single booking, including a child of a split transaction. Requires view or edit permission for its accounting period, or the corresponding group permission for its assigned cost center. Donor visibility is checked separately: a user who may see the booking but not its donors receives censored person placeholders and a null note. Request include[]=bills to include attached receipts. Related tax, cancellation and split bookings are referenced by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse?> GetAsTransactionsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsItemRequestBuilder.TransactionsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -77,14 +91,23 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a transaction
+        /// Returns a single booking, including a child of a split transaction. Requires view or edit permission for its accounting period, or the corresponding group permission for its assigned cost center. Donor visibility is checked separately: a user who may see the booking but not its donors receives censored person placeholders and a null note. Request include[]=bills to include attached receipts. Related tax, cancellation and split bookings are referenced by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTransactionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,15 +119,24 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update transaction
+        /// Updates a standalone booking. Requires edit permission for its original accounting period and posting permission on the supplied accounts. The original period must be open and the booking mutable; split children, generated tax bookings and cancellation bookings cannot be edited here. Required fields replace existing values. Missing cost center, donors and tax rate are cleared, while missing cash-discount fields retain their previous values. isImmutable=true finalizes the booking and any tax booking. Joint-donor consistency is checked when either donor ID changes.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces required booking fields. Omitted cost center, donor/spouse and tax rate are cleared; waiver defaults to false. Cash-discount fields are retained when cashDiscountId is omitted or null. Existing immutable bookings, generated tax bookings, cancellations and split children cannot be updated through the ordinary endpoint.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse?> PutAsTransactionsPutResponseAsync(global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsItemRequestBuilder.TransactionsItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -116,15 +148,24 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update transaction
+        /// Updates a standalone booking. Requires edit permission for its original accounting period and posting permission on the supplied accounts. The original period must be open and the booking mutable; split children, generated tax bookings and cancellation bookings cannot be edited here. Required fields replace existing values. Missing cost center, donors and tax rate are cleared, while missing cash-discount fields retain their previous values. isImmutable=true finalizes the booking and any tax booking. Joint-donor consistency is checked when either donor ID changes.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces required booking fields. Omitted cost center, donor/spouse and tax rate are cleared; waiver defaults to false. Cash-discount fields are retained when cashDiscountId is omitted or null. Existing immutable bookings, generated tax bookings, cancellations and split children cannot be updated through the ordinary endpoint.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsTransactionsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,10 +178,16 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Item.Transactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete transaction
+        /// Deletes a standalone booking and its generated tax and cancellation bookings, together with attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for the accounting period, which must be open. Immutable bookings, generated tax bookings and split children cannot be deleted directly. A cancellation booking can be deleted to remove the cancellation link from its original booking. dry_run=true performs the same eligibility checks without deleting and returns HTTP 409 with the deletion assessment, including when deletion is possible.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -155,11 +202,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get a transaction
+        /// Returns a single booking, including a child of a split transaction. Requires view or edit permission for its accounting period, or the corresponding group permission for its assigned cost center. Donor visibility is checked separately: a user who may see the booking but not its donors receives censored person placeholders and a null note. Request include[]=bills to include attached receipts. Related tax, cancellation and split bookings are referenced by ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -178,10 +225,10 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update transaction
+        /// Updates a standalone booking. Requires edit permission for its original accounting period and posting permission on the supplied accounts. The original period must be open and the booking mutable; split children, generated tax bookings and cancellation bookings cannot be edited here. Required fields replace existing values. Missing cost center, donors and tax rate are cleared, while missing cash-discount fields retain their previous values. isImmutable=true finalizes the booking and any tax booking. Joint-donor consistency is checked when either donor ID changes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces required booking fields. Omitted cost center, donor/spouse and tax rate are cleared; waiver defaults to false. Cash-discount fields are retained when cashDiscountId is omitted or null. Existing immutable bookings, generated tax bookings, cancellations and split children cannot be updated through the ordinary endpoint.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -209,7 +256,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
             return new global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete transaction
+        /// Deletes a standalone booking and its generated tax and cancellation bookings, together with attached receipts/files. Related statement movements are reset to open and unlinked. Requires edit permission for the accounting period, which must be open. Immutable bookings, generated tax bookings and split children cannot be deleted directly. A cancellation booking can be deleted to remove the cancellation link from its original booking. dry_run=true performs the same eligibility checks without deleting and returns HTTP 409 with the deletion assessment, including when deletion is possible.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsItemRequestBuilderDeleteQueryParameters 
@@ -217,25 +264,25 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
             /// <summary>If set to true, the deletion is simulated but nothing will be deleted.</summary>
             [QueryParameter("dry_run")]
             public bool? DryRun { get; set; }
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsDeleteIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.DeleteIncludeQueryParameterType[]? IncludeAsDeleteIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.DeleteIncludeQueryParameterType[] IncludeAsDeleteIncludeQueryParameterType { get; set; }
 #endif
         }
@@ -248,30 +295,30 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
         }
         /// <summary>
-        /// Get a transaction
+        /// Returns a single booking, including a child of a split transaction. Requires view or edit permission for its accounting period, or the corresponding group permission for its assigned cost center. Donor visibility is checked separately: a user who may see the booking but not its donors receives censored person placeholders and a null note. Request include[]=bills to include attached receipts. Related tax, cancellation and split bookings are referenced by ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
         }
@@ -284,30 +331,30 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
         }
         /// <summary>
-        /// Update transaction
+        /// Updates a standalone booking. Requires edit permission for its original accounting period and posting permission on the supplied accounts. The original period must be open and the booking mutable; split children, generated tax bookings and cancellation bookings cannot be edited here. Required fields replace existing values. Missing cost center, donors and tax rate are cleared, while missing cash-discount fields retain their previous values. isImmutable=true finalizes the booking and any tax booking. Joint-donor consistency is checked when either donor ID changes.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TransactionsItemRequestBuilderPutQueryParameters 
         {
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsPutIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[]? Include { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public string[] Include { get; set; }
 #endif
-            /// <summary>If set, the response will include the specified data.</summary>
+            /// <summary>Include additional information</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.PutIncludeQueryParameterType[]? IncludeAsPutIncludeQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include")]
+            [QueryParameter("include%5B%5D")]
             public global::Fegmm.ChurchTools.Finance.Transactions.Item.PutIncludeQueryParameterType[] IncludeAsPutIncludeQueryParameterType { get; set; }
 #endif
         }

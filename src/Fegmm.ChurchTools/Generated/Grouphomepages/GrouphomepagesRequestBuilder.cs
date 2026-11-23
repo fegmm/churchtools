@@ -46,7 +46,7 @@ namespace Fegmm.ChurchTools.Grouphomepages
         {
         }
         /// <summary>
-        /// Returns all enabled group homepages as lightweight domain objects. Each item contains the public API URL and frontend URL with the random group homepage hash, plus the parent group ID and all child group IDs used by the public page.
+        /// Public directory of every enabled group homepage as lightweight domain objects. No authentication or per-homepage view permission is required. The random page hashes are intentionally returned in apiUrl/frontendUrl and are not secrets suitable for access control. Entries include the owning parent group ID and hierarchy descendant IDs across all depths; this list does not apply the stored page depth or the detailed page’s public-group eligibility filter. Active, non-hidden hierarchy edges are followed, so child IDs can include internal groups and duplicates through multiple paths. There is no pagination or guaranteed ordering of homepage entries.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -64,7 +64,7 @@ namespace Fegmm.ChurchTools.Grouphomepages
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all enabled group homepages as lightweight domain objects. Each item contains the public API URL and frontend URL with the random group homepage hash, plus the parent group ID and all child group IDs used by the public page.
+        /// Public directory of every enabled group homepage as lightweight domain objects. No authentication or per-homepage view permission is required. The random page hashes are intentionally returned in apiUrl/frontendUrl and are not secrets suitable for access control. Entries include the owning parent group ID and hierarchy descendant IDs across all depths; this list does not apply the stored page depth or the detailed page’s public-group eligibility filter. Active, non-hidden hierarchy edges are followed, so child IDs can include internal groups and duplicates through multiple paths. There is no pagination or guaranteed ordering of homepage entries.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -83,7 +83,7 @@ namespace Fegmm.ChurchTools.Grouphomepages
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all enabled group homepages as lightweight domain objects. Each item contains the public API URL and frontend URL with the random group homepage hash, plus the parent group ID and all child group IDs used by the public page.
+        /// Public directory of every enabled group homepage as lightweight domain objects. No authentication or per-homepage view permission is required. The random page hashes are intentionally returned in apiUrl/frontendUrl and are not secrets suitable for access control. Entries include the owning parent group ID and hierarchy descendant IDs across all depths; this list does not apply the stored page depth or the detailed page’s public-group eligibility filter. Active, non-hidden hierarchy edges are followed, so child IDs can include internal groups and duplicates through multiple paths. There is no pagination or guaranteed ordering of homepage entries.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 {
+    /// <summary>
+    /// Stored directional field mapping. No separate entry ID is returned.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The from property</summary>
+        /// <summary>Source field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? From { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string From { get; set; }
 #endif
-        /// <summary>The fromFilter property</summary>
+        /// <summary>Adapter-specific source-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FromFilter { get; set; }
@@ -30,8 +31,6 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string FromFilter { get; set; }
 #endif
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
         /// <summary>The others property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,9 +39,9 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public UntypedNode Others { get; set; }
 #endif
-        /// <summary>The system property</summary>
+        /// <summary>Side of synchronization: `master` is ChurchTools and `es` is the configured external system.</summary>
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES_system? System { get; set; }
-        /// <summary>The to property</summary>
+        /// <summary>Target field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? To { get; set; }
@@ -50,7 +49,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string To { get; set; }
 #endif
-        /// <summary>The toFilter property</summary>
+        /// <summary>Adapter-specific target-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ToFilter { get; set; }
@@ -93,7 +92,6 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
             {
                 { "from", n => { From = n.GetStringValue(); } },
                 { "fromFilter", n => { FromFilter = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "others", n => { Others = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "system", n => { System = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES_system>(); } },
                 { "to", n => { To = n.GetStringValue(); } },
@@ -110,7 +108,6 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("from", From);
             writer.WriteStringValue("fromFilter", FromFilter);
-            writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<UntypedNode>("others", Others);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES_system>("system", System);
             writer.WriteStringValue("to", To);

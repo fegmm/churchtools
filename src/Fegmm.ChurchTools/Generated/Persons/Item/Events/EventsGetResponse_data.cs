@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Events
 {
+    /// <summary>
+    /// An occurrence in service planning linked to a calendar appointment. id identifies the planning event, appointmentId the underlying appointment (possibly a recurring series). This enriched read representation differs from the response to PUT /events/{eventId}.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -32,7 +33,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
 #else
         public global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_calendar Calendar { get; set; }
 #endif
-        /// <summary>status of chat room</summary>
+        /// <summary>Room lifecycle status. `STARTING` awaits confirmation from the central chat service.</summary>
         public global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_chatStatus? ChatStatus { get; set; }
         /// <summary>The Deprecated property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -43,7 +44,6 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
         public string Deprecated { get; set; }
 #endif
         /// <summary>The description property</summary>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -51,8 +51,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>End derived by adding the underlying appointment duration to this event occurrence’s start.</summary>
         public DateTimeOffset? EndDate { get; set; }
+        /// <summary>Assignments included by include=event_services. The property spelling follows the requested include.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_event_services>? Event_services { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_event_services> Event_services { get; set; }
+#endif
         /// <summary>The eventAdminIds property</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -70,7 +78,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
 #else
         public List<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_eventFiles> EventFiles { get; set; }
 #endif
-        /// <summary>to include set query-param `include=eventServices`</summary>
+        /// <summary>Assignments included by include=eventServices (legacy spelling). Always included by single-event and person-event reads.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_eventServices>? EventServices { get; set; }
@@ -98,7 +106,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Deprecated alias for description.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -106,7 +115,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
+        /// <summary>Computed UI permissions. startChat does not include all installation-level chat prerequisites; the chat action performs its own authorization checks.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_permissions? Permissions { get; set; }
@@ -158,6 +167,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "permissions", n => { Permissions = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_permissions>(global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_permissions.CreateFromDiscriminatorValue); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
+                { "event_services", n => { Event_services = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_event_services>(global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_event_services.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -174,6 +184,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events
             writer.WriteStringValue("@deprecated", Deprecated);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("endDate", EndDate);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_event_services>("event_services", Event_services);
             writer.WriteCollectionOfPrimitiveValues<int?>("eventAdminIds", EventAdminIds);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_eventFiles>("eventFiles", EventFiles);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.EventsGetResponse_data_eventServices>("eventServices", EventServices);

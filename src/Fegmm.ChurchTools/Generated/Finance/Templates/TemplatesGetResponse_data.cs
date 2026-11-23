@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Templates
 {
+    /// <summary>
+    /// Stored finance-template JSON file, with counts of the definitions it contains. These files describe a chart of accounts for reuse in another accounting period.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TemplatesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Finance.Templates
 #else
         public global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_counts Counts { get; set; }
 #endif
-        /// <summary>The domainIdentifier property</summary>
+        /// <summary>File-domain identifier, if assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainIdentifier { get; set; }
@@ -31,13 +32,7 @@ namespace Fegmm.ChurchTools.Finance.Templates
         public string DomainIdentifier { get; set; }
 #endif
         /// <summary>The domainType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainType { get; set; }
-#nullable restore
-#else
-        public string DomainType { get; set; }
-#endif
+        public global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_domainType? DomainType { get; set; }
         /// <summary>The filename property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,7 +42,7 @@ namespace Fegmm.ChurchTools.Finance.Templates
         public string Filename { get; set; }
 #endif
         /// <summary>The id property</summary>
-        public double? Id { get; set; }
+        public int? Id { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,10 +59,10 @@ namespace Fegmm.ChurchTools.Finance.Templates
 #else
         public string RelativeUrl { get; set; }
 #endif
-        /// <summary>The securityLevelId property</summary>
-        public double? SecurityLevelId { get; set; }
-        /// <summary>The size property</summary>
-        public double? Size { get; set; }
+        /// <summary>Stored file security level, if assigned.</summary>
+        public int? SecurityLevelId { get; set; }
+        /// <summary>File size in bytes, or null when unavailable.</summary>
+        public int? Size { get; set; }
         /// <summary>The url property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -103,13 +98,13 @@ namespace Fegmm.ChurchTools.Finance.Templates
             {
                 { "counts", n => { Counts = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_counts>(global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_counts.CreateFromDiscriminatorValue); } },
                 { "domainIdentifier", n => { DomainIdentifier = n.GetStringValue(); } },
-                { "domainType", n => { DomainType = n.GetStringValue(); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_domainType>(); } },
                 { "filename", n => { Filename = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetDoubleValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "relativeUrl", n => { RelativeUrl = n.GetStringValue(); } },
-                { "securityLevelId", n => { SecurityLevelId = n.GetDoubleValue(); } },
-                { "size", n => { Size = n.GetDoubleValue(); } },
+                { "securityLevelId", n => { SecurityLevelId = n.GetIntValue(); } },
+                { "size", n => { Size = n.GetIntValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -122,13 +117,13 @@ namespace Fegmm.ChurchTools.Finance.Templates
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_counts>("counts", Counts);
             writer.WriteStringValue("domainIdentifier", DomainIdentifier);
-            writer.WriteStringValue("domainType", DomainType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Templates.TemplatesGetResponse_data_domainType>("domainType", DomainType);
             writer.WriteStringValue("filename", Filename);
-            writer.WriteDoubleValue("id", Id);
+            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("relativeUrl", RelativeUrl);
-            writer.WriteDoubleValue("securityLevelId", SecurityLevelId);
-            writer.WriteDoubleValue("size", Size);
+            writer.WriteIntValue("securityLevelId", SecurityLevelId);
+            writer.WriteIntValue("size", Size);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);
         }

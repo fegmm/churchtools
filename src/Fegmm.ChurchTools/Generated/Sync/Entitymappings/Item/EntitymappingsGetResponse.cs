@@ -7,62 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 {
-    /// <summary>
-    /// Mapping information between a ChurchTools entity and its corresponding entity in a third party system.
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class EntitymappingsGetResponse : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ChurchTools Internal Domain Identifier</summary>
+        /// <summary>Stored link between a ChurchTools entity and an external record; deleting it does not delete either record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DomainId { get; set; }
+        public global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public string DomainId { get; set; }
+        public global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_data Data { get; set; }
 #endif
-        /// <summary>ChurchTools Domain Type</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainType { get; set; }
-#nullable restore
-#else
-        public string DomainType { get; set; }
-#endif
-        /// <summary>ID of Entity Mapping</summary>
-        public int? Id { get; set; }
-        /// <summary>Date of Last Sync</summary>
-        public DateTimeOffset? LastSyncedDate { get; set; }
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_meta? Meta { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_meta Meta { get; set; }
-#endif
-        /// <summary>scope key identifying the context of the entity mapping</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Scope { get; set; }
-#nullable restore
-#else
-        public string Scope { get; set; }
-#endif
-        /// <summary>Source Entity&apos;s Identifier</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SourceEntityId { get; set; }
-#nullable restore
-#else
-        public string SourceEntityId { get; set; }
-#endif
-        /// <summary>Id of Source System Registered in ChurchTools</summary>
-        public int? SourceId { get; set; }
-        /// <summary>Status of Relationship</summary>
-        public global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse"/> and sets the default values.
         /// </summary>
@@ -88,15 +47,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "domainId", n => { DomainId = n.GetStringValue(); } },
-                { "domainType", n => { DomainType = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "lastSyncedDate", n => { LastSyncedDate = n.GetDateTimeOffsetValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_meta>(global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_meta.CreateFromDiscriminatorValue); } },
-                { "scope", n => { Scope = n.GetStringValue(); } },
-                { "sourceEntityId", n => { SourceEntityId = n.GetStringValue(); } },
-                { "sourceId", n => { SourceId = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_status>(); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_data>(global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -106,15 +57,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("domainId", DomainId);
-            writer.WriteStringValue("domainType", DomainType);
-            writer.WriteIntValue("id", Id);
-            writer.WriteDateTimeOffsetValue("lastSyncedDate", LastSyncedDate);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_meta>("meta", Meta);
-            writer.WriteStringValue("scope", Scope);
-            writer.WriteStringValue("sourceEntityId", SourceEntityId);
-            writer.WriteIntValue("sourceId", SourceId);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_status>("status", Status);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

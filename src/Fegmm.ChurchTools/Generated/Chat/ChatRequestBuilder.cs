@@ -34,7 +34,7 @@ namespace Fegmm.ChurchTools.Chat
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChatRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat", pathParameters)
+        public ChatRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat{?nonce*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,53 +42,68 @@ namespace Fegmm.ChurchTools.Chat
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChatRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat", rawUrl)
+        public ChatRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat{?nonce*}", rawUrl)
         {
         }
         /// <summary>
-        /// Gets a list of all chats
+        /// Returns all chat rooms, or only rooms matching the supplied synchronization token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.ChatGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Chat.ChatGetResponse?> GetAsChatGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Chat.ChatGetResponse?> GetAsChatGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Chat.ChatGetResponse> GetAsChatGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Chat.ChatGetResponse> GetAsChatGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatGetResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Chat.Chat400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Chat.Chat403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatGetResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a list of all chats
+        /// Returns all chat rooms, or only rooms matching the supplied synchronization token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.ChatResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsChatGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Chat.ChatResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Chat.ChatResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Chat.ChatResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Chat.ChatResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Chat.Chat400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Chat.Chat403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Start new chat
+        /// Starts synchronization of a chat room with Matrix. New rooms have `STARTING` status and record the current user as creator.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.ChatPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Chat.ChatPostResponse?> PostAsChatPostResponseAsync(global::Fegmm.ChurchTools.Chat.ChatPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +115,20 @@ namespace Fegmm.ChurchTools.Chat
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatPostResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Chat.Chat403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatPostResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Start new chat
+        /// Starts synchronization of a chat room with Matrix. New rooms have `STARTING` status and record the current user as creator.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.ChatResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Chat403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsChatPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,20 +141,24 @@ namespace Fegmm.ChurchTools.Chat
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Chat.Chat403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.ChatResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.ChatResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gets a list of all chats
+        /// Returns all chat rooms, or only rooms matching the supplied synchronization token.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -143,7 +167,7 @@ namespace Fegmm.ChurchTools.Chat
             return requestInfo;
         }
         /// <summary>
-        /// Start new chat
+        /// Starts synchronization of a chat room with Matrix. New rooms have `STARTING` status and record the current user as creator.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -174,11 +198,28 @@ namespace Fegmm.ChurchTools.Chat
             return new global::Fegmm.ChurchTools.Chat.ChatRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns all chat rooms, or only rooms matching the supplied synchronization token.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ChatRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Synchronization token for central chat service callbacks.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("nonce")]
+            public string? Nonce { get; set; }
+#nullable restore
+#else
+            [QueryParameter("nonce")]
+            public string Nonce { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ChatRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class ChatRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Chat.ChatRequestBuilder.ChatRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

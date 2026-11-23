@@ -201,13 +201,13 @@ namespace Fegmm.ChurchTools.Persons
         public string LastName { get; set; }
 #endif
         /// <summary>The latitude property</summary>
-        public float? Latitude { get; set; }
+        public double? Latitude { get; set; }
         /// <summary>The latitudeLoose property</summary>
-        public float? LatitudeLoose { get; set; }
+        public double? LatitudeLoose { get; private set; }
         /// <summary>The longitude property</summary>
-        public float? Longitude { get; set; }
+        public double? Longitude { get; set; }
         /// <summary>The longitudeLoose property</summary>
-        public float? LongitudeLoose { get; set; }
+        public double? LongitudeLoose { get; private set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -234,7 +234,7 @@ namespace Fegmm.ChurchTools.Persons
 #else
         public string Nickname { get; set; }
 #endif
-        /// <summary>String with Optigem ID or empty string if no ID is set.</summary>
+        /// <summary>Optigem ID of the person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OptigemId { get; set; }
@@ -327,6 +327,14 @@ namespace Fegmm.ChurchTools.Persons
 #else
         public string Title { get; set; }
 #endif
+        /// <summary>Extensible visibility of a person.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Visibility { get; set; }
+#nullable restore
+#else
+        public string Visibility { get; set; }
+#endif
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? WeddingDate { get; set; }
         /// <summary>The zip property</summary>
@@ -343,6 +351,7 @@ namespace Fegmm.ChurchTools.Persons
         public PersonsPostResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
+            Visibility = "visible";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -400,10 +409,10 @@ namespace Fegmm.ChurchTools.Persons
                 { "lastEditedDate", n => { LastEditedDate = n.GetDateTimeOffsetValue(); } },
                 { "lastLogin", n => { LastLogin = n.GetDateTimeOffsetValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
-                { "latitude", n => { Latitude = n.GetFloatValue(); } },
-                { "latitudeLoose", n => { LatitudeLoose = n.GetFloatValue(); } },
-                { "longitude", n => { Longitude = n.GetFloatValue(); } },
-                { "longitudeLoose", n => { LongitudeLoose = n.GetFloatValue(); } },
+                { "latitude", n => { Latitude = n.GetDoubleValue(); } },
+                { "latitudeLoose", n => { LatitudeLoose = n.GetDoubleValue(); } },
+                { "longitude", n => { Longitude = n.GetDoubleValue(); } },
+                { "longitudeLoose", n => { LongitudeLoose = n.GetDoubleValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_meta>(global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "mobile", n => { Mobile = n.GetStringValue(); } },
                 { "nationalityId", n => { NationalityId = n.GetIntValue(); } },
@@ -424,6 +433,7 @@ namespace Fegmm.ChurchTools.Persons
                 { "street", n => { Street = n.GetStringValue(); } },
                 { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_tags>(global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_tags.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
+                { "visibility", n => { Visibility = n.GetStringValue(); } },
                 { "weddingDate", n => { WeddingDate = n.GetDateValue(); } },
                 { "zip", n => { Zip = n.GetStringValue(); } },
             };
@@ -473,10 +483,8 @@ namespace Fegmm.ChurchTools.Persons
             writer.WriteDateTimeOffsetValue("lastEditedDate", LastEditedDate);
             writer.WriteDateTimeOffsetValue("lastLogin", LastLogin);
             writer.WriteStringValue("lastName", LastName);
-            writer.WriteFloatValue("latitude", Latitude);
-            writer.WriteFloatValue("latitudeLoose", LatitudeLoose);
-            writer.WriteFloatValue("longitude", Longitude);
-            writer.WriteFloatValue("longitudeLoose", LongitudeLoose);
+            writer.WriteDoubleValue("latitude", Latitude);
+            writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("mobile", Mobile);
             writer.WriteIntValue("nationalityId", NationalityId);
@@ -497,6 +505,7 @@ namespace Fegmm.ChurchTools.Persons
             writer.WriteStringValue("street", Street);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.PersonsPostResponse_data_tags>("tags", Tags);
             writer.WriteStringValue("title", Title);
+            writer.WriteStringValue("visibility", Visibility);
             writer.WriteDateValue("weddingDate", WeddingDate);
             writer.WriteStringValue("zip", Zip);
             writer.WriteAdditionalData(AdditionalData);

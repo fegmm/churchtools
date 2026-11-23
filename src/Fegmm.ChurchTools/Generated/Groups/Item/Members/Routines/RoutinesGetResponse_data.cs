@@ -7,22 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Routines
 {
+    /// <summary>
+    /// Binds a routine to one group, group-type role and membership status. Matching memberships use this binding to select their automation; the nested routine contains configuration, not execution history.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RoutinesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupId property</summary>
+        /// <summary>Group using this routine.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The groupMemberStatus property</summary>
+        /// <summary>State of a person&apos;s membership in a group, independent of their role. active is an active membership; requested awaits confirmation; waiting is on the waiting list; to_delete is pending removal. Use GET /group/memberstatus for localized display names. A pending-removal membership still exists.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse_data_groupMemberStatus? GroupMemberStatus { get; set; }
-        /// <summary>The groupTypeRoleId property</summary>
+        /// <summary>Group-type role ID for which this binding applies.</summary>
         public int? GroupTypeRoleId { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of this role/status binding, distinct from routine.id.</summary>
         public int? Id { get; set; }
-        /// <summary>The routine property</summary>
+        /// <summary>Automation definition, including enabled and disabled steps as a nested tree. Domain context bindings and per-membership execution progress are separate resources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.RoutinesGetResponse_data_routine? Routine { get; set; }

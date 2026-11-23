@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
         {
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Person`. This endpoint calculates the result of all group internal permissions with regard to a person. That mean, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+invite persons: true`. This means, the current user can invite the person with `{personId}` to ChurchTools based on this group internal permissions. That could mean, the user can the person are in the same group or the user is in an superior groups, which inherits permissions.
+        /// Calculates what the authenticated user is granted through group-internal permissions toward the target person. It does not return that person’s own grants. The target groups come from the person’s memberships in non-archived groups, currently including requested, waiting and to-delete memberships. The caller’s effective internal grants across those groups are combined by maximum value for person-related keys. Missing flags are false and missing levels are 0; unrestricted levels use 99999. No person-visibility or existence check is performed, so an unknown person ID returns default values rather than 404. Global grants and additional person policies are not included. +edit persons is a deprecated boolean derived from the modern person-field level. Service-module keys are absent when that module is inactive.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPerson400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse?> GetAsWithPersonGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +49,19 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Person`. This endpoint calculates the result of all group internal permissions with regard to a person. That mean, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+invite persons: true`. This means, the current user can invite the person with `{personId}` to ChurchTools based on this group internal permissions. That could mean, the user can the person are in the same group or the user is in an superior groups, which inherits permissions.
+        /// Calculates what the authenticated user is granted through group-internal permissions toward the target person. It does not return that person’s own grants. The target groups come from the person’s memberships in non-archived groups, currently including requested, waiting and to-delete memberships. The caller’s effective internal grants across those groups are combined by maximum value for person-related keys. Missing flags are false and missing levels are 0; unrestricted levels use 99999. No person-visibility or existence check is performed, so an unknown person ID returns default values rather than 404. Global grants and additional person policies are not included. +edit persons is a deprecated boolean derived from the modern person-field level. Service-module keys are absent when that module is inactive.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPerson400Error">When receiving a 400 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithPersonGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +73,14 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPerson400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Person`. This endpoint calculates the result of all group internal permissions with regard to a person. That mean, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+invite persons: true`. This means, the current user can invite the person with `{personId}` to ChurchTools based on this group internal permissions. That could mean, the user can the person are in the same group or the user is in an superior groups, which inherits permissions.
+        /// Calculates what the authenticated user is granted through group-internal permissions toward the target person. It does not return that person’s own grants. The target groups come from the person’s memberships in non-archived groups, currently including requested, waiting and to-delete memberships. The caller’s effective internal grants across those groups are combined by maximum value for person-related keys. Missing flags are false and missing levels are 0; unrestricted levels use 99999. No person-visibility or existence check is performed, so an unknown person ID returns default values rather than 404. Global grants and additional person policies are not included. +edit persons is a deprecated boolean derived from the modern person-field level. Service-module keys are absent when that module is inactive.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

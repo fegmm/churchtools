@@ -33,12 +33,14 @@ namespace Fegmm.ChurchTools.Files.Item.Item.Link
         {
         }
         /// <summary>
-        /// Adds the given external link to the specified domain object.
+        /// Creates a URL attachment without fetching its target. Requires update permission and runs the selected category&apos;s file-save hooks.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Stores a URL as an attachment without downloading its target. The selected category’s file-save hooks still run.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.Link403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.Link404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse?> PostAsLinkPostResponseAsync(global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +52,22 @@ namespace Fegmm.ChurchTools.Files.Item.Item.Link
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.Item.Link.Link403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.Item.Link.Link404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds the given external link to the specified domain object.
+        /// Creates a URL attachment without fetching its target. Requires update permission and runs the selected category&apos;s file-save hooks.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Stores a URL as an attachment without downloading its target. The selected category’s file-save hooks still run.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.Link403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Files.Item.Item.Link.Link404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsLinkPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +80,18 @@ namespace Fegmm.ChurchTools.Files.Item.Item.Link
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Files.Item.Item.Link.Link403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Files.Item.Item.Link.Link404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkResponse>(requestInfo, global::Fegmm.ChurchTools.Files.Item.Item.Link.LinkResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds the given external link to the specified domain object.
+        /// Creates a URL attachment without fetching its target. Requires update permission and runs the selected category&apos;s file-save hooks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Stores a URL as an attachment without downloading its target. The selected category’s file-save hooks still run.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

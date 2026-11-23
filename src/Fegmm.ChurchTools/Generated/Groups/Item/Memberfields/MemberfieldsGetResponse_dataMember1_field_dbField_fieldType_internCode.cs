@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields
 {
-    /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
+    /// <summary>Input/storage type. select and radioselect use one option, multiselect uses multiple options. text and textarea require a configured length when created. api identifies an application-specific field type.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum MemberfieldsGetResponse_dataMember1_field_dbField_fieldType_internCode
     {

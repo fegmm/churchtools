@@ -8,28 +8,31 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Transactions
 {
+    /// <summary>
+    /// Creates one booking. The document date must lie within the open accounting period. Supply documentNumber unless the period generates numbers; omission or null then requests an automatically suggested number. Donation-validation bypass for this endpoint is a query parameter.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TransactionsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the debit account the amount is posted to.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Gross booking amount in integer minor currency units. With taxRateId, tax is calculated from this amount and split into a separate booking; the returned main booking contains the remaining net amount.</summary>
         public int? Amount { get; set; }
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Cash discount in the smallest currency unit. Used only together with cashDiscountId.</summary>
         public int? CashDiscountAmount { get; set; }
-        /// <summary>The cashDiscountId property</summary>
+        /// <summary>Cash-discount definition from the same accounting period. When supplied, cashDiscountAmount must also be non-null.</summary>
         public int? CashDiscountId { get; set; }
-        /// <summary>The contraAccountId property</summary>
+        /// <summary>ID of the credit (contra) account the amount is posted from. Equal to `accountId` only for a cost center transfer.</summary>
         public int? ContraAccountId { get; set; }
-        /// <summary>The costCenterId property</summary>
+        /// <summary>ID of the target cost center for a cost center transfer. Required when `accountId` and `contraAccountId` are equal, otherwise it must be omitted or `null`.</summary>
+        public int? ContraCostCenterId { get; set; }
+        /// <summary>Cost center from the same accounting period. Omission or null clears the assignment on update. Required as the source cost center for a cost center transfer.</summary>
         public int? CostCenterId { get; set; }
-        /// <summary>The documentDate property</summary>
+        /// <summary>Date printed on the underlying document/receipt.</summary>
         public Date? DocumentDate { get; set; }
-        /// <summary>The documentNumber property</summary>
+        /// <summary>Document number, required unless automatic numbering is enabled. An explicitly supplied value is used as-is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentNumber { get; set; }
@@ -37,15 +40,15 @@ namespace Fegmm.ChurchTools.Finance.Transactions
 #else
         public string DocumentNumber { get; set; }
 #endif
-        /// <summary>The donatorId property</summary>
+        /// <summary>Donor person ID. Normally required when only the credit account is a donation account. Donor assignments are retained only when exactly one side is a donation account.</summary>
         public int? DonatorId { get; set; }
-        /// <summary>The donatorSpouseId property</summary>
+        /// <summary>Spouse for joint donation receipts. Requires a different donor person and an existing spouse relationship; inconsistent assignments return 422.</summary>
         public int? DonatorSpouseId { get; set; }
-        /// <summary>True, if the transaction has been created through a sync.</summary>
+        /// <summary>Mark this booking as created through a sync.</summary>
         public bool? IsSynced { get; set; }
-        /// <summary>The isWaiverOfReimbursementOfExpenses property</summary>
+        /// <summary>Whether this is a donation through waived reimbursement of expenses. Defaults to false, including on update.</summary>
         public bool? IsWaiverOfReimbursementOfExpenses { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Free-text note describing the booking.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -53,7 +56,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>If set, a corresponding tax split booking automatically gets created.</summary>
+        /// <summary>Tax rate from the same accounting period. Generates or updates a separate tax booking. On update, omission or null removes the existing tax booking.</summary>
         public int? TaxRateId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPostRequestBody"/> and sets the default values.
@@ -61,6 +64,8 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         public TransactionsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsSynced = false;
+            IsWaiverOfReimbursementOfExpenses = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -85,6 +90,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
                 { "cashDiscountAmount", n => { CashDiscountAmount = n.GetIntValue(); } },
                 { "cashDiscountId", n => { CashDiscountId = n.GetIntValue(); } },
                 { "contraAccountId", n => { ContraAccountId = n.GetIntValue(); } },
+                { "contraCostCenterId", n => { ContraCostCenterId = n.GetIntValue(); } },
                 { "costCenterId", n => { CostCenterId = n.GetIntValue(); } },
                 { "documentDate", n => { DocumentDate = n.GetDateValue(); } },
                 { "documentNumber", n => { DocumentNumber = n.GetStringValue(); } },
@@ -108,6 +114,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             writer.WriteIntValue("cashDiscountAmount", CashDiscountAmount);
             writer.WriteIntValue("cashDiscountId", CashDiscountId);
             writer.WriteIntValue("contraAccountId", ContraAccountId);
+            writer.WriteIntValue("contraCostCenterId", ContraCostCenterId);
             writer.WriteIntValue("costCenterId", CostCenterId);
             writer.WriteDateValue("documentDate", DocumentDate);
             writer.WriteStringValue("documentNumber", DocumentNumber);

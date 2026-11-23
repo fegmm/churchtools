@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The campusId property</summary>
+        /// <summary>Optional campus association. Omission/null clears it; an unknown ID currently also resolves to no campus.</summary>
         public int? CampusId { get; set; }
-        /// <summary>The fileAccessWithoutPermission property</summary>
+        /// <summary>Whether files in this wiki category can be read without category-view permission. This flag does not make the wiki pages themselves public.</summary>
         public bool? FileAccessWithoutPermission { get; set; }
-        /// <summary>The inMenu property</summary>
+        /// <summary>Whether the category should appear in navigation menus; it is still returned by the category catalog when false.</summary>
         public bool? InMenu { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Category name; unlike page titles it is not trimmed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Sort order; negative values are accepted.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutRequestBody"/> and sets the default values.

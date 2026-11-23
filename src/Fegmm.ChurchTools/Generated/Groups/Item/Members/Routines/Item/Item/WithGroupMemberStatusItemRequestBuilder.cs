@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
         {
         }
         /// <summary>
-        /// Delete the membership routine for the specified group.
+        /// Deletes the binding for this exact group, group-type role and membership status, and also deletes the entire referenced routine and its steps. This is not an unlink-only operation. There is no delete-preview workflow. Requires authentication; this controller/service currently omit the group-specific permission checks used by the regular routine API. Missing bindings currently cause a server error rather than an idempotent 204 or a defined 404.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,15 +49,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the membership routine for the specified group.
+        /// Binds an existing empty routine to this exact group, group-type role and membership status. Create the routine first and provide its ID; a routine with existing steps is rejected with 422. The response includes the binding and nested routine. If the binding already exists, this request returns it unchanged and ignores the submitted routineId. Requires authentication; the current controller/service omit group-specific permission checks. This endpoint does not start executions or change routine steps. Missing/nonexistent routine IDs for a new binding currently cause a server error.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create-if-missing binding request. On an existing binding the current backend ignores routineId and returns the original routine. For a new binding routineId is required to avoid a server error.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse?> PutAsWithGroupMemberStatusPutResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +76,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the membership routine for the specified group.
+        /// Binds an existing empty routine to this exact group, group-type role and membership status. Create the routine first and provide its ID; a routine with existing steps is rejected with 422. The response includes the binding and nested routine. If the binding already exists, this request returns it unchanged and ignores the submitted routineId. Requires authentication; the current controller/service omit group-specific permission checks. This endpoint does not start executions or change routine steps. Missing/nonexistent routine IDs for a new binding currently cause a server error.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create-if-missing binding request. On an existing binding the current backend ignores routineId and returns the original routine. For a new binding routineId is required to avoid a server error.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithGroupMemberStatusPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,10 +104,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatus403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the membership routine for the specified group.
+        /// Deletes the binding for this exact group, group-type role and membership status, and also deletes the entire referenced routine and its steps. This is not an unlink-only operation. There is no delete-preview workflow. Requires authentication; this controller/service currently omit the group-specific permission checks used by the regular routine API. Missing bindings currently cause a server error rather than an idempotent 204 or a defined 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,14 +127,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Update the membership routine for the specified group.
+        /// Binds an existing empty routine to this exact group, group-type role and membership status. Create the routine first and provide its ID; a routine with existing steps is rejected with 422. The response includes the binding and nested routine. If the binding already exists, this request returns it unchanged and ignores the submitted routineId. Requires authentication; the current controller/service omit group-specific permission checks. This endpoint does not start executions or change routine steps. Missing/nonexistent routine IDs for a new binding currently cause a server error.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create-if-missing binding request. On an existing binding the current backend ignores routineId and returns the original routine. For a new binding routineId is required to avoid a server error.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

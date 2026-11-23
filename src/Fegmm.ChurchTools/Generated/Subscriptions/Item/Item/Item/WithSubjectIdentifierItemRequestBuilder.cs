@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
         {
         }
         /// <summary>
-        /// Delete a subscription.
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Removes the stored override, not the implicit default. If no explicit row exists, returns 404 even when GET returns an implicit subscription. Removing an inactive override can enable notifications again through the default; use PUT with isActive=false to opt out. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +50,23 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a specific subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions. This endpoint returns one object using the canonical subject and identifier, without a compatibility copy. It returns 404 when no eligible effective subscription exists and 422 if more than one result remains.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse?> GetAsWithSubjectIdentifierGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +77,23 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a specific subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions. This endpoint returns one object using the canonical subject and identifier, without a compatibility copy. It returns 404 when no eligible effective subscription exists and 422 if more than one result remains.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithSubjectIdentifierGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,47 +105,71 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Creates or updates a stored override and returns that single object before read-side eligibility filtering. Omitted isActive becomes true and omitted options clears existing options to null. For post_summary, options.filter and 1–7 distinct options.weekdays are required, and the current person needs a receiving email address. Use identifier 0 for post_summary. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse"/></returns>
+        /// <param name="body">Explicit override. Subject and identifier come from the path. post_summary requires PostSummarySubscriptionOptions; other subjects accept optional opaque options.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse?> PutAsWithSubjectIdentifierPutResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse?> PutAsWithSubjectIdentifierPutResponseAsync(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse> PutAsWithSubjectIdentifierPutResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse> PutAsWithSubjectIdentifierPutResponseAsync(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPutRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Creates or updates a stored override and returns that single object before read-side eligibility filtering. Omitted isActive becomes true and omitted options clears existing options to null. For post_summary, options.filter and 1–7 distinct options.weekdays are required, and the current person needs a receiving email address. Use identifier 0 for post_summary. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse"/></returns>
+        /// <param name="body">Explicit override. Subject and identifier come from the path. post_summary requires PostSummarySubscriptionOptions; other subjects accept optional opaque options.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithSubjectIdentifierPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse?> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse?> PutAsync(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse> PutAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse> PutAsync(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPutRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifier403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a subscription.
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Removes the stored override, not the implicit default. If no explicit row exists, returns 404 even when GET returns an implicit subscription. Removing an inactive override can enable notifications again through the default; use PUT with isActive=false to opt out. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -139,11 +184,11 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get a specific subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Read results include active and inactive subscriptions, after subject-specific eligibility filtering: meeting/service requests require a registered push-capable device, email summaries require an eligible recipient, and resources require administration or booking-administration rights. A stored override can therefore be absent from a read response. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions. This endpoint returns one object using the canonical subject and identifier, without a compatibility copy. It returns 404 when no eligible effective subscription exists and 422 if more than one result remains.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -162,22 +207,25 @@ namespace Fegmm.ChurchTools.Subscriptions.Item.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// Create a new subscription
+        /// Subscriptions control notifications for a subject (for example a group, post or resource). Explicit settings override implicit defaults for the same person, subject and identifier. Only the current person may access their own subscriptions. Creates or updates a stored override and returns that single object before read-side eligibility filtering. Omitted isActive becomes true and omitted options clears existing options to null. For post_summary, options.filter and 1–7 distinct options.weekdays are required, and the current person needs a receiving email address. Use identifier 0 for post_summary. Legacy subjects meetingrequests and servicerequests are normalized to meetingrequest and servicerequest; identifier 0 is normalized to root for both. List responses additionally include a legacy alias for each canonical root result. These aliases are compatibility copies, not separate subscriptions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Explicit override. Subject and identifier come from the path. post_summary requires PostSummarySubscriptionOptions; other subjects accept optional opaque options.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Subscriptions.Item.Item.Item.WithSubjectIdentifierPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

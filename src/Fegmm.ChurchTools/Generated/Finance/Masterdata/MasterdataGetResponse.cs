@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Finance definitions needed for one accounting period. Clients and periods include all entries visible to the caller; account types, classes, groups and tax types are installation-wide. Accounts, cost centers, tax rates, cash discounts and transaction purposes relate to the selected period.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data? Data { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data Data { get; set; }
 #endif
-        /// <summary>The meta property</summary>
+        /// <summary>Counts of the returned collections, without pagination. allowedClients is the configured client limit, not the number of remaining slots.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_meta? Meta { get; set; }
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_meta Meta { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
+        /// <summary>Finance UI capabilities for the current caller. Resource-specific authorization still applies.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_permissions? Permissions { get; set; }

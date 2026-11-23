@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Files.Item
 {
     /// <summary>
-    /// Optional target domain object to copy this file to
+    /// Target attachment context to which the file is copied.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DomainTypePatchRequestBody_copyTo : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Target domain identifier</summary>
+        /// <summary>Target identifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainId { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Files.Item
 #else
         public string DomainId { get; set; }
 #endif
-        /// <summary>Target domain type</summary>
+        /// <summary>Target attachment category.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainType { get; set; }

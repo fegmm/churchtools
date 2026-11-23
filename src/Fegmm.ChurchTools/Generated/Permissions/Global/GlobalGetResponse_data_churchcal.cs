@@ -31,28 +31,28 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The editCalendarEntryTemplate property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditCalendarEntryTemplate { get; set; }
+        public List<int?>? EditCalendarEntryTemplate { get; set; }
 #nullable restore
 #else
-        public List<double?> EditCalendarEntryTemplate { get; set; }
+        public List<int?> EditCalendarEntryTemplate { get; set; }
 #endif
         /// <summary>The editCategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditCategory { get; set; }
+        public List<int?>? EditCategory { get; set; }
 #nullable restore
 #else
-        public List<double?> EditCategory { get; set; }
+        public List<int?> EditCategory { get; set; }
 #endif
         /// <summary>The view property</summary>
         public bool? View { get; set; }
         /// <summary>The viewCategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewCategory { get; set; }
+        public List<int?>? ViewCategory { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewCategory { get; set; }
+        public List<int?> ViewCategory { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data_churchcal"/> and sets the default values.
@@ -86,10 +86,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
                 { "assistance mode", n => { AssistanceMode = n.GetBoolValue(); } },
                 { "create group category", n => { CreateGroupCategory = n.GetBoolValue(); } },
                 { "create personal category", n => { CreatePersonalCategory = n.GetBoolValue(); } },
-                { "edit calendar entry template", n => { EditCalendarEntryTemplate = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit category", n => { EditCategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit calendar entry template", n => { EditCalendarEntryTemplate = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit category", n => { EditCategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view category", n => { ViewCategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view category", n => { ViewCategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -106,10 +106,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
             writer.WriteBoolValue("assistance mode", AssistanceMode);
             writer.WriteBoolValue("create group category", CreateGroupCategory);
             writer.WriteBoolValue("create personal category", CreatePersonalCategory);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit calendar entry template", EditCalendarEntryTemplate);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit category", EditCategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit calendar entry template", EditCalendarEntryTemplate);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit category", EditCategory);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view category", ViewCategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view category", ViewCategory);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

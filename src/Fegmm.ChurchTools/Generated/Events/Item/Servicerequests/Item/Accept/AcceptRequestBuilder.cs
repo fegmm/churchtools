@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept
         {
         }
         /// <summary>
-        /// Accept the specified service request.
+        /// Accepts an assigned, valid service request. On first acceptance it creates a new confirmed record, invalidates previous records for the slot, adjusts related exchange requests and sends notifications. A comment is stored on first acceptance only if the service allows comments on confirmation. If already accepted, the same record is returned and its comment is updated. Requires permission to update the assignment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse?> PostAsAcceptPostResponseAsync(global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Accept the specified service request.
+        /// Accepts an assigned, valid service request. On first acceptance it creates a new confirmed record, invalidates previous records for the slot, adjusts related exchange requests and sends notifications. A comment is stored on first acceptance only if the service allows comments on confirmation. If already accepted, the same record is returned and its comment is updated. Requires permission to update the assignment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAcceptPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.Accept404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Accept.AcceptResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Accept the specified service request.
+        /// Accepts an assigned, valid service request. On first acceptance it creates a new confirmed record, invalidates previous records for the slot, adjusts related exchange requests and sends notifications. A comment is stored on first acceptance only if the service allows comments on confirmation. If already accepted, the same record is returned and its comment is updated. Requires permission to update the assignment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

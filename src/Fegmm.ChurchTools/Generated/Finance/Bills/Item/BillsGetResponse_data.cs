@@ -8,16 +8,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Bills.Item
 {
+    /// <summary>
+    /// Supporting document (Beleg) attached to a finance booking or booking suggestion. This represents the uploaded evidence, not an invoice or payment request.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BillsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountingPeriodId property</summary>
+        /// <summary>Accounting period shared by the linked booking or suggestion.</summary>
         public int? AccountingPeriodId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The file property</summary>
+        /// <summary>File attached to a bill. This embedded representation has no file ID; use its fileUrl to download the document.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Bills.Item.BillsGetResponse_data_file? File { get; set; }
@@ -35,15 +36,15 @@ namespace Fegmm.ChurchTools.Finance.Bills.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Bills.Item.BillsGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The splitTransactionId property</summary>
+        /// <summary>Linked split transaction, covering its component transactions. Null when no such link is stored.</summary>
         public int? SplitTransactionId { get; set; }
-        /// <summary>The submittedDate property</summary>
+        /// <summary>Date the supporting document was submitted, independently of the booking date.</summary>
         public Date? SubmittedDate { get; set; }
-        /// <summary>The submittedPid property</summary>
+        /// <summary>Person who submitted the document. Must exist and be visible to the caller.</summary>
         public int? SubmittedPid { get; set; }
-        /// <summary>The transactionId property</summary>
+        /// <summary>Linked ordinary transaction. Null when no such link is stored.</summary>
         public int? TransactionId { get; set; }
-        /// <summary>The transactionSuggestionId property</summary>
+        /// <summary>Linked booking suggestion from an account statement. Null when no such link is stored.</summary>
         public int? TransactionSuggestionId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Bills.Item.BillsGetResponse_data"/> and sets the default values.

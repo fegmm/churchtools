@@ -7,13 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Agendatemplates.Item
 {
+    /// <summary>
+    /// Compatibility mapping included in the response.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithAgendaGetResponse_data_Deprecated : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The isFinal property</summary>
+        public global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse_data_Deprecated_isFinal? IsFinal { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse_data_Deprecated"/> and sets the default values.
         /// </summary>
@@ -39,6 +42,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "isFinal", n => { IsFinal = n.GetEnumValue<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse_data_Deprecated_isFinal>(); } },
             };
         }
         /// <summary>
@@ -48,6 +52,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse_data_Deprecated_isFinal>("isFinal", IsFinal);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Eventtemplates
 {
+    /// <summary>
+    /// This is separate from a calendar appointment template. When creating an event for an appointment with eventTemplateId, the current event-creation service copies description, `adminIds`, service slot counts and facts. The appointment and supplied startDate determine the new event’s appointment and time; the remaining scheduling fields are template metadata for clients.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventtemplatesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The adminIds property</summary>
+        /// <summary>Database storage can return numeric IDs as strings. `null` means no stored administrator list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AdminIds { get; set; }
@@ -22,11 +23,19 @@ namespace Fegmm.ChurchTools.Eventtemplates
 #else
         public List<int?> AdminIds { get; set; }
 #endif
-        /// <summary>The calendarId property</summary>
+        /// <summary>Default calendar ID; `null` when no default is stored.</summary>
         public int? CalendarId { get; set; }
-        /// <summary>The durationInSeconds property</summary>
+        /// <summary>Empty text is converted to `null` when the event is created from this template.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>Default duration in seconds, not minutes.</summary>
         public int? DurationInSeconds { get; set; }
-        /// <summary>The eventName property</summary>
+        /// <summary>Proposed event name; `null` when no default is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EventName { get; set; }
@@ -34,21 +43,22 @@ namespace Fegmm.ChurchTools.Eventtemplates
 #else
         public string EventName { get; set; }
 #endif
-        /// <summary>The facts property</summary>
+        /// <summary>Default recorded values keyed by fact definition ID from /facts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_facts? Facts { get; set; }
+        public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts? Facts { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_facts Facts { get; set; }
+        public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts Facts { get; set; }
 #endif
-        /// <summary>The hour property</summary>
+        /// <summary>Default local start hour; `null` when no default is stored.</summary>
         public int? Hour { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID to use as eventTemplateId when creating an event for a calendar appointment.</summary>
         public int? Id { get; set; }
-        /// <summary>The minute property</summary>
+        /// <summary>Default local start minute; `null` when no default is stored.</summary>
         public int? Minute { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Deprecated alias for description.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -56,7 +66,7 @@ namespace Fegmm.ChurchTools.Eventtemplates
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The services property</summary>
+        /// <summary>Service roles and their requested slot counts; an empty list is allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_services>? Services { get; set; }
@@ -64,9 +74,9 @@ namespace Fegmm.ChurchTools.Eventtemplates
 #else
         public List<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_services> Services { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Template display order. This endpoint sorts by `sortKey` ascending.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The templateName property</summary>
+        /// <summary>Name of the reusable template, distinct from the proposed event name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TemplateName { get; set; }
@@ -101,9 +111,10 @@ namespace Fegmm.ChurchTools.Eventtemplates
             {
                 { "adminIds", n => { AdminIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "calendarId", n => { CalendarId = n.GetIntValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "durationInSeconds", n => { DurationInSeconds = n.GetIntValue(); } },
                 { "eventName", n => { EventName = n.GetStringValue(); } },
-                { "facts", n => { Facts = n.GetObjectValue<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_facts>(global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_facts.CreateFromDiscriminatorValue); } },
+                { "facts", n => { Facts = n.GetObjectValue<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts>(global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts.CreateFromDiscriminatorValue); } },
                 { "hour", n => { Hour = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "minute", n => { Minute = n.GetIntValue(); } },
@@ -122,9 +133,10 @@ namespace Fegmm.ChurchTools.Eventtemplates
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<int?>("adminIds", AdminIds);
             writer.WriteIntValue("calendarId", CalendarId);
+            writer.WriteStringValue("description", Description);
             writer.WriteIntValue("durationInSeconds", DurationInSeconds);
             writer.WriteStringValue("eventName", EventName);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_facts>("facts", Facts);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts>("facts", Facts);
             writer.WriteIntValue("hour", Hour);
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("minute", Minute);
@@ -133,6 +145,83 @@ namespace Fegmm.ChurchTools.Eventtemplates
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteStringValue("templateName", TemplateName);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1"/>, <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember2"/>, List&lt;string&gt;
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EventtemplatesGetResponse_data_facts : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1? EventtemplatesGetResponseDataFactsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1 EventtemplatesGetResponseDataFactsMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember2? EventtemplatesGetResponseDataFactsMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember2 EventtemplatesGetResponseDataFactsMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type List&lt;string&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public List<string>? String { get; set; }
+#nullable restore
+#else
+            public List<string> String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data.EventtemplatesGetResponse_data_facts();
+                if(parseNode.GetCollectionOfPrimitiveValues<string>()?.AsList() is List<string> stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.EventtemplatesGetResponseDataFactsMember1 = new global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1();
+                    result.EventtemplatesGetResponseDataFactsMember2 = new global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember2();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(EventtemplatesGetResponseDataFactsMember1 != null || EventtemplatesGetResponseDataFactsMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(EventtemplatesGetResponseDataFactsMember1, EventtemplatesGetResponseDataFactsMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteCollectionOfPrimitiveValues<string>(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_factsMember1>(null, EventtemplatesGetResponseDataFactsMember1, EventtemplatesGetResponseDataFactsMember2);
+                }
+            }
         }
     }
 }

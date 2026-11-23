@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
+    /// <summary>Catalog used by this filter.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GrouphomepagePutRequestBody_filters_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "agegroups")]
         #pragma warning disable CS1591

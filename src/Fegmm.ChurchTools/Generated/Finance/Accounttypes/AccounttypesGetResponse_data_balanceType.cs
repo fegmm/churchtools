@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accounttypes
 {
+    /// <summary>Balance-sheet side: assets or liabilities. Omit this field for a profit-and-loss account type. On update, omission also clears the balance-sheet classification.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum AccounttypesGetResponse_data_balanceType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "assets")]
         #pragma warning disable CS1591

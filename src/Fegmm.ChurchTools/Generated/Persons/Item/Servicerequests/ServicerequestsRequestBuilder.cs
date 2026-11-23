@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ServicerequestsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/servicerequests{?only_future*}", pathParameters)
+        public ServicerequestsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/servicerequests{?getAllInFuture*,only_future*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +55,17 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ServicerequestsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/servicerequests{?only_future*}", rawUrl)
+        public ServicerequestsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/servicerequests{?getAllInFuture*,only_future*}", rawUrl)
         {
         }
         /// <summary>
-        /// Use this endpoint to get all service requests for this user.
+        /// Returns an unpaginated list of visible, valid assignments for this person, including both outstanding and confirmed requests. Declined and superseded records are excluded. Sorted by event start ascending. only_future=true starts at midnight today, so events earlier today are included. meta.count is the number returned after permission filtering.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse?> GetAsServicerequestsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsRequestBuilder.ServicerequestsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to get all service requests for this user.
+        /// Returns an unpaginated list of visible, valid assignments for this person, including both outstanding and confirmed requests. Declined and superseded records are excluded. Sorted by event start ascending. only_future=true starts at midnight today, so events earlier today are included. meta.count is the number returned after permission filtering.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsServicerequestsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,10 +102,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Servicerequests403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to get all service requests for this user.
+        /// Returns an unpaginated list of visible, valid assignments for this person, including both outstanding and confirmed requests. Declined and superseded records are excluded. Sorted by event start ascending. only_future=true starts at midnight today, so events earlier today are included. meta.count is the number returned after permission filtering.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,12 +138,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests
             return new global::Fegmm.ChurchTools.Persons.Item.Servicerequests.ServicerequestsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Use this endpoint to get all service requests for this user.
+        /// Returns an unpaginated list of visible, valid assignments for this person, including both outstanding and confirmed requests. Declined and superseded records are excluded. Sorted by event start ascending. only_future=true starts at midnight today, so events earlier today are included. meta.count is the number returned after permission filtering.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ServicerequestsRequestBuilderGetQueryParameters 
         {
-            /// <summary>If set to true, only service requests still future are returned (no matter which state). Otherwise (default), open requests from past and future are returned.</summary>
+            /// <summary>Legacy alias for only_future.</summary>
+            [Obsolete("")]
+            [QueryParameter("getAllInFuture")]
+            public bool? GetAllInFuture { get; set; }
+            /// <summary>Include only events starting at or after midnight today. Both outstanding and confirmed valid assignments are included.</summary>
             [QueryParameter("only_future")]
             public bool? OnlyFuture { get; set; }
         }

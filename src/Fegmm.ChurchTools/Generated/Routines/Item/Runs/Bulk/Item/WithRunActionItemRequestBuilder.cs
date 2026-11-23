@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item
         {
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. runIds is a nonempty list. Each run is processed in a separate transaction; earlier runs may remain changed when a later one fails. The bulk endpoint validates no currentIteration/waitingSince fields, so update cannot change those values here. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse?> PostAsWithRunActionPostResponseAsync(global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. runIds is a nonempty list. Each run is processed in a separate transaction; earlier runs may remain changed when a later one fails. The bulk endpoint validates no currentIteration/waitingSince fields, so update cannot change those values here. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithRunActionPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunAction404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. runIds is a nonempty list. Each run is processed in a separate transaction; earlier runs may remain changed when a later one fails. The bulk endpoint validates no currentIteration/waitingSince fields, so update cannot change those values here. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

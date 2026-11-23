@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields.Item.Options
 {
+    /// <summary>
+    /// Option row for the selected field’s underlying masterdata table. Read `/dbfields/{fieldId}/options/metadata` first: provide every column whose `isAutoIncrement` is `false`, using its API name. There is no universal set of writable keys across all fields. For custom selection tables, `name` and `sortKey` are both required.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class OptionsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Common option label. Custom selection-table labels contain 1–30 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order, required for custom selection tables and any metadata exposing a non-auto-increment `sortKey` column.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostRequestBody"/> and sets the default values.

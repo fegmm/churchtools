@@ -17,14 +17,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Documents
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.documents.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithDocumentItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithDocumentItemRequestBuilder this[string position]
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithHtmlTemplateItemRequestBuilder"/></returns>
+        public global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithHtmlTemplateItemRequestBuilder this[string position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("documentId", position);
-                return new global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithDocumentItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("htmlTemplateId", position);
+                return new global::Fegmm.ChurchTools.Groups.Item.Documents.Item.WithHtmlTemplateItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>

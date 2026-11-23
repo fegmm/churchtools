@@ -7,36 +7,37 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
+    /// <summary>
+    /// Settings used to create a homepage for the path group. Five display/enabled flags are required; defaults apply to omitted layout, ordering and depth fields. filters defaults to no visible filters.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GrouphomepagePutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The customDescription property</summary>
+        /// <summary>Custom description. Trimmed; null or blank clears the value. Omission preserves the current value on update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription? CustomDescription { get; set; }
+        public string? CustomDescription { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription CustomDescription { get; set; }
+        public string CustomDescription { get; set; }
 #endif
-        /// <summary>The customTitle property</summary>
+        /// <summary>Custom heading. Trimmed; null or blank clears the value. Omission preserves the current value on update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle? CustomTitle { get; set; }
+        public string? CustomTitle { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle CustomTitle { get; set; }
+        public string CustomTitle { get; set; }
 #endif
-        /// <summary>The defaultView property</summary>
+        /// <summary>Initial group display layout.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_defaultView? DefaultView { get; set; }
-        /// <summary>The depth property</summary>
+        /// <summary>Maximum child hierarchy depth; 1 includes direct children. The public endpoint can override this value.</summary>
         public int? Depth { get; set; }
-        /// <summary>Determines which content is displayed in a group homepage header field.</summary>
+        /// <summary>Header content source. Omission uses group for a new page and preserves the current setting on update.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_descriptionMode? DescriptionMode { get; set; }
-        /// <summary>The filters property</summary>
+        /// <summary>Replaces the enabled filters in the supplied order. Omission or an empty array disables all five filters. options from read responses are ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters>? Filters { get; set; }
@@ -44,23 +45,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #else
         public List<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters> Filters { get; set; }
 #endif
-        /// <summary>The isCollapsed property</summary>
+        /// <summary>Whether the group list starts collapsed.</summary>
         public bool? IsCollapsed { get; set; }
-        /// <summary>The isEnabled property</summary>
+        /// <summary>Whether the public hash URL may be opened.</summary>
         public bool? IsEnabled { get; set; }
-        /// <summary>The orderBy property</summary>
+        /// <summary>Group field used to sort the page.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_orderBy? OrderBy { get; set; }
-        /// <summary>The orderDirection property</summary>
+        /// <summary>Ascending or descending sort order.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_orderDirection? OrderDirection { get; set; }
-        /// <summary>The showFilters property</summary>
+        /// <summary>Display the filter controls. Individual filter visibility is configured with filters.</summary>
         public bool? ShowFilters { get; set; }
-        /// <summary>The showGroupImages property</summary>
+        /// <summary>Include group images in public group details.</summary>
         public bool? ShowGroupImages { get; set; }
-        /// <summary>The showLeaders property</summary>
+        /// <summary>Include leaders in public group details.</summary>
         public bool? ShowLeaders { get; set; }
-        /// <summary>The showMap property</summary>
+        /// <summary>Enable the map when the global OpenStreetMap setting also permits it.</summary>
         public bool? ShowMap { get; set; }
-        /// <summary>Determines which content is displayed in a group homepage header field.</summary>
+        /// <summary>Header content source. Omission uses group for a new page and preserves the current setting on update.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_titleMode? TitleMode { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody"/> and sets the default values.
@@ -68,6 +69,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public GrouphomepagePutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            DefaultView = global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_defaultView.Tile;
+            Depth = 1;
+            IsCollapsed = false;
+            OrderBy = global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_orderBy.Name;
+            OrderDirection = global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_orderDirection.ASC;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -87,8 +93,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "customDescription", n => { CustomDescription = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription.CreateFromDiscriminatorValue); } },
-                { "customTitle", n => { CustomTitle = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle.CreateFromDiscriminatorValue); } },
+                { "customDescription", n => { CustomDescription = n.GetStringValue(); } },
+                { "customTitle", n => { CustomTitle = n.GetStringValue(); } },
                 { "defaultView", n => { DefaultView = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_defaultView>(); } },
                 { "depth", n => { Depth = n.GetIntValue(); } },
                 { "descriptionMode", n => { DescriptionMode = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_descriptionMode>(); } },
@@ -111,8 +117,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription>("customDescription", CustomDescription);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle>("customTitle", CustomTitle);
+            writer.WriteStringValue("customDescription", CustomDescription);
+            writer.WriteStringValue("customTitle", CustomTitle);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_defaultView>("defaultView", DefaultView);
             writer.WriteIntValue("depth", Depth);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_descriptionMode>("descriptionMode", DescriptionMode);
@@ -127,140 +133,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             writer.WriteBoolValue("showMap", ShowMap);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_titleMode>("titleMode", TitleMode);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customDescriptionMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class GrouphomepagePutRequestBody_customDescription : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customDescriptionMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customDescriptionMember1? GrouphomepagePutRequestBodyCustomDescriptionMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customDescriptionMember1 GrouphomepagePutRequestBodyCustomDescriptionMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customDescription();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(GrouphomepagePutRequestBodyCustomDescriptionMember1 != null)
-                {
-                    return GrouphomepagePutRequestBodyCustomDescriptionMember1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(GrouphomepagePutRequestBodyCustomDescriptionMember1 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customDescriptionMember1>(null, GrouphomepagePutRequestBodyCustomDescriptionMember1);
-                }
-                else if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customTitleMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class GrouphomepagePutRequestBody_customTitle : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customTitleMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customTitleMember1? GrouphomepagePutRequestBodyCustomTitleMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customTitleMember1 GrouphomepagePutRequestBodyCustomTitleMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody.GrouphomepagePutRequestBody_customTitle();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(GrouphomepagePutRequestBodyCustomTitleMember1 != null)
-                {
-                    return GrouphomepagePutRequestBodyCustomTitleMember1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(GrouphomepagePutRequestBodyCustomTitleMember1 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_customTitleMember1>(null, GrouphomepagePutRequestBodyCustomTitleMember1);
-                }
-                else if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-            }
         }
     }
 }

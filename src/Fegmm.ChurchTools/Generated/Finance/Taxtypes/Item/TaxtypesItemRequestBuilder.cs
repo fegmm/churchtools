@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
         {
         }
         /// <summary>
-        /// Delete tax type
+        /// Deletes this tax type if no tax rates reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +52,21 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a tax type
+        /// Tax types group tax rates by their accounting purpose, for example input tax or output tax. The percentage and receiving ledger account are configured on each tax rate. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse?> GetAsTaxtypesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a tax type
+        /// Tax types group tax rates by their accounting purpose, for example input tax or output tax. The percentage and receiving ledger account are configured on each tax rate. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTaxtypesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +105,24 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update tax type
+        /// Replaces this tax type. Requires finance “edit masterdata”. All required creation fields must be supplied again. Omitted name is cleared; names must remain unique.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this tax type. </param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse?> PutAsTaxtypesPutResponseAsync(global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +134,24 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update tax type
+        /// Replaces this tax type. Requires finance “edit masterdata”. All required creation fields must be supplied again. Omitted name is cleared; names must remain unique.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this tax type. </param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsTaxtypesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +164,16 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxtypes.Item.Taxtypes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete tax type
+        /// Deletes this tax type if no tax rates reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +192,7 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a tax type
+        /// Tax types group tax rates by their accounting purpose, for example input tax or output tax. The percentage and receiving ledger account are configured on each tax rate. Returns one definition by ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +211,10 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update tax type
+        /// Replaces this tax type. Requires finance “edit masterdata”. All required creation fields must be supplied again. Omitted name is cleared; names must remain unique.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement values for this tax type. </param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +242,7 @@ namespace Fegmm.ChurchTools.Finance.Taxtypes.Item
             return new global::Fegmm.ChurchTools.Finance.Taxtypes.Item.TaxtypesItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete tax type
+        /// Deletes this tax type if no tax rates reference it. Requires finance “edit masterdata”. dry_run=true returns the HTTP 409 conflict report without deleting, also when deletion is allowed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TaxtypesItemRequestBuilderDeleteQueryParameters 

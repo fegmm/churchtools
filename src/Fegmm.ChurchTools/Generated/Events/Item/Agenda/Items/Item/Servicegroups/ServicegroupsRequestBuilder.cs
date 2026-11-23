@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups
     public partial class ServicegroupsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.agenda.items.item.servicegroups.item collection</summary>
-        /// <param name="position">ID of the service group</param>
+        /// <param name="position">ID of a service group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups.Item.WithServiceGroupItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups.Item.WithServiceGroupItemRequestBuilder this[int position]
         {
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.agenda.items.item.servicegroups.item collection</summary>
-        /// <param name="position">ID of the service group</param>
+        /// <param name="position">ID of a service group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups.Item.WithServiceGroupItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Events.Item.Agenda.Items.Item.Servicegroups.Item.WithServiceGroupItemRequestBuilder this[string position]

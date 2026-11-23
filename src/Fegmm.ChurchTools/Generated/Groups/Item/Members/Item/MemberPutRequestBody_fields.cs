@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 {
     /// <summary>
-    /// Group member fields as key value pairs, where the key is the ID of the field to be set.
+    /// Values keyed by numeric membership-field definition ID. Only submitted known fields are updated; unknown IDs are ignored. Null clears one field; an omitted/null fields container changes no fields. Field-specific validation applies: text up to 4000 characters, numeric values, dates, timestamps, checkbox booleans, option IDs or labels for select/radioselect, and arrays of option IDs or labels for multiselect.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MemberPutRequestBody_fields : IAdditionalDataHolder, IParsable

@@ -7,14 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Oauthclients
 {
+    /// <summary>
+    /// Registered OAuth client. Only confidential clients receive clientSecret, and only in this creation response. Store it securely; management reads and updates cannot retrieve it again.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class OauthclientsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The identifier property</summary>
+        /// <summary>Generated 64-character hexadecimal secret, present only for confidential clients in their creation response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClientSecret { get; private set; }
+#nullable restore
+#else
+        public string ClientSecret { get; private set; }
+#endif
+        /// <summary>The id property</summary>
+        public int? Id { get; set; }
+        /// <summary>OAuth client_id. Newly registered clients receive 64 lowercase hexadecimal characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get; set; }
@@ -22,9 +33,9 @@ namespace Fegmm.ChurchTools.Oauthclients
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The isConfidential property</summary>
+        /// <summary>Whether token requests authenticate with a client secret. Fixed when the client is created.</summary>
         public bool? IsConfidential { get; set; }
-        /// <summary>The logoUrl property</summary>
+        /// <summary>Logo resolved from the redirect URI origin, or null when no logo can be found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LogoUrl { get; set; }
@@ -40,13 +51,13 @@ namespace Fegmm.ChurchTools.Oauthclients
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The redirectUri property</summary>
+        /// <summary>Registered redirect URIs. Responses return an array, whereas create and update accept a single string and replace the array with that entry.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? RedirectUri { get; set; }
+        public List<string>? RedirectUri { get; set; }
 #nullable restore
 #else
-        public string RedirectUri { get; set; }
+        public List<string> RedirectUri { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Oauthclients.OauthclientsPostResponse_data"/> and sets the default values.
@@ -54,7 +65,6 @@ namespace Fegmm.ChurchTools.Oauthclients
         public OauthclientsPostResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsConfidential = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -74,11 +84,13 @@ namespace Fegmm.ChurchTools.Oauthclients
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "clientSecret", n => { ClientSecret = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "isConfidential", n => { IsConfidential = n.GetBoolValue(); } },
                 { "logoUrl", n => { LogoUrl = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "redirectUri", n => { RedirectUri = n.GetStringValue(); } },
+                { "redirectUri", n => { RedirectUri = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -88,11 +100,12 @@ namespace Fegmm.ChurchTools.Oauthclients
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteBoolValue("isConfidential", IsConfidential);
             writer.WriteStringValue("logoUrl", LogoUrl);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("redirectUri", RedirectUri);
+            writer.WriteCollectionOfPrimitiveValues<string>("redirectUri", RedirectUri);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

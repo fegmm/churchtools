@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -15,21 +16,9 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The from property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? From { get; set; }
-#nullable restore
-#else
-        public string From { get; set; }
-#endif
+        public Date? From { get; set; }
         /// <summary>The to property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? To { get; set; }
-#nullable restore
-#else
-        public string To { get; set; }
-#endif
+        public Date? To { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_periods_dateRange"/> and sets the default values.
         /// </summary>
@@ -55,8 +44,8 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "from", n => { From = n.GetStringValue(); } },
-                { "to", n => { To = n.GetStringValue(); } },
+                { "from", n => { From = n.GetDateValue(); } },
+                { "to", n => { To = n.GetDateValue(); } },
             };
         }
         /// <summary>
@@ -66,8 +55,8 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("from", From);
-            writer.WriteStringValue("to", To);
+            writer.WriteDateValue("from", From);
+            writer.WriteDateValue("to", To);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -59,11 +59,13 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
         {
         }
         /// <summary>
-        /// Returns all euBP submissions, optionally filtered by client ID.
+        /// Returns all audit submissions, newest ID first, without pagination. client_id matches the main client or any client represented by a submission-period row. An unknown client filter returns an empty list. meta.count is the number returned. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse?> GetAsSubmissionsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsRequestBuilder.SubmissionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all euBP submissions, optionally filtered by client ID.
+        /// Returns all audit submissions, newest ID first, without pagination. client_id matches the main client or any client represented by a submission-period row. An unknown client filter returns an empty list. meta.count is the number returned. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSubmissionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,23 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new euBP submission for the specified client and years. Additional accounts per year can be specified.
+        /// Creates a draft euBP submission for the inclusive calendar-year range. Main-client treasurer and business number are required. The main client is always included; eligible additional clients receive their own period rows. Each year links the first overlapping CT accounting period, or remains a row without data. Company name/number are snapshotted. No transmission is sent by this endpoint; a delivery deadline within seven days can trigger a notification. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse"/></returns>
-        /// <param name="body">Data for creating a new euBP submission</param>
+        /// <param name="body">Creates a draft audit submission. The main client needs a treasurer and a business number. An overlapping submission involving any selected client is rejected unless its status is cancelled or rejected. yearFrom must not exceed yearTo.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse?> PostAsSubmissionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +130,24 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new euBP submission for the specified client and years. Additional accounts per year can be specified.
+        /// Creates a draft euBP submission for the inclusive calendar-year range. Main-client treasurer and business number are required. The main client is always included; eligible additional clients receive their own period rows. Each year links the first overlapping CT accounting period, or remains a row without data. Company name/number are snapshotted. No transmission is sent by this endpoint; a delivery deadline within seven days can trigger a notification. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse"/></returns>
-        /// <param name="body">Data for creating a new euBP submission</param>
+        /// <param name="body">Creates a draft audit submission. The main client needs a treasurer and a business number. An overlapping submission involving any selected client is rejected unless its status is cancelled or rejected. yearFrom must not exceed yearTo.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSubmissionsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +160,16 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Submissions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all euBP submissions, optionally filtered by client ID.
+        /// Returns all audit submissions, newest ID first, without pagination. client_id matches the main client or any client represented by a submission-period row. An unknown client filter returns an empty list. meta.count is the number returned. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +188,10 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new euBP submission for the specified client and years. Additional accounts per year can be specified.
+        /// Creates a draft euBP submission for the inclusive calendar-year range. Main-client treasurer and business number are required. The main client is always included; eligible additional clients receive their own period rows. Each year links the first overlapping CT accounting period, or remains a row without data. Company name/number are snapshotted. No transmission is sent by this endpoint; a delivery deadline within seven days can trigger a notification. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Data for creating a new euBP submission</param>
+        /// <param name="body">Creates a draft audit submission. The main client needs a treasurer and a business number. An overlapping submission involving any selected client is rejected unless its status is cancelled or rejected. yearFrom must not exceed yearTo.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,7 +219,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
             return new global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns all euBP submissions, optionally filtered by client ID.
+        /// Returns all audit submissions, newest ID first, without pagination. client_id matches the main client or any client represented by a submission-period row. An unknown client filter returns an empty list. meta.count is the number returned. Requires finance edit masterdata permission.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SubmissionsRequestBuilderGetQueryParameters 

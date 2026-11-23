@@ -63,10 +63,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
         {
         }
         /// <summary>
-        /// Delete accounting period
+        /// Deletes a period when its accounts no longer block deletion. Requires finance “edit masterdata”. The last accounting period in the installation cannot be deleted. Cost centers are treated as removable dependencies; associated authorization entries and donation receipts are cleaned up. dry_run=true returns the HTTP 409 conflict report without deleting, including when deletion is allowed.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,16 +82,21 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a accounting period
+        /// Returns one accounting period visible to the caller through global or group-internal finance permissions. A period rejected by the visibility check returns 403 before it is loaded.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse?> GetAsAccountingperiodsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,14 +107,23 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a accounting period
+        /// Returns one accounting period visible to the caller through global or group-internal finance permissions. A period rejected by the visibility check returns 403 before it is loaded.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAccountingperiodsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -119,15 +135,24 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update accounting period
+        /// Replaces period dates, client, closed state and document-number behavior. Requires finance “edit masterdata”; ordinary edit accounting period permission alone is insufficient. The date/client combination must remain unique. Optionally transfer opening balances or, when closing, make transactions immutable with setImmutability. Reopening does not make transactions editable again. Period settings are saved before these additional actions execute.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement period settings. All AccountingPeriodBase fields are required. Optional balance transfer and transaction immutability are applied after saving the period.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse?> PutAsAccountingperiodsPutResponseAsync(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -139,15 +164,24 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update accounting period
+        /// Replaces period dates, client, closed state and document-number behavior. Requires finance “edit masterdata”; ordinary edit accounting period permission alone is insufficient. The date/client combination must remain unique. Optionally transfer opening balances or, when closing, make transactions immutable with setImmutability. Reopening does not make transactions editable again. Period settings are saved before these additional actions execute.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement period settings. All AccountingPeriodBase fields are required. Optional balance transfer and transaction immutability are applied after saving the period.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsAccountingperiodsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -160,10 +194,16 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accountingperiods404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete accounting period
+        /// Deletes a period when its accounts no longer block deletion. Requires finance “edit masterdata”. The last accounting period in the installation cannot be deleted. Cost centers are treated as removable dependencies; associated authorization entries and donation receipts are cleaned up. dry_run=true returns the HTTP 409 conflict report without deleting, including when deletion is allowed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -182,7 +222,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a accounting period
+        /// Returns one accounting period visible to the caller through global or group-internal finance permissions. A period rejected by the visibility check returns 403 before it is loaded.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -201,10 +241,10 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update accounting period
+        /// Replaces period dates, client, closed state and document-number behavior. Requires finance “edit masterdata”; ordinary edit accounting period permission alone is insufficient. The date/client combination must remain unique. Optionally transfer opening balances or, when closing, make transactions immutable with setImmutability. Reopening does not make transactions editable again. Period settings are saved before these additional actions execute.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement period settings. All AccountingPeriodBase fields are required. Optional balance transfer and transaction immutability are applied after saving the period.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -232,7 +272,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete accounting period
+        /// Deletes a period when its accounts no longer block deletion. Requires finance “edit masterdata”. The last accounting period in the installation cannot be deleted. Cost centers are treated as removable dependencies; associated authorization entries and donation receipts are cleaned up. dry_run=true returns the HTTP 409 conflict report without deleting, including when deletion is allowed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountingperiodsItemRequestBuilderDeleteQueryParameters 

@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
         {
         }
         /// <summary>
-        /// Sends a mail to each group leader of the public group who has an email address set.
+        /// Sends the supplied message to group leaders with a default email address. Requires group signup access or a valid signup token for this group. The sender name/email are supplied by the caller. hideContactLeader is a display setting and is not checked here. No reachable leaders causes a server error; successful processing returns a message and does not create a membership.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse?> PostAsMailToLeadersPostResponseAsync(global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sends a mail to each group leader of the public group who has an email address set.
+        /// Sends the supplied message to group leaders with a default email address. Requires group signup access or a valid signup token for this group. The sender name/email are supplied by the caller. hideContactLeader is a display setting and is not checked here. No reachable leaders causes a server error; successful processing returns a message and does not create a membership.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsMailToLeadersPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeaders404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.MailToLeaders.MailToLeadersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sends a mail to each group leader of the public group who has an email address set.
+        /// Sends the supplied message to group leaders with a default email address. Requires group signup access or a valid signup token for this group. The sender name/email are supplied by the caller. hideContactLeader is a display setting and is not checked here. No reachable leaders causes a server error; successful processing returns a message and does not create a membership.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

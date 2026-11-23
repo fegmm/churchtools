@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         {
         }
         /// <summary>
-        /// Delete the specified sex.
+        /// Deletes an unused sex catalog entry. Requires edit masterdata permission for Persons (churchdb). IDs 1 and 2 return 403 even for dryRun. Person references block deletion with 409. dryRun=true always returns a 409 deletion report for otherwise eligible IDs, including when deletion would be allowed. A missing unused ID is a successful no-op with 204.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +52,21 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified sex.
+        /// Returns one sex catalog entry with raw and localized labels and salutations. Requires view permission for Persons (churchdb).
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse?> GetAsSexesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +77,23 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified sex.
+        /// Returns one sex catalog entry with raw and localized labels and salutations. Requires view permission for Persons (churchdb).
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSexesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +105,24 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified sex.
+        /// Replaces the writable values of a sex catalog entry. Requires edit masterdata permission for Persons (churchdb). name is required; omitted sortKey is reset to 0 and omitted salutations are cleared to null. IDs 1 and 2 are protected against deletion but can be updated here. The ID is taken from the URL and is not required in the body. The update is transactional.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the catalog entry’s writable values. name is required; omitted sortKey becomes 0 and omitted salutations become null. The ID comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse?> PutAsSexesPutResponseAsync(global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +134,24 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified sex.
+        /// Replaces the writable values of a sex catalog entry. Requires edit masterdata permission for Persons (churchdb). name is required; omitted sortKey is reset to 0 and omitted salutations are cleared to null. IDs 1 and 2 are protected against deletion but can be updated here. The ID is taken from the URL and is not required in the body. The update is transactional.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the catalog entry’s writable values. name is required; omitted sortKey becomes 0 and omitted salutations become null. The ID comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsSexesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +164,16 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Sexes.Item.Sexes404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.Item.SexesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specified sex.
+        /// Deletes an unused sex catalog entry. Requires edit masterdata permission for Persons (churchdb). IDs 1 and 2 return 403 even for dryRun. Person references block deletion with 409. dryRun=true always returns a 409 deletion report for otherwise eligible IDs, including when deletion would be allowed. A missing unused ID is a successful no-op with 204.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +192,7 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified sex.
+        /// Returns one sex catalog entry with raw and localized labels and salutations. Requires view permission for Persons (churchdb).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +211,10 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified sex.
+        /// Replaces the writable values of a sex catalog entry. Requires edit masterdata permission for Persons (churchdb). name is required; omitted sortKey is reset to 0 and omitted salutations are cleared to null. IDs 1 and 2 are protected against deletion but can be updated here. The ID is taken from the URL and is not required in the body. The update is transactional.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the catalog entry’s writable values. name is required; omitted sortKey becomes 0 and omitted salutations become null. The ID comes from the URL.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +242,7 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
             return new global::Fegmm.ChurchTools.Person.Sexes.Item.SexesItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete the specified sex.
+        /// Deletes an unused sex catalog entry. Requires edit masterdata permission for Persons (churchdb). IDs 1 and 2 return 403 even for dryRun. Person references block deletion with 409. dryRun=true always returns a 409 deletion report for otherwise eligible IDs, including when deletion would be allowed. A missing unused ID is a successful no-op with 204.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SexesItemRequestBuilderDeleteQueryParameters 

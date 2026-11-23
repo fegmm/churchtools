@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts
         {
         }
         /// <summary>
-        /// Updates the additional accounts for a specific period within an euBP submission. Only possible while submission is in draft status.
+        /// Replaces the additional-account selection for one submission-period row. periodId is a row ID from submission.periods, not an accounting-period ID. A row belonging to another submission returns HTTP 400. Only draft, rejected and response are editable. Unknown account IDs are ignored; current code does not enforce that supplied accounts belong to the row’s accounting period. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse?> PutAsAccountsPutResponseAsync(global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the additional accounts for a specific period within an euBP submission. Only possible while submission is in draft status.
+        /// Replaces the additional-account selection for one submission-period row. periodId is a row ID from submission.periods, not an accounting-period ID. A row belonging to another submission returns HTTP 400. Only draft, rejected and response are editable. Unknown account IDs are ignored; current code does not enforce that supplied accounts belong to the row’s accounting period. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsAccountsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.Accounts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Periods.Item.Accounts.AccountsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the additional accounts for a specific period within an euBP submission. Only possible while submission is in draft status.
+        /// Replaces the additional-account selection for one submission-period row. periodId is a row ID from submission.periods, not an accounting-period ID. A row belonging to another submission returns HTTP 400. Only draft, rejected and response are editable. Unknown account IDs are ignored; current code does not enforce that supplied accounts belong to the row’s accounting period. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

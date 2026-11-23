@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 {
+    /// <summary>
+    /// Stored calendar appointment defining a single occurrence or a series. id identifies the whole stored appointment; pair it with a local occurrence start date to address a particular occurrence. startDate/endDate are the base occurrence, not necessarily the occurrence currently being displayed. Service-planning events, registration groups, bookings and meeting requests are separate linked resources.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithStartDateGetResponse_data_appointment_base : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -40,9 +41,9 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public UntypedNode Address { get; set; }
 #endif
-        /// <summary>The allDay property</summary>
+        /// <summary>True when the appointment is all-day. The serialized endDate is inclusive.</summary>
         public bool? AllDay { get; set; }
-        /// <summary>The calendar property</summary>
+        /// <summary>Calendar containing the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_calendar? Calendar { get; set; }
@@ -59,14 +60,6 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public string Caption { get; set; }
 #endif
-        /// <summary>The Deprecated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_Deprecated? Deprecated { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_Deprecated Deprecated { get; set; }
-#endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,7 +68,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The endDate property</summary>
+        /// <summary>End of the base occurrence. For timed appointments it must be later than startDate. For all-day appointments this date is inclusive and may equal startDate for a one-day appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate? EndDate { get; set; }
@@ -91,15 +84,15 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_exceptions> Exceptions { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>ID of the stored appointment or series.</summary>
         public int? Id { get; set; }
         /// <summary>The image property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image? Image { get; set; }
+        public UntypedNode? Image { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image Image { get; set; }
+        public UntypedNode Image { get; set; }
 #endif
         /// <summary>Use &apos;description&apos; instead</summary>
         [Obsolete("")]
@@ -137,17 +130,17 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The onBehalfOfPid property</summary>
+        /// <summary>Person on whose behalf the appointment was entered, or null.</summary>
         public int? OnBehalfOfPid { get; set; }
-        /// <summary>The repeatFrequency property</summary>
+        /// <summary>Interval between repetitions; use a positive integer for automatic patterns, for example 2 with repeatId=7 for every two weeks. Irrelevant for once/manual patterns.</summary>
         public int? RepeatFrequency { get; set; }
-        /// <summary>ID of the repeat pattern, NONE = 0, DAILY = 1, WEEKLY = 7, MONTHLY_BY_DATE = 31, MONTHLY_BY_WEEKDAY = 32, YEARLY = 365, MANUALLY = 999</summary>
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_repeatId? RepeatId { get; set; }
-        /// <summary>The repeatOption property</summary>
+        /// <summary>Recurrence pattern: 0 = once, 1 = daily, 7 = weekly, 31 = monthly by date, 32 = monthly by weekday, 365 = yearly, 999 = manually selected dates. Automatic patterns use repeatFrequency and repeatUntil; manual dates use additionals.</summary>
+        public int? RepeatId { get; set; }
+        /// <summary>For repeatId=32, ordinal of the weekday within the month: 1–5 for first through fifth, 6 for last. The weekday comes from startDate.</summary>
         public int? RepeatOption { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Inclusive last date of an automatic series. Supply this with automatic recurrence; omission does not represent an unlimited series in these write endpoints.</summary>
         public Date? RepeatUntil { get; set; }
-        /// <summary>The signup property</summary>
+        /// <summary>Registration-group configuration, or null if the appointment has none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_signup? Signup { get; set; }
@@ -155,7 +148,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_signup Signup { get; set; }
 #endif
-        /// <summary>The startDate property</summary>
+        /// <summary>Start of the base occurrence. For all-day appointments, send YYYY-MM-DD.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_startDate? StartDate { get; set; }
@@ -179,7 +172,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>Revision counter increased by updates; not an input precondition or a per-occurrence ID.</summary>
         public int? Version { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base"/> and sets the default values.
@@ -212,12 +205,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
                 { "allDay", n => { AllDay = n.GetBoolValue(); } },
                 { "calendar", n => { Calendar = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_calendar>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_calendar.CreateFromDiscriminatorValue); } },
                 { "caption", n => { Caption = n.GetStringValue(); } },
-                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_Deprecated>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_Deprecated.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "endDate", n => { EndDate = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate.CreateFromDiscriminatorValue); } },
                 { "exceptions", n => { Exceptions = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_exceptions>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_exceptions.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "image", n => { Image = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image.CreateFromDiscriminatorValue); } },
+                { "image", n => { Image = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "information", n => { Information = n.GetStringValue(); } },
                 { "isInternal", n => { IsInternal = n.GetBoolValue(); } },
                 { "link", n => { Link = n.GetStringValue(); } },
@@ -225,7 +217,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "onBehalfOfPid", n => { OnBehalfOfPid = n.GetIntValue(); } },
                 { "repeatFrequency", n => { RepeatFrequency = n.GetIntValue(); } },
-                { "repeatId", n => { RepeatId = n.GetEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_repeatId>(); } },
+                { "repeatId", n => { RepeatId = n.GetIntValue(); } },
                 { "repeatOption", n => { RepeatOption = n.GetIntValue(); } },
                 { "repeatUntil", n => { RepeatUntil = n.GetDateValue(); } },
                 { "signup", n => { Signup = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_signup>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_signup.CreateFromDiscriminatorValue); } },
@@ -248,12 +240,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
             writer.WriteBoolValue("allDay", AllDay);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_calendar>("calendar", Calendar);
             writer.WriteStringValue("caption", Caption);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_Deprecated>("@deprecated", Deprecated);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate>("endDate", EndDate);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_exceptions>("exceptions", Exceptions);
             writer.WriteIntValue("id", Id);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image>("image", Image);
+            writer.WriteObjectValue<UntypedNode>("image", Image);
             writer.WriteStringValue("information", Information);
             writer.WriteBoolValue("isInternal", IsInternal);
             writer.WriteStringValue("link", Link);
@@ -261,7 +252,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
             writer.WriteStringValue("note", Note);
             writer.WriteIntValue("onBehalfOfPid", OnBehalfOfPid);
             writer.WriteIntValue("repeatFrequency", RepeatFrequency);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_repeatId>("repeatId", RepeatId);
+            writer.WriteIntValue("repeatId", RepeatId);
             writer.WriteIntValue("repeatOption", RepeatOption);
             writer.WriteDateValue("repeatUntil", RepeatUntil);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_signup>("signup", Signup);
@@ -289,6 +280,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
             public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_endDate();
                 if(parseNode.GetDateValue() is Date dateOnlyValue)
                 {
@@ -323,63 +315,6 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
                 {
                     writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
                 }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1"/>, <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithStartDateGetResponse_data_appointment_base_image : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1? WithStartDateGetResponseDataAppointmentBaseImageMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1 WithStartDateGetResponseDataAppointmentBaseImageMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember2? WithStartDateGetResponseDataAppointmentBaseImageMember2 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember2 WithStartDateGetResponseDataAppointmentBaseImageMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_image();
-                result.WithStartDateGetResponseDataAppointmentBaseImageMember1 = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1();
-                result.WithStartDateGetResponseDataAppointmentBaseImageMember2 = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember2();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithStartDateGetResponseDataAppointmentBaseImageMember1 != null || WithStartDateGetResponseDataAppointmentBaseImageMember2 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithStartDateGetResponseDataAppointmentBaseImageMember1, WithStartDateGetResponseDataAppointmentBaseImageMember2);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base_imageMember1>(null, WithStartDateGetResponseDataAppointmentBaseImageMember1, WithStartDateGetResponseDataAppointmentBaseImageMember2);
             }
         }
         /// <summary>
@@ -457,6 +392,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
             public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_startDate CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_appointment_base.WithStartDateGetResponse_data_appointment_base_startDate();
                 if(parseNode.GetDateValue() is Date dateOnlyValue)
                 {

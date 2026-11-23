@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Domainobjects
         {
         }
         /// <summary>
-        /// Resolves one or more domain object references passed as query arrays. `domain_types[]` and `domain_identifiers[]` must have the same number of entries; each pair is resolved to the matching domain object representation if the current user is allowed to access it.
+        /// Resolves heterogeneous ChurchTools references into compact display objects. Pair `domain_types[]` and `domain_identifiers[]` by index. Output order and count may differ from the input, and repeated IDs may not produce repeated results. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request. Resolver permissions differ by domain type.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse?> GetAsDomainobjectsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsRequestBuilder.DomainobjectsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Domainobjects
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resolves one or more domain object references passed as query arrays. `domain_types[]` and `domain_identifiers[]` must have the same number of entries; each pair is resolved to the matching domain object representation if the current user is allowed to access it.
+        /// Resolves heterogeneous ChurchTools references into compact display objects. Pair `domain_types[]` and `domain_identifiers[]` by index. Output order and count may differ from the input, and repeated IDs may not produce repeated results. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request. Resolver permissions differ by domain type.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDomainobjectsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,15 +79,24 @@ namespace Fegmm.ChurchTools.Domainobjects
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resolves one or more domain object references from a JSON request body. Use this variant when the list of references is easier to send as JSON; `domain_types` and `domain_identifiers` must contain matching pairs in the same order.
+        /// Read-only JSON alternative to `GET /domainobjects` with the same resolution and permission behavior. Output order and count may differ from the input. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Pairs domain types and identifiers by array index. The arrays must have equal lengths. Empty arrays are allowed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse?> PostAsDomainobjectsPostResponseAsync(global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -87,15 +108,24 @@ namespace Fegmm.ChurchTools.Domainobjects
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resolves one or more domain object references from a JSON request body. Use this variant when the list of references is easier to send as JSON; `domain_types` and `domain_identifiers` must contain matching pairs in the same order.
+        /// Read-only JSON alternative to `GET /domainobjects` with the same resolution and permission behavior. Output order and count may differ from the input. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Pairs domain types and identifiers by array index. The arrays must have equal lengths. Empty arrays are allowed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDomainobjectsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,10 +138,16 @@ namespace Fegmm.ChurchTools.Domainobjects
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Domainobjects.Domainobjects400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Domainobjects.Domainobjects403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Domainobjects.Domainobjects404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse>(requestInfo, global::Fegmm.ChurchTools.Domainobjects.DomainobjectsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resolves one or more domain object references passed as query arrays. `domain_types[]` and `domain_identifiers[]` must have the same number of entries; each pair is resolved to the matching domain object representation if the current user is allowed to access it.
+        /// Resolves heterogeneous ChurchTools references into compact display objects. Pair `domain_types[]` and `domain_identifiers[]` by index. Output order and count may differ from the input, and repeated IDs may not produce repeated results. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request. Resolver permissions differ by domain type.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,10 +166,10 @@ namespace Fegmm.ChurchTools.Domainobjects
             return requestInfo;
         }
         /// <summary>
-        /// Resolves one or more domain object references from a JSON request body. Use this variant when the list of references is easier to send as JSON; `domain_types` and `domain_identifiers` must contain matching pairs in the same order.
+        /// Read-only JSON alternative to `GET /domainobjects` with the same resolution and permission behavior. Output order and count may differ from the input. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Pairs domain types and identifiers by array index. The arrays must have equal lengths. Empty arrays are allowed.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,12 +197,12 @@ namespace Fegmm.ChurchTools.Domainobjects
             return new global::Fegmm.ChurchTools.Domainobjects.DomainobjectsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Resolves one or more domain object references passed as query arrays. `domain_types[]` and `domain_identifiers[]` must have the same number of entries; each pair is resolved to the matching domain object representation if the current user is allowed to access it.
+        /// Resolves heterogeneous ChurchTools references into compact display objects. Pair `domain_types[]` and `domain_identifiers[]` by index. Output order and count may differ from the input, and repeated IDs may not produce repeated results. Missing or inaccessible objects are usually omitted, but an unresolved `appointment_occurrence` may fail the request. Resolver permissions differ by domain type.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DomainobjectsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Identifiers of domain objects to retrieve</summary>
+            /// <summary>For `person`, `group`, `song`, `event`, `group_membership`, and `appointment`, use a numeric database ID encoded as a string. `group_membership` uses the membership row ID, and `wiki_page` uses the page GUID. For `appointment_occurrence`, use `&lt;appointmentId&gt;-&lt;YYYY-MM-DD&gt;`, for example `23-2026-09-14`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("domain_identifiers%5B%5D")]
@@ -176,7 +212,8 @@ namespace Fegmm.ChurchTools.Domainobjects
             [QueryParameter("domain_identifiers%5B%5D")]
             public string[] DomainIdentifiers { get; set; }
 #endif
-            /// <summary>Types of domain objects to retrieve</summary>
+            /// <summary>Registered object types, paired by index with `domain_identifiers[]`.</summary>
+            [Obsolete("This property is deprecated, use DomainTypesAsGetDomainTypesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("domain_types%5B%5D")]
@@ -185,6 +222,16 @@ namespace Fegmm.ChurchTools.Domainobjects
 #else
             [QueryParameter("domain_types%5B%5D")]
             public string[] DomainTypes { get; set; }
+#endif
+            /// <summary>Registered object types, paired by index with `domain_identifiers[]`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("domain_types%5B%5D")]
+            public global::Fegmm.ChurchTools.Domainobjects.GetDomain_typesQueryParameterType[]? DomainTypesAsGetDomainTypesQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("domain_types%5B%5D")]
+            public global::Fegmm.ChurchTools.Domainobjects.GetDomain_typesQueryParameterType[] DomainTypesAsGetDomainTypesQueryParameterType { get; set; }
 #endif
         }
         /// <summary>

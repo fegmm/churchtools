@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// Account types are the top level of the finance chart of accounts. They distinguish assets, liabilities and profit-and-loss accounts. Each account class belongs to one account type.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data_accountTypes : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The balanceType property</summary>
+        /// <summary>Balance-sheet side: assets or liabilities. Omit this field for a profit-and-loss account type. On update, omission also clears the balance-sheet classification.</summary>
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accountTypes_balanceType? BalanceType { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The isBalanceAccount property</summary>
+        /// <summary>Legacy flag: true when balanceType is non-null. Use balanceType instead.</summary>
         [Obsolete("")]
         public bool? IsBalanceAccount { get; set; }
         /// <summary>The meta property</summary>
@@ -29,7 +30,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accountTypes_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Unique account-type name. The controller does not trim the name or enforce a length limit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -37,7 +38,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Omission resets it to 0, including on update.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accountTypes"/> and sets the default values.

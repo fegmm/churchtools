@@ -38,6 +38,7 @@ namespace Fegmm.ChurchTools.Languages
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Languages.LanguagesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Languages.Languages403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Languages.LanguagesGetResponse?> GetAsLanguagesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Languages.LanguagesRequestBuilder.LanguagesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +49,11 @@ namespace Fegmm.ChurchTools.Languages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Languages.LanguagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Languages.LanguagesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Languages.Languages403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Languages.LanguagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Languages.LanguagesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// The response is a list of all languages
@@ -56,6 +61,7 @@ namespace Fegmm.ChurchTools.Languages
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Languages.LanguagesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Languages.Languages403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsLanguagesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +73,11 @@ namespace Fegmm.ChurchTools.Languages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Languages.LanguagesResponse>(requestInfo, global::Fegmm.ChurchTools.Languages.LanguagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Languages.Languages403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Languages.LanguagesResponse>(requestInfo, global::Fegmm.ChurchTools.Languages.LanguagesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// The response is a list of all languages

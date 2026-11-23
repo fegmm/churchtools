@@ -8,14 +8,22 @@ using System;
 namespace Fegmm.ChurchTools.Publicgroups.Item
 {
     /// <summary>
-    /// Place wehre e.g. a group meeting takes place
+    /// Public group meeting place. If showStreet=false, street/addition and precise latitude/longitude aliases are omitted; loose coordinates and the remaining location metadata remain.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithGroupGetResponse_data_information_groupPlaces : IAdditionalDataHolder, IParsable
     {
+        /// <summary>The addition property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Addition { get; set; }
+#nullable restore
+#else
+        public string Addition { get; set; }
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>City</summary>
+        /// <summary>The city property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? City { get; set; }
@@ -23,7 +31,31 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string City { get; set; }
 #endif
-        /// <summary>Disctrict</summary>
+        /// <summary>The color property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color? Color { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color Color { get; set; }
+#endif
+        /// <summary>A country&apos;s ISO-code</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Country { get; set; }
+#nullable restore
+#else
+        public string Country { get; set; }
+#endif
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>The district property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? District { get; set; }
@@ -31,25 +63,80 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string District { get; set; }
 #endif
-        /// <summary>Latitude</summary>
+        /// <summary>The identifier of the domain object. This field is set automatically from the path parameter and should not be included in the request body.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GeoLat { get; set; }
+        public string? DomainIdentifier { get; set; }
 #nullable restore
 #else
-        public string GeoLat { get; set; }
+        public string DomainIdentifier { get; set; }
 #endif
-        /// <summary>Longitude</summary>
+        /// <summary>The domain type of the address. This field is set automatically from the path parameter and should not be included in the request body.</summary>
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_domainType? DomainType { get; set; }
+        /// <summary>Use `latitude` instead</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GeoLng { get; set; }
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat? GeoLat { get; set; }
 #nullable restore
 #else
-        public string GeoLng { get; set; }
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat GeoLat { get; set; }
+#endif
+        /// <summary>Use `longitude` instead</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng? GeoLng { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng GeoLng { get; set; }
+#endif
+        /// <summary>The icon property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Icon { get; set; }
+#nullable restore
+#else
+        public string Icon { get; set; }
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
+        /// <summary>Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude? Latitude { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude Latitude { get; set; }
+#endif
+        /// <summary>Use `latitude` instead</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose? LatitudeLoose { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose LatitudeLoose { get; set; }
+#endif
+        /// <summary>Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude? Longitude { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude Longitude { get; set; }
+#endif
+        /// <summary>Use `longitude` instead</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose? LongitudeLoose { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose LongitudeLoose { get; set; }
+#endif
         /// <summary>The markerColor property</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_markerColor? MarkerColor { get; set; }
@@ -57,7 +144,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_markerColor MarkerColor { get; set; }
 #endif
-        /// <summary>The markerIcon property</summary>
+        /// <summary>Use `icon` instead</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MarkerIcon { get; set; }
@@ -65,7 +153,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string MarkerIcon { get; set; }
 #endif
-        /// <summary>url for the marker icon</summary>
+        /// <summary>The markerUrl property</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,15 +162,16 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string MarkerUrl { get; set; }
 #endif
-        /// <summary>The meta property</summary>
+        /// <summary>Use `name` instead</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_meta? Meta { get; set; }
+        public string? MeetingAt { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_meta Meta { get; set; }
+        public string MeetingAt { get; set; }
 #endif
-        /// <summary>Name of the place or the person living there</summary>
+        /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -90,7 +179,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Zip code of the place</summary>
+        /// <summary>Use `zip` instead</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Postalcode { get; set; }
@@ -98,13 +188,21 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string Postalcode { get; set; }
 #endif
-        /// <summary>Street</summary>
+        /// <summary>The street property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Street { get; set; }
 #nullable restore
 #else
         public string Street { get; set; }
+#endif
+        /// <summary>The zip property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Zip { get; set; }
+#nullable restore
+#else
+        public string Zip { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces"/> and sets the default values.
@@ -131,18 +229,30 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "addition", n => { Addition = n.GetStringValue(); } },
                 { "city", n => { City = n.GetStringValue(); } },
+                { "color", n => { Color = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color.CreateFromDiscriminatorValue); } },
+                { "country", n => { Country = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_Deprecated>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_Deprecated.CreateFromDiscriminatorValue); } },
                 { "district", n => { District = n.GetStringValue(); } },
-                { "geoLat", n => { GeoLat = n.GetStringValue(); } },
-                { "geoLng", n => { GeoLng = n.GetStringValue(); } },
+                { "domainIdentifier", n => { DomainIdentifier = n.GetStringValue(); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_domainType>(); } },
+                { "geoLat", n => { GeoLat = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat.CreateFromDiscriminatorValue); } },
+                { "geoLng", n => { GeoLng = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng.CreateFromDiscriminatorValue); } },
+                { "icon", n => { Icon = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "latitude", n => { Latitude = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude.CreateFromDiscriminatorValue); } },
+                { "latitudeLoose", n => { LatitudeLoose = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose.CreateFromDiscriminatorValue); } },
+                { "longitude", n => { Longitude = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude.CreateFromDiscriminatorValue); } },
+                { "longitudeLoose", n => { LongitudeLoose = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose.CreateFromDiscriminatorValue); } },
                 { "markerColor", n => { MarkerColor = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_markerColor>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_markerColor.CreateFromDiscriminatorValue); } },
                 { "markerIcon", n => { MarkerIcon = n.GetStringValue(); } },
                 { "markerUrl", n => { MarkerUrl = n.GetStringValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_meta>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_meta.CreateFromDiscriminatorValue); } },
+                { "meetingAt", n => { MeetingAt = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "postalcode", n => { Postalcode = n.GetStringValue(); } },
                 { "street", n => { Street = n.GetStringValue(); } },
+                { "zip", n => { Zip = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -152,22 +262,569 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("addition", Addition);
             writer.WriteStringValue("city", City);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color>("color", Color);
+            writer.WriteStringValue("country", Country);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_Deprecated>("@deprecated", Deprecated);
             writer.WriteStringValue("district", District);
-            writer.WriteStringValue("geoLat", GeoLat);
-            writer.WriteStringValue("geoLng", GeoLng);
+            writer.WriteStringValue("domainIdentifier", DomainIdentifier);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_domainType>("domainType", DomainType);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat>("geoLat", GeoLat);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng>("geoLng", GeoLng);
+            writer.WriteStringValue("icon", Icon);
             writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude>("latitude", Latitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose>("latitudeLoose", LatitudeLoose);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude>("longitude", Longitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose>("longitudeLoose", LongitudeLoose);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_markerColor>("markerColor", MarkerColor);
             writer.WriteStringValue("markerIcon", MarkerIcon);
             writer.WriteStringValue("markerUrl", MarkerUrl);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_meta>("meta", Meta);
+            writer.WriteStringValue("meetingAt", MeetingAt);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("postalcode", Postalcode);
             writer.WriteStringValue("street", Street);
+            writer.WriteStringValue("zip", Zip);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_colorMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_color : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_colorMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_colorMember1? WithGroupGetResponseDataInformationGroupPlacesColorMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_colorMember1 WithGroupGetResponseDataInformationGroupPlacesColorMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_color();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesColorMember1 != null)
+                {
+                    return WithGroupGetResponseDataInformationGroupPlacesColorMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(WithGroupGetResponseDataInformationGroupPlacesColorMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_colorMember1>(null, WithGroupGetResponseDataInformationGroupPlacesColorMember1);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_geoLat : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1? WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1 WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLat();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLatMember1>(null, WithGroupGetResponseDataInformationGroupPlacesGeoLatMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_geoLng : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1? WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1 WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_geoLng();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_geoLngMember1>(null, WithGroupGetResponseDataInformationGroupPlacesGeoLngMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_latitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1? WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1 WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeMember1>(null, WithGroupGetResponseDataInformationGroupPlacesLatitudeMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_latitudeLoose : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1? WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1 WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_latitudeLoose();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_latitudeLooseMember1>(null, WithGroupGetResponseDataInformationGroupPlacesLatitudeLooseMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_longitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1? WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1 WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeMember1>(null, WithGroupGetResponseDataInformationGroupPlacesLongitudeMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGroupGetResponse_data_information_groupPlaces_longitudeLoose : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1? WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1 WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces.WithGroupGetResponse_data_information_groupPlaces_longitudeLoose();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1 = new global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_longitudeLooseMember1>(null, WithGroupGetResponseDataInformationGroupPlacesLongitudeLooseMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_markerColorMember1"/>, <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithGroupGetResponse_data_information_groupPlaces_markerColor : IComposedTypeWrapper, IParsable
@@ -179,6 +836,14 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #nullable restore
 #else
             public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_markerColorMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_markerColorMember1? WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_markerColorMember1 WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1 { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -202,6 +867,10 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
+                if(WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1 != null)
+                {
+                    return WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -211,7 +880,11 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
+                if(WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information_groupPlaces_markerColorMember1>(null, WithGroupGetResponseDataInformationGroupPlacesMarkerColorMember1);
+                }
+                else if(String != null)
                 {
                     writer.WriteStringValue(null, String);
                 }

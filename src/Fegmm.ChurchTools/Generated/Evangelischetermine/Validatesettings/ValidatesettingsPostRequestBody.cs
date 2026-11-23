@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Evangelischetermine.Validatesettings
 {
+    /// <summary>
+    /// Connection settings to test against Evangelische Termine. Testing these values does not save settings or enable synchronization.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ValidatesettingsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The apiKey property</summary>
+        /// <summary>SOAP API key for the organizer. The literal value ***** reuses the API key already stored in ChurchTools. The supplied URL and organizer ID are still used for this check.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApiKey { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Validatesettings
 #else
         public string ApiKey { get; set; }
 #endif
-        /// <summary>The url property</summary>
+        /// <summary>Base URL of the Evangelische Termine installation, without /soap or /soap?WSDL. Leading/trailing whitespace and a trailing slash are normalized; a hostname without a scheme uses HTTPS. The client validates the target URL before connecting.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Validatesettings
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>The vid property</summary>
+        /// <summary>External organizer identifier (Veranstalter-ID). Send it as a string, even when it contains only digits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Vid { get; set; }

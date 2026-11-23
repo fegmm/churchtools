@@ -8,30 +8,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 {
+    /// <summary>
+    /// An accounting period is the date range for one finance client’s books, usually a financial year. Accounts and cost centers belong to a period. Closing a period prevents ordinary account and transaction changes; it is separate from making individual transactions immutable.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AccountingperiodsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The clientId property</summary>
+        /// <summary>Finance client owning this period.</summary>
         public int? ClientId { get; set; }
-        /// <summary>The donationReceiptsCreated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DonationReceiptsCreated { get; set; }
-#nullable restore
-#else
-        public string DonationReceiptsCreated { get; set; }
-#endif
-        /// <summary>The endDate property</summary>
+        /// <summary>Timestamp when donation receipts were marked as created, or null when not yet marked.</summary>
+        public DateTimeOffset? DonationReceiptsCreated { get; set; }
+        /// <summary>Last date of the period.</summary>
         public Date? EndDate { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The incrementDocumentNumber property</summary>
+        /// <summary>Whether document numbers are incremented automatically. Required in both creation and update.</summary>
         public bool? IncrementDocumentNumber { get; set; }
-        /// <summary>The isClosed property</summary>
+        /// <summary>Whether the period is closed for ordinary accounting changes. This flag alone does not make transactions immutable.</summary>
         public bool? IsClosed { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -49,7 +44,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse_data_permissions Permissions { get; set; }
 #endif
-        /// <summary>The startDate property</summary>
+        /// <summary>First date of the period. Used to match the previous period by subtracting exactly one year.</summary>
         public Date? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.AccountingperiodsGetResponse_data"/> and sets the default values.
@@ -77,7 +72,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "clientId", n => { ClientId = n.GetIntValue(); } },
-                { "donationReceiptsCreated", n => { DonationReceiptsCreated = n.GetStringValue(); } },
+                { "donationReceiptsCreated", n => { DonationReceiptsCreated = n.GetDateTimeOffsetValue(); } },
                 { "endDate", n => { EndDate = n.GetDateValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "incrementDocumentNumber", n => { IncrementDocumentNumber = n.GetBoolValue(); } },
@@ -95,7 +90,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("clientId", ClientId);
-            writer.WriteStringValue("donationReceiptsCreated", DonationReceiptsCreated);
+            writer.WriteDateTimeOffsetValue("donationReceiptsCreated", DonationReceiptsCreated);
             writer.WriteDateValue("endDate", EndDate);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("incrementDocumentNumber", IncrementDocumentNumber);

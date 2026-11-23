@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Htmltemplates
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HtmltemplatesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/htmltemplates{?onlyOwn*}", pathParameters)
+        public HtmltemplatesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/htmltemplates{?onlyOwn*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +55,16 @@ namespace Fegmm.ChurchTools.Htmltemplates
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public HtmltemplatesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/htmltemplates{?onlyOwn*}", rawUrl)
+        public HtmltemplatesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/htmltemplates{?onlyOwn*,type*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns the HTML templates of the requested domain type that are visible to the current user. By default this includes own templates and global templates the user may view. Set `onlyOwn` to only return templates owned by the current user.
+        /// Lists templates of exactly one required domain type, ordered by name. By default it includes the current user’s own templates and global templates allowed by the corresponding domain policy. Global does not mean public. onlyOwn=true filters by ownership, so it can include global templates owned by the current user. Other users’ private templates are omitted. The response contains metadata and file IDs, not source text or assets. Results are unpaginated; meta.count counts returned templates. domain_type is required unless its deprecated alias type is supplied; there is no default domain.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse?> GetAsHtmltemplatesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesRequestBuilder.HtmltemplatesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Htmltemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the HTML templates of the requested domain type that are visible to the current user. By default this includes own templates and global templates the user may view. Set `onlyOwn` to only return templates owned by the current user.
+        /// Lists templates of exactly one required domain type, ordered by name. By default it includes the current user’s own templates and global templates allowed by the corresponding domain policy. Global does not mean public. onlyOwn=true filters by ownership, so it can include global templates owned by the current user. Other users’ private templates are omitted. The response contains metadata and file IDs, not source text or assets. Results are unpaginated; meta.count counts returned templates. domain_type is required unless its deprecated alias type is supplied; there is no default domain.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error">When receiving a 400 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsHtmltemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,22 @@ namespace Fegmm.ChurchTools.Htmltemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates an HTML template for the given domain type. Templates can contain HTML content, MJML content, or both. When `isGlobal` is omitted, a private template for the current user is created. Some domain types only allow global templates.
+        /// Creates metadata and optional independent HTML/MJML files. The current user becomes owner even for a global template. email and bulkletter allow private templates (isGlobal defaults to false); groupmember-document and both donation-receipt types require isGlobal=true. Global creation requires the matching template domain’s administration permission. Neither source is required, so an empty template can be created. Source text is stored without rendering placeholders or compiling MJML. copyAssetsFromId copies only image files after template creation has committed; a copy failure can leave the new template and some assets in place. The current copy path does not check visibility of the source template.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates template metadata owned by the current user, with independently optional HTML and MJML source files. The API stores both sources as supplied; it does not compile MJML into HTML. Membership-document and donation-receipt purposes require isGlobal=true.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse?> PostAsHtmltemplatesPostResponseAsync(global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +126,24 @@ namespace Fegmm.ChurchTools.Htmltemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates an HTML template for the given domain type. Templates can contain HTML content, MJML content, or both. When `isGlobal` is omitted, a private template for the current user is created. Some domain types only allow global templates.
+        /// Creates metadata and optional independent HTML/MJML files. The current user becomes owner even for a global template. email and bulkletter allow private templates (isGlobal defaults to false); groupmember-document and both donation-receipt types require isGlobal=true. Global creation requires the matching template domain’s administration permission. Neither source is required, so an empty template can be created. Source text is stored without rendering placeholders or compiling MJML. copyAssetsFromId copies only image files after template creation has committed; a copy failure can leave the new template and some assets in place. The current copy path does not check visibility of the source template.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates template metadata owned by the current user, with independently optional HTML and MJML source files. The API stores both sources as supplied; it does not compile MJML into HTML. Membership-document and donation-receipt purposes require isGlobal=true.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsHtmltemplatesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +156,16 @@ namespace Fegmm.ChurchTools.Htmltemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Htmltemplates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the HTML templates of the requested domain type that are visible to the current user. By default this includes own templates and global templates the user may view. Set `onlyOwn` to only return templates owned by the current user.
+        /// Lists templates of exactly one required domain type, ordered by name. By default it includes the current user’s own templates and global templates allowed by the corresponding domain policy. Global does not mean public. onlyOwn=true filters by ownership, so it can include global templates owned by the current user. Other users’ private templates are omitted. The response contains metadata and file IDs, not source text or assets. Results are unpaginated; meta.count counts returned templates. domain_type is required unless its deprecated alias type is supplied; there is no default domain.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -150,16 +178,16 @@ namespace Fegmm.ChurchTools.Htmltemplates
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesRequestBuilder.HtmltemplatesRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/htmltemplates?domain_type={domain_type}{&onlyOwn*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/htmltemplates?domain_type={domain_type}{&onlyOwn*,type*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Creates an HTML template for the given domain type. Templates can contain HTML content, MJML content, or both. When `isGlobal` is omitted, a private template for the current user is created. Some domain types only allow global templates.
+        /// Creates metadata and optional independent HTML/MJML files. The current user becomes owner even for a global template. email and bulkletter allow private templates (isGlobal defaults to false); groupmember-document and both donation-receipt types require isGlobal=true. Global creation requires the matching template domain’s administration permission. Neither source is required, so an empty template can be created. Source text is stored without rendering placeholders or compiling MJML. copyAssetsFromId copies only image files after template creation has committed; a copy failure can leave the new template and some assets in place. The current copy path does not check visibility of the source template.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates template metadata owned by the current user, with independently optional HTML and MJML source files. The API stores both sources as supplied; it does not compile MJML into HTML. Membership-document and donation-receipt purposes require isGlobal=true.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,12 +215,12 @@ namespace Fegmm.ChurchTools.Htmltemplates
             return new global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the HTML templates of the requested domain type that are visible to the current user. By default this includes own templates and global templates the user may view. Set `onlyOwn` to only return templates owned by the current user.
+        /// Lists templates of exactly one required domain type, ordered by name. By default it includes the current user’s own templates and global templates allowed by the corresponding domain policy. Global does not mean public. onlyOwn=true filters by ownership, so it can include global templates owned by the current user. Other users’ private templates are omitted. The response contains metadata and file IDs, not source text or assets. Results are unpaginated; meta.count counts returned templates. domain_type is required unless its deprecated alias type is supplied; there is no default domain.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class HtmltemplatesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Domain type the HTML templates are used for.</summary>
+            /// <summary>Template purpose. Supply this canonical parameter, or the legacy type alias.</summary>
             [Obsolete("This property is deprecated, use DomainTypeAsGetDomainTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -203,12 +231,27 @@ namespace Fegmm.ChurchTools.Htmltemplates
             [QueryParameter("domain_type")]
             public string DomainType { get; set; }
 #endif
-            /// <summary>Domain type the HTML templates are used for.</summary>
+            /// <summary>Template purpose. Supply this canonical parameter, or the legacy type alias.</summary>
             [QueryParameter("domain_type")]
             public global::Fegmm.ChurchTools.Htmltemplates.GetDomain_typeQueryParameterType? DomainTypeAsGetDomainTypeQueryParameterType { get; set; }
-            /// <summary>Only return templates owned by the current user.</summary>
+            /// <summary>Filter by the current owner, regardless of private/global visibility.</summary>
             [QueryParameter("onlyOwn")]
             public bool? OnlyOwn { get; set; }
+            /// <summary>Legacy alias for domain_type; domain_type wins if both are provided.</summary>
+            [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("type")]
+            public string? Type { get; set; }
+#nullable restore
+#else
+            [QueryParameter("type")]
+            public string Type { get; set; }
+#endif
+            /// <summary>Legacy alias for domain_type; domain_type wins if both are provided.</summary>
+            [Obsolete("")]
+            [QueryParameter("type")]
+            public global::Fegmm.ChurchTools.Htmltemplates.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

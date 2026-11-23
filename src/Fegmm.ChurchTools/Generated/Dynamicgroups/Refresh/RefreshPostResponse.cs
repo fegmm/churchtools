@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Refresh
 {
+    /// <summary>
+    /// Completed refresh attempts, not queued jobs. Entries are a list, not a map keyed by group ID.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RefreshPostResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_data>? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_data> Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data> Data { get; set; }
 #endif
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +56,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Refresh
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_data>(global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data>(global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_meta>(global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
@@ -66,9 +67,76 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Refresh
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_data>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data>("data", Data);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember1"/>, <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class RefreshPostResponse_data : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember1? RefreshPostResponseDataMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember1 RefreshPostResponseDataMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember2? RefreshPostResponseDataMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember2 RefreshPostResponseDataMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse.RefreshPostResponse_data();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(RefreshPostResponseDataMember1 != null)
+                {
+                    return RefreshPostResponseDataMember1.GetFieldDeserializers();
+                }
+                else if(RefreshPostResponseDataMember2 != null)
+                {
+                    return RefreshPostResponseDataMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(RefreshPostResponseDataMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember1>(null, RefreshPostResponseDataMember1);
+                }
+                else if(RefreshPostResponseDataMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse_dataMember2>(null, RefreshPostResponseDataMember2);
+                }
+            }
         }
     }
 }

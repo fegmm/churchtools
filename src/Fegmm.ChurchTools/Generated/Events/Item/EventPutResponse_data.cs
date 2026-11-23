@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item
 {
+    /// <summary>
+    /// Result of updating event details. This differs from the enriched event read response: it contains the stored appointment, description, administrators and cancellation flag, without services, event startDate or meta.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The adminIds property</summary>
+        /// <summary>Stored administrator IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AdminIds { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Events.Item
 #else
         public List<int?> AdminIds { get; set; }
 #endif
-        /// <summary>The appointment property</summary>
+        /// <summary>Stored calendar appointment, including its recurrence definition. This is not an occurrence-specific appointment projection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.EventPutResponse_data_appointment? Appointment { get; set; }
@@ -30,7 +31,15 @@ namespace Fegmm.ChurchTools.Events.Item
 #else
         public global::Fegmm.ChurchTools.Events.Item.EventPutResponse_data_appointment Appointment { get; set; }
 #endif
-        /// <summary>The guid property</summary>
+        /// <summary>The description property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>Event GUID, or `null` for a legacy record without one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Guid { get; set; }
@@ -42,7 +51,8 @@ namespace Fegmm.ChurchTools.Events.Item
         public int? Id { get; set; }
         /// <summary>The isCanceled property</summary>
         public bool? IsCanceled { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Deprecated alias for `description`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -77,6 +87,7 @@ namespace Fegmm.ChurchTools.Events.Item
             {
                 { "adminIds", n => { AdminIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "appointment", n => { Appointment = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.EventPutResponse_data_appointment>(global::Fegmm.ChurchTools.Events.Item.EventPutResponse_data_appointment.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isCanceled", n => { IsCanceled = n.GetBoolValue(); } },
@@ -92,6 +103,7 @@ namespace Fegmm.ChurchTools.Events.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<int?>("adminIds", AdminIds);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.EventPutResponse_data_appointment>("appointment", Appointment);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("guid", Guid);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isCanceled", IsCanceled);

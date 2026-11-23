@@ -3,6 +3,7 @@
 using Fegmm.ChurchTools.Persons.Birthdays;
 using Fegmm.ChurchTools.Persons.Duplicates;
 using Fegmm.ChurchTools.Persons.Export;
+using Fegmm.ChurchTools.Persons.Filter;
 using Fegmm.ChurchTools.Persons.Item;
 using Fegmm.ChurchTools.Persons.Properties;
 using Fegmm.ChurchTools.Persons.Relationships;
@@ -38,6 +39,11 @@ namespace Fegmm.ChurchTools.Persons
         {
             get => new global::Fegmm.ChurchTools.Persons.Export.ExportRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The filter property</summary>
+        public global::Fegmm.ChurchTools.Persons.Filter.FilterRequestBuilder Filter
+        {
+            get => new global::Fegmm.ChurchTools.Persons.Filter.FilterRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The properties property</summary>
         public global::Fegmm.ChurchTools.Persons.Properties.PropertiesRequestBuilder Properties
         {
@@ -49,6 +55,7 @@ namespace Fegmm.ChurchTools.Persons
             get => new global::Fegmm.ChurchTools.Persons.Relationships.RelationshipsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search_old property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Persons.Search_old.Search_oldRequestBuilder Search_old
         {
             get => new global::Fegmm.ChurchTools.Persons.Search_old.Search_oldRequestBuilder(PathParameters, RequestAdapter);
@@ -83,7 +90,7 @@ namespace Fegmm.ChurchTools.Persons
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons{?birthday_after*,birthday_before*,campus_ids%5B%5D*,force*,ids%5B%5D*,include*,is_account_locked*,is_archived*,limit*,page*,status_ids%5B%5D*,without_privacy_policy_agreement*}", pathParameters)
+        public PersonsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons{?birthday_after*,birthday_before*,campus_ids%5B%5D*,email*,email%2Dexact*,firstName*,force*,ids%5B%5D*,include*,is_account_locked*,is_archived*,is_system_user*,lastName*,limit*,nickName*,page*,query*,status_ids%5B%5D*,without_privacy_policy_agreement*}", pathParameters)
         {
         }
         /// <summary>
@@ -91,7 +98,7 @@ namespace Fegmm.ChurchTools.Persons
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons{?birthday_after*,birthday_before*,campus_ids%5B%5D*,force*,ids%5B%5D*,include*,is_account_locked*,is_archived*,limit*,page*,status_ids%5B%5D*,without_privacy_policy_agreement*}", rawUrl)
+        public PersonsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons{?birthday_after*,birthday_before*,campus_ids%5B%5D*,email*,email%2Dexact*,firstName*,force*,ids%5B%5D*,include*,is_account_locked*,is_archived*,is_system_user*,lastName*,limit*,nickName*,page*,query*,status_ids%5B%5D*,without_privacy_policy_agreement*}", rawUrl)
         {
         }
         /// <summary>
@@ -132,10 +139,10 @@ namespace Fegmm.ChurchTools.Persons
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.PersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.PersonsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Endpoint to save a new person in ChurchTools. Generally, you can provide any information to save, but be aware that you can only save information for fields you have write access to. If the request fails because a duplicate is found (person with same name) use the `force` flag to create this person even if a duplicate is found.
+        /// Creates a person using only fields the current user may write. Before calling this endpoint, retrieve valid `statusId`, `campusId`, and `departmentIds` values from `GET /person/masterdata`. Read `GET /config` to determine whether `privacy_policy_fields_mandatory` is enabled. If it is enabled, provide all three privacy agreement fields. `privacyPolicyAgreementTypeId` describes how the agreement was obtained, while `privacyPolicyAgreementWhoId` describes who gave it; these are independent facts and must not be inferred from each other. The `without_privacy_policy_agreement` parameter is only effective when `privacy_policy_fields_mandatory_api` is disabled and must not be used without first verifying that setting. If a duplicate person is found, repeat the request with `force` only after intentionally deciding to create the duplicate.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.PersonsPostResponse"/></returns>
-        /// <param name="body">The default values are used if no value is provides.</param>
+        /// <param name="body">Required IDs must be resolved from this installation&apos;s masterdata; optional fields may be omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Persons.Persons400Error">When receiving a 400 status code</exception>
@@ -157,10 +164,10 @@ namespace Fegmm.ChurchTools.Persons
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.PersonsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.PersonsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Endpoint to save a new person in ChurchTools. Generally, you can provide any information to save, but be aware that you can only save information for fields you have write access to. If the request fails because a duplicate is found (person with same name) use the `force` flag to create this person even if a duplicate is found.
+        /// Creates a person using only fields the current user may write. Before calling this endpoint, retrieve valid `statusId`, `campusId`, and `departmentIds` values from `GET /person/masterdata`. Read `GET /config` to determine whether `privacy_policy_fields_mandatory` is enabled. If it is enabled, provide all three privacy agreement fields. `privacyPolicyAgreementTypeId` describes how the agreement was obtained, while `privacyPolicyAgreementWhoId` describes who gave it; these are independent facts and must not be inferred from each other. The `without_privacy_policy_agreement` parameter is only effective when `privacy_policy_fields_mandatory_api` is disabled and must not be used without first verifying that setting. If a duplicate person is found, repeat the request with `force` only after intentionally deciding to create the duplicate.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.PersonsResponse"/></returns>
-        /// <param name="body">The default values are used if no value is provides.</param>
+        /// <param name="body">Required IDs must be resolved from this installation&apos;s masterdata; optional fields may be omitted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Persons.Persons400Error">When receiving a 400 status code</exception>
@@ -202,10 +209,10 @@ namespace Fegmm.ChurchTools.Persons
             return requestInfo;
         }
         /// <summary>
-        /// Endpoint to save a new person in ChurchTools. Generally, you can provide any information to save, but be aware that you can only save information for fields you have write access to. If the request fails because a duplicate is found (person with same name) use the `force` flag to create this person even if a duplicate is found.
+        /// Creates a person using only fields the current user may write. Before calling this endpoint, retrieve valid `statusId`, `campusId`, and `departmentIds` values from `GET /person/masterdata`. Read `GET /config` to determine whether `privacy_policy_fields_mandatory` is enabled. If it is enabled, provide all three privacy agreement fields. `privacyPolicyAgreementTypeId` describes how the agreement was obtained, while `privacyPolicyAgreementWhoId` describes who gave it; these are independent facts and must not be inferred from each other. The `without_privacy_policy_agreement` parameter is only effective when `privacy_policy_fields_mandatory_api` is disabled and must not be used without first verifying that setting. If a duplicate person is found, repeat the request with `force` only after intentionally deciding to create the duplicate.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The default values are used if no value is provides.</param>
+        /// <param name="body">Required IDs must be resolved from this installation&apos;s masterdata; optional fields may be omitted.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -254,6 +261,36 @@ namespace Fegmm.ChurchTools.Persons
             [QueryParameter("campus_ids%5B%5D")]
             public int?[] CampusIds { get; set; }
 #endif
+            /// <summary>Filter by an email address substring (case-insensitive)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("email")]
+            public string? Email { get; set; }
+#nullable restore
+#else
+            [QueryParameter("email")]
+            public string Email { get; set; }
+#endif
+            /// <summary>Filter by an exact email address</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("email%2Dexact")]
+            public string? EmailExact { get; set; }
+#nullable restore
+#else
+            [QueryParameter("email%2Dexact")]
+            public string EmailExact { get; set; }
+#endif
+            /// <summary>Filter by first name (case-insensitive substring match)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("firstName")]
+            public string? FirstName { get; set; }
+#nullable restore
+#else
+            [QueryParameter("firstName")]
+            public string FirstName { get; set; }
+#endif
             /// <summary>Array of person ids</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -291,12 +328,45 @@ namespace Fegmm.ChurchTools.Persons
             /// <summary>Show only archived or not archived people</summary>
             [QueryParameter("is_archived")]
             public bool? IsArchived { get; set; }
+            /// <summary>Show only persons with or without a system user account</summary>
+            [QueryParameter("is_system_user")]
+            public bool? IsSystemUser { get; set; }
+            /// <summary>Filter by last name (case-insensitive substring match)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("lastName")]
+            public string? LastName { get; set; }
+#nullable restore
+#else
+            [QueryParameter("lastName")]
+            public string LastName { get; set; }
+#endif
             /// <summary>Number of results per page.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            /// <summary>Filter by nickname (case-insensitive substring match)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("nickName")]
+            public string? NickName { get; set; }
+#nullable restore
+#else
+            [QueryParameter("nickName")]
+            public string NickName { get; set; }
+#endif
             /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
+            /// <summary>Filter by a substring in first name, last name, or nickname (case-insensitive)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("query")]
+            public string? Query { get; set; }
+#nullable restore
+#else
+            [QueryParameter("query")]
+            public string Query { get; set; }
+#endif
             /// <summary>Filter by status id</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -317,7 +387,7 @@ namespace Fegmm.ChurchTools.Persons
         {
         }
         /// <summary>
-        /// Endpoint to save a new person in ChurchTools. Generally, you can provide any information to save, but be aware that you can only save information for fields you have write access to. If the request fails because a duplicate is found (person with same name) use the `force` flag to create this person even if a duplicate is found.
+        /// Creates a person using only fields the current user may write. Before calling this endpoint, retrieve valid `statusId`, `campusId`, and `departmentIds` values from `GET /person/masterdata`. Read `GET /config` to determine whether `privacy_policy_fields_mandatory` is enabled. If it is enabled, provide all three privacy agreement fields. `privacyPolicyAgreementTypeId` describes how the agreement was obtained, while `privacyPolicyAgreementWhoId` describes who gave it; these are independent facts and must not be inferred from each other. The `without_privacy_policy_agreement` parameter is only effective when `privacy_policy_fields_mandatory_api` is disabled and must not be used without first verifying that setting. If a duplicate person is found, repeat the request with `force` only after intentionally deciding to create the duplicate.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PersonsRequestBuilderPostQueryParameters 
@@ -325,7 +395,7 @@ namespace Fegmm.ChurchTools.Persons
             /// <summary>Force the action, which would otherwise fail.</summary>
             [QueryParameter("force")]
             public bool? Force { get; set; }
-            /// <summary>If given fields for privacy policy agreements are not mandotory. Can only be used if setting is allowed in admin settings.</summary>
+            /// <summary>Omits the otherwise mandatory privacy policy agreement fields. Only effective when `privacy_policy_fields_mandatory_api` is disabled in the ChurchTools configuration. Clients must verify that configuration before using this parameter and must not use it as a fallback for missing agreement information.</summary>
             [QueryParameter("without_privacy_policy_agreement")]
             public bool? WithoutPrivacyPolicyAgreement { get; set; }
         }

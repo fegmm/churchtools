@@ -7,21 +7,30 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Translations
 {
+    /// <summary>
+    /// Text and maintenance flags for one language of a translation key. The enclosing map identifies the language code.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TranslationsGetResponse_data_translations : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Translation object</summary>
+        /// <summary>Whether this language entry is marked deleted.</summary>
+        public bool? Deleted { get; set; }
+        /// <summary>Whether this translation needs review.</summary>
+        public bool? NeedsCheck { get; set; }
+        /// <summary>The translation value for the key</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations_additionalProperties? AdditionalProperties { get; set; }
+        public string? Translation { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations_additionalProperties AdditionalProperties { get; set; }
+        public string Translation { get; set; }
 #endif
+        /// <summary>Last updated</summary>
+        public DateTimeOffset? Updated { get; set; }
+        /// <summary>Determines if the translation was updated or created by the church</summary>
+        public bool? UpdatedByChurch { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations"/> and sets the default values.
         /// </summary>
@@ -47,7 +56,11 @@ namespace Fegmm.ChurchTools.Translations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "additionalProperties", n => { AdditionalProperties = n.GetObjectValue<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations_additionalProperties>(global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations_additionalProperties.CreateFromDiscriminatorValue); } },
+                { "deleted", n => { Deleted = n.GetBoolValue(); } },
+                { "needsCheck", n => { NeedsCheck = n.GetBoolValue(); } },
+                { "translation", n => { Translation = n.GetStringValue(); } },
+                { "updated", n => { Updated = n.GetDateTimeOffsetValue(); } },
+                { "updatedByChurch", n => { UpdatedByChurch = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +70,11 @@ namespace Fegmm.ChurchTools.Translations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations_additionalProperties>("additionalProperties", AdditionalProperties);
+            writer.WriteBoolValue("deleted", Deleted);
+            writer.WriteBoolValue("needsCheck", NeedsCheck);
+            writer.WriteStringValue("translation", Translation);
+            writer.WriteDateTimeOffsetValue("updated", Updated);
+            writer.WriteBoolValue("updatedByChurch", UpdatedByChurch);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

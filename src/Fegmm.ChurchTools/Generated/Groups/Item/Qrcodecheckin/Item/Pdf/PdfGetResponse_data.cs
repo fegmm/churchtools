@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Pdf
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>download URL for the created QR code PDF</summary>
+        /// <summary>Absolute URL of the generated PDF; contains the ticket credential in its filename.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

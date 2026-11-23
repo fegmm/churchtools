@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
-    /// <summary>Selects whether the header description is hidden, inherited from the group, or custom.</summary>
+    /// <summary>Header rendering choice: none hides the description, group uses description, custom uses customDescription. The API retains both stored texts regardless of this choice.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GrouphomepageGetResponse_data_descriptionMode
     {

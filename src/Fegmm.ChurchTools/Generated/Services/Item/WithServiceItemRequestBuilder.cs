@@ -33,11 +33,41 @@ namespace Fegmm.ChurchTools.Services.Item
         {
         }
         /// <summary>
-        /// Returns a single service by its ID.
+        /// Deletes the service master-data record through the dependency-aware deletion service. A dependency conflict returns `409`. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService409Error">When receiving a 409 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Services.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Services.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Services.Item.WithService404Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Services.Item.WithService409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Returns the reusable service master-data record with the specified ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse?> GetAsWithServiceGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +78,21 @@ namespace Fegmm.ChurchTools.Services.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Services.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Services.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServiceGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a single service by its ID.
+        /// Returns the reusable service master-data record with the specified ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Services.Item.WithServiceResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithServiceGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +104,93 @@ namespace Fegmm.ChurchTools.Services.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServiceResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServiceResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Services.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Services.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServiceResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServiceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a single service by its ID.
+        /// Update a service role. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Services.Item.WithServicePutResponse"/></returns>
+        /// <param name="body">Update a service role.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService404Error">When receiving a 404 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Services.Item.WithServicePutResponse?> PutAsWithServicePutResponseAsync(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Services.Item.WithServicePutResponse> PutAsWithServicePutResponseAsync(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Services.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Services.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Services.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServicePutResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServicePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Update a service role. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Services.Item.WithServiceResponse"/></returns>
+        /// <param name="body">Update a service role.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Services.Item.WithService404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PutAsWithServicePutResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Services.Item.WithServiceResponse?> PutAsync(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Services.Item.WithServiceResponse> PutAsync(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Services.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Services.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Services.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Services.Item.WithServiceResponse>(requestInfo, global::Fegmm.ChurchTools.Services.Item.WithServiceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deletes the service master-data record through the dependency-aware deletion service. A dependency conflict returns `409`. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Returns the reusable service master-data record with the specified ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,6 +209,28 @@ namespace Fegmm.ChurchTools.Services.Item
             return requestInfo;
         }
         /// <summary>
+        /// Update a service role. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Update a service role.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Services.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Services.Item.WithServiceItemRequestBuilder"/></returns>
@@ -102,7 +244,23 @@ namespace Fegmm.ChurchTools.Services.Item
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithServiceItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithServiceItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithServiceItemRequestBuilderPutRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

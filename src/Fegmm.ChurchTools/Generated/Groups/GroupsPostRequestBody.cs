@@ -20,7 +20,7 @@ namespace Fegmm.ChurchTools.Groups
         public bool? Force { get; set; }
         /// <summary>ID of group category</summary>
         public int? GroupCategoryId { get; set; }
-        /// <summary>ID of group status</summary>
+        /// <summary>ID of the group status. Values are fixed: 1 is active, 2 is pending (draft), 3 is archived, and 4 is finished. ChurchTools clients normally use active for a new group.</summary>
         public int? GroupStatusId { get; set; }
         /// <summary>Id of group type</summary>
         public int? GroupTypeId { get; set; }
@@ -44,6 +44,7 @@ namespace Fegmm.ChurchTools.Groups
         public GroupsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Visibility = global::Fegmm.ChurchTools.Groups.GroupsPostRequestBody_visibility.Restricted;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

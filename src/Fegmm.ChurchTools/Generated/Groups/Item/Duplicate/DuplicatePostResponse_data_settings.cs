@@ -56,12 +56,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
 #else
         public List<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_dynamicGroupRuleSet> DynamicGroupRuleSet { get; set; }
 #endif
-        /// <summary>Status of dynamic group update.</summary>
+        /// <summary>Controls automatic membership refresh: active participates in scheduled and manual refreshes; manual allows explicit refresh only; inactive blocks both; none disables dynamic-group behavior without deleting stored rules or existing memberships. Null in group resources means no explicit status is stored.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_dynamicGroupStatus? DynamicGroupStatus { get; set; }
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? DynamicGroupUpdateFinished { get; set; }
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? DynamicGroupUpdateStarted { get; set; }
+        /// <summary>Controls email verification for anonymous group signups.</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_emailVerificationMode? EmailVerificationMode { get; set; }
         /// <summary>Indicator if posts of this groups are featured to subscribe</summary>
         public bool? ExternalPostSubscriptionsEnabled { get; set; }
         /// <summary>The groupMeeting property</summary>
@@ -82,7 +84,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
         public bool? IsOpenForMembers { get; set; }
         /// <summary>The isPublic property</summary>
         public bool? IsPublic { get; set; }
-        /// <summary>The maximum number of group members in counted roles.</summary>
+        /// <summary>The maximum number of group members in counted roles and statuses.</summary>
         public int? MaxMembers { get; set; }
         /// <summary>Campus, status, and department for newly created persons.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -120,6 +122,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
         public DateTimeOffset? SignUpOpeningDate { get; set; }
         /// <summary>The signUpOverrideRoleId property</summary>
         public int? SignUpOverrideRoleId { get; set; }
+        /// <summary>Membership statuses that occupy seats when their role counts towards seats. Defaults to active only. An empty array means no membership occupies a seat.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_statusesCountedTowardsSeats?>? StatusesCountedTowardsSeats { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_statusesCountedTowardsSeats?> StatusesCountedTowardsSeats { get; set; }
+#endif
         /// <summary>The visibility of a group.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_visibility? Visibility { get; set; }
         /// <summary>Maximum number of persons on waiting list.</summary>
@@ -167,6 +177,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
                 { "dynamicGroupStatus", n => { DynamicGroupStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_dynamicGroupStatus>(); } },
                 { "dynamicGroupUpdateFinished", n => { DynamicGroupUpdateFinished = n.GetDateTimeOffsetValue(); } },
                 { "dynamicGroupUpdateStarted", n => { DynamicGroupUpdateStarted = n.GetDateTimeOffsetValue(); } },
+                { "emailVerificationMode", n => { EmailVerificationMode = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_emailVerificationMode>(); } },
                 { "externalPostSubscriptionsEnabled", n => { ExternalPostSubscriptionsEnabled = n.GetBoolValue(); } },
                 { "groupMeeting", n => { GroupMeeting = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_groupMeeting>(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_groupMeeting.CreateFromDiscriminatorValue); } },
                 { "inStatistic", n => { InStatistic = n.GetBoolValue(); } },
@@ -187,6 +198,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
                 { "signUpNotificationSentDate", n => { SignUpNotificationSentDate = n.GetDateTimeOffsetValue(); } },
                 { "signUpOpeningDate", n => { SignUpOpeningDate = n.GetDateTimeOffsetValue(); } },
                 { "signUpOverrideRoleId", n => { SignUpOverrideRoleId = n.GetIntValue(); } },
+                { "statusesCountedTowardsSeats", n => { StatusesCountedTowardsSeats = n.GetCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_statusesCountedTowardsSeats>()?.AsList(); } },
                 { "visibility", n => { Visibility = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_visibility>(); } },
                 { "waitinglistMaxPersons", n => { WaitinglistMaxPersons = n.GetIntValue(); } },
             };
@@ -216,6 +228,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_dynamicGroupStatus>("dynamicGroupStatus", DynamicGroupStatus);
             writer.WriteDateTimeOffsetValue("dynamicGroupUpdateFinished", DynamicGroupUpdateFinished);
             writer.WriteDateTimeOffsetValue("dynamicGroupUpdateStarted", DynamicGroupUpdateStarted);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_emailVerificationMode>("emailVerificationMode", EmailVerificationMode);
             writer.WriteBoolValue("externalPostSubscriptionsEnabled", ExternalPostSubscriptionsEnabled);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_groupMeeting>("groupMeeting", GroupMeeting);
             writer.WriteBoolValue("informLeader", InformLeader);
@@ -236,6 +249,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
             writer.WriteDateTimeOffsetValue("signUpNotificationSentDate", SignUpNotificationSentDate);
             writer.WriteDateTimeOffsetValue("signUpOpeningDate", SignUpOpeningDate);
             writer.WriteIntValue("signUpOverrideRoleId", SignUpOverrideRoleId);
+            writer.WriteCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_statusesCountedTowardsSeats>("statusesCountedTowardsSeats", StatusesCountedTowardsSeats);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse_data_settings_visibility>("visibility", Visibility);
             writer.WriteIntValue("waitinglistMaxPersons", WaitinglistMaxPersons);
             writer.WriteAdditionalData(AdditionalData);

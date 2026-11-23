@@ -33,66 +33,59 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Integrate
         {
         }
         /// <summary>
-        /// Integrates the agenda from another event into the specified target event. After integration both events share the same agenda, so later agenda changes affect all integrated events. The target event must not already have its own agenda.
+        /// Links the target event in the path to the existing agenda of the source event given by `event_id`. This creates a shared agenda, not a copy: item IDs, content and lock state are shared with all already linked events. Event dates remain independent and item times are calculated per event. Hidden-item settings of the source event are not copied to the new link. Requires agenda editing permission for the target and agenda viewing permission for the source.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse"/></returns>
-        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse?> PostAsIntegratePostResponseAsync(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse?> PostAsIntegratePostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse> PostAsIntegratePostResponseAsync(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse> PostAsIntegratePostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
-            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var requestInfo = ToPostRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Integrates the agenda from another event into the specified target event. After integration both events share the same agenda, so later agenda changes affect all integrated events. The target event must not already have its own agenda.
+        /// Links the target event in the path to the existing agenda of the source event given by `event_id`. This creates a shared agenda, not a copy: item IDs, content and lock state are shared with all already linked events. Event dates remain independent and item times are calculated per event. Hidden-item settings of the source event are not copied to the new link. Requires agenda editing permission for the target and agenda viewing permission for the source.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse"/></returns>
-        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("This method is obsolete. Use PostAsIntegratePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse?> PostAsync(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse?> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse> PostAsync(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
-            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var requestInfo = ToPostRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Integrates the agenda from another event into the specified target event. After integration both events share the same agenda, so later agenda changes affect all integrated events. The target event must not already have its own agenda.
+        /// Links the target event in the path to the existing agenda of the source event given by `event_id`. This creates a shared agenda, not a copy: item IDs, content and lock state are shared with all already linked events. Event dates remain independent and item times are calculated per event. Hidden-item settings of the source event are not copied to the new link. Requires agenda editing permission for the target and agenda viewing permission for the source.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegratePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder.IntegrateRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
-            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
-            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
@@ -105,12 +98,12 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Integrate
             return new global::Fegmm.ChurchTools.Events.Item.Agenda.Integrate.IntegrateRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Integrates the agenda from another event into the specified target event. After integration both events share the same agenda, so later agenda changes affect all integrated events. The target event must not already have its own agenda.
+        /// Links the target event in the path to the existing agenda of the source event given by `event_id`. This creates a shared agenda, not a copy: item IDs, content and lock state are shared with all already linked events. Event dates remain independent and item times are calculated per event. Hidden-item settings of the source event are not copied to the new link. Requires agenda editing permission for the target and agenda viewing permission for the source.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IntegrateRequestBuilderPostQueryParameters 
         {
-            /// <summary>ID of the source event whose agenda should be integrated</summary>
+            /// <summary>Source event ID. Its agenda is shared with the target event in the path; the two event IDs must differ.</summary>
             [QueryParameter("event_id")]
             public int? EventId { get; set; }
         }

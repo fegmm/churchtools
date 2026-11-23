@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Campuses
 {
+    /// <summary>
+    /// Creates a campus (a location or congregation within the same ChurchTools installation). Name and abbreviation are required. Other profile details are managed separately.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CampusesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Campus name. Whitespace is trimmed; at least one character must remain.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Campuses
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The shorty property</summary>
+        /// <summary>Abbreviation used in compact displays. Whitespace is trimmed. This endpoint requires an explicit value; it does not generate one from the name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Campuses
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value for clients that sort campuses. Negative values are accepted. Omitted defaults to zero.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Campuses.CampusesPostRequestBody"/> and sets the default values.

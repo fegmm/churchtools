@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Files.Item.Metadata
 {
+    /// <summary>
+    /// Deprecated raw cc_file database row with an added download URL. Numeric/boolean columns are strings, date columns use SQL datetime strings, JSON columns remain JSON text. SELECT * can expose further database columns as the schema evolves; use CtFile through /files/{id}/meta for a stable normalized contract.
+    /// </summary>
     [Obsolete("This class is obsolete. Use MetadataGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MetadataResponse : global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

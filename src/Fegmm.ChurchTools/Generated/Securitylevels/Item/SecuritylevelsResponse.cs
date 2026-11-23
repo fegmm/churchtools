@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Securitylevels.Item
 {
-    [Obsolete("This class is obsolete. Use SecuritylevelsPatchResponse instead.")]
+    [Obsolete("This class is obsolete. Use SecuritylevelsGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class SecuritylevelsResponse : global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPatchResponse, IParsable
+    public partial class SecuritylevelsResponse : global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

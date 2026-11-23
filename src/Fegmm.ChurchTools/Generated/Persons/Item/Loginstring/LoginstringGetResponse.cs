@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Loginstring
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The loginString property</summary>
+        /// <summary>Secret one-time credential; consume through a login link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LoginString { get; set; }
@@ -23,13 +23,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Loginstring
         public string LoginString { get; set; }
 #endif
         /// <summary>The personId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PersonId { get; set; }
-#nullable restore
-#else
-        public string PersonId { get; set; }
-#endif
+        public int? PersonId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Loginstring.LoginstringGetResponse"/> and sets the default values.
         /// </summary>
@@ -56,7 +50,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Loginstring
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "loginString", n => { LoginString = n.GetStringValue(); } },
-                { "personId", n => { PersonId = n.GetStringValue(); } },
+                { "personId", n => { PersonId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -67,7 +61,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Loginstring
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("loginString", LoginString);
-            writer.WriteStringValue("personId", PersonId);
+            writer.WriteIntValue("personId", PersonId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

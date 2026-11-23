@@ -7,26 +7,27 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields
 {
+    /// <summary>
+    /// Creates a custom database column and field definition, plus an option table for selection types. Checkbox fields require `deleteOnArchive=false`. Column names are generated from the label and may receive a numeric suffix.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DbfieldsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The deleteOnArchive property</summary>
+        /// <summary>Whether a person field’s value is cleared on archiving. Cannot be true for a non-nullable field.</summary>
         public bool? DeleteOnArchive { get; set; }
-        /// <summary>The intern code of the field category the field belongs to. This is used to define the category of the field.</summary>
+        /// <summary>Field category: f_address (person address/contact), f_church (person church information), f_category (person categories), f_group (group data), f_dep (departments), f_growpath (person growth-path data), or f_datasecurity (person privacy information). These are category codes, not entity IDs.</summary>
         public global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode? FieldCategoryInternCode { get; set; }
-        /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
-        public global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldTypeInternCode? FieldTypeInternCode { get; set; }
-        /// <summary>The isActive property</summary>
+        /// <summary>Whether the field is enabled for normal use.</summary>
         public bool? IsActive { get; set; }
-        /// <summary>The isNewPersonField property</summary>
+        /// <summary>Whether routines may use this field.</summary>
+        public bool? IsAvailableInRoutines { get; set; }
+        /// <summary>Whether the field is available on new-person forms; primarily relevant to person categories.</summary>
         public bool? IsNewPersonField { get; set; }
-        /// <summary>The length property</summary>
+        /// <summary>Configured maximum length for text and textarea fields.</summary>
         public int? Length { get; set; }
-        /// <summary>The lineEnding property</summary>
+        /// <summary>Legacy display-layout setting retained for compatibility.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -35,7 +36,7 @@ namespace Fegmm.ChurchTools.Dbfields
 #else
         public string LineEnding { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Stored display name or translation key. nameTranslated is its localized display text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -43,9 +44,9 @@ namespace Fegmm.ChurchTools.Dbfields
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The securityLevel property</summary>
+        /// <summary>Security-level ID governing access to this field, resolved from installation masterdata.</summary>
         public int? SecurityLevel { get; set; }
-        /// <summary>The shorty property</summary>
+        /// <summary>Abbreviated display label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -53,9 +54,9 @@ namespace Fegmm.ChurchTools.Dbfields
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value within its category.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The useAsPlaceholder property</summary>
+        /// <summary>Whether the field may be used as a placeholder.</summary>
         public bool? UseAsPlaceholder { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody"/> and sets the default values.
@@ -84,8 +85,8 @@ namespace Fegmm.ChurchTools.Dbfields
             {
                 { "deleteOnArchive", n => { DeleteOnArchive = n.GetBoolValue(); } },
                 { "fieldCategoryInternCode", n => { FieldCategoryInternCode = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode>(); } },
-                { "fieldTypeInternCode", n => { FieldTypeInternCode = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldTypeInternCode>(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isAvailableInRoutines", n => { IsAvailableInRoutines = n.GetBoolValue(); } },
                 { "isNewPersonField", n => { IsNewPersonField = n.GetBoolValue(); } },
                 { "length", n => { Length = n.GetIntValue(); } },
                 { "lineEnding", n => { LineEnding = n.GetStringValue(); } },
@@ -105,8 +106,8 @@ namespace Fegmm.ChurchTools.Dbfields
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("deleteOnArchive", DeleteOnArchive);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode>("fieldCategoryInternCode", FieldCategoryInternCode);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldTypeInternCode>("fieldTypeInternCode", FieldTypeInternCode);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isAvailableInRoutines", IsAvailableInRoutines);
             writer.WriteBoolValue("isNewPersonField", IsNewPersonField);
             writer.WriteIntValue("length", Length);
             writer.WriteStringValue("lineEnding", LineEnding);

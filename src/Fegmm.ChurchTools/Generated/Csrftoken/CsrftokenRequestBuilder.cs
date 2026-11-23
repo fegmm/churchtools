@@ -38,6 +38,7 @@ namespace Fegmm.ChurchTools.Csrftoken
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Csrftoken.Csrftoken403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse?> GetAsCsrftokenGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +49,11 @@ namespace Fegmm.ChurchTools.Csrftoken
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse>(requestInfo, global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Csrftoken.Csrftoken403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse>(requestInfo, global::Fegmm.ChurchTools.Csrftoken.CsrftokenGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns the CSRF-Token for the current user in the current session. If the session does not exist, null is returned.
@@ -56,6 +61,7 @@ namespace Fegmm.ChurchTools.Csrftoken
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Csrftoken.CsrftokenResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Csrftoken.Csrftoken403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCsrftokenGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +73,11 @@ namespace Fegmm.ChurchTools.Csrftoken
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Csrftoken.CsrftokenResponse>(requestInfo, global::Fegmm.ChurchTools.Csrftoken.CsrftokenResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Csrftoken.Csrftoken403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Csrftoken.CsrftokenResponse>(requestInfo, global::Fegmm.ChurchTools.Csrftoken.CsrftokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns the CSRF-Token for the current user in the current session. If the session does not exist, null is returned.

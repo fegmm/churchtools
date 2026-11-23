@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
             get => new global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.ExportRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.meetings.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a meeting belonging to the group in the URL.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.WithMeetingItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.WithMeetingItemRequestBuilder this[int position]
         {
@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.meetings.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a meeting belonging to the group in the URL.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.WithMeetingItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.WithMeetingItemRequestBuilder this[string position]
@@ -65,11 +65,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
         }
         /// <summary>
-        /// Get all group meetings for a specific group matching the specified condition(s).
+        /// Returns meetings and attendance statistics for a group. Requires authentication, permission to view the group and permission to manage its meetings.Without direction, returns all meetings with startDate &gt;= from and startDate &lt; to, ordered oldest first. page and limit do not restrict this date-range mode. Defaults are yesterday at midnight through midnight 30 days after today, in the application timezone.With direction=forward, returns meetings strictly after from, oldest first. With direction=backward, returns meetings strictly before from, newest first. In this mode to is ignored, and page/limit select a page. The response has no pagination object or total page count.meta.count is the number returned; meta.statistics covers all meetings of the group. In date-range mode, meta.previous and meta.next contain a matching meeting timestamp before from or after to, or null. They are omitted in directional mode. Use include=attendances to add person-level attendance states.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse?> GetAsMeetingsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsRequestBuilder.MeetingsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,14 +82,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group meetings for a specific group matching the specified condition(s).
+        /// Returns meetings and attendance statistics for a group. Requires authentication, permission to view the group and permission to manage its meetings.Without direction, returns all meetings with startDate &gt;= from and startDate &lt; to, ordered oldest first. page and limit do not restrict this date-range mode. Defaults are yesterday at midnight through midnight 30 days after today, in the application timezone.With direction=forward, returns meetings strictly after from, oldest first. With direction=backward, returns meetings strictly before from, newest first. In this mode to is ignored, and page/limit select a page. The response has no pagination object or total page count.meta.count is the number returned; meta.statistics covers all meetings of the group. In date-range mode, meta.previous and meta.next contain a matching meeting timestamp before from or after to, or null. They are omitted in directional mode. Use include=attendances to add person-level attendance states.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMeetingsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,15 +108,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a group meeting
+        /// Creates one meeting at startDate and initializes attendance for eligible active group members as unsure. Requires authentication, permission to view the group and permission to manage its meetings. Send a UTC timestamp. Only startDate is accepted as meeting timing; endDate does not set a duration. dateFrom is a legacy alias for startDate. A duplicate meeting for the same group and start time returns 400.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse?> PostAsMeetingsPostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -119,15 +136,24 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a group meeting
+        /// Creates one meeting at startDate and initializes attendance for eligible active group members as unsure. Requires authentication, permission to view the group and permission to manage its meetings. Send a UTC timestamp. Only startDate is accepted as meeting timing; endDate does not set a duration. dateFrom is a legacy alias for startDate. A duplicate meeting for the same group and start time returns 400.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsMeetingsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,10 +166,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Meetings.Meetings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group meetings for a specific group matching the specified condition(s).
+        /// Returns meetings and attendance statistics for a group. Requires authentication, permission to view the group and permission to manage its meetings.Without direction, returns all meetings with startDate &gt;= from and startDate &lt; to, ordered oldest first. page and limit do not restrict this date-range mode. Defaults are yesterday at midnight through midnight 30 days after today, in the application timezone.With direction=forward, returns meetings strictly after from, oldest first. With direction=backward, returns meetings strictly before from, newest first. In this mode to is ignored, and page/limit select a page. The response has no pagination object or total page count.meta.count is the number returned; meta.statistics covers all meetings of the group. In date-range mode, meta.previous and meta.next contain a matching meeting timestamp before from or after to, or null. They are omitted in directional mode. Use include=attendances to add person-level attendance states.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -162,7 +194,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
             return requestInfo;
         }
         /// <summary>
-        /// Create a group meeting
+        /// Creates one meeting at startDate and initializes attendance for eligible active group members as unsure. Requires authentication, permission to view the group and permission to manage its meetings. Send a UTC timestamp. Only startDate is accepted as meeting timing; endDate does not set a duration. dateFrom is a legacy alias for startDate. A duplicate meeting for the same group and start time returns 400.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -193,32 +225,35 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
             return new global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all group meetings for a specific group matching the specified condition(s).
+        /// Returns meetings and attendance statistics for a group. Requires authentication, permission to view the group and permission to manage its meetings.Without direction, returns all meetings with startDate &gt;= from and startDate &lt; to, ordered oldest first. page and limit do not restrict this date-range mode. Defaults are yesterday at midnight through midnight 30 days after today, in the application timezone.With direction=forward, returns meetings strictly after from, oldest first. With direction=backward, returns meetings strictly before from, newest first. In this mode to is ignored, and page/limit select a page. The response has no pagination object or total page count.meta.count is the number returned; meta.statistics covers all meetings of the group. In date-range mode, meta.previous and meta.next contain a matching meeting timestamp before from or after to, or null. They are omitted in directional mode. Use include=attendances to add person-level attendance states.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MeetingsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Enable directional paging strictly before or after from; omit for an unpaginated date range.</summary>
             [Obsolete("This property is deprecated, use DirectionAsGetDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("direction")]
             public string? Direction { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("direction")]
             public string Direction { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Enable directional paging strictly before or after from; omit for an unpaginated date range.</summary>
             [QueryParameter("direction")]
             public global::Fegmm.ChurchTools.Groups.Item.Meetings.GetDirectionQueryParameterType? DirectionAsGetDirectionQueryParameterType { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>Return entities starting from this date.</summary>
+            /// <summary>Lower inclusive range boundary, or exclusive anchor when direction is supplied. Defaults to yesterday at midnight. start_date is a legacy alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("from")]
-            public Date? From { get; set; }
+            public string? From { get; set; }
+#nullable restore
+#else
+            [QueryParameter("from")]
+            public string From { get; set; }
+#endif
             /// <summary>Include additional information</summary>
             [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -240,21 +275,28 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
             [QueryParameter("include")]
             public global::Fegmm.ChurchTools.Groups.Item.Meetings.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
-            /// <summary>Whether to show canceled group meetings</summary>
+            /// <summary>Filter by the exact cancellation flag: true selects canceled meetings, false selects non-canceled meetings. Omit to include both.</summary>
             [QueryParameter("is_canceled")]
             public bool? IsCanceled { get; set; }
-            /// <summary>Whether to show done group meetings</summary>
+            /// <summary>Filter by the exact completion flag. Omit to include both completed and incomplete meetings.</summary>
             [QueryParameter("is_completed")]
             public bool? IsCompleted { get; set; }
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Number of meetings per page in directional mode only.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>Page in directional mode only. Values below 1 are treated as 1.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Return entities up to (but not including) this date.</summary>
+            /// <summary>Exclusive upper range boundary. Defaults to midnight 30 days after today; ignored in directional mode. end_date is a legacy alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("to")]
-            public Date? To { get; set; }
+            public string? To { get; set; }
+#nullable restore
+#else
+            [QueryParameter("to")]
+            public string To { get; set; }
+#endif
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

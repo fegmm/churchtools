@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Counts currently published, unexpired, non-banned posts by their configured group visibility. Both counters are always present.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data>? Data { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data> Data { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

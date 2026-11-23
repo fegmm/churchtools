@@ -59,11 +59,14 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
         {
         }
         /// <summary>
-        /// Get available tags for the specified domain object.
+        /// Lists tags attached to this domain object, sorted by name and without pagination. Requires the domain’s tag-view permission for the target. Each tag’s `count` is normally `1`, not its overall usage count, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse?> GetAsWithDomainGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +77,23 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get available tags for the specified domain object.
+        /// Lists tags attached to this domain object, sorted by name and without pagination. Requires the domain’s tag-view permission for the target. Each tag’s `count` is normally `1`, not its overall usage count, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithDomainGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +105,24 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add tag with the given name to the specified domain object.
+        /// Finds or creates the named tag and attaches it to the target. Requires domain-specific assignment rights: person-tag visibility and person write or group-internal edit rights, group visibility and applicable group-edit rights, song-category edit rights, or appointment edit rights. Separate tag administration rights are not required. An existing assignment is reused. The response contains the tag with `count` normally set to `1`, not the tag link.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse?> PostAsWithDomainPostResponseAsync(global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +134,24 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add tag with the given name to the specified domain object.
+        /// Finds or creates the named tag and attaches it to the target. Requires domain-specific assignment rights: person-tag visibility and person write or group-internal edit rights, group visibility and applicable group-edit rights, song-category edit rights, or appointment edit rights. Separate tag administration rights are not required. An existing assignment is reused. The response contains the tag with `count` normally set to `1`, not the tag link.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithDomainPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +164,16 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get available tags for the specified domain object.
+        /// Lists tags attached to this domain object, sorted by name and without pagination. Requires the domain’s tag-view permission for the target. Each tag’s `count` is normally `1`, not its overall usage count, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,7 +192,7 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// Add tag with the given name to the specified domain object.
+        /// Finds or creates the named tag and attaches it to the target. Requires domain-specific assignment rights: person-tag visibility and person write or group-internal edit rights, group visibility and applicable group-edit rights, song-category edit rights, or appointment edit rights. Separate tag administration rights are not required. An existing assignment is reused. The response contains the tag with `count` normally set to `1`, not the tag link.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

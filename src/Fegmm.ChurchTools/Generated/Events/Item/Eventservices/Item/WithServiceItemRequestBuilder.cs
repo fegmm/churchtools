@@ -33,47 +33,127 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
         {
         }
         /// <summary>
-        /// Delete an event service with a person outside of CT. No connection to a user.
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}/decline`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Declining invalidates the original record and returns a new unassigned record; assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error">When receiving a 404 status code</exception>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteResponse?> DeleteAsWithServiceDeleteResponseAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteResponse> DeleteAsWithServiceDeleteResponseAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToDeleteRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an event service with a person outside of CT. No connection to a user
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}/decline`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Declining invalidates the original record and returns a new unassigned record; assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use DeleteAsWithServiceDeleteResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PutAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse?> DeleteAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PutAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse> DeleteAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToDeleteRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutResponse"/></returns>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error">When receiving a 404 status code</exception>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutResponse?> PutAsWithServicePutResponseAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutResponse> PutAsWithServicePutResponseAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an event service with a person outside of CT. No connection to a user.
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse"/></returns>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PutAsWithServicePutResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse?> PutAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse> PutAsync(global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPutRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithService404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}/decline`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Declining invalidates the original record and returns a new unassigned record; assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -91,15 +171,15 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
-        /// Update an event service with a person outside of CT. No connection to a user
+        /// Deprecated alias for `/events/{eventId}/servicerequests/{requestId}`. The path parameter `serviceId` identifies a concrete assignment record (`requestId`), not a reusable service role. Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -114,7 +194,7 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

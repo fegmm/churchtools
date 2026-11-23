@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
         {
         }
         /// <summary>
-        /// This endpoint describes the structure of the options for the specified field. This should be used to know which fields to use for update and creating options.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse?> GetAsMetadataGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint describes the structure of the options for the specified field. This should be used to know which fields to use for update and creating options.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMetadataGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.Metadata404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint describes the structure of the options for the specified field. This should be used to know which fields to use for update and creating options.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

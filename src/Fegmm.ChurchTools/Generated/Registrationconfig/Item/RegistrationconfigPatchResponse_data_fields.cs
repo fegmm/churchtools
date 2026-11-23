@@ -14,6 +14,14 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Expanded database-field definition when resolvable.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields_field? Field { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields_field Field { get; set; }
+#endif
         /// <summary>The fieldId property</summary>
         public int? FieldId { get; set; }
         /// <summary>The isRequired property</summary>
@@ -43,6 +51,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "field", n => { Field = n.GetObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields_field>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields_field.CreateFromDiscriminatorValue); } },
                 { "fieldId", n => { FieldId = n.GetIntValue(); } },
                 { "isRequired", n => { IsRequired = n.GetBoolValue(); } },
             };
@@ -54,6 +63,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields_field>("field", Field);
             writer.WriteIntValue("fieldId", FieldId);
             writer.WriteBoolValue("isRequired", IsRequired);
             writer.WriteAdditionalData(AdditionalData);

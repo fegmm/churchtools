@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EntitymappingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/entitymappings{?domain_id*,domain_type*,scope*,source_id*}", pathParameters)
+        public EntitymappingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/entitymappings{?domain_id%5B%5D*,domain_type%5B%5D*,limit*,page*,scope*,source_entity_id%5B%5D*,source_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +55,17 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EntitymappingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/entitymappings{?domain_id*,domain_type*,scope*,source_id*}", rawUrl)
+        public EntitymappingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/entitymappings{?domain_id%5B%5D*,domain_type%5B%5D*,limit*,page*,scope*,source_entity_id%5B%5D*,source_id*}", rawUrl)
         {
         }
         /// <summary>
-        /// The Sync module saved a mapping relationship for every entity. This mapping consists of a `domainType` like `person` oder `transaction` (ChurchTools domain type) and its `domainId` to identify the entity. And secondly, the corresponding entity on the third party system with its ID.
+        /// Lists relationships between ChurchTools records and external records, newest mapping ID first. `domainId` and `sourceEntityId` are record identifiers; `sourceId` identifies the external connection. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse?> GetAsEntitymappingsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsRequestBuilder.EntitymappingsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The Sync module saved a mapping relationship for every entity. This mapping consists of a `domainType` like `person` oder `transaction` (ChurchTools domain type) and its `domainId` to identify the entity. And secondly, the corresponding entity on the third party system with its ID.
+        /// Lists relationships between ChurchTools records and external records, newest mapping ID first. `domainId` and `sourceEntityId` are record identifiers; `sourceId` identifies the external connection. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsEntitymappingsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,23 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new entity mapping.
+        /// Registers a relationship without creating either underlying record. Provided ChurchTools or external IDs must not be linked for the same domain and source. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Persists a record relationship. Provided ChurchTools or external IDs must not be linked for the same domain and source.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse?> PostAsEntitymappingsPostResponseAsync(global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +130,24 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new entity mapping.
+        /// Registers a relationship without creating either underlying record. Provided ChurchTools or external IDs must not be linked for the same domain and source. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Persists a record relationship. Provided ChurchTools or external IDs must not be linked for the same domain and source.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsEntitymappingsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +160,16 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Entitymappings.Entitymappings404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The Sync module saved a mapping relationship for every entity. This mapping consists of a `domainType` like `person` oder `transaction` (ChurchTools domain type) and its `domainId` to identify the entity. And secondly, the corresponding entity on the third party system with its ID.
+        /// Lists relationships between ChurchTools records and external records, newest mapping ID first. `domainId` and `sourceEntityId` are record identifiers; `sourceId` identifies the external connection. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +188,10 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
             return requestInfo;
         }
         /// <summary>
-        /// Save new entity mapping.
+        /// Registers a relationship without creating either underlying record. Provided ChurchTools or external IDs must not be linked for the same domain and source. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Persists a record relationship. Provided ChurchTools or external IDs must not be linked for the same domain and source.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,32 +219,49 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
             return new global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The Sync module saved a mapping relationship for every entity. This mapping consists of a `domainType` like `person` oder `transaction` (ChurchTools domain type) and its `domainId` to identify the entity. And secondly, the corresponding entity on the third party system with its ID.
+        /// Lists relationships between ChurchTools records and external records, newest mapping ID first. `domainId` and `sourceEntityId` are record identifiers; `sourceId` identifies the external connection. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EntitymappingsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter by Domain Id</summary>
+            /// <summary>Filter ChurchTools record IDs, represented as strings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("domain_id")]
-            public string? DomainId { get; set; }
+            [QueryParameter("domain_id%5B%5D")]
+            public string[]? DomainId { get; set; }
 #nullable restore
 #else
-            [QueryParameter("domain_id")]
-            public string DomainId { get; set; }
+            [QueryParameter("domain_id%5B%5D")]
+            public string[] DomainId { get; set; }
 #endif
-            /// <summary>Filter by Domain Types</summary>
+            /// <summary>Restrict to these ChurchTools domains.</summary>
+            [Obsolete("This property is deprecated, use DomainTypeAsGetDomainTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("domain_type")]
+            [QueryParameter("domain_type%5B%5D")]
             public string[]? DomainType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("domain_type")]
+            [QueryParameter("domain_type%5B%5D")]
             public string[] DomainType { get; set; }
 #endif
-            /// <summary>Filter by scope key</summary>
+            /// <summary>Restrict to these ChurchTools domains.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("domain_type%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Entitymappings.GetDomain_typeQueryParameterType[]? DomainTypeAsGetDomainTypeQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("domain_type%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Entitymappings.GetDomain_typeQueryParameterType[] DomainTypeAsGetDomainTypeQueryParameterType { get; set; }
+#endif
+            /// <summary>Number of results per page.</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>Adapter-specific context key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("scope")]
@@ -222,7 +271,17 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
             [QueryParameter("scope")]
             public string Scope { get; set; }
 #endif
-            /// <summary>Filter by Source Id</summary>
+            /// <summary>Filter external record IDs.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("source_entity_id%5B%5D")]
+            public string[]? SourceEntityId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("source_entity_id%5B%5D")]
+            public string[] SourceEntityId { get; set; }
+#endif
+            /// <summary>External connection ID as a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("source_id")]

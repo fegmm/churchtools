@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Relationshiptypes
 {
+    /// <summary>
+    /// Creates a relationship-type catalog definition, not a relationship between persons.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RelationshiptypesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of degree A (e.g. Parent)</summary>
+        /// <summary>Role label for side A. Identical labels on both sides make the type undirected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DegreeNameA { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #else
         public string DegreeNameA { get; set; }
 #endif
-        /// <summary>Name of degree B (e.g. Child)</summary>
+        /// <summary>Role label for side B and counterpart of `degreeNameA`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DegreeNameB { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #else
         public string DegreeNameB { get; set; }
 #endif
-        /// <summary>Title for export</summary>
+        /// <summary>Heading for the combined export column. The export otherwise uses the type name or synthesized role labels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExportTitle { get; set; }
@@ -38,9 +39,9 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #else
         public string ExportTitle { get; set; }
 #endif
-        /// <summary>Include in export</summary>
+        /// <summary>Controls column aggregation when this relationship is selected for person export. `true` combines both directions into one column; `false` uses separate columns. It does not disable export.</summary>
         public bool? IncludeInExport { get; set; }
-        /// <summary>Name of relationship type</summary>
+        /// <summary>Stored name or translation key. The response derives `nameTranslated` from the side labels when necessary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -48,9 +49,9 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Security level ID</summary>
+        /// <summary>ID of an existing, installation-specific security level for relationships of this type.</summary>
         public int? SecurityLevelId { get; set; }
-        /// <summary>Sort key for ordering</summary>
+        /// <summary>Ascending catalog sort key.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.RelationshiptypesPostRequestBody"/> and sets the default values.
@@ -58,6 +59,8 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes
         public RelationshiptypesPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IncludeInExport = false;
+            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

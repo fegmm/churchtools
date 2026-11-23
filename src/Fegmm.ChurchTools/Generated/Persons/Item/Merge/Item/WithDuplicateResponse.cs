@@ -7,10 +7,10 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Merge.Item
 {
-    [Obsolete("This class is obsolete. Use WithDuplicatePatchResponse instead.")]
+    [Obsolete("This class is obsolete. Use WithDuplicateGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WithDuplicateResponse : global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicatePatchResponse, IParsable
+    public partial class WithDuplicateResponse : global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>

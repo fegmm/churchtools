@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 {
-    /// <summary>Status of Entity Mapping</summary>
+    /// <summary>State of the relationship: synchronized, unresolved conflict, or deleted in ChurchTools.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum EntitymappingsPutRequestBody_status
     {

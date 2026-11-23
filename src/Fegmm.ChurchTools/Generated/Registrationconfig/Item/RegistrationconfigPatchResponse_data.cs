@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Registrationconfig.Item
 {
+    /// <summary>
+    /// Configuration as returned to administrators; includes assignment settings and audit metadata.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RegistrationconfigPatchResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blacklist property</summary>
+        /// <summary>Administrators only. Blocked email patterns; `*` matches arbitrary text, case-insensitively.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Blacklist { get; set; }
@@ -30,13 +31,21 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public List<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses> Campuses { get; set; }
 #endif
-        /// <summary>The departmentIds property</summary>
+        /// <summary>Administrators only. Departments assigned to newly created persons.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? DepartmentIds { get; set; }
 #nullable restore
 #else
         public List<int?> DepartmentIds { get; set; }
+#endif
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Deprecated { get; set; }
+#nullable restore
+#else
+        public string Deprecated { get; set; }
 #endif
         /// <summary>The fields property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -46,17 +55,38 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public List<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields> Fields { get; set; }
 #endif
+        /// <summary>The guid property</summary>
+        public Guid? Guid { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The isActive property</summary>
         public bool? IsActive { get; set; }
+        /// <summary>True when `statusId` is set and department/campus configurations are nonempty; independent of `isActive`.</summary>
+        public bool? IsComplete { get; set; }
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_meta Meta { get; set; }
+#endif
         /// <summary>The minimumAge property</summary>
         public int? MinimumAge { get; set; }
-        /// <summary>The showButton property</summary>
+        /// <summary>Shows the registration entry point and permits numeric-ID public reads.</summary>
         public bool? ShowButton { get; set; }
-        /// <summary>The statusId property</summary>
+        /// <summary>Administrators only. Status assigned to newly created persons.</summary>
         public int? StatusId { get; set; }
-        /// <summary>The tagsForExistingPersons property</summary>
+        /// <summary>Administrative compatibility alias for `tagsForNewPersons`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Tags { get; set; }
+#nullable restore
+#else
+        public List<string> Tags { get; set; }
+#endif
+        /// <summary>Administrators only. Person tag names added when linking an existing person.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TagsForExistingPersons { get; set; }
@@ -64,7 +94,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public List<string> TagsForExistingPersons { get; set; }
 #endif
-        /// <summary>The tagsForNewPersons property</summary>
+        /// <summary>Administrators only. Person tag names added to newly created persons.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? TagsForNewPersons { get; set; }
@@ -100,12 +130,17 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
                 { "blacklist", n => { Blacklist = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "campuses", n => { Campuses = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "departmentIds", n => { DepartmentIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "@deprecated", n => { Deprecated = n.GetStringValue(); } },
                 { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "guid", n => { Guid = n.GetGuidValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isComplete", n => { IsComplete = n.GetBoolValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_meta>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "minimumAge", n => { MinimumAge = n.GetIntValue(); } },
                 { "showButton", n => { ShowButton = n.GetBoolValue(); } },
                 { "statusId", n => { StatusId = n.GetIntValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "tagsForExistingPersons", n => { TagsForExistingPersons = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "tagsForNewPersons", n => { TagsForNewPersons = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -120,12 +155,17 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             writer.WriteCollectionOfPrimitiveValues<string>("blacklist", Blacklist);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses>("campuses", Campuses);
             writer.WriteCollectionOfPrimitiveValues<int?>("departmentIds", DepartmentIds);
+            writer.WriteStringValue("@deprecated", Deprecated);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_fields>("fields", Fields);
+            writer.WriteGuidValue("guid", Guid);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isComplete", IsComplete);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_meta>("meta", Meta);
             writer.WriteIntValue("minimumAge", MinimumAge);
             writer.WriteBoolValue("showButton", ShowButton);
             writer.WriteIntValue("statusId", StatusId);
+            writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteCollectionOfPrimitiveValues<string>("tagsForExistingPersons", TagsForExistingPersons);
             writer.WriteCollectionOfPrimitiveValues<string>("tagsForNewPersons", TagsForNewPersons);
             writer.WriteAdditionalData(AdditionalData);

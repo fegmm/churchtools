@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/meetings/export{?direction*,format*,from*,is_canceled*,is_completed*,limit*,page*,to*,type*}", pathParameters)
+        public ExportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/meetings/export{?direction*,format*,from*,is_canceled*,is_completed*,to*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,12 +29,17 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/meetings/export{?direction*,format*,from*,is_canceled*,is_completed*,limit*,page*,to*,type*}", rawUrl)
+        public ExportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/meetings/export{?direction*,format*,from*,is_canceled*,is_completed*,to*,type*}", rawUrl)
         {
         }
+        /// <summary>
+        /// Exports meetings in the inclusive from / exclusive to date range. Requires authentication and permission to manage group meetings. Defaults to yesterday at midnight through midnight 30 days after today, in the application timezone.meetings_members creates a person-by-meeting attendance matrix, subject to attendance visibility and group-history permissions. meetings_overview creates one row per meeting with status, attendance counts, guest count and comment. Headings and attendance labels are translated.The result is a downloadable CSV (default) or XLSX file, not a JSON response. All matching meetings are exported; page and limit are not supported. The current date-range implementation orders meetings oldest first even when direction=backward is supplied.
+        /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.Export400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.Export403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.ExportRequestBuilder.ExportRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -45,8 +50,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.Export400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.Export403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Exports meetings in the inclusive from / exclusive to date range. Requires authentication and permission to manage group meetings. Defaults to yesterday at midnight through midnight 30 days after today, in the application timezone.meetings_members creates a person-by-meeting attendance matrix, subject to attendance visibility and group-history permissions. meetings_overview creates one row per meeting with status, attendance counts, guest count and comment. Headings and attendance labels are translated.The result is a downloadable CSV (default) or XLSX file, not a JSON response. All matching meetings are exported; page and limit are not supported. The current date-range implementation orders meetings oldest first even when direction=backward is supplied.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,7 +73,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
@@ -72,12 +85,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
         {
             return new global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
+        /// <summary>
+        /// Exports meetings in the inclusive from / exclusive to date range. Requires authentication and permission to manage group meetings. Defaults to yesterday at midnight through midnight 30 days after today, in the application timezone.meetings_members creates a person-by-meeting attendance matrix, subject to attendance visibility and group-history permissions. meetings_overview creates one row per meeting with status, attendance counts, guest count and comment. Headings and attendance labels are translated.The result is a downloadable CSV (default) or XLSX file, not a JSON response. All matching meetings are exported; page and limit are not supported. The current date-range implementation orders meetings oldest first even when direction=backward is supplied.
+        /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        #pragma warning disable CS1591
         public partial class ExportRequestBuilderGetQueryParameters 
-        #pragma warning restore CS1591
         {
-            /// <summary>The direction of the result set</summary>
+            /// <summary>Accepted for compatibility; the current date-range export remains ordered oldest first.</summary>
             [Obsolete("This property is deprecated, use DirectionAsGetDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,63 +102,63 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Export
             [QueryParameter("direction")]
             public string Direction { get; set; }
 #endif
-            /// <summary>The direction of the result set</summary>
+            /// <summary>Accepted for compatibility; the current date-range export remains ordered oldest first.</summary>
             [QueryParameter("direction")]
             public global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.GetDirectionQueryParameterType? DirectionAsGetDirectionQueryParameterType { get; set; }
+            /// <summary>Download format supported by the export generators.</summary>
             [Obsolete("This property is deprecated, use FormatAsGetFormatQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("format")]
             public string? Format { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("format")]
             public string Format { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Download format supported by the export generators.</summary>
             [QueryParameter("format")]
             public global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.GetFormatQueryParameterType? FormatAsGetFormatQueryParameterType { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>Return entities starting from this date.</summary>
+            /// <summary>Inclusive lower start-time boundary. Date or UTC date-time; defaults to yesterday at midnight. start_date is a legacy alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("from")]
-            public Date? From { get; set; }
-            /// <summary>Whether to include canceled group meetings</summary>
+            public string? From { get; set; }
+#nullable restore
+#else
+            [QueryParameter("from")]
+            public string From { get; set; }
+#endif
+            /// <summary>Match the exact cancellation flag; omit to include canceled and non-canceled meetings.</summary>
             [QueryParameter("is_canceled")]
             public bool? IsCanceled { get; set; }
-            /// <summary>Whether to include completed group meetings</summary>
+            /// <summary>Match the exact completion flag; omit to include both states.</summary>
             [QueryParameter("is_completed")]
             public bool? IsCompleted { get; set; }
-            /// <summary>Number of results per page.</summary>
-            [QueryParameter("limit")]
-            public int? Limit { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
-            [QueryParameter("page")]
-            public int? Page { get; set; }
-            /// <summary>Return entities up to (but not including) this date.</summary>
+            /// <summary>Exclusive upper start-time boundary. Date or UTC date-time; defaults to midnight 30 days after today. end_date is a legacy alias.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("to")]
-            public Date? To { get; set; }
+            public string? To { get; set; }
+#nullable restore
+#else
+            [QueryParameter("to")]
+            public string To { get; set; }
+#endif
+            /// <summary>Choose a person-by-meeting attendance matrix or one summary row per meeting.</summary>
             [Obsolete("This property is deprecated, use TypeAsGetTypeQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("type")]
             public string? Type { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("type")]
             public string Type { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Choose a person-by-meeting attendance matrix or one summary row per meeting.</summary>
             [QueryParameter("type")]
             public global::Fegmm.ChurchTools.Groups.Item.Meetings.Export.GetTypeQueryParameterType? TypeAsGetTypeQueryParameterType { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

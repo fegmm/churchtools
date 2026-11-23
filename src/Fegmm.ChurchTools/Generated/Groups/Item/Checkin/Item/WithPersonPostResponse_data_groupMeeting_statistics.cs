@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 {
+    /// <summary>
+    /// Counts by attendance status. These are calculated for the meeting and are separate from numGuests.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithPersonPostResponse_data_groupMeeting_statistics : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The absent property</summary>
         public int? Absent { get; set; }

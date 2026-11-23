@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The state property</summary>
+        /// <summary>Target movement state. Returning from booked to another state does not undo or delete the existing transaction.</summary>
         public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementPostRequestBody_state? State { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item.WithMovementPostRequestBody"/> and sets the default values.

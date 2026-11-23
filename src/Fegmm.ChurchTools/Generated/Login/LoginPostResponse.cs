@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Login
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Result of the password step. Only success completes the login; totp and twoFactorSetup require further requests using the same browser session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Login.LoginPostResponse_data? Data { get; set; }

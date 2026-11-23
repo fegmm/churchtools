@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Htmltemplates
 {
+    /// <summary>
+    /// Stored template metadata. HTML and MJML content are separate file references; retrieve the corresponding content endpoints for source text. Image assets are stored separately.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class HtmltemplatesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainType property</summary>
+        /// <summary>Template purpose: email for group-member emails, bulkletter for mail-merged letters, groupmember-document for membership documents, and donation-receipt-letter/attachment for donation receipt output.</summary>
         public global::Fegmm.ChurchTools.Htmltemplates.HtmltemplatesGetResponse_data_domainType? DomainType { get; set; }
         /// <summary>ID of the stored HTML content file, or `null` if no HTML content is stored.</summary>
         public int? HtmlFileId { get; set; }
         /// <summary>ID of the HTML template.</summary>
         public int? Id { get; set; }
-        /// <summary>Whether the template is globally available for the domain type.</summary>
+        /// <summary>Whether the template is shared for its domain. Shared availability still depends on template/domain permissions; ownership is retained even for global templates.</summary>
         public bool? IsGlobal { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -40,7 +41,7 @@ namespace Fegmm.ChurchTools.Htmltemplates
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Owner of a private template, or `null` for templates without an owner.</summary>
+        /// <summary>Creator/owner of the template, including global templates; null is possible for imported or legacy ownerless records.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Owner { get; set; }

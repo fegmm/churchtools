@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         {
         }
         /// <summary>
-        /// Returns the specified registration configuration.
+        /// Loads the form and campus choices for self-registration. Callers with &quot;churchcore administer persons&quot; permission also receive administrative settings and audit metadata. `fields` contains active configured fields, or the default phone, address, sex and birthday fields when no selection is stored.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse?> GetAsRegistrationconfigGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the specified registration configuration.
+        /// Loads the form and campus choices for self-registration. Callers with &quot;churchcore administer persons&quot; permission also receive administrative settings and audit metadata. `fields` contains active configured fields, or the default phone, address, sex and birthday fields when no selection is stored.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRegistrationconfigGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,47 +76,74 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the specified registration configuration.
+        /// Partially updates the numeric configuration ID. Requires &quot;churchcore administer persons&quot; permission. Supplied arrays replace their complete lists. Changing the configuration does not alter existing persons or memberships. Returns the complete administrative configuration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse"/></returns>
+        /// <param name="body">Partial self-registration configuration update.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse?> PatchAsRegistrationconfigPatchResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse?> PatchAsRegistrationconfigPatchResponseAsync(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse> PatchAsRegistrationconfigPatchResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse> PatchAsRegistrationconfigPatchResponseAsync(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPatchRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the specified registration configuration.
+        /// Partially updates the numeric configuration ID. Requires &quot;churchcore administer persons&quot; permission. Supplied arrays replace their complete lists. Changing the configuration does not alter existing persons or memberships. Returns the complete administrative configuration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse"/></returns>
+        /// <param name="body">Partial self-registration configuration update.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsRegistrationconfigPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse?> PatchAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse?> PatchAsync(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse> PatchAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse> PatchAsync(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPatchRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrationconfig.Item.Registrationconfig404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse>(requestInfo, global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the specified registration configuration.
+        /// Loads the form and campus choices for self-registration. Callers with &quot;churchcore administer persons&quot; permission also receive administrative settings and audit metadata. `fields` contains active configured fields, or the default phone, address, sex and birthday fields when no selection is stored.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,22 +162,25 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the specified registration configuration.
+        /// Partially updates the numeric configuration ID. Requires &quot;churchcore administer persons&quot; permission. Supplied arrays replace their complete lists. Changing the configuration does not alter existing persons or memberships. Returns the complete administrative configuration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Partial self-registration configuration update.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

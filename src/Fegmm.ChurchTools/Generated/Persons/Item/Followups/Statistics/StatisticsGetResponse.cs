@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Followups.Statistics
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Counts within the current user’s follow-up scope, excluding archived subject persons. Pending categories use the effective due date after postponements and the server’s current date. Completed and dismissed items both count as done. All counters are present, including zero.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Followups.Statistics.StatisticsGetResponse_data? Data { get; set; }

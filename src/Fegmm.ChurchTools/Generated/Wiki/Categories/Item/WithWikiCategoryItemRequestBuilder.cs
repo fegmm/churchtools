@@ -39,10 +39,12 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
         {
         }
         /// <summary>
-        /// Deletes a wiki category and all its pages. Requires the `churchwiki` &quot;edit masterdata&quot; permission. Always returns 204, even if the given ID does not exist.
+        /// Deletes the category, all its wiki page versions and category view/edit permission assignments. Requires churchwiki edit masterdata. Existing pages do not block this deletion, and no page-level protected-system-page check is made by this handler. A missing category normally succeeds with 204. No request body or dry-run parameter is consumed.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -53,15 +55,23 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. All fields in the request body are required; the response `permissions` object is always empty (per-category permissions are only populated by the list endpoint).
+        /// Replaces the category’s name, sort order, menu flag, file-access flag and optional campus association. Requires churchwiki edit masterdata. name, sortKey, inMenu and fileAccessWithoutPermission are required; omitted/null or unknown campusId clears the association. Pages and their versions are retained. The response permissions object is normally empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement category settings. The optional campus association is cleared on omission.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse?> PutAsWithWikiCategoryPutResponseAsync(global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -73,15 +83,24 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. All fields in the request body are required; the response `permissions` object is always empty (per-category permissions are only populated by the list endpoint).
+        /// Replaces the category’s name, sort order, menu flag, file-access flag and optional campus association. Requires churchwiki edit masterdata. name, sortKey, inMenu and fileAccessWithoutPermission are required; omitted/null or unknown campusId clears the association. Pages and their versions are retained. The response permissions object is normally empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement category settings. The optional campus association is cleared on omission.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithWikiCategoryPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,10 +113,16 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategory404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.WithWikiCategoryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a wiki category and all its pages. Requires the `churchwiki` &quot;edit masterdata&quot; permission. Always returns 204, even if the given ID does not exist.
+        /// Deletes the category, all its wiki page versions and category view/edit permission assignments. Requires churchwiki edit masterdata. Existing pages do not block this deletion, and no page-level protected-system-page check is made by this handler. A missing category normally succeeds with 204. No request body or dry-run parameter is consumed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -112,14 +137,14 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Updates an existing wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. All fields in the request body are required; the response `permissions` object is always empty (per-category permissions are only populated by the list endpoint).
+        /// Replaces the category’s name, sort order, menu flag, file-access flag and optional campus association. Requires churchwiki edit masterdata. name, sortKey, inMenu and fileAccessWithoutPermission are required; omitted/null or unknown campusId clears the association. Pages and their versions are retained. The response permissions object is normally empty.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement category settings. The optional campus association is cleared on omission.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

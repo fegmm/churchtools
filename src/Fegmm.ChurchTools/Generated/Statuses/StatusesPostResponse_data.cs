@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Statuses
 {
+    /// <summary>
+    /// Configurable person status, independent of a person’s memberships in groups. Status IDs are installation-specific and are not an enum.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatusesPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Statuses
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>Only persons with that securitylevel can edit/select/delete that status</summary>
+        /// <summary>Existing security-level definition associated with this status. Retrieve available IDs from GET /securitylevels.</summary>
         public int? SecurityLevelId { get; set; }
         /// <summary>Abbreviation of name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -46,7 +47,7 @@ namespace Fegmm.ChurchTools.Statuses
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>Translated abbreviation of name.</summary>
+        /// <summary>Localized abbreviation. Present even when shorty is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ShortyTranslated { get; set; }

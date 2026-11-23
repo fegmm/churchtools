@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// Finance definitions needed for one accounting period. Clients and periods include all entries visible to the caller; account types, classes, groups and tax types are installation-wide. Accounts, cost centers, tax rates, cash discounts and transaction purposes relate to the selected period.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accountClasses property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accountingPeriods> AccountingPeriods { get; set; }
 #endif
-        /// <summary>The accounts property</summary>
+        /// <summary>Entries for the selected period filtered by the caller’s finance permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accounts>? Accounts { get; set; }
@@ -54,7 +55,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The cashDiscounts property</summary>
+        /// <summary>Entries linked to accounts of the selected period; this collection has no per-account visibility filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_cashDiscounts>? CashDiscounts { get; set; }
@@ -70,7 +71,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_clients> Clients { get; set; }
 #endif
-        /// <summary>The costCenters property</summary>
+        /// <summary>Entries for the selected period filtered by the caller’s finance permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_costCenters>? CostCenters { get; set; }
@@ -78,7 +79,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_costCenters> CostCenters { get; set; }
 #endif
-        /// <summary>The taxRates property</summary>
+        /// <summary>Entries linked to accounts of the selected period; this collection has no per-account visibility filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_taxRates>? TaxRates { get; set; }
@@ -94,7 +95,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_taxTypes> TaxTypes { get; set; }
 #endif
-        /// <summary>The transactionPurposes property</summary>
+        /// <summary>Entries for the selected period filtered by the caller’s finance permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_transactionPurposes>? TransactionPurposes { get; set; }

@@ -39,11 +39,13 @@ namespace Fegmm.ChurchTools.Events.Facts
         {
         }
         /// <summary>
-        /// Fetch all event facts with optional filtering by date range, events, and facts. The endpoint returns paginated event fact values that are visible to the current user, including the referenced event, fact definition, and stored value.
+        /// A fact definition describes a metric or selection (for example attendance or service type). An event fact stores one value for that definition on a service-planning event. `eventId` identifies the event, not its calendar appointment; `factId` identifies the reusable definition from /facts. Returns recorded values ordered by event start date descending, with pagination.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Facts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Facts403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse?> GetAsFactsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Facts.FactsRequestBuilder.FactsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,14 +56,21 @@ namespace Fegmm.ChurchTools.Events.Facts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Facts.Facts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Facts.Facts403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all event facts with optional filtering by date range, events, and facts. The endpoint returns paginated event fact values that are visible to the current user, including the referenced event, fact definition, and stored value.
+        /// A fact definition describes a metric or selection (for example attendance or service type). An event fact stores one value for that definition on a service-planning event. `eventId` identifies the event, not its calendar appointment; `factId` identifies the reusable definition from /facts. Returns recorded values ordered by event start date descending, with pagination.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Facts.FactsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Facts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Facts403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsFactsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,10 +82,15 @@ namespace Fegmm.ChurchTools.Events.Facts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Facts.FactsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Facts.FactsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Facts.Facts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Facts.Facts403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Facts.FactsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Facts.FactsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all event facts with optional filtering by date range, events, and facts. The endpoint returns paginated event fact values that are visible to the current user, including the referenced event, fact definition, and stored value.
+        /// A fact definition describes a metric or selection (for example attendance or service type). An event fact stores one value for that definition on a service-planning event. `eventId` identifies the event, not its calendar appointment; `factId` identifies the reusable definition from /facts. Returns recorded values ordered by event start date descending, with pagination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,12 +118,12 @@ namespace Fegmm.ChurchTools.Events.Facts
             return new global::Fegmm.ChurchTools.Events.Facts.FactsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Fetch all event facts with optional filtering by date range, events, and facts. The endpoint returns paginated event fact values that are visible to the current user, including the referenced event, fact definition, and stored value.
+        /// A fact definition describes a metric or selection (for example attendance or service type). An event fact stores one value for that definition on a service-planning event. `eventId` identifies the event, not its calendar appointment; `factId` identifies the reusable definition from /facts. Returns recorded values ordered by event start date descending, with pagination.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FactsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter by event IDs.</summary>
+            /// <summary>Restrict to these service-planning event IDs. An empty list does not restrict events.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("event_id%5B%5D")]
@@ -119,7 +133,7 @@ namespace Fegmm.ChurchTools.Events.Facts
             [QueryParameter("event_id%5B%5D")]
             public int?[] EventId { get; set; }
 #endif
-            /// <summary>Filter by fact IDs.</summary>
+            /// <summary>Restrict to these fact definitions, intersected with the definitions the user may view or edit. An empty list uses all visible definitions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("fact_id%5B%5D")]
@@ -129,7 +143,7 @@ namespace Fegmm.ChurchTools.Events.Facts
             [QueryParameter("fact_id%5B%5D")]
             public int?[] FactId { get; set; }
 #endif
-            /// <summary>Filter by start date (inclusive). Format YYYY-MM-DD.</summary>
+            /// <summary>Return entities starting from this date.</summary>
             [QueryParameter("from")]
             public Date? From { get; set; }
             /// <summary>Number of results per page.</summary>
@@ -138,7 +152,7 @@ namespace Fegmm.ChurchTools.Events.Facts
             /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Filter by end date (exclusive). Format YYYY-MM-DD.</summary>
+            /// <summary>Return entities up to (but not including) this date.</summary>
             [QueryParameter("to")]
             public Date? To { get; set; }
         }

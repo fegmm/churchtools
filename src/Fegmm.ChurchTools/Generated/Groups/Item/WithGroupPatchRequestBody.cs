@@ -14,8 +14,20 @@ namespace Fegmm.ChurchTools.Groups.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>ID of the appointment this group is linked to. Set to `null` to unlink the group. Omit `startDate` to keep the stored start date; `startDate: null` clears it.</summary>
+        public int? AppointmentId { get; set; }
         /// <summary>The groupTypeId property</summary>
         public int? GroupTypeId { get; set; }
+        /// <summary>Actual start of the appointment occurrence as a UTC timestamp, including the time. Required when linking to a repeating appointment or an appointment with additional dates, unless retaining an existing occurrence of the same appointment. For single appointments, omission or `null` selects their start automatically. To remove the link, set `appointmentId` to `null`.</summary>
+        public DateTimeOffset? StartDate { get; set; }
+        /// <summary>Membership statuses that occupy seats when their role counts towards seats. Defaults to active only. An empty array means no membership occupies a seat.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats?>? StatusesCountedTowardsSeats { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats?> StatusesCountedTowardsSeats { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -41,7 +53,10 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "appointmentId", n => { AppointmentId = n.GetIntValue(); } },
                 { "groupTypeId", n => { GroupTypeId = n.GetIntValue(); } },
+                { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
+                { "statusesCountedTowardsSeats", n => { StatusesCountedTowardsSeats = n.GetCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -51,7 +66,10 @@ namespace Fegmm.ChurchTools.Groups.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("appointmentId", AppointmentId);
             writer.WriteIntValue("groupTypeId", GroupTypeId);
+            writer.WriteDateTimeOffsetValue("startDate", StartDate);
+            writer.WriteCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats>("statusesCountedTowardsSeats", StatusesCountedTowardsSeats);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

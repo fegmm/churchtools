@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters.Item
 {
-    /// <summary>Processing status of the bulkletter. `TODO` is the initial status, `DONE` when the PDF is generated.</summary>
+    /// <summary>Rendering lifecycle: TODO, IN_PROGRESS, DONE or ERROR. Completion and storing the archive are separate steps; check fileId/url as well as status.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BulklettersGetResponse_status
     {

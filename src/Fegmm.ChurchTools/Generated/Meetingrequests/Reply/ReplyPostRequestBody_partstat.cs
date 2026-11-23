@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Meetingrequests.Reply
 {
-    /// <summary>The participation status from the ICS reply</summary>
+    /// <summary>Participation status supplied by the calendar-mail processor.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ReplyPostRequestBody_partstat
     {

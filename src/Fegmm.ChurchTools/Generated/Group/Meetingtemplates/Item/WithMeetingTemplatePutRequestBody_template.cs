@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The label property</summary>
+        /// <summary>Visible field label, or section heading for caption fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Label { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
 #else
         public string Label { get; set; }
 #endif
-        /// <summary>The options property</summary>
+        /// <summary>Only applicable to select fields, where it is required and non-empty. Strings contain comma-separated legacy options.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template.WithMeetingTemplatePutRequestBody_template_options? Options { get; set; }
@@ -30,9 +30,9 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
 #else
         public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template.WithMeetingTemplatePutRequestBody_template_options Options { get; set; }
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>Form control: input for a single line, textarea for multiple lines, checkbox for a check box, select for an option list, color for a color selection, or caption for a section heading without an answer field.</summary>
         public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_type? Type { get; set; }
-        /// <summary>The value property</summary>
+        /// <summary>Initial field value in a template, or the recorded answer in a meeting&apos;s pollResult. Template write requests accept non-blank text when a value is supplied; omit it to leave the field without an initial value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }
@@ -85,7 +85,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="string"/>, List&lt;string&gt;
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_optionsMember1"/>, <see cref="string"/>, List&lt;string&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithMeetingTemplatePutRequestBody_template_options : IComposedTypeWrapper, IParsable
@@ -97,6 +97,14 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
 #nullable restore
 #else
             public List<string> String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_optionsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_optionsMember1? WithMeetingTemplatePutRequestBodyTemplateOptionsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_optionsMember1 WithMeetingTemplatePutRequestBodyTemplateOptionsMember1 { get; set; }
 #endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -132,6 +140,10 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
+                if(WithMeetingTemplatePutRequestBodyTemplateOptionsMember1 != null)
+                {
+                    return WithMeetingTemplatePutRequestBodyTemplateOptionsMember1.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -141,7 +153,11 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(WithMeetingTemplatePutRequestBodyTemplateOptionsString != null)
+                if(WithMeetingTemplatePutRequestBodyTemplateOptionsMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template_optionsMember1>(null, WithMeetingTemplatePutRequestBodyTemplateOptionsMember1);
+                }
+                else if(WithMeetingTemplatePutRequestBodyTemplateOptionsString != null)
                 {
                     writer.WriteStringValue(null, WithMeetingTemplatePutRequestBodyTemplateOptionsString);
                 }

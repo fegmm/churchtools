@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Export
         {
         }
         /// <summary>
-        /// Exports the HTML template, its content, and its image assets as a JSON file and returns the relative download URL.
+        /// Requires the same template visibility as GET /htmltemplates/{templateId}. Generates and stores a JSON export file, then returns its relative download URL in data; the export is not embedded in this response. The file contains name, domainType, html, mjml and assets. Each asset contains its name, fileHash and base64-encoded content. Ownership, global/private state and template metadata are not exported. The export file is scheduled for deletion after 30 days. This GET creates a new stored file on each call; missing content files or asset failures can prevent export.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse?> GetAsExportGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Export
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exports the HTML template, its content, and its image assets as a JSON file and returns the relative download URL.
+        /// Requires the same template visibility as GET /htmltemplates/{templateId}. Generates and stores a JSON export file, then returns its relative download URL in data; the export is not embedded in this response. The file contains name, domainType, html, mjml and assets. Each asset contains its name, fileHash and base64-encoded content. Ownership, global/private state and template metadata are not exported. The export file is scheduled for deletion after 30 days. This GET creates a new stored file on each call; missing content files or asset failures can prevent export.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsExportGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Export
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Export.Export404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Export.ExportResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exports the HTML template, its content, and its image assets as a JSON file and returns the relative download URL.
+        /// Requires the same template visibility as GET /htmltemplates/{templateId}. Generates and stores a JSON export file, then returns its relative download URL in data; the export is not embedded in this response. The file contains name, domainType, html, mjml and assets. Each asset contains its name, fileHash and base64-encoded content. Ownership, global/private state and template metadata are not exported. The export file is scheduled for deletion after 30 days. This GET creates a new stored file on each call; missing content files or asset failures can prevent export.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -2,26 +2,33 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
 {
+    /// <summary>
+    /// Optional account-report options. A missing body selects the entire accounting period as a PDF.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithAccountPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Output format for the selected financial report</summary>
+        /// <summary>Last document date to include. Omission or null defaults to the corresponding accounting-period boundary. The final endDate must be on or after startDate.</summary>
+        public Date? EndDate { get; set; }
+        /// <summary>PDF creates a file and returns its URL with HTTP 201. CSV/XLSX return the file directly with HTTP 200. Accept: text/html overrides this selection.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody_format? Format { get; set; }
+        /// <summary>First document date to include. Omission or null defaults to the corresponding accounting-period boundary. The final endDate must be on or after startDate.</summary>
+        public Date? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody"/> and sets the default values.
         /// </summary>
         public WithAccountPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody_format.Pdf;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -41,7 +48,9 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "endDate", n => { EndDate = n.GetDateValue(); } },
                 { "format", n => { Format = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody_format>(); } },
+                { "startDate", n => { StartDate = n.GetDateValue(); } },
             };
         }
         /// <summary>
@@ -51,7 +60,9 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateValue("endDate", EndDate);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody_format>("format", Format);
+            writer.WriteDateValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MemberpreviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/memberpreview", pathParameters)
+        public MemberpreviewRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/memberpreview{?members_per_role*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,58 +29,76 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MemberpreviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/memberpreview", rawUrl)
+        public MemberpreviewRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/memberpreview{?members_per_role*}", rawUrl)
         {
         }
         /// <summary>
-        /// TODO 200
+        /// Returns each role of the group’s group type with a limited selection of active, visible members. Roles are ordered by type and sort key, including roles with no matching members. Within each role, persons with an avatar come first, followed by last name and first name. members_per_role limits each role separately; meta.count counts role entries, not members. Use GET /groups/{groupId}/members for the paginated membership list and additional fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse?> GetAsMemberpreviewGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse?> GetAsMemberpreviewGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse> GetAsMemberpreviewGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse> GetAsMemberpreviewGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Returns each role of the group’s group type with a limited selection of active, visible members. Roles are ordered by type and sort key, including roles with no matching members. Within each role, persons with an avatar come first, followed by last name and first name. members_per_role limits each role separately; meta.count counts role entries, not members. Use GET /groups/{groupId}/members for the paginated membership list and additional fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMemberpreviewGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberpreview.Memberpreview404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Returns each role of the group’s group type with a limited selection of active, visible members. Roles are ordered by type and sort key, including roles with no matching members. Within each role, persons with an avatar come first, followed by last name and first name. members_per_role limits each role separately; meta.count counts role entries, not members. Use GET /groups/{groupId}/members for the paginated membership list and additional fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -98,11 +116,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
             return new global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns each role of the group’s group type with a limited selection of active, visible members. Roles are ordered by type and sort key, including roles with no matching members. Within each role, persons with an avatar come first, followed by last name and first name. members_per_role limits each role separately; meta.count counts role entries, not members. Use GET /groups/{groupId}/members for the paginated membership list and additional fields.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class MemberpreviewRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Maximum number of active, visible members returned for each role.</summary>
+            [QueryParameter("members_per_role")]
+            public int? MembersPerRole { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MemberpreviewRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class MemberpreviewRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewRequestBuilder.MemberpreviewRequestBuilderGetQueryParameters>
         {
         }
     }

@@ -35,11 +35,11 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 #else
         public string FileNumber { get; set; }
 #endif
-        /// <summary>Whether this period has linked accounting data</summary>
+        /// <summary>True when an accounting period is linked; this does not imply that any transactions exist.</summary>
         public bool? HasData { get; set; }
-        /// <summary>Period ID</summary>
+        /// <summary>Submission-period row ID; distinct from accountingPeriodId.</summary>
         public int? Id { get; set; }
-        /// <summary>Whether this is the last period in the submission</summary>
+        /// <summary>Marks the final client/year row of the submission, including when that row has no accounting data.</summary>
         public bool? IsLast { get; set; }
         /// <summary>ID of the parent submission</summary>
         public int? SubmissionId { get; set; }

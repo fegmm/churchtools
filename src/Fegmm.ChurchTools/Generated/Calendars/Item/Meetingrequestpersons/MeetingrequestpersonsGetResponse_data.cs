@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
 {
+    /// <summary>
+    /// One visible candidate for an appointment invitation. A person can appear through multiple sources; use person.domainIdentifier when selecting invitees.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MeetingrequestpersonsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupName property</summary>
+        /// <summary>Source group name for groupMember candidates; null for other sources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GroupName { get; set; }
@@ -22,7 +23,15 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
 #else
         public string GroupName { get; set; }
 #endif
-        /// <summary>The hasEmail property</summary>
+        /// <summary>Source group type name for groupTypeMember candidates; null for other sources.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GroupTypeName { get; set; }
+#nullable restore
+#else
+        public string GroupTypeName { get; set; }
+#endif
+        /// <summary>Whether an email address is recorded; this does not confirm email delivery.</summary>
         public bool? HasEmail { get; set; }
         /// <summary>Person as Domain Object</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -32,14 +41,16 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_person Person { get; set; }
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>Source person status name for personStatus candidates; null for other sources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Type { get; set; }
+        public string? PersonStatusName { get; set; }
 #nullable restore
 #else
-        public string Type { get; set; }
+        public string PersonStatusName { get; set; }
 #endif
+        /// <summary>Candidate source: direct calendar permission, person status, group membership, group type membership, or an existing invitation.</summary>
+        public global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -66,9 +77,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "groupName", n => { GroupName = n.GetStringValue(); } },
+                { "groupTypeName", n => { GroupTypeName = n.GetStringValue(); } },
                 { "hasEmail", n => { HasEmail = n.GetBoolValue(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_person>(global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_person.CreateFromDiscriminatorValue); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "personStatusName", n => { PersonStatusName = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_type>(); } },
             };
         }
         /// <summary>
@@ -79,9 +92,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("groupName", GroupName);
+            writer.WriteStringValue("groupTypeName", GroupTypeName);
             writer.WriteBoolValue("hasEmail", HasEmail);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_person>("person", Person);
-            writer.WriteStringValue("type", Type);
+            writer.WriteStringValue("personStatusName", PersonStatusName);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse_data_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

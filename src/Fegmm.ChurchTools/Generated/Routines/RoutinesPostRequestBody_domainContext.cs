@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Routines
 {
     /// <summary>
-    /// Attributes of the context in which this routine is going to be executed.
+    /// Context for the currently supported group_membership domain. Group and role IDs are required by the domain handler.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RoutinesPostRequestBody_domainContext : IAdditionalDataHolder, IParsable
@@ -17,8 +17,14 @@ namespace Fegmm.ChurchTools.Routines
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The groupId property</summary>
         public int? GroupId { get; set; }
-        /// <summary>The groupMemberStatus property</summary>
-        public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatus? GroupMemberStatus { get; set; }
+        /// <summary>Optional membership status for the binding; null means the active/default status representation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus? GroupMemberStatus { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus GroupMemberStatus { get; set; }
+#endif
         /// <summary>The groupTypeRoleId property</summary>
         public int? GroupTypeRoleId { get; set; }
         /// <summary>
@@ -47,7 +53,7 @@ namespace Fegmm.ChurchTools.Routines
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
-                { "groupMemberStatus", n => { GroupMemberStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatus>(); } },
+                { "groupMemberStatus", n => { GroupMemberStatus = n.GetObjectValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus>(global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus.CreateFromDiscriminatorValue); } },
                 { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetIntValue(); } },
             };
         }
@@ -59,9 +65,77 @@ namespace Fegmm.ChurchTools.Routines
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("groupId", GroupId);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
             writer.WriteIntValue("groupTypeRoleId", GroupTypeRoleId);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class RoutinesPostRequestBody_domainContext_groupMemberStatus : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1? RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1 RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext.RoutinesPostRequestBody_domainContext_groupMemberStatus();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1 = new global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext_groupMemberStatusMember1>(null, RoutinesPostRequestBodyDomainContextGroupMemberStatusMember1);
+                }
+            }
         }
     }
 }

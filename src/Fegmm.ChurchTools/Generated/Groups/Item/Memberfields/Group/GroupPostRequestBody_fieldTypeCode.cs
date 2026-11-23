@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group
 {
-    /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
+    /// <summary>One of the ten supported field types. Unlike global database fields, text/textarea member fields do not require a length parameter and have a fixed maximum value size of 4000.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GroupPostRequestBody_fieldTypeCode
     {

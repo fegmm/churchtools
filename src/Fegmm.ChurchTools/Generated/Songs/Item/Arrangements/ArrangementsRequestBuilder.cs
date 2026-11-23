@@ -59,11 +59,14 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
         {
         }
         /// <summary>
-        /// Get all arrangements for the specified song.
+        /// Returns every arrangement belonging to the song, including each arrangement&apos;s files and links. An arrangement is a musical version with its own key, tempo and source. The list is unpaginated, has no guaranteed order and includes meta.count. Requires view songcategory or edit songcategory permission for the song&apos;s category.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse?> GetAsArrangementsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +77,23 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all arrangements for the specified song.
+        /// Returns every arrangement belonging to the song, including each arrangement&apos;s files and links. An arrangement is a musical version with its own key, tempo and source. The list is unpaginated, has no guaranteed order and includes meta.count. Requires view songcategory or edit songcategory permission for the song&apos;s category.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsArrangementsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +105,24 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new arrangement for the specified song.
+        /// Creates a musical version of an existing song. Requires edit songcategory permission for the song&apos;s category. Existing files can be assigned with fileIds. The first arrangement becomes the default; otherwise `isDefault: true` replaces the current default.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse"/></returns>
-        /// <param name="body">Details about a song&apos;s arrangement.</param>
+        /// <param name="body">A new musical version of a song, optionally assigning existing files.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse?> PostAsArrangementsPostResponseAsync(global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +134,24 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new arrangement for the specified song.
+        /// Creates a musical version of an existing song. Requires edit songcategory permission for the song&apos;s category. Existing files can be assigned with fileIds. The first arrangement becomes the default; otherwise `isDefault: true` replaces the current default.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse"/></returns>
-        /// <param name="body">Details about a song&apos;s arrangement.</param>
+        /// <param name="body">A new musical version of a song, optionally assigning existing files.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsArrangementsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +164,16 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Arrangements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse>(requestInfo, global::Fegmm.ChurchTools.Songs.Item.Arrangements.ArrangementsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all arrangements for the specified song.
+        /// Returns every arrangement belonging to the song, including each arrangement&apos;s files and links. An arrangement is a musical version with its own key, tempo and source. The list is unpaginated, has no guaranteed order and includes meta.count. Requires view songcategory or edit songcategory permission for the song&apos;s category.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +192,10 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements
             return requestInfo;
         }
         /// <summary>
-        /// Create a new arrangement for the specified song.
+        /// Creates a musical version of an existing song. Requires edit songcategory permission for the song&apos;s category. Existing files can be assigned with fileIds. The first arrangement becomes the default; otherwise `isDefault: true` replaces the current default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Details about a song&apos;s arrangement.</param>
+        /// <param name="body">A new musical version of a song, optionally assigning existing files.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

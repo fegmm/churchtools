@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Eventtemplates
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The count property</summary>
+        /// <summary>Number of unassigned slots to create for this service role when applying the template.</summary>
         public int? Count { get; set; }
-        /// <summary>The serviceId property</summary>
+        /// <summary>ID of the reusable service role from /services.</summary>
         public int? ServiceId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse_data_services"/> and sets the default values.

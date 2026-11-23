@@ -7,13 +7,26 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Contactlabels.Item
 {
+    /// <summary>
+    /// Shared label for person email addresses. Renaming a label changes its display wherever that label is used.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ContactlabelsPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Contact-label ID referenced by a person’s email address.</summary>
+        public int? Id { get; set; }
+        /// <summary>Whether this label is preferred for new email addresses. Setting `true` unsets an existing default label.</summary>
+        public bool? IsDefault { get; set; }
+        /// <summary>Unique contact-label name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
         /// <summary>Translated Name of Label</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,6 +35,8 @@ namespace Fegmm.ChurchTools.Contactlabels.Item
 #else
         public string NameTranslated { get; set; }
 #endif
+        /// <summary>Display-order value.</summary>
+        public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Contactlabels.Item.ContactlabelsPutResponse_data"/> and sets the default values.
         /// </summary>
@@ -47,7 +62,11 @@ namespace Fegmm.ChurchTools.Contactlabels.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "id", n => { Id = n.GetIntValue(); } },
+                { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
+                { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +76,11 @@ namespace Fegmm.ChurchTools.Contactlabels.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("id", Id);
+            writer.WriteBoolValue("isDefault", IsDefault);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
+            writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -7,20 +7,60 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups
 {
+    /// <summary>
+    /// Leaving out a value or setting it to null is handled identically: When creating a membership the default value is used, when updating a membership the value is left unchanged. Target groupMemberStatus none requests deletion of an existing membership. For queryResultOnly, use an actual membership state to create a membership.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership"/> and sets the default values.
-        /// </summary>
-        public GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Omit or use null for context-dependent fallback (default on creation, unchanged on update). {unchanged: true} preserves a value; {default: true} requests the process default. Use a scalar or {value: ...} for an explicit value. An empty object passes request schema validation but fails when the rules execute. Explicit null cannot reliably clear every membership field in the current processor.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment? Comment { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment Comment { get; set; }
+#endif
+        /// <summary>Membership-field values keyed by numeric field ID or reference name. The request schema only accepts lowercase letters, digits and hyphens as keys; field existence and value semantics are resolved during refresh.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberFields? GroupMemberFields { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberFields GroupMemberFields { get; set; }
+#endif
+        /// <summary>The groupMemberStatus property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus? GroupMemberStatus { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus GroupMemberStatus { get; set; }
+#endif
+        /// <summary>Group-type role ID, or a value-control object. It must be valid for this group when executed; the request schema does not resolve it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId? GroupTypeRoleId { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId GroupTypeRoleId { get; set; }
+#endif
+        /// <summary>Omit or use null for context-dependent fallback (default on creation, unchanged on update). {unchanged: true} preserves a value; {default: true} requests the process default. Use a scalar or {value: ...} for an explicit value. An empty object passes request schema validation but fails when the rules execute. Explicit null cannot reliably clear every membership field in the current processor.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate? MemberEndDate { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate MemberEndDate { get; set; }
+#endif
+        /// <summary>Omit or use null for context-dependent fallback (default on creation, unchanged on update). {unchanged: true} preserves a value; {default: true} requests the process default. Use a scalar or {value: ...} for an explicit value. An empty object passes request schema validation but fails when the rules execute. Explicit null cannot reliably clear every membership field in the current processor.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate? MemberStartDate { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate MemberStartDate { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -39,6 +79,12 @@ namespace Fegmm.ChurchTools.Groups
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "comment", n => { Comment = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment.CreateFromDiscriminatorValue); } },
+                { "groupMemberFields", n => { GroupMemberFields = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberFields>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberFields.CreateFromDiscriminatorValue); } },
+                { "groupMemberStatus", n => { GroupMemberStatus = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus.CreateFromDiscriminatorValue); } },
+                { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId.CreateFromDiscriminatorValue); } },
+                { "memberEndDate", n => { MemberEndDate = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate.CreateFromDiscriminatorValue); } },
+                { "memberStartDate", n => { MemberStartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate>(global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -48,7 +94,481 @@ namespace Fegmm.ChurchTools.Groups
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteAdditionalData(AdditionalData);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment>("comment", Comment);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberFields>("groupMemberFields", GroupMemberFields);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId>("groupTypeRoleId", GroupTypeRoleId);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate>("memberEndDate", MemberEndDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate>("memberStartDate", MemberStartDate);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember4"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember2? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember2 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember3? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember3 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember4? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember4 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_comment();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember2();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember3();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember4();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_commentMember1>(null, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipCommentMember4);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember4"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember2? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember2 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember3? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember3 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember4? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember4 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatus();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember2();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember3();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember4();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupMemberStatusMember1>(null, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupMemberStatusMember4);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember4"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember2? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember2 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember3? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember3 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember4? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember4 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleId();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember2();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember3();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember4();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_groupTypeRoleIdMember1>(null, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipGroupTypeRoleIdMember4);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember4"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember2? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember2 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember3? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember3 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember4? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember4 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDate();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember2();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember3();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember4();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberEndDateMember1>(null, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberEndDateMember4);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember4"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember2? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember2 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember3? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember3 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember4? GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember4 GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDate();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember2();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember3();
+                    result.GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4 = new global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember4();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3 != null || GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult_waiting_handleMembership_memberStartDateMember1>(null, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember1, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember2, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember3, GroupsGetResponseDataSettingsDynamicGroupRuleSetProcessGroupAndQueryResultWaitingHandleMembershipMemberStartDateMember4);
+                }
+            }
         }
     }
 }

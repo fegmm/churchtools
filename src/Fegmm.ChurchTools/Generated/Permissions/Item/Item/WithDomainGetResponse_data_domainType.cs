@@ -3,21 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Item.Item
 {
-    /// <summary>Permission domain type</summary>
+    /// <summary>Assignment owner: person status, role template of a group type, role in a concrete group, or direct person assignment. These are assignment sources, not necessarily the objects on which the permission takes effect.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithDomainGetResponse_data_domainType
     {
-        [EnumMember(Value = "group")]
-        #pragma warning disable CS1591
-        Group,
-        #pragma warning restore CS1591
         [EnumMember(Value = "group_role")]
         #pragma warning disable CS1591
         Group_role,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "group_type")]
-        #pragma warning disable CS1591
-        Group_type,
         #pragma warning restore CS1591
         [EnumMember(Value = "group_type_role")]
         #pragma warning disable CS1591

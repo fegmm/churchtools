@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Piece of meta information about a person, like is this person using two factor authentication or does she want service remind mails.</summary>
+        /// <summary>One stored person preference, identified by module namespace and attribute key. Read endpoints include stored settings beyond the write allowlist. This is not a person master-data field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data? Data { get; set; }

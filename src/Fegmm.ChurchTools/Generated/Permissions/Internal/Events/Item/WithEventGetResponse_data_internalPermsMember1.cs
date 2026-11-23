@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
 {
+    /// <summary>
+    /// Sparse map of granted internal group permissions. Only present keys are granted by this calculation; values are always `true`. Absence does not evaluate grants from other authorization sources.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithEventGetResponse_data_internalPermsMember1 : IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The plus_attachFile property</summary>
         public bool? PlusAttachFile { get; set; }

@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GrowpathsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/person/growpaths/{id}{?dry_run*}", pathParameters)
+        public GrowpathsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/person/growpaths/{id}{?dryRun*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,17 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public GrowpathsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/person/growpaths/{id}{?dry_run*}", rawUrl)
+        public GrowpathsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/person/growpaths/{id}{?dryRun*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete the specified growth path.
+        /// Deletes an unused growth-path stage. Requires edit masterdata in churchdb. References from group-type roles and concrete group roles block deletion with 409. Use dryRun=true to inspect deletion dependencies without deleting anything; the report also uses 409 when there are no blockers. The snake_case dry_run parameter used by other endpoints is not the flag read here. The stage is not loaded before deletion, so an unknown ID can return 204 without removing a row.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsItemRequestBuilder.GrowpathsItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +50,23 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified growth path.
+        /// Returns one configured growth-path stage, including translated name, display color, ordering/priority and metadata. Requires view in churchdb. The ID identifies a stage referenced by group roles and person growPathId values; this is not the history or progression of a particular person. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse?> GetAsGrowpathsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +77,23 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified growth path.
+        /// Returns one configured growth-path stage, including translated name, display color, ordering/priority and metadata. Requires view in churchdb. The ID identifies a stage referenced by group roles and person growPathId values; this is not the history or progression of a particular person. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGrowpathsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +105,23 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified growth path
+        /// Updates a stage’s name, color and ordering/priority. Requires edit masterdata in churchdb. ID comes from the path; name and color are required. sortKey is optional but defaults to 0 on every update, so send its current value to retain it. This differs from comment-viewer updates, which preserve an omitted sort key. sortKey affects both display order and which stage wins when calculating a person’s growth path. This handler only persists the stage; it does not trigger recalculation of all already stored person growPathId values. Equal priorities have no explicit tie-breaker in person calculation. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement stage fields. ID comes from the URL. name and color are required; omitting sortKey resets it to 0, unlike the comment-viewer update endpoint.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse?> PutAsGrowpathsPutResponseAsync(global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +133,22 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified growth path
+        /// Updates a stage’s name, color and ordering/priority. Requires edit masterdata in churchdb. ID comes from the path; name and color are required. sortKey is optional but defaults to 0 on every update, so send its current value to retain it. This differs from comment-viewer updates, which preserve an omitted sort key. sortKey affects both display order and which stage wins when calculating a person’s growth path. This handler only persists the stage; it does not trigger recalculation of all already stored person growPathId values. Equal priorities have no explicit tie-breaker in person calculation. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement stage fields. ID comes from the URL. name and color are required; omitting sortKey resets it to 0, unlike the comment-viewer update endpoint.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsGrowpathsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +161,15 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Person.Growpaths.Item.Growpaths404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specified growth path.
+        /// Deletes an unused growth-path stage. Requires edit masterdata in churchdb. References from group-type roles and concrete group roles block deletion with 409. Use dryRun=true to inspect deletion dependencies without deleting anything; the report also uses 409 when there are no blockers. The snake_case dry_run parameter used by other endpoints is not the flag read here. The stage is not loaded before deletion, so an unknown ID can return 204 without removing a row.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,11 +184,11 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified growth path.
+        /// Returns one configured growth-path stage, including translated name, display color, ordering/priority and metadata. Requires view in churchdb. The ID identifies a stage referenced by group roles and person growPathId values; this is not the history or progression of a particular person. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -166,10 +207,10 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified growth path
+        /// Updates a stage’s name, color and ordering/priority. Requires edit masterdata in churchdb. ID comes from the path; name and color are required. sortKey is optional but defaults to 0 on every update, so send its current value to retain it. This differs from comment-viewer updates, which preserve an omitted sort key. sortKey affects both display order and which stage wins when calculating a person’s growth path. This handler only persists the stage; it does not trigger recalculation of all already stored person growPathId values. Equal priorities have no explicit tie-breaker in person calculation. Unknown IDs return 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement stage fields. ID comes from the URL. name and color are required; omitting sortKey resets it to 0, unlike the comment-viewer update endpoint.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -197,13 +238,13 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
             return new global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete the specified growth path.
+        /// Deletes an unused growth-path stage. Requires edit masterdata in churchdb. References from group-type roles and concrete group roles block deletion with 409. Use dryRun=true to inspect deletion dependencies without deleting anything; the report also uses 409 when there are no blockers. The snake_case dry_run parameter used by other endpoints is not the flag read here. The stage is not loaded before deletion, so an unknown ID can return 204 without removing a row.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GrowpathsItemRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>If set to true, the deletion is simulated but nothing will be deleted.</summary>
-            [QueryParameter("dry_run")]
+            /// <summary>Simulate deletion. Returns 409 with a deletion report even when deletion would be allowed. The spelling is dryRun, not the dry_run used by several other master-data endpoints.</summary>
+            [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
         }
         /// <summary>

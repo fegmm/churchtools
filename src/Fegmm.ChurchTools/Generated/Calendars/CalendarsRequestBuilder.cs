@@ -65,11 +65,12 @@ namespace Fegmm.ChurchTools.Calendars
         {
         }
         /// <summary>
-        /// Get all calendars
+        /// Returns calendars for which the current user has view-category or edit-category permission, ordered by sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse?> GetAsCalendarsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,14 +81,19 @@ namespace Fegmm.ChurchTools.Calendars
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Calendars.Calendars403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all calendars
+        /// Returns calendars for which the current user has view-category or edit-category permission, ordered by sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.CalendarsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCalendarsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,15 +105,22 @@ namespace Fegmm.ChurchTools.Calendars
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Calendars.Calendars403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new calendar.
+        /// Creates a calendar of the chosen type. church requires permission to administer church calendars; group and personal require permission to create or administer their respective category. The creator receives permission to edit appointments in the new calendar. Optional iCalSourceUrl starts an immediate external-feed import.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create a calendar with its category and settings. The creator receives permission to edit its appointments. Calendar creation does not itself create appointments, except when an iCalSourceUrl initiates a feed import.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse?> PostAsCalendarsPostResponseAsync(global::Fegmm.ChurchTools.Calendars.CalendarsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -119,15 +132,24 @@ namespace Fegmm.ChurchTools.Calendars
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Calendars400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Calendars403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Calendars404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new calendar.
+        /// Creates a calendar of the chosen type. church requires permission to administer church calendars; group and personal require permission to create or administer their respective category. The creator receives permission to edit appointments in the new calendar. Optional iCalSourceUrl starts an immediate external-feed import.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.CalendarsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create a calendar with its category and settings. The creator receives permission to edit its appointments. Calendar creation does not itself create appointments, except when an iCalSourceUrl initiates a feed import.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Calendars404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsCalendarsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,10 +162,16 @@ namespace Fegmm.ChurchTools.Calendars
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Calendars400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Calendars403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Calendars404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.CalendarsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.CalendarsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all calendars
+        /// Returns calendars for which the current user has view-category or edit-category permission, ordered by sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -162,10 +190,10 @@ namespace Fegmm.ChurchTools.Calendars
             return requestInfo;
         }
         /// <summary>
-        /// Create a new calendar.
+        /// Creates a calendar of the chosen type. church requires permission to administer church calendars; group and personal require permission to create or administer their respective category. The creator receives permission to edit appointments in the new calendar. Optional iCalSourceUrl starts an immediate external-feed import.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Create a calendar with its category and settings. The creator receives permission to edit its appointments. Calendar creation does not itself create appointments, except when an iCalSourceUrl initiates a feed import.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

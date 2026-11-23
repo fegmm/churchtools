@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
 {
+    /// <summary>Push platform: APN for Apple Push Notification service; FCM for Firebase Cloud Messaging.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum WithDevicePutRequestBody_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "APN")]
         #pragma warning disable CS1591

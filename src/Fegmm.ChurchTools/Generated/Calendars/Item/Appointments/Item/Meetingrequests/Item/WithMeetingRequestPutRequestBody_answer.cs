@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.Item
 {
-    /// <summary>The answer to the meeting request</summary>
+    /// <summary>Answer accepted by meeting-request response endpoints.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithMeetingRequestPutRequestBody_answer
     {
@@ -22,6 +22,10 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.Ite
         [EnumMember(Value = "reset")]
         #pragma warning disable CS1591
         Reset,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tentative")]
+        #pragma warning disable CS1591
+        Tentative,
         #pragma warning restore CS1591
     }
 }

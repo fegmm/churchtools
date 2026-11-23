@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 {
+    /// <summary>
+    /// Partial update of an existing membership. Omitted membership properties retain their current values; explicit null clears nullable values. This changes the membership, not the underlying person record.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MemberPatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Membership comment; surrounding whitespace is trimmed. Null or empty text clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -23,7 +24,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>Group member fields as key value pairs, where the key is the ID of the field to be set.</summary>
+        /// <summary>Values keyed by numeric membership-field definition ID. Only submitted known fields are updated; unknown IDs are ignored. Null clears one field; an omitted/null fields container changes no fields. Field-specific validation applies: text up to 4000 characters, numeric values, dates, timestamps, checkbox booleans, option IDs or labels for select/radioselect, and arrays of option IDs or labels for multiselect.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_fields? Fields { get; set; }
@@ -31,17 +32,25 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_fields Fields { get; set; }
 #endif
-        /// <summary>The groupMemberStatus property</summary>
+        /// <summary>Target membership workflow status; omitted preserves the existing status. Explicit null is not a usable status.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_groupMemberStatus? GroupMemberStatus { get; set; }
-        /// <summary>The groupTypeRoleId property</summary>
+        /// <summary>Role definition ID belonging to the group type. Null resets to its default role.</summary>
         public int? GroupTypeRoleId { get; set; }
-        /// <summary>The informLeader property</summary>
+        /// <summary>Allow the update even when it would exceed waiting-list capacity.</summary>
+        public bool? IgnoreWaitingListFull { get; set; }
+        /// <summary>Whether membership-change processing should inform group leaders.</summary>
         public bool? InformLeader { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>End date or null to clear. Must not precede the resulting start date.</summary>
         public Date? MemberEndDate { get; set; }
-        /// <summary>The memberStartDate property</summary>
-        public Date? MemberStartDate { get; set; }
-        /// <summary>The waitinglistPosition property</summary>
+        /// <summary>Start date or UTC timestamp, not in the future. If the resulting status is active, an explicitly submitted value must not be null; omission preserves the existing value.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate? MemberStartDate { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate MemberStartDate { get; set; }
+#endif
+        /// <summary>Waiting-list position; 0 selects the next free position, null removes it. Legacy -1 reaches a backend assertion and should be avoided. This PATCH does not automatically change status or shift other positions.</summary>
         public int? WaitinglistPosition { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody"/> and sets the default values.
@@ -49,6 +58,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
         public MemberPatchRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IgnoreWaitingListFull = false;
+            InformLeader = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -72,9 +83,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
                 { "fields", n => { Fields = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_fields>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_fields.CreateFromDiscriminatorValue); } },
                 { "groupMemberStatus", n => { GroupMemberStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_groupMemberStatus>(); } },
                 { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetIntValue(); } },
+                { "ignoreWaitingListFull", n => { IgnoreWaitingListFull = n.GetBoolValue(); } },
                 { "informLeader", n => { InformLeader = n.GetBoolValue(); } },
                 { "memberEndDate", n => { MemberEndDate = n.GetDateValue(); } },
-                { "memberStartDate", n => { MemberStartDate = n.GetDateValue(); } },
+                { "memberStartDate", n => { MemberStartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate.CreateFromDiscriminatorValue); } },
                 { "waitinglistPosition", n => { WaitinglistPosition = n.GetIntValue(); } },
             };
         }
@@ -89,11 +101,83 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_fields>("fields", Fields);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
             writer.WriteIntValue("groupTypeRoleId", GroupTypeRoleId);
+            writer.WriteBoolValue("ignoreWaitingListFull", IgnoreWaitingListFull);
             writer.WriteBoolValue("informLeader", InformLeader);
             writer.WriteDateValue("memberEndDate", MemberEndDate);
-            writer.WriteDateValue("memberStartDate", MemberStartDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate>("memberStartDate", MemberStartDate);
             writer.WriteIntValue("waitinglistPosition", WaitinglistPosition);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="DateTimeOffset"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_memberStartDateMember1"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class MemberPatchRequestBody_memberStartDate : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="Date"/></summary>
+            public Date? DateOnly { get; set; }
+            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
+            public DateTimeOffset? DateTimeOffset { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_memberStartDateMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_memberStartDateMember1? MemberPatchRequestBodyMemberStartDateMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_memberStartDateMember1 MemberPatchRequestBodyMemberStartDateMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody.MemberPatchRequestBody_memberStartDate();
+                if(parseNode.GetDateValue() is Date dateOnlyValue)
+                {
+                    result.DateOnly = dateOnlyValue;
+                }
+                else if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
+                {
+                    result.DateTimeOffset = dateTimeOffsetValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(MemberPatchRequestBodyMemberStartDateMember1 != null)
+                {
+                    return MemberPatchRequestBodyMemberStartDateMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(MemberPatchRequestBodyMemberStartDateMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPatchRequestBody_memberStartDateMember1>(null, MemberPatchRequestBodyMemberStartDateMember1);
+                }
+                else if(DateOnly != null)
+                {
+                    writer.WriteDateValue(null, DateOnly);
+                }
+                else if(DateTimeOffset != null)
+                {
+                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
+                }
+            }
         }
     }
 }

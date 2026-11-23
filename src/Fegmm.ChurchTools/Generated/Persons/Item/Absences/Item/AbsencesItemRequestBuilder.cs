@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AbsencesItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/absences/{id}", pathParameters)
+        public AbsencesItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/absences/{id}{?dry_run*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,32 +29,42 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AbsencesItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/absences/{id}", rawUrl)
+        public AbsencesItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{personId}/absences/{id}{?dry_run*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete absence for person
+        /// Deletes the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder.AbsencesItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder.AbsencesItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch one absence for person.
+        /// Returns the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse?> GetAsAbsencesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +75,23 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch one absence for person.
+        /// Returns the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAbsencesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +103,24 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update absence for person.
+        /// Replaces an absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces an existing absence belonging to the person identified by the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse?> PutAsAbsencesPutResponseAsync(global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +132,24 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update absence for person.
+        /// Replaces an absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces an existing absence belonging to the person identified by the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsAbsencesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,28 +162,35 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Item.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete absence for person
+        /// Deletes the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder.AbsencesItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder.AbsencesItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Fetch one absence for person.
+        /// Returns the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,10 +209,10 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update absence for person.
+        /// Replaces an absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces an existing absence belonging to the person identified by the path.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -196,11 +240,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
             return new global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Deletes the absence belonging to the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AbsencesItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Perform the lookup without removing the absence.</summary>
+            [QueryParameter("dry_run")]
+            public bool? DryRun { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class AbsencesItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class AbsencesItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesItemRequestBuilder.AbsencesItemRequestBuilderDeleteQueryParameters>
         {
         }
         /// <summary>

@@ -33,66 +33,65 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
         {
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. Delete the ruleset of a dynamic Group
+        /// Clears the stored rule set and resets the stored dynamicGroupStatus to null (reported as none by GET /status). Requires churchcore administer persons. Existing group memberships and the group itself remain in place. No refresh is run. The current implementation returns HTTP 200 with an empty body, including when no rule set was stored.
         /// </summary>
+        /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<Stream> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. returns the ruleset for a dynamic group
+        /// Returns the stored rule array directly, without a data wrapper. Requires churchcore administer persons. Rules can exist independently of the refresh status. If the group has no rules, including after an empty array was saved, this returns 404. Reading rules does not execute or validate their query results.
         /// </summary>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse"/></returns>
+        /// <returns>A List&lt;global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse?> GetAsRulesetGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse> GetAsRulesetGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset>> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error.CreateFromDiscriminatorValue },
+            };
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. returns the ruleset for a dynamic group
-        /// </summary>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse"/></returns>
-        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
-        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("This method is obsolete. Use GetAsRulesetGetResponseAsync instead.")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#nullable restore
-#else
-        public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
-        {
-#endif
-            var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
-        }
-        /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. adds or updates the ruleset of a dynamic group
+        /// Stores the complete rule array after validation against the dynamic-group JSON schema. Requires churchcore administer persons. Rule syntax validation does not execute queries or validate all referenced roles, fields and runtime process values. Saving rules does not change dynamicGroupStatus or immediately update memberships. Use PUT /status to select the refresh mode and POST /refresh to run it explicitly. An empty array stores no rule set and returns dynamicGroupRuleSet: null, even if the group remains active. The response has a dynamicGroupRuleSet property directly, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all stored rules. It does not activate the group or run a refresh. An empty array clears the stored rule set and reads back as null, while preserving the refresh status.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse?> PutAsRulesetPutResponseAsync(global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +103,22 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. adds or updates the ruleset of a dynamic group
+        /// Stores the complete rule array after validation against the dynamic-group JSON schema. Requires churchcore administer persons. Rule syntax validation does not execute queries or validate all referenced roles, fields and runtime process values. Saving rules does not change dynamicGroupStatus or immediately update memberships. Use PUT /status to select the refresh mode and POST /refresh to run it explicitly. An empty array stores no rule set and returns dynamicGroupRuleSet: null, even if the group remains active. The response has a dynamicGroupRuleSet property directly, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all stored rules. It does not activate the group or run a refresh. An empty array clears the stored rule set and reads back as null, while preserving the refresh status.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsRulesetPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +131,15 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.Ruleset404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. Delete the ruleset of a dynamic Group
+        /// Clears the stored rule set and resets the stored dynamicGroupStatus to null (reported as none by GET /status). Requires churchcore administer persons. Existing group memberships and the group itself remain in place. No refresh is run. The current implementation returns HTTP 200 with an empty body, including when no rule set was stored.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,11 +154,11 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. returns the ruleset for a dynamic group
+        /// Returns the stored rule array directly, without a data wrapper. Requires churchcore administer persons. Rules can exist independently of the refresh status. If the group has no rules, including after an empty array was saved, this returns 404. Reading rules does not execute or validate their query results.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -166,10 +177,10 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
             return requestInfo;
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed. adds or updates the ruleset of a dynamic group
+        /// Stores the complete rule array after validation against the dynamic-group JSON schema. Requires churchcore administer persons. Rule syntax validation does not execute queries or validate all referenced roles, fields and runtime process values. Saving rules does not change dynamicGroupStatus or immediately update memberships. Use PUT /status to select the refresh mode and POST /refresh to run it explicitly. An empty array stores no rule set and returns dynamicGroupRuleSet: null, even if the group remains active. The response has a dynamicGroupRuleSet property directly, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all stored rules. It does not activate the group or run a refresh. An empty array clears the stored rule set and reads back as null, while preserving the refresh status.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Routines.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The finish property</summary>
+        /// <summary>Source step IDs or run status buckets. not-started materializes potential runs; this is not a list of run IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Finish { get; set; }
@@ -42,7 +42,7 @@ namespace Fegmm.ChurchTools.Routines.Item
 #endif
         /// <summary>The priority property</summary>
         public int? Priority { get; set; }
-        /// <summary>The restart property</summary>
+        /// <summary>Source step IDs or run status buckets. not-started materializes potential runs; this is not a list of run IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Restart { get; set; }
@@ -50,7 +50,7 @@ namespace Fegmm.ChurchTools.Routines.Item
 #else
         public List<int?> Restart { get; set; }
 #endif
-        /// <summary>The steps property</summary>
+        /// <summary>Complete replacement tree; omitted existing steps are removed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Steps { get; set; }
@@ -64,8 +64,6 @@ namespace Fegmm.ChurchTools.Routines.Item
         public WithRoutinePatchRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsEnabled = false;
-            Priority = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

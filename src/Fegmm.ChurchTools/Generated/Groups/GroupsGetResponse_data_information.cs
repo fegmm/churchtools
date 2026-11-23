@@ -25,7 +25,7 @@ namespace Fegmm.ChurchTools.Groups
 #endif
         /// <summary>The campusId property</summary>
         public int? CampusId { get; set; }
-        /// <summary>status of chat room</summary>
+        /// <summary>Room lifecycle status. `STARTING` awaits confirmation from the central chat service.</summary>
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_information_chatStatus? ChatStatus { get; set; }
         /// <summary>A color in ChurchTools</summary>
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_information_color? Color { get; set; }
@@ -47,6 +47,8 @@ namespace Fegmm.ChurchTools.Groups
         public int? GroupStatusId { get; set; }
         /// <summary>The groupTypeId property</summary>
         public int? GroupTypeId { get; set; }
+        /// <summary>The imageAiGenerated property</summary>
+        public bool? ImageAiGenerated { get; set; }
         /// <summary>The imageAnnotation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +56,22 @@ namespace Fegmm.ChurchTools.Groups
 #nullable restore
 #else
         public string ImageAnnotation { get; set; }
+#endif
+        /// <summary>The imageAnnotationLink property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ImageAnnotationLink { get; set; }
+#nullable restore
+#else
+        public string ImageAnnotationLink { get; set; }
+#endif
+        /// <summary>The imageDescription property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ImageDescription { get; set; }
+#nullable restore
+#else
+        public string ImageDescription { get; set; }
 #endif
         /// <summary>The imageUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -123,7 +141,10 @@ namespace Fegmm.ChurchTools.Groups
                 { "groupHomepageUrl", n => { GroupHomepageUrl = n.GetStringValue(); } },
                 { "groupStatusId", n => { GroupStatusId = n.GetIntValue(); } },
                 { "groupTypeId", n => { GroupTypeId = n.GetIntValue(); } },
+                { "imageAiGenerated", n => { ImageAiGenerated = n.GetBoolValue(); } },
                 { "imageAnnotation", n => { ImageAnnotation = n.GetStringValue(); } },
+                { "imageAnnotationLink", n => { ImageAnnotationLink = n.GetStringValue(); } },
+                { "imageDescription", n => { ImageDescription = n.GetStringValue(); } },
                 { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
                 { "maxMembers", n => { MaxMembers = n.GetIntValue(); } },
                 { "meetingTime", n => { MeetingTime = n.GetStringValue(); } },
@@ -150,7 +171,10 @@ namespace Fegmm.ChurchTools.Groups
             writer.WriteStringValue("groupHomepageUrl", GroupHomepageUrl);
             writer.WriteIntValue("groupStatusId", GroupStatusId);
             writer.WriteIntValue("groupTypeId", GroupTypeId);
+            writer.WriteBoolValue("imageAiGenerated", ImageAiGenerated);
             writer.WriteStringValue("imageAnnotation", ImageAnnotation);
+            writer.WriteStringValue("imageAnnotationLink", ImageAnnotationLink);
+            writer.WriteStringValue("imageDescription", ImageDescription);
             writer.WriteStringValue("imageUrl", ImageUrl);
             writer.WriteIntValue("maxMembers", MaxMembers);
             writer.WriteStringValue("meetingTime", MeetingTime);

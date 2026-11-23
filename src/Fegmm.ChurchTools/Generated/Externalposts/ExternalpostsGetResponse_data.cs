@@ -70,6 +70,8 @@ namespace Fegmm.ChurchTools.Externalposts
 #else
         public string Guid { get; set; }
 #endif
+        /// <summary>Whether the current person has seen this local post. Returned with include[]=hasSeen; null for anonymous requests. Edits do not reset this state. Not provided for external posts.</summary>
+        public bool? HasSeen { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The images property</summary>
@@ -98,7 +100,7 @@ namespace Fegmm.ChurchTools.Externalposts
 #endif
         /// <summary>The isBanned property</summary>
         public bool? IsBanned { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Last edit timestamp only when later than publicationDate; otherwise null.</summary>
         public DateTimeOffset? LastEditedDate { get; set; }
         /// <summary>The linkings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -173,6 +175,7 @@ namespace Fegmm.ChurchTools.Externalposts
                 { "group", n => { Group = n.GetObjectValue<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_group>(global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_group.CreateFromDiscriminatorValue); } },
                 { "groupVisibility", n => { GroupVisibility = n.GetEnumValue<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_groupVisibility>(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
+                { "hasSeen", n => { HasSeen = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "images", n => { Images = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "imagesMeta", n => { ImagesMeta = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_imagesMeta>(global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_imagesMeta.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -205,6 +208,7 @@ namespace Fegmm.ChurchTools.Externalposts
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_group>("group", Group);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_groupVisibility>("groupVisibility", GroupVisibility);
             writer.WriteStringValue("guid", Guid);
+            writer.WriteBoolValue("hasSeen", HasSeen);
             writer.WriteIntValue("id", Id);
             writer.WriteCollectionOfPrimitiveValues<string>("images", Images);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse_data_imagesMeta>("imagesMeta", ImagesMeta);

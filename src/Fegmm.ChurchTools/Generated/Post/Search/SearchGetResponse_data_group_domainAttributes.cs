@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Post.Search
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The visibility property</summary>
+        /// <summary>The visibility of a group.</summary>
         public global::Fegmm.ChurchTools.Post.Search.SearchGetResponse_data_group_domainAttributes_visibility? Visibility { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Post.Search.SearchGetResponse_data_group_domainAttributes"/> and sets the default values.

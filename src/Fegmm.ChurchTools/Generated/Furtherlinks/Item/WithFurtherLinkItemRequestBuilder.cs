@@ -34,6 +34,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         }
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,6 +49,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
@@ -57,6 +61,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse?> GetAsWithFurtherLinkGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,7 +73,12 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get the specified further link.
@@ -75,6 +86,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithFurtherLinkGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,7 +99,12 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update the specified further link.
@@ -95,6 +113,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutResponse?> PutAsWithFurtherLinkPutResponseAsync(global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -106,7 +126,12 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update the specified further link.
@@ -115,6 +140,8 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithFurtherLinkPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,7 +154,12 @@ namespace Fegmm.ChurchTools.Furtherlinks.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLink404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse>(requestInfo, global::Fegmm.ChurchTools.Furtherlinks.Item.WithFurtherLinkResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

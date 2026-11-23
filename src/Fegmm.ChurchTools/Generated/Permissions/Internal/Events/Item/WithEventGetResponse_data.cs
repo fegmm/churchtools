@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
 {
+    /// <summary>
+    /// Internal permissions derived from the current user&apos;s groups linked to service roles. Global rights and other policy grants, such as event administration, are not included. This is not a complete authorization result for an API action.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithEventGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Event-level service permissions for the current user.</summary>
+        /// <summary>Event-level rights from connected groups with valid service assignments in this event. `+edit agenda` additionally requires an assignment to the current person in the relevant group. Empty when none were found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data.WithEventGetResponse_data_internalPerms? InternalPerms { get; set; }
@@ -22,21 +23,21 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
 #else
         public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data.WithEventGetResponse_data_internalPerms InternalPerms { get; set; }
 #endif
-        /// <summary>Service-group-level permissions keyed by service group ID.</summary>
+        /// <summary>Service-group IDs mapped to granted rights. These rights are collected across all connected service roles, independently of whether a role is assigned in this event. Empty results are serialized as [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_serviceGroups? ServiceGroups { get; set; }
+        public UntypedNode? ServiceGroups { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_serviceGroups ServiceGroups { get; set; }
+        public UntypedNode ServiceGroups { get; set; }
 #endif
-        /// <summary>Service-level permissions keyed by service ID.</summary>
+        /// <summary>Service-role IDs mapped to granted rights. Keys are master-data service IDs, not assignment IDs. These rights are collected independently of assignments in the requested event. Empty results are serialized as [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_services? Services { get; set; }
+        public UntypedNode? Services { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_services Services { get; set; }
+        public UntypedNode Services { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data"/> and sets the default values.
@@ -64,8 +65,8 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "internalPerms", n => { InternalPerms = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data.WithEventGetResponse_data_internalPerms>(global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data.WithEventGetResponse_data_internalPerms.CreateFromDiscriminatorValue); } },
-                { "serviceGroups", n => { ServiceGroups = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_serviceGroups>(global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_serviceGroups.CreateFromDiscriminatorValue); } },
-                { "services", n => { Services = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_services>(global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_services.CreateFromDiscriminatorValue); } },
+                { "serviceGroups", n => { ServiceGroups = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "services", n => { Services = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -76,8 +77,8 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data.WithEventGetResponse_data_internalPerms>("internalPerms", InternalPerms);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_serviceGroups>("serviceGroups", ServiceGroups);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse_data_services>("services", Services);
+            writer.WriteObjectValue<UntypedNode>("serviceGroups", ServiceGroups);
+            writer.WriteObjectValue<UntypedNode>("services", Services);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

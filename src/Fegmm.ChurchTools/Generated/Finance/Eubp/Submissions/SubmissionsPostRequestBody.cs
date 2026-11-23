@@ -9,12 +9,12 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 {
     /// <summary>
-    /// Data for creating a new euBP submission
+    /// Creates a draft audit submission. The main client needs a treasurer and a business number. An overlapping submission involving any selected client is rejected unless its status is cancelled or rejected. yearFrom must not exceed yearTo.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SubmissionsPostRequestBody : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Map of year to array of additional account IDs</summary>
+        /// <summary>Year-to-account-ID mapping for the main client only. Currently non-empty ID lists are rejected by a misplaced Unique validator; use the separate account-selection endpoints after creating the draft.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.SubmissionsPostRequestBody_additionalAccountsPerYear? AdditionalAccountsPerYear { get; set; }
@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>IDs of finance clients that belong to the audited company and should get their own submission periods. The main clientId is always added automatically.</summary>
+        /// <summary>IDs of finance clients that belong to the audited company and should get their own submission periods. The main clientId is always added automatically. Clients without an accounting period overlapping the requested years are omitted. Included clients must exist and have either no business number or the same number as the main client.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AffectedClientIds { get; set; }
@@ -34,9 +34,9 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 #endif
         /// <summary>ID of the finance client</summary>
         public int? ClientId { get; set; }
-        /// <summary>Delivery deadline for the audit data</summary>
+        /// <summary>Delivery deadline for the audit data Only retained for transmissionReason=1; cleared for software/provider changes. Only retained for transmissionReason=1; cleared for software/provider changes.</summary>
         public Date? DeliveryDate { get; set; }
-        /// <summary>Reference date for the audit (Stichtag der Prüfung)</summary>
+        /// <summary>Reference date for the audit (Stichtag der Prüfung) Only retained for transmissionReason=1; cleared for software/provider changes. Only retained for transmissionReason=1; cleared for software/provider changes.</summary>
         public Date? ReferenceDate { get; set; }
         /// <summary>Title of the submission</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

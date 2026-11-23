@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.CsvEscaped
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CsvRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accounts/csv{?accounting_period_id*}", pathParameters)
+        public CsvRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accounts/csv?accounting_period_id={accounting_period_id}", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,17 @@ namespace Fegmm.ChurchTools.Finance.Accounts.CsvEscaped
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CsvRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accounts/csv{?accounting_period_id*}", rawUrl)
+        public CsvRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accounts/csv?accounting_period_id={accounting_period_id}", rawUrl)
         {
         }
         /// <summary>
-        /// Exports all Accounts for the given acounting period as csv
+        /// Downloads visible accounts of one accounting period. Requires global finance “view accounting period” for that period. Columns contain number, name, annotation, budget, account-group name, account function, tax type/rate and identifier. Headings use the installation language. Budgets use formatted major currency units. CSV uses semicolons and a UTF-8 BOM. Returns an attachment without a JSON wrapper.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.Csv400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.Csv403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.CsvRequestBuilder.CsvRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +50,15 @@ namespace Fegmm.ChurchTools.Finance.Accounts.CsvEscaped
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.Csv400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.Csv403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exports all Accounts for the given acounting period as csv
+        /// Downloads visible accounts of one accounting period. Requires global finance “view accounting period” for that period. Columns contain number, name, annotation, budget, account-group name, account function, tax type/rate and identifier. Headings use the installation language. Budgets use formatted major currency units. CSV uses semicolons and a UTF-8 BOM. Returns an attachment without a JSON wrapper.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,7 +73,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.CsvEscaped
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "text/csv, application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
@@ -79,12 +86,12 @@ namespace Fegmm.ChurchTools.Finance.Accounts.CsvEscaped
             return new global::Fegmm.ChurchTools.Finance.Accounts.CsvEscaped.CsvRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Exports all Accounts for the given acounting period as csv
+        /// Downloads visible accounts of one accounting period. Requires global finance “view accounting period” for that period. Columns contain number, name, annotation, budget, account-group name, account function, tax type/rate and identifier. Headings use the installation language. Budgets use formatted major currency units. CSV uses semicolons and a UTF-8 BOM. Returns an attachment without a JSON wrapper.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CsvRequestBuilderGetQueryParameters 
         {
-            /// <summary>The accounting period to get the result set from</summary>
+            /// <summary>Accounting period to export.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
         }

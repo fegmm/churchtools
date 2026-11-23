@@ -14,9 +14,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Name used to select this feedback template in group settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +22,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The template property</summary>
+        /// <summary>Ordered feedback fields and section headings. An empty array defines a form with no fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template>? Template { get; set; }
@@ -57,7 +55,6 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "template", n => { Template = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template>(global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -69,7 +66,6 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplatePutRequestBody_template>("template", Template);
             writer.WriteAdditionalData(AdditionalData);

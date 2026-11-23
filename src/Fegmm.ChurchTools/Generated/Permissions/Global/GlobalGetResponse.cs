@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Permissions.Global
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Permissions grouped by known modules and user-defined modules.</summary>
+        /// <summary>Current user’s global permission values, keyed by active module and registered permission key. Missing grants are false for flags and [] for selections. Maximum-level permissions return a single-element array containing the maximum (99999 for unrestricted); multiple-selection permissions expand unrestricted grants into current IDs, losing the distinction from explicit grants to all current values. Compatibility aliases can be null when their source module is absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data? Data { get; set; }

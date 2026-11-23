@@ -7,16 +7,18 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 {
+    /// <summary>
+    /// Invitation of one person to the stored calendar appointment/series. The response state applies to that request, not to an individual occurrence. Meeting invitations are separate from registration groups and service assignments.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MeetingrequestsPostResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accepted property</summary>
+        /// <summary>Use `state` instead</summary>
+        [Obsolete("")]
         public bool? Accepted { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The appointment property</summary>
+        /// <summary>Stored calendar appointment defining a single occurrence or a series. id identifies the whole stored appointment; pair it with a local occurrence start date to address a particular occurrence. startDate/endDate are the base occurrence, not necessarily the occurrence currently being displayed. Service-planning events, registration groups, bookings and meeting requests are separate linked resources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_appointment? Appointment { get; set; }
@@ -24,15 +26,15 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_appointment Appointment { get; set; }
 #endif
-        /// <summary>Use &apos;appointment&apos; instead</summary>
+        /// <summary>Use `appointment` instead</summary>
         [Obsolete("")]
         public int? AppointmentId { get; set; }
-        /// <summary>Use &apos;nextStartDate&apos; instead</summary>
+        /// <summary>Start of the stored appointment or series, not necessarily its next occurrence. Use nextStartDate when available.</summary>
         [Obsolete("")]
         public DateTimeOffset? EventDate { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of this meeting request.</summary>
         public int? Id { get; set; }
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>Person invited to the appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_invitee? Invitee { get; set; }
@@ -40,15 +42,15 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_invitee Invitee { get; set; }
 #endif
-        /// <summary>The inviter property</summary>
+        /// <summary>Person issuing the invitation, derived from onBehalfOfPid when set or the user creating the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Inviter { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_inviter? Inviter { get; set; }
 #nullable restore
 #else
-        public UntypedNode Inviter { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_inviter Inviter { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>When the invitation mail was sent, or null.</summary>
         public DateTimeOffset? MailSendDate { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -58,11 +60,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_meta Meta { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Next end date when populated by the calling workflow; may be null.</summary>
         public DateTimeOffset? NextEndDate { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Next start date when populated by the calling workflow; may be null.</summary>
         public DateTimeOffset? NextStartDate { get; set; }
-        /// <summary>Use &apos;invitee&apos; instead</summary>
+        /// <summary>Use `invitee` instead</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,8 +73,10 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person Person { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>When the invitee last responded, or null.</summary>
         public DateTimeOffset? ResponseDate { get; set; }
+        /// <summary>Response state: pending awaits an answer, accepted confirms attendance, declined refuses, tentative is undecided.</summary>
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_state? State { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse"/> and sets the default values.
         /// </summary>
@@ -104,13 +108,14 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
                 { "eventDate", n => { EventDate = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "invitee", n => { Invitee = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_invitee>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_invitee.CreateFromDiscriminatorValue); } },
-                { "inviter", n => { Inviter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "inviter", n => { Inviter = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_inviter>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_inviter.CreateFromDiscriminatorValue); } },
                 { "mailSendDate", n => { MailSendDate = n.GetDateTimeOffsetValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_meta>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_meta.CreateFromDiscriminatorValue); } },
                 { "nextEndDate", n => { NextEndDate = n.GetDateTimeOffsetValue(); } },
                 { "nextStartDate", n => { NextStartDate = n.GetDateTimeOffsetValue(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person.CreateFromDiscriminatorValue); } },
                 { "responseDate", n => { ResponseDate = n.GetDateTimeOffsetValue(); } },
+                { "state", n => { State = n.GetEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_state>(); } },
             };
         }
         /// <summary>
@@ -126,13 +131,14 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
             writer.WriteDateTimeOffsetValue("eventDate", EventDate);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_invitee>("invitee", Invitee);
-            writer.WriteObjectValue<UntypedNode>("inviter", Inviter);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_inviter>("inviter", Inviter);
             writer.WriteDateTimeOffsetValue("mailSendDate", MailSendDate);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_meta>("meta", Meta);
             writer.WriteDateTimeOffsetValue("nextEndDate", NextEndDate);
             writer.WriteDateTimeOffsetValue("nextStartDate", NextStartDate);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person>("person", Person);
             writer.WriteDateTimeOffsetValue("responseDate", ResponseDate);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_state>("state", State);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

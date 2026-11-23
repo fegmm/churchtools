@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters
         {
         }
         /// <summary>
-        /// Get a list of persons which could be the requester of the signup. More than one is possible because signup wirks with emails and they are not unique in ChurchTools
+        /// Returns a requester-selection object for a token belonging to this group. Requires access to group signup. An email token lists persons sharing that address, because email addresses are not unique in ChurchTools; a token without email uses its requesterId. Status distinguishes existing members, pending/waiting requests and persons not yet requested. Results are not paginated and the DTO has no meta.count.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse?> GetAsPossiblerequestersGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersRequestBuilder.PossiblerequestersRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a list of persons which could be the requester of the signup. More than one is possible because signup wirks with emails and they are not unique in ChurchTools
+        /// Returns a requester-selection object for a token belonging to this group. Requires access to group signup. An email token lists persons sharing that address, because email addresses are not unique in ChurchTools; a token without email uses its requesterId. Status distinguishes existing members, pending/waiting requests and persons not yet requested. Results are not paginated and the DTO has no meta.count.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsPossiblerequestersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.Possiblerequesters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a list of persons which could be the requester of the signup. More than one is possible because signup wirks with emails and they are not unique in ChurchTools
+        /// Returns a requester-selection object for a token belonging to this group. Requires access to group signup. An email token lists persons sharing that address, because email addresses are not unique in ChurchTools; a token without email uses its requesterId. Status distinguishes existing members, pending/waiting requests and persons not yet requested. Results are not paginated and the DTO has no meta.count.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +116,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters
             return new global::Fegmm.ChurchTools.Publicgroups.Item.Possiblerequesters.PossiblerequestersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get a list of persons which could be the requester of the signup. More than one is possible because signup wirks with emails and they are not unique in ChurchTools
+        /// Returns a requester-selection object for a token belonging to this group. Requires access to group signup. An email token lists persons sharing that address, because email addresses are not unique in ChurchTools; a token without email uses its requesterId. Status distinguishes existing members, pending/waiting requests and persons not yet requested. Results are not paginated and the DTO has no meta.count.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PossiblerequestersRequestBuilderGetQueryParameters 

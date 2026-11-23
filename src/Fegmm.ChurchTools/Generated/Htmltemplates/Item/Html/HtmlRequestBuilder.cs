@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Html
         {
         }
         /// <summary>
-        /// Returns the stored HTML content of the HTML template, or `null` if no HTML file is attached.
+        /// Returns the HTML source as a string inside the JSON data property. Requires template ownership or permission to view the global template. No placeholders are rendered, HTML is not sanitized by this read endpoint, and stored MJML is not compiled as a fallback. data=null means no HTML file is attached; an attached but missing file instead results in 404. The response is application/json rather than text/html.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse?> GetAsHtmlGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Html
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the stored HTML content of the HTML template, or `null` if no HTML file is attached.
+        /// Returns the HTML source as a string inside the JSON data property. Requires template ownership or permission to view the global template. No placeholders are rendered, HTML is not sanitized by this read endpoint, and stored MJML is not compiled as a fallback. data=null means no HTML file is attached; an attached but missing file instead results in 404. The response is application/json rather than text/html.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsHtmlGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Html
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Html.Html404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Html.HtmlResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the stored HTML content of the HTML template, or `null` if no HTML file is attached.
+        /// Returns the HTML source as a string inside the JSON data property. Requires template ownership or permission to view the global template. No placeholders are rendered, HTML is not sanitized by this read endpoint, and stored MJML is not compiled as a fallback. data=null means no HTML file is attached; an attached but missing file instead results in 404. The response is application/json rather than text/html.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -76,6 +76,7 @@ namespace Fegmm.ChurchTools.Profiles.Church
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Church.Church403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Profiles.Church.ChurchPutResponse?> PutAsChurchPutResponseAsync(global::Fegmm.ChurchTools.Profiles.Church.ChurchPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -87,7 +88,11 @@ namespace Fegmm.ChurchTools.Profiles.Church
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Church.ChurchPutResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Church.ChurchPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Profiles.Church.Church403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Church.ChurchPutResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Church.ChurchPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update church information
@@ -96,6 +101,7 @@ namespace Fegmm.ChurchTools.Profiles.Church
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Church.Church403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsChurchPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,7 +114,11 @@ namespace Fegmm.ChurchTools.Profiles.Church
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Church.ChurchResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Church.ChurchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Profiles.Church.Church403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Church.ChurchResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Church.ChurchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get church profile information.

@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item
 {
+    /// <summary>
+    /// Editable calendar settings. The calendar type cannot be changed here. A supplied iCalSourceUrl triggers an external calendar import.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithCalendarPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The campusId property</summary>
+        /// <summary>Campus associated with this calendar, or null for no campus. A campus represents a ChurchTools location/site, not a calendar permission group.</summary>
         public int? CampusId { get; set; }
-        /// <summary>The color of the calendar in any css3 color format. mostly hex</summary>
+        /// <summary>Display color, normally a CSS hex color such as #336699.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Color { get; set; }
@@ -24,11 +25,11 @@ namespace Fegmm.ChurchTools.Calendars.Item
 #else
         public string Color { get; set; }
 #endif
-        /// <summary>The eventTemplateId property</summary>
+        /// <summary>Configured service-planning event template ID for this calendar, or null. This differs from an appointment template.</summary>
         public int? EventTemplateId { get; set; }
-        /// <summary>The evTermineEventTypeId property</summary>
+        /// <summary>Event type ID used by the Evangelische Termine integration, or null. This is an external event classification, not a ChurchTools calendar type.</summary>
         public int? EvTermineEventTypeId { get; set; }
-        /// <summary>The iCalSourceUrl property</summary>
+        /// <summary>External iCalendar feed to import. webcal:// and ical:// are normalized to https://; addresses without a scheme receive https://.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ICalSourceUrl { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Calendars.Item
 #else
         public string ICalSourceUrl { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Calendar display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -44,9 +45,9 @@ namespace Fegmm.ChurchTools.Calendars.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order. The calendar list is sorted by this value in ascending order.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The syncToEvTermine property</summary>
+        /// <summary>Whether the Evangelische Termine integration should synchronize this calendar. This is separate from importing an iCalendar feed.</summary>
         public bool? SyncToEvTermine { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.WithCalendarPutRequestBody"/> and sets the default values.
@@ -54,6 +55,7 @@ namespace Fegmm.ChurchTools.Calendars.Item
         public WithCalendarPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            SyncToEvTermine = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

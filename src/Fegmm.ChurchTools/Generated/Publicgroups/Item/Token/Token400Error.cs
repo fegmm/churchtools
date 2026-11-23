@@ -15,8 +15,48 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The args property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_args>? Args { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_args> Args { get; set; }
+#endif
+        /// <summary>The errors property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_errors>? Errors { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_errors> Errors { get; set; }
+#endif
         /// <summary>The primary error message.</summary>
-        public override string Message { get => base.Message; }
+        public override string Message { get => MessageEscaped ?? string.Empty; }
+        /// <summary>The message property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageEscaped { get; set; }
+#nullable restore
+#else
+        public string MessageEscaped { get; set; }
+#endif
+        /// <summary>The messageKey property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageKey { get; set; }
+#nullable restore
+#else
+        public string MessageKey { get; set; }
+#endif
+        /// <summary>The translatedMessage property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TranslatedMessage { get; set; }
+#nullable restore
+#else
+        public string TranslatedMessage { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error"/> and sets the default values.
         /// </summary>
@@ -42,6 +82,11 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "args", n => { Args = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_args>(global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_args.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_errors>(global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_errors.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "message", n => { MessageEscaped = n.GetStringValue(); } },
+                { "messageKey", n => { MessageKey = n.GetStringValue(); } },
+                { "translatedMessage", n => { TranslatedMessage = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -51,6 +96,11 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_args>("args", Args);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error_errors>("errors", Errors);
+            writer.WriteStringValue("message", MessageEscaped);
+            writer.WriteStringValue("messageKey", MessageKey);
+            writer.WriteStringValue("translatedMessage", TranslatedMessage);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -7,12 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Publicgroups.Item.Item
 {
-    /// <summary>
-    /// Information about a public group, e.g. to be displayed on a group homepage.
-    /// </summary>
     [Obsolete("This class is obsolete. Use WithHashGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class WithHashResponse : global::Fegmm.ChurchTools.Publicgroups.Item.Item.WithHashGetResponse, IParsable
+    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

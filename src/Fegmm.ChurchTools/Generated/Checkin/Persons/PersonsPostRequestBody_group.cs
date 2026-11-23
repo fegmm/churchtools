@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
+    /// <summary>
+    /// Membership to create before a separate attendance check-in. The group’s default role and normal active membership status are used; the origin is check-in. No meeting attendance or label printing is performed here.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PersonsPostRequestBody_group : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Key-Value mapping of group member fields. Key: field Id; Value: Input</summary>
+        /// <summary>Group-member custom field values keyed by field ID. Definitions and allowed options belong to the selected group. Omitted fields use membership defaults. POST and PUT currently differ in validation, so clients should submit correctly typed values for the field definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_group_fields? Fields { get; set; }
@@ -22,11 +23,11 @@ namespace Fegmm.ChurchTools.Checkin.Persons
 #else
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_group_fields Fields { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Target group ID. Supply an integer even though the enclosing validator does not validate this nested key explicitly.</summary>
         public int? Id { get; set; }
-        /// <summary>If `true` the group size is ignored, and a person can be added to a full group.</summary>
+        /// <summary>Allows admission even when the group is full; no additional override permission is checked here.</summary>
         public bool? IgnoreGroupSize { get; set; }
-        /// <summary>Key-Value Mapping of person fields in group. Key: Person field name; Value: Input</summary>
+        /// <summary>Person fields to update after membership creation, keyed by API field name. Only names configured as person fields for this group are applied; other names are ignored. Send an empty object when no changes are needed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody_group_personFields? PersonFields { get; set; }

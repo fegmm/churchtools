@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>One musical version of a song. Event agenda song items refer to an arrangement ID, allowing different keys, instruments or sources for the same song.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data? Data { get; set; }

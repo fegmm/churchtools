@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Reference catalogs for People &amp; Groups. These are definitions such as role/status types, not memberships or person records. Each array is returned in full without pagination or per-object visibility filtering.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data? Data { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data Data { get; set; }
 #endif
-        /// <summary>The meta property</summary>
+        /// <summary>Number of entries in each returned catalog. relationshipTypes currently has no corresponding count; no followUps count is emitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_meta? Meta { get; set; }

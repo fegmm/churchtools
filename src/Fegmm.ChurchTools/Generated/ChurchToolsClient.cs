@@ -10,6 +10,7 @@ using Fegmm.ChurchTools.Bulkletters;
 using Fegmm.ChurchTools.Calendars;
 using Fegmm.ChurchTools.Campuses;
 using Fegmm.ChurchTools.Captcha;
+using Fegmm.ChurchTools.Ccli;
 using Fegmm.ChurchTools.Chat;
 using Fegmm.ChurchTools.Checkin;
 using Fegmm.ChurchTools.Churchquery;
@@ -42,6 +43,8 @@ using Fegmm.ChurchTools.History;
 using Fegmm.ChurchTools.Htmltemplates;
 using Fegmm.ChurchTools.Images;
 using Fegmm.ChurchTools.Info;
+using Fegmm.ChurchTools.InstallationSync;
+using Fegmm.ChurchTools.Joblog;
 using Fegmm.ChurchTools.Jobs;
 using Fegmm.ChurchTools.Labels;
 using Fegmm.ChurchTools.Languages;
@@ -55,6 +58,7 @@ using Fegmm.ChurchTools.Meetingrequests;
 using Fegmm.ChurchTools.Menu;
 using Fegmm.ChurchTools.NewsletterIntegrations;
 using Fegmm.ChurchTools.Notes;
+using Fegmm.ChurchTools.Notifications;
 using Fegmm.ChurchTools.Nps;
 using Fegmm.ChurchTools.Oauthclients;
 using Fegmm.ChurchTools.Permissions;
@@ -66,11 +70,13 @@ using Fegmm.ChurchTools.Post;
 using Fegmm.ChurchTools.Posts;
 using Fegmm.ChurchTools.Pr;
 using Fegmm.ChurchTools.Printers;
+using Fegmm.ChurchTools.Probes;
 using Fegmm.ChurchTools.Profiles;
 using Fegmm.ChurchTools.Publicgroups;
 using Fegmm.ChurchTools.Queues;
 using Fegmm.ChurchTools.Registrationconfig;
 using Fegmm.ChurchTools.Registrations;
+using Fegmm.ChurchTools.Repeatcalculation;
 using Fegmm.ChurchTools.ResetPassword;
 using Fegmm.ChurchTools.Resource;
 using Fegmm.ChurchTools.Resources;
@@ -82,6 +88,7 @@ using Fegmm.ChurchTools.Securitylevels;
 using Fegmm.ChurchTools.Servicegroups;
 using Fegmm.ChurchTools.Services;
 using Fegmm.ChurchTools.Simulate;
+using Fegmm.ChurchTools.Song;
 using Fegmm.ChurchTools.Songs;
 using Fegmm.ChurchTools.SsoLogins;
 using Fegmm.ChurchTools.Startpage;
@@ -90,6 +97,7 @@ using Fegmm.ChurchTools.Subscriptions;
 using Fegmm.ChurchTools.Sync;
 using Fegmm.ChurchTools.Tags;
 using Fegmm.ChurchTools.Translations;
+using Fegmm.ChurchTools.Triggers;
 using Fegmm.ChurchTools.Twofactor;
 using Fegmm.ChurchTools.Website;
 using Fegmm.ChurchTools.Whoami;
@@ -162,6 +170,11 @@ namespace Fegmm.ChurchTools
         public global::Fegmm.ChurchTools.Captcha.CaptchaRequestBuilder Captcha
         {
             get => new global::Fegmm.ChurchTools.Captcha.CaptchaRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ccli property</summary>
+        public global::Fegmm.ChurchTools.Ccli.CcliRequestBuilder Ccli
+        {
+            get => new global::Fegmm.ChurchTools.Ccli.CcliRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The chat property</summary>
         public global::Fegmm.ChurchTools.Chat.ChatRequestBuilder Chat
@@ -264,6 +277,7 @@ namespace Fegmm.ChurchTools
             get => new global::Fegmm.ChurchTools.Featureusage.FeatureusageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The fields property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Fields.FieldsRequestBuilder Fields
         {
             get => new global::Fegmm.ChurchTools.Fields.FieldsRequestBuilder(PathParameters, RequestAdapter);
@@ -322,6 +336,16 @@ namespace Fegmm.ChurchTools
         public global::Fegmm.ChurchTools.Info.InfoRequestBuilder Info
         {
             get => new global::Fegmm.ChurchTools.Info.InfoRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The installationSync property</summary>
+        public global::Fegmm.ChurchTools.InstallationSync.InstallationSyncRequestBuilder InstallationSync
+        {
+            get => new global::Fegmm.ChurchTools.InstallationSync.InstallationSyncRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The joblog property</summary>
+        public global::Fegmm.ChurchTools.Joblog.JoblogRequestBuilder Joblog
+        {
+            get => new global::Fegmm.ChurchTools.Joblog.JoblogRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The jobs property</summary>
         public global::Fegmm.ChurchTools.Jobs.JobsRequestBuilder Jobs
@@ -388,6 +412,11 @@ namespace Fegmm.ChurchTools
         {
             get => new global::Fegmm.ChurchTools.Notes.NotesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The notifications property</summary>
+        public global::Fegmm.ChurchTools.Notifications.NotificationsRequestBuilder Notifications
+        {
+            get => new global::Fegmm.ChurchTools.Notifications.NotificationsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The nps property</summary>
         public global::Fegmm.ChurchTools.Nps.NpsRequestBuilder Nps
         {
@@ -443,6 +472,11 @@ namespace Fegmm.ChurchTools
         {
             get => new global::Fegmm.ChurchTools.Printers.PrintersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The probes property</summary>
+        public global::Fegmm.ChurchTools.Probes.ProbesRequestBuilder Probes
+        {
+            get => new global::Fegmm.ChurchTools.Probes.ProbesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The profiles property</summary>
         public global::Fegmm.ChurchTools.Profiles.ProfilesRequestBuilder Profiles
         {
@@ -467,6 +501,11 @@ namespace Fegmm.ChurchTools
         public global::Fegmm.ChurchTools.Registrations.RegistrationsRequestBuilder Registrations
         {
             get => new global::Fegmm.ChurchTools.Registrations.RegistrationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The repeatcalculation property</summary>
+        public global::Fegmm.ChurchTools.Repeatcalculation.RepeatcalculationRequestBuilder Repeatcalculation
+        {
+            get => new global::Fegmm.ChurchTools.Repeatcalculation.RepeatcalculationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The resetPassword property</summary>
         public global::Fegmm.ChurchTools.ResetPassword.ResetPasswordRequestBuilder ResetPassword
@@ -523,6 +562,11 @@ namespace Fegmm.ChurchTools
         {
             get => new global::Fegmm.ChurchTools.Simulate.SimulateRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The song property</summary>
+        public global::Fegmm.ChurchTools.Song.SongRequestBuilder Song
+        {
+            get => new global::Fegmm.ChurchTools.Song.SongRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The songs property</summary>
         public global::Fegmm.ChurchTools.Songs.SongsRequestBuilder Songs
         {
@@ -562,6 +606,11 @@ namespace Fegmm.ChurchTools
         public global::Fegmm.ChurchTools.Translations.TranslationsRequestBuilder Translations
         {
             get => new global::Fegmm.ChurchTools.Translations.TranslationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The triggers property</summary>
+        public global::Fegmm.ChurchTools.Triggers.TriggersRequestBuilder Triggers
+        {
+            get => new global::Fegmm.ChurchTools.Triggers.TriggersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The twofactor property</summary>
         public global::Fegmm.ChurchTools.Twofactor.TwofactorRequestBuilder Twofactor

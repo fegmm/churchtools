@@ -16,6 +16,7 @@ namespace Fegmm.ChurchTools.Agendas
     public partial class AgendasRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The send property</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Agendas.Send.SendRequestBuilder Send
         {
             get => new global::Fegmm.ChurchTools.Agendas.Send.SendRequestBuilder(PathParameters, RequestAdapter);

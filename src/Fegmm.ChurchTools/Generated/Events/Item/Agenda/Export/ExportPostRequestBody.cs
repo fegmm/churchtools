@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Agenda.Export
 {
+    /// <summary>
+    /// Options for generating a presenter archive.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExportPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The appendArrangement property</summary>
+        /// <summary>Append the selected arrangement name to exported song captions and generated fallback file names. Existing attached files retain their file names.</summary>
         public bool? AppendArrangement { get; set; }
-        /// <summary>The exportSongs property</summary>
+        /// <summary>Include available song files for the target software. The first matching file of the selected arrangement is used. For SongBeamer, the song&apos;s default arrangement can provide a fallback `.sng` file. When disabled, song references point to files expected in the presenter library. No song-file conversion is performed.</summary>
         public bool? ExportSongs { get; set; }
-        /// <summary>The withCategory property</summary>
+        /// <summary>For `SONG_BEAMER` with `exportSongs`=`false`, prefix generated song file references with the song category as a directory. Has no effect with embedded song files or for either ProPresenter format.</summary>
         public bool? WithCategory { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Export.ExportPostRequestBody"/> and sets the default values.

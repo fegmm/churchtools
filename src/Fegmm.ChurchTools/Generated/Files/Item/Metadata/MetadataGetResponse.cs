@@ -7,13 +7,32 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Files.Item.Metadata
 {
+    /// <summary>
+    /// Deprecated raw cc_file database row with an added download URL. Numeric/boolean columns are strings, date columns use SQL datetime strings, JSON columns remain JSON text. SELECT * can expose further database columns as the schema evolves; use CtFile through /files/{id}/meta for a stable normalized contract.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MetadataGetResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Raw database boolean flag (0 or 1 as string).</summary>
+        public global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_ai_generated_yn? AiGeneratedYn { get; set; }
+        /// <summary>The annotation property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Annotation { get; set; }
+#nullable restore
+#else
+        public string Annotation { get; set; }
+#endif
+        /// <summary>The annotation_link property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AnnotationLink { get; set; }
+#nullable restore
+#else
+        public string AnnotationLink { get; set; }
+#endif
         /// <summary>The bezeichnung property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,13 +41,29 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string Bezeichnung { get; set; }
 #endif
-        /// <summary>The deletion_date property</summary>
+        /// <summary>Raw SQL datetime string without a timezone suffix; not the normalized ZuluDate representation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DeletionDate { get; set; }
+        public string? CreatedDate { get; set; }
 #nullable restore
 #else
-        public string DeletionDate { get; set; }
+        public string CreatedDate { get; set; }
+#endif
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CreatedPid { get; set; }
+#nullable restore
+#else
+        public string CreatedPid { get; set; }
+#endif
+        /// <summary>The description property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
 #endif
         /// <summary>The domain_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -38,6 +73,14 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string DomainId { get; set; }
 #endif
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DomainIdInt { get; set; }
+#nullable restore
+#else
+        public string DomainIdInt { get; set; }
+#endif
         /// <summary>The domain_type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,7 +89,15 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string DomainType { get; set; }
 #endif
-        /// <summary>The filename property</summary>
+        /// <summary>Raw SQL datetime string without a timezone suffix; not the normalized ZuluDate representation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExpirationDate { get; set; }
+#nullable restore
+#else
+        public string ExpirationDate { get; set; }
+#endif
+        /// <summary>Raw storage filename/hash or URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Filename { get; set; }
@@ -54,7 +105,15 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string Filename { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FileSizeBytes { get; set; }
+#nullable restore
+#else
+        public string FileSizeBytes { get; set; }
+#endif
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -62,7 +121,15 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The image_options property</summary>
+        /// <summary>JSON text stored in the database, not an expanded JSON object.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ImageMetadata { get; set; }
+#nullable restore
+#else
+        public string ImageMetadata { get; set; }
+#endif
+        /// <summary>JSON text stored in the database, not an expanded JSON object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageOptions { get; set; }
@@ -70,7 +137,7 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string ImageOptions { get; set; }
 #endif
-        /// <summary>The modified_date property</summary>
+        /// <summary>Raw SQL datetime string without a timezone suffix; not the normalized ZuluDate representation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ModifiedDate { get; set; }
@@ -78,7 +145,7 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string ModifiedDate { get; set; }
 #endif
-        /// <summary>The modified_pid property</summary>
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ModifiedPid { get; set; }
@@ -86,7 +153,7 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string ModifiedPid { get; set; }
 #endif
-        /// <summary>The securitylevel_id property</summary>
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SecuritylevelId { get; set; }
@@ -94,15 +161,9 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string SecuritylevelId { get; set; }
 #endif
-        /// <summary>The showonlywheneditable_yn property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ShowonlywheneditableYn { get; set; }
-#nullable restore
-#else
-        public string ShowonlywheneditableYn { get; set; }
-#endif
-        /// <summary>The sortkey property</summary>
+        /// <summary>Raw database boolean flag (0 or 1 as string).</summary>
+        public global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_showonlywheneditable_yn? ShowonlywheneditableYn { get; set; }
+        /// <summary>Raw database numeric value returned as a string by the legacy connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Sortkey { get; set; }
@@ -110,7 +171,7 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
 #else
         public string Sortkey { get; set; }
 #endif
-        /// <summary>The url property</summary>
+        /// <summary>Legacy download query built from filename without the file ID. For URL attachments this is still a download query, not the original external URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -143,17 +204,26 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "ai_generated_yn", n => { AiGeneratedYn = n.GetEnumValue<global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_ai_generated_yn>(); } },
+                { "annotation", n => { Annotation = n.GetStringValue(); } },
+                { "annotation_link", n => { AnnotationLink = n.GetStringValue(); } },
                 { "bezeichnung", n => { Bezeichnung = n.GetStringValue(); } },
-                { "deletion_date", n => { DeletionDate = n.GetStringValue(); } },
+                { "created_date", n => { CreatedDate = n.GetStringValue(); } },
+                { "created_pid", n => { CreatedPid = n.GetStringValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "domain_id", n => { DomainId = n.GetStringValue(); } },
+                { "domain_id_int", n => { DomainIdInt = n.GetStringValue(); } },
                 { "domain_type", n => { DomainType = n.GetStringValue(); } },
+                { "expiration_date", n => { ExpirationDate = n.GetStringValue(); } },
+                { "file_size_bytes", n => { FileSizeBytes = n.GetStringValue(); } },
                 { "filename", n => { Filename = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "image_metadata", n => { ImageMetadata = n.GetStringValue(); } },
                 { "image_options", n => { ImageOptions = n.GetStringValue(); } },
                 { "modified_date", n => { ModifiedDate = n.GetStringValue(); } },
                 { "modified_pid", n => { ModifiedPid = n.GetStringValue(); } },
                 { "securitylevel_id", n => { SecuritylevelId = n.GetStringValue(); } },
-                { "showonlywheneditable_yn", n => { ShowonlywheneditableYn = n.GetStringValue(); } },
+                { "showonlywheneditable_yn", n => { ShowonlywheneditableYn = n.GetEnumValue<global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_showonlywheneditable_yn>(); } },
                 { "sortkey", n => { Sortkey = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -165,17 +235,26 @@ namespace Fegmm.ChurchTools.Files.Item.Metadata
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_ai_generated_yn>("ai_generated_yn", AiGeneratedYn);
+            writer.WriteStringValue("annotation", Annotation);
+            writer.WriteStringValue("annotation_link", AnnotationLink);
             writer.WriteStringValue("bezeichnung", Bezeichnung);
-            writer.WriteStringValue("deletion_date", DeletionDate);
+            writer.WriteStringValue("created_date", CreatedDate);
+            writer.WriteStringValue("created_pid", CreatedPid);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("domain_id", DomainId);
+            writer.WriteStringValue("domain_id_int", DomainIdInt);
             writer.WriteStringValue("domain_type", DomainType);
+            writer.WriteStringValue("expiration_date", ExpirationDate);
             writer.WriteStringValue("filename", Filename);
+            writer.WriteStringValue("file_size_bytes", FileSizeBytes);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("image_metadata", ImageMetadata);
             writer.WriteStringValue("image_options", ImageOptions);
             writer.WriteStringValue("modified_date", ModifiedDate);
             writer.WriteStringValue("modified_pid", ModifiedPid);
             writer.WriteStringValue("securitylevel_id", SecuritylevelId);
-            writer.WriteStringValue("showonlywheneditable_yn", ShowonlywheneditableYn);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Files.Item.Metadata.MetadataGetResponse_showonlywheneditable_yn>("showonlywheneditable_yn", ShowonlywheneditableYn);
             writer.WriteStringValue("sortkey", Sortkey);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

@@ -27,7 +27,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithItemItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items/{itemId}", pathParameters)
+        public WithItemItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items/{itemId}{?after_id*,before_id*,sortKey*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,14 +35,15 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithItemItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items/{itemId}", rawUrl)
+        public WithItemItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/agendatemplates/{agendaId}/items/{itemId}{?after_id*,before_id*,sortKey*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete an agenda item from the template.
+        /// Removes one item from the template, including its service-group notes. Other items remain. Repeating the deletion returns `404` because the item no longer exists. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -53,22 +54,78 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an agenda item in the template.
+        /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse"/></returns>
+        /// <param name="body">Partial update of an existing item. Omitted fields retain their values; an empty object is valid. Explicit null clears title, note, responsible or arrangementId. Fields not applicable to the effective item type are ignored. Changing the type to header clears content fields. Supply at most one of before_id and after_id, across body and query parameters.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse?> PutAsWithItemPutResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse?> PatchAsWithItemPatchResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse> PutAsWithItemPutResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse> PatchAsWithItemPatchResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse"/></returns>
+        /// <param name="body">Partial update of an existing item. Omitted fields retain their values; an empty object is valid. Explicit null clears title, note, responsible or arrangementId. Fields not applicable to the effective item type are ignored. Changing the type to header clears content fields. Supply at most one of before_id and after_id, across body and query parameters.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error">When receiving a 400 status code</exception>
+        [Obsolete("This method is obsolete. Use PatchAsWithItemPatchResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse?> PatchAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse> PatchAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItem400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deprecated; use `PATCH /agendatemplates/{agendaId}/items/{itemId}` for partial updates. Updates one item in an agenda template. The item must belong to this template. Without `before_id` or `after_id` its position is retained. Moving an item still requires type and, for a song, `arrangementId`; this is not a position-only patch. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse"/></returns>
+        /// <param name="body">Content fields for updating one existing item. The item ID belongs in the path.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse?> PutAsWithItemPutResponseAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse> PutAsWithItemPutResponseAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -76,20 +133,20 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an agenda item in the template.
+        /// Deprecated; use `PATCH /agendatemplates/{agendaId}/items/{itemId}` for partial updates. Updates one item in an agenda template. The item must belong to this template. Without `before_id` or `after_id` its position is retained. Moving an item still requires type and, for a song, `arrangementId`; this is not a position-only patch. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <param name="body">Content fields for updating one existing item. The item ID belongs in the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("This method is obsolete. Use PutAsWithItemPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse?> PutAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse?> PutAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse> PutAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse> PutAsync(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -97,7 +154,7 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete an agenda item from the template.
+        /// Removes one item from the template, including its service-group notes. Other items remain. Repeating the deletion returns `404` because the item no longer exists. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -112,22 +169,45 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Update an agenda item in the template.
+        /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda item</param>
+        /// <param name="body">Partial update of an existing item. Omitted fields retain their values; an empty object is valid. Explicit null clears title, note, responsible or arrangementId. Fields not applicable to the effective item type are ignored. Changing the type to header clears content fields. Supply at most one of before_id and after_id, across body and query parameters.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
+        /// Deprecated; use `PATCH /agendatemplates/{agendaId}/items/{itemId}` for partial updates. Updates one item in an agenda template. The item must belong to this template. Without `before_id` or `after_id` its position is retained. Moving an item still requires type and, for a song, `arrangementId`; this is not a position-only patch. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Content fields for updating one existing item. The item ID belongs in the path.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPutRequestInformation(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPutRequestInformation(UntypedNode body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -155,11 +235,49 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item.Items.Item
         {
         }
         /// <summary>
+        /// Partially updates or moves one item in an unlocked agenda template. Omitted fields and, without a position reference, item order are preserved. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithItemItemRequestBuilderPatchQueryParameters 
+        {
+            /// <summary>Place the item after this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
+            [QueryParameter("after_id")]
+            public int? AfterId { get; set; }
+            /// <summary>Place the item before this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
+            [QueryParameter("before_id")]
+            public int? BeforeId { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithItemItemRequestBuilderPutRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithItemItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPatchQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Deprecated; use `PATCH /agendatemplates/{agendaId}/items/{itemId}` for partial updates. Updates one item in an agenda template. The item must belong to this template. Without `before_id` or `after_id` its position is retained. Moving an item still requires type and, for a song, `arrangementId`; this is not a position-only patch. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithItemItemRequestBuilderPutQueryParameters 
+        {
+            /// <summary>Place the item after this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
+            [QueryParameter("after_id")]
+            public int? AfterId { get; set; }
+            /// <summary>Place the item before this existing item in the same agenda. Use at most one of `before_id` and `after_id`. These are item IDs, not zero-based positions.</summary>
+            [QueryParameter("before_id")]
+            public int? BeforeId { get; set; }
+            /// <summary>Accepted and validated as an integer, but not applied by the item service. Use `before_id` or `after_id` to position an item.</summary>
+            [Obsolete("")]
+            [QueryParameter("sortKey")]
+            public int? SortKey { get; set; }
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithItemItemRequestBuilderPutRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.Items.Item.WithItemItemRequestBuilder.WithItemItemRequestBuilderPutQueryParameters>
         {
         }
     }

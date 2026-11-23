@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Transactions
 {
+    /// <summary>
+    /// A batch action and its non-empty list of accounting-period scopes. Always provide at least one filter: the current backend does not safely scope an empty filters array.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TransactionsPatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Fields to change.</summary>
+        /// <summary>Use isImmutable=true to finalize or delete=true to delete. If both are true, finalization takes precedence. No recognized true trigger results in a no-op.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset? Changeset { get; set; }
@@ -22,13 +23,13 @@ namespace Fegmm.ChurchTools.Finance.Transactions
 #else
         public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset Changeset { get; set; }
 #endif
-        /// <summary>List of filters</summary>
+        /// <summary>Scopes to combine with OR. Each scope requires an accountingPeriodId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters? Filters { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filters>? Filters { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters Filters { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filters> Filters { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody"/> and sets the default values.
@@ -56,7 +57,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "changeset", n => { Changeset = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset>(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset.CreateFromDiscriminatorValue); } },
-                { "filters", n => { Filters = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters>(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters.CreateFromDiscriminatorValue); } },
+                { "filters", n => { Filters = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filters>(global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filters.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -67,74 +68,8 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset>("changeset", Changeset);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters>("filters", Filters);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filters>("filters", Filters);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1"/>, <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember2"/>, <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember3"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class TransactionsPatchRequestBody_filters : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1? TransactionsPatchRequestBodyFiltersMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1 TransactionsPatchRequestBodyFiltersMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember2? TransactionsPatchRequestBodyFiltersMember2 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember2 TransactionsPatchRequestBodyFiltersMember2 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember3? TransactionsPatchRequestBodyFiltersMember3 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember3 TransactionsPatchRequestBodyFiltersMember3 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody.TransactionsPatchRequestBody_filters();
-                result.TransactionsPatchRequestBodyFiltersMember1 = new global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1();
-                result.TransactionsPatchRequestBodyFiltersMember2 = new global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember2();
-                result.TransactionsPatchRequestBodyFiltersMember3 = new global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember3();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(TransactionsPatchRequestBodyFiltersMember1 != null || TransactionsPatchRequestBodyFiltersMember2 != null || TransactionsPatchRequestBodyFiltersMember3 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TransactionsPatchRequestBodyFiltersMember1, TransactionsPatchRequestBodyFiltersMember2, TransactionsPatchRequestBodyFiltersMember3);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_filtersMember1>(null, TransactionsPatchRequestBodyFiltersMember1, TransactionsPatchRequestBodyFiltersMember2, TransactionsPatchRequestBodyFiltersMember3);
-            }
         }
     }
 }

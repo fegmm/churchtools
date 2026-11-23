@@ -15,13 +15,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The modifiedDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ModifiedDate { get; set; }
-#nullable restore
-#else
-        public string ModifiedDate { get; set; }
-#endif
+        public DateTimeOffset? ModifiedDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Exchangerequests.ExchangerequestsGetResponse_data_meta"/> and sets the default values.
         /// </summary>
@@ -47,7 +41,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "modifiedDate", n => { ModifiedDate = n.GetStringValue(); } },
+                { "modifiedDate", n => { ModifiedDate = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +51,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Exchangerequests
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("modifiedDate", ModifiedDate);
+            writer.WriteDateTimeOffsetValue("modifiedDate", ModifiedDate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

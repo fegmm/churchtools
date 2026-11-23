@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 {
+    /// <summary>
+    /// Read-only request for per-person placeholder availability. Only persons visible to the current user are considered.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PlaceholderstatisticsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional automatic email context ID</summary>
+        /// <summary>Accepted legacy parameter. Currently validated but not used in rendering, authorization or statistics.</summary>
         public int? AutomaticEmailId { get; set; }
-        /// <summary>Email content fragments to inspect for placeholders</summary>
+        /// <summary>HTML/text fragments concatenated in order without inserting whitespace. Empty array produces an empty body before optional template wrapping.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Content { get; set; }
@@ -24,9 +25,9 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 #else
         public List<string> Content { get; set; }
 #endif
-        /// <summary>Optional HTML template ID. When provided, the email content is inserted into the template before statistics are calculated.</summary>
+        /// <summary>Optional HTML template. All literal {{body}} tokens are replaced with the concatenated content before placeholders are resolved. If the template has no HTML file, content is used directly.</summary>
         public int? EmailTemplateId { get; set; }
-        /// <summary>Optional group context ID for group placeholders</summary>
+        /// <summary>Optional visible group providing group and membership placeholders. Template access can also be granted through permission to view this group’s automatic emails.</summary>
         public int? GroupId { get; set; }
         /// <summary>IDs of the persons for which statistics are calculated</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

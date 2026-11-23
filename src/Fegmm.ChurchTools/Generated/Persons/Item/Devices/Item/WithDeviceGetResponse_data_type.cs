@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
 {
-    /// <summary>Device Type</summary>
+    /// <summary>Push platform: APN for Apple Push Notification service; FCM for Firebase Cloud Messaging.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithDeviceGetResponse_data_type
     {

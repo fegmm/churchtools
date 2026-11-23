@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 {
+    /// <summary>
+    /// One musical version of a song. Event agenda song items refer to an arrangement ID, allowing different keys, instruments or sources for the same song.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithArrangementGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The beat property</summary>
+        /// <summary>Free-text time signature, such as `4/4` or `6/8`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Beat { get; set; }
@@ -22,7 +23,24 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Beat { get; set; }
 #endif
-        /// <summary>The description property</summary>
+        /// <summary>Compatibility alias for tempo, serialized as a string or `null`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Bpm { get; set; }
+#nullable restore
+#else
+        public string Bpm { get; set; }
+#endif
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>Notes about performing this arrangement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -30,7 +48,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Duration in seconds</summary>
+        /// <summary>Expected duration in seconds.</summary>
         public int? Duration { get; set; }
         /// <summary>List of files uploaded to that arrangement</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -42,9 +60,9 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The isDefault property</summary>
+        /// <summary>Whether this arrangement is marked as a default for its song.</summary>
         public bool? IsDefault { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>Musical key using the API spelling.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_key? Key { get; set; }
@@ -56,10 +74,10 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? KeyOfArrangement { get; set; }
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement? KeyOfArrangement { get; set; }
 #nullable restore
 #else
-        public string KeyOfArrangement { get; set; }
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement KeyOfArrangement { get; set; }
 #endif
         /// <summary>List of links &quot;uploaded&quot; to that arrangement</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -77,7 +95,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Name distinguishing this version from other arrangements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -94,17 +112,26 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>Source of a song resp. arrangement</summary>
+        /// <summary>Source associated with this arrangement, or `null` when none is assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_source? Source { get; set; }
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source? Source { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_source Source { get; set; }
+        public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source Source { get; set; }
 #endif
-        /// <summary>The sourceId property</summary>
+        /// <summary>ID of a song source, such as a hymnal or songbook, from GET /song/sources.</summary>
         public int? SourceId { get; set; }
-        /// <summary>The sourceReference property</summary>
+        /// <summary>Source abbreviation if set, otherwise its name, or `null` when no source is assigned.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceName { get; set; }
+#nullable restore
+#else
+        public string SourceName { get; set; }
+#endif
+        /// <summary>Location within the selected source, such as a song number or page. Only used with sourceId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceReference { get; set; }
@@ -112,7 +139,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string SourceReference { get; set; }
 #endif
-        /// <summary>The tempo property</summary>
+        /// <summary>Tempo in beats per minute.</summary>
         public int? Tempo { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data"/> and sets the default values.
@@ -140,19 +167,22 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "beat", n => { Beat = n.GetStringValue(); } },
+                { "bpm", n => { Bpm = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetIntValue(); } },
                 { "files", n => { Files = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_files>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_files.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
                 { "key", n => { Key = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_key>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_key.CreateFromDiscriminatorValue); } },
-                { "keyOfArrangement", n => { KeyOfArrangement = n.GetStringValue(); } },
+                { "keyOfArrangement", n => { KeyOfArrangement = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement.CreateFromDiscriminatorValue); } },
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_links>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_links.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_meta>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "source", n => { Source = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_source>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_source.CreateFromDiscriminatorValue); } },
+                { "source", n => { Source = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source>(global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source.CreateFromDiscriminatorValue); } },
                 { "sourceId", n => { SourceId = n.GetIntValue(); } },
+                { "sourceName", n => { SourceName = n.GetStringValue(); } },
                 { "sourceReference", n => { SourceReference = n.GetStringValue(); } },
                 { "tempo", n => { Tempo = n.GetIntValue(); } },
             };
@@ -165,19 +195,22 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("beat", Beat);
+            writer.WriteStringValue("bpm", Bpm);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteStringValue("description", Description);
             writer.WriteIntValue("duration", Duration);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_files>("files", Files);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isDefault", IsDefault);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_key>("key", Key);
-            writer.WriteStringValue("keyOfArrangement", KeyOfArrangement);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement>("keyOfArrangement", KeyOfArrangement);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_links>("links", Links);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("note", Note);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_source>("source", Source);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source>("source", Source);
             writer.WriteIntValue("sourceId", SourceId);
+            writer.WriteStringValue("sourceName", SourceName);
             writer.WriteStringValue("sourceReference", SourceReference);
             writer.WriteIntValue("tempo", Tempo);
             writer.WriteAdditionalData(AdditionalData);
@@ -248,6 +281,131 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
                 else {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyMember1>(null, WithArrangementGetResponseDataKeyMember1);
                 }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithArrangementGetResponse_data_keyOfArrangement : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1? WithArrangementGetResponseDataKeyOfArrangementMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1 WithArrangementGetResponseDataKeyOfArrangementMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_keyOfArrangement();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithArrangementGetResponseDataKeyOfArrangementMember1 = new global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithArrangementGetResponseDataKeyOfArrangementMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithArrangementGetResponseDataKeyOfArrangementMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_keyOfArrangementMember1>(null, WithArrangementGetResponseDataKeyOfArrangementMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1"/>, <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithArrangementGetResponse_data_source : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1? WithArrangementGetResponseDataSourceMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1 WithArrangementGetResponseDataSourceMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember2? WithArrangementGetResponseDataSourceMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember2 WithArrangementGetResponseDataSourceMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data.WithArrangementGetResponse_data_source();
+                result.WithArrangementGetResponseDataSourceMember1 = new global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1();
+                result.WithArrangementGetResponseDataSourceMember2 = new global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithArrangementGetResponseDataSourceMember1 != null || WithArrangementGetResponseDataSourceMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithArrangementGetResponseDataSourceMember1, WithArrangementGetResponseDataSourceMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementGetResponse_data_sourceMember1>(null, WithArrangementGetResponseDataSourceMember1, WithArrangementGetResponseDataSourceMember2);
             }
         }
     }

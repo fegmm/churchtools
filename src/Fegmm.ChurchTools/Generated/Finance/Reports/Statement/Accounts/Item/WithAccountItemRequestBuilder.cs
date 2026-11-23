@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
         {
         }
         /// <summary>
-        /// Issue new statement for the specified account. The result provides the URI to the generated PDF file.
+        /// Creates a ledger report of posted finance transactions for one account, sorted by document date. This is separate from imported bank-statement files. Missing date boundaries default independently to the account’s accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Optional account-report options. A missing body selects the entire accounting period as a PDF.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse?> PostAsWithAccountPostResponseAsync(global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Issue new statement for the specified account. The result provides the URI to the generated PDF file.
+        /// Creates a ledger report of posted finance transactions for one account, sorted by document date. This is separate from imported bank-statement files. Missing date boundaries default independently to the account’s accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Optional account-report options. A missing body selects the entire accounting period as a PDF.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithAccountPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccount404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Reports.Statement.Accounts.Item.WithAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Issue new statement for the specified account. The result provides the URI to the generated PDF file.
+        /// Creates a ledger report of posted finance transactions for one account, sorted by document date. This is separate from imported bank-statement files. Missing date boundaries default independently to the account’s accounting period. Requires finance edit masterdata or explicit view/edit permission for the accounting period; group-level access alone is insufficient. Default format=pdf returns HTTP 201 with data.url. CSV/XLSX return HTTP 200 with the file body. An Accept header whose first value is exactly text/html returns rendered HTML with HTTP 200 and overrides format.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Optional account-report options. A missing body selects the entire accounting period as a PDF.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

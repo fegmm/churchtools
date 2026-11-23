@@ -24,14 +24,27 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts
             get => new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Statements.StatementsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the account</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("accountId", position);
+                return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item collection</summary>
+        /// <param name="position">ID of the account</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("accountId", position);
                 return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.WithAccountItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -52,11 +65,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts
         {
         }
         /// <summary>
-        /// Delete accounts for accounting period
+        /// Deletes all accounts of one accounting period. Requires finance “edit masterdata”. Existing transactions using any of these accounts as account or contra account prevent deletion with HTTP 400. The service removes associated bank statements and transaction purposes, clears account tax-rate links and deletes the period’s tax rates before deleting the accounts in a transaction. This endpoint does not support dry_run. It does not require the period to exist or be open.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Accounts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Accounts403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,11 +84,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Accounts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Accounts403Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete accounts for accounting period
+        /// Deletes all accounts of one accounting period. Requires finance “edit masterdata”. Existing transactions using any of these accounts as account or contra account prevent deletion with HTTP 400. The service removes associated bank statements and transaction purposes, clears account tax-rate links and deletes the period’s tax rates before deleting the accounts in a transaction. This endpoint does not support dry_run. It does not require the period to exist or be open.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

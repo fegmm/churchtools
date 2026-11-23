@@ -7,14 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
 {
+    /// <summary>
+    /// Creates or refreshes a device registration. personId and deviceId come from the URL. Omitted values do not uniformly preserve the previous registration.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDevicePutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Push ID</summary>
+        /// <summary>App version accepted by the version validator, such as 1.2.3. Omission or null clears the stored version.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AppVersion { get; set; }
+#nullable restore
+#else
+        public string AppVersion { get; set; }
+#endif
+        /// <summary>Trimmed push token. Omission replaces the token with deviceId; null clears it; an empty or whitespace-only string preserves the previous token (null on a new device).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PushId { get; set; }
@@ -22,9 +31,10 @@ namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
 #else
         public string PushId { get; set; }
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>Push platform: APN for Apple Push Notification service; FCM for Firebase Cloud Messaging.</summary>
         public global::Fegmm.ChurchTools.Persons.Item.Devices.Item.WithDevicePutRequestBody_type? Type { get; set; }
-        /// <summary>App Version. (Semantic Versioning)</summary>
+        /// <summary>Legacy alias of appVersion; use appVersion. The canonical field takes precedence if both are present.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Version { get; set; }
@@ -57,6 +67,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "appVersion", n => { AppVersion = n.GetStringValue(); } },
                 { "pushId", n => { PushId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Persons.Item.Devices.Item.WithDevicePutRequestBody_type>(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
@@ -69,6 +80,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("appVersion", AppVersion);
             writer.WriteStringValue("pushId", PushId);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Persons.Item.Devices.Item.WithDevicePutRequestBody_type>("type", Type);
             writer.WriteStringValue("version", Version);

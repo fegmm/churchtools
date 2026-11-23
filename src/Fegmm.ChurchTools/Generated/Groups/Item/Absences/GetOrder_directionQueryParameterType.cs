@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Absences
 {
+    /// <summary>Order by absence start: `ASC` for earliest first, `DESC` for latest first.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GetOrder_directionQueryParameterType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "ASC")]
         #pragma warning disable CS1591

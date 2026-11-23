@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Test
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\test
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\test
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TestRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Test
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TestRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/test", pathParameters)
+        public TestRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/test", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,17 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Test
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TestRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/test", rawUrl)
+        public TestRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/test", rawUrl)
         {
         }
         /// <summary>
-        /// Tests if the external system is configured correctly
+        /// Calls the adapter’s connection test using the saved settings. This is a connection check, not a synchronization run.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -51,11 +53,13 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Test
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Test.Test404Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Tests if the external system is configured correctly
+        /// Calls the adapter’s connection test using the saved settings. This is a connection check, not a synchronization run.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -70,7 +74,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Test
 #endif
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>

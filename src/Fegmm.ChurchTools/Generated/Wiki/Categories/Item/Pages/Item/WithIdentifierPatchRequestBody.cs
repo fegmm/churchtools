@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
 {
+    /// <summary>
+    /// Partial page update; an empty object is accepted. The page title, GUID and category are not editable here.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithIdentifierPatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -18,7 +19,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         public bool? IsMarkdown { get; set; }
         /// <summary>The onStartpage property</summary>
         public bool? OnStartpage { get; set; }
-        /// <summary>Updating the text creates a new version of the wiki page; updating only other fields modifies the latest version in place.</summary>
+        /// <summary>Trimmed replacement content. A different stored value creates a new version; null or blank clears the text. Omission leaves it unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }

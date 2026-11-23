@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Resourcetypes.Item
 {
+    /// <summary>
+    /// Complete resource-type input. The resource type ID is supplied in the path.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithResourceTypePutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The campusId property</summary>
+        /// <summary>Associated campus, or null for no campus assignment.</summary>
         public int? CampusId { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Singular label for one resource of this type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Resourcetypes.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The namePlural property</summary>
+        /// <summary>Plural label for resources of this type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NamePlural { get; set; }
@@ -32,7 +33,7 @@ namespace Fegmm.ChurchTools.Resourcetypes.Item
 #else
         public string NamePlural { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Sort value for displaying resource types.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypePutRequestBody"/> and sets the default values.

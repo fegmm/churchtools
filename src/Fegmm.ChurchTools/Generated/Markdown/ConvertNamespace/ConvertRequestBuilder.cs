@@ -39,6 +39,8 @@ namespace Fegmm.ChurchTools.Markdown.ConvertNamespace
         /// <param name="body">Schema for validating markdown conversion requests</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostResponse?> PostAsConvertPostResponseAsync(global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,7 +52,12 @@ namespace Fegmm.ChurchTools.Markdown.ConvertNamespace
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostResponse>(requestInfo, global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostResponse>(requestInfo, global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// convert a set of markdown strings
@@ -59,6 +66,8 @@ namespace Fegmm.ChurchTools.Markdown.ConvertNamespace
         /// <param name="body">Schema for validating markdown conversion requests</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsConvertPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,7 +80,12 @@ namespace Fegmm.ChurchTools.Markdown.ConvertNamespace
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertResponse>(requestInfo, global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Markdown.ConvertNamespace.Convert404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertResponse>(requestInfo, global::Fegmm.ChurchTools.Markdown.ConvertNamespace.ConvertResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// convert a set of markdown strings

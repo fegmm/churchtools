@@ -13,11 +13,11 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
     public partial class AbsencesPostRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>ID of absence reason.</summary>
+        /// <summary>ID of an existing, installation-specific absence reason. Reasons are master data and are not a fixed enum.</summary>
         public int? AbsenceReasonId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Comment about the absence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -25,13 +25,25 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>Date used for all-day absences. If endTime is present, endDate is ignored.</summary>
-        public Date? EndDate { get; set; }
-        /// <summary>The endTime property</summary>
+        /// <summary>Calendar date (`YYYY-MM-DD`), interpreted at midnight in the application time zone, or a UTC timestamp ending in `Z`. Timestamp values for `startDate` and `endDate` use whole-minute precision.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate? EndDate { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate EndDate { get; set; }
+#endif
+        /// <summary>Takes precedence over `endDate`.</summary>
         public DateTimeOffset? EndTime { get; set; }
-        /// <summary>Date used for all-day absences. If startTime is present, startDate is ignored.</summary>
-        public Date? StartDate { get; set; }
-        /// <summary>The startTime property</summary>
+        /// <summary>Calendar date (`YYYY-MM-DD`), interpreted at midnight in the application time zone, or a UTC timestamp ending in `Z`. Timestamp values for `startDate` and `endDate` use whole-minute precision.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate? StartDate { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate StartDate { get; set; }
+#endif
+        /// <summary>Takes precedence over `startDate`.</summary>
         public DateTimeOffset? StartTime { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody"/> and sets the default values.
@@ -60,9 +72,9 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
             {
                 { "absenceReasonId", n => { AbsenceReasonId = n.GetIntValue(); } },
                 { "comment", n => { Comment = n.GetStringValue(); } },
-                { "endDate", n => { EndDate = n.GetDateValue(); } },
+                { "endDate", n => { EndDate = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate>(global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate.CreateFromDiscriminatorValue); } },
                 { "endTime", n => { EndTime = n.GetDateTimeOffsetValue(); } },
-                { "startDate", n => { StartDate = n.GetDateValue(); } },
+                { "startDate", n => { StartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate>(global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate.CreateFromDiscriminatorValue); } },
                 { "startTime", n => { StartTime = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -75,11 +87,119 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("absenceReasonId", AbsenceReasonId);
             writer.WriteStringValue("comment", Comment);
-            writer.WriteDateValue("endDate", EndDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate>("endDate", EndDate);
             writer.WriteDateTimeOffsetValue("endTime", EndTime);
-            writer.WriteDateValue("startDate", StartDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate>("startDate", StartDate);
             writer.WriteDateTimeOffsetValue("startTime", StartTime);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="DateTimeOffset"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AbsencesPostRequestBody_endDate : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="Date"/></summary>
+            public Date? DateOnly { get; set; }
+            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
+            public DateTimeOffset? DateTimeOffset { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_endDate();
+                if(parseNode.GetDateValue() is Date dateOnlyValue)
+                {
+                    result.DateOnly = dateOnlyValue;
+                }
+                else if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
+                {
+                    result.DateTimeOffset = dateTimeOffsetValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(DateOnly != null)
+                {
+                    writer.WriteDateValue(null, DateOnly);
+                }
+                else if(DateTimeOffset != null)
+                {
+                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="Date"/>, <see cref="DateTimeOffset"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AbsencesPostRequestBody_startDate : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="Date"/></summary>
+            public Date? DateOnly { get; set; }
+            /// <summary>Composed type representation for type <see cref="DateTimeOffset"/></summary>
+            public DateTimeOffset? DateTimeOffset { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody.AbsencesPostRequestBody_startDate();
+                if(parseNode.GetDateValue() is Date dateOnlyValue)
+                {
+                    result.DateOnly = dateOnlyValue;
+                }
+                else if(parseNode.GetDateTimeOffsetValue() is DateTimeOffset dateTimeOffsetValue)
+                {
+                    result.DateTimeOffset = dateTimeOffsetValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(DateOnly != null)
+                {
+                    writer.WriteDateValue(null, DateOnly);
+                }
+                else if(DateTimeOffset != null)
+                {
+                    writer.WriteDateTimeOffsetValue(null, DateTimeOffset);
+                }
+            }
         }
     }
 }

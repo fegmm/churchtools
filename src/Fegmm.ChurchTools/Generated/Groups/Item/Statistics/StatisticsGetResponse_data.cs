@@ -8,22 +8,22 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Statistics
 {
     /// <summary>
-    /// Calculated facts about one group.
+    /// Per-role/status counts restricted to visible members, alongside capacity counters for the full group.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StatisticsGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The keys are of format xx:yy where xx is a group type role id and yy is a group member status</summary>
+        /// <summary>Histogram keyed by group-type-role ID and membership status, for example 8:active. Only visible persons/members contribute. Empty histogram serializes as [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_members? Members { get; set; }
+        public UntypedNode? Members { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_members Members { get; set; }
+        public UntypedNode Members { get; set; }
 #endif
-        /// <summary>The unfiltered property</summary>
+        /// <summary>Group-wide capacity counters, independent of the caller’s individual member visibility. These counters have different role/status scopes and are not a partition of one common total.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_unfiltered? Unfiltered { get; set; }
@@ -56,7 +56,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Statistics
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "members", n => { Members = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_members>(global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_members.CreateFromDiscriminatorValue); } },
+                { "members", n => { Members = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "unfiltered", n => { Unfiltered = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_unfiltered>(global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_unfiltered.CreateFromDiscriminatorValue); } },
             };
         }
@@ -67,7 +67,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Statistics
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_members>("members", Members);
+            writer.WriteObjectValue<UntypedNode>("members", Members);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_unfiltered>("unfiltered", Unfiltered);
             writer.WriteAdditionalData(AdditionalData);
         }

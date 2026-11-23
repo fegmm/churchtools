@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Meetingrequests.Reply
         {
         }
         /// <summary>
-        /// Handle ICS calendar reply from external calendar clients (Outlook, Google Calendar, etc.). This endpoint is called by an external mail processor service when a user responds to a meeting request via their calendar client. The token is validated to identify the meeting request and the participation status is mapped to a meeting request answer.
+        /// Processes an external calendar reply using the invitation reply token. ACCEPTED and DECLINED replies can notify the inviter.
         /// </summary>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Reply forwarded by the external calendar-mail processor. The token alone identifies and authorizes one invitation; partstat is supplied separately from the ICS payload.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PostAsync(global::Fegmm.ChurchTools.Meetingrequests.Reply.ReplyPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -49,13 +52,19 @@ namespace Fegmm.ChurchTools.Meetingrequests.Reply
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Meetingrequests.Reply.Reply404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Handle ICS calendar reply from external calendar clients (Outlook, Google Calendar, etc.). This endpoint is called by an external mail processor service when a user responds to a meeting request via their calendar client. The token is validated to identify the meeting request and the participation status is mapped to a meeting request answer.
+        /// Processes an external calendar reply using the invitation reply token. ACCEPTED and DECLINED replies can notify the inviter.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Reply forwarded by the external calendar-mail processor. The token alone identifies and authorizes one invitation; partstat is supplied separately from the ICS payload.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -69,6 +78,7 @@ namespace Fegmm.ChurchTools.Meetingrequests.Reply
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

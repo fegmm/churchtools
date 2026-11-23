@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
         {
         }
         /// <summary>
-        /// Calculates event-related internal permissions for the current user. The response groups permissions that apply to the event itself, to service groups, and to individual services.
+        /// Calculates internal group permissions for the currently logged-in person from groups connected to service roles. internalPerms contains event-level grants, while serviceGroups and services are maps keyed by master-data IDs. Only granted keys appear and their values are `true`; an empty area is returned as []. Role and service-group grants are collected across connected roles and do not require an assignment in this event.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse?> GetAsWithEventGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculates event-related internal permissions for the current user. The response groups permissions that apply to the event itself, to service groups, and to individual services.
+        /// Calculates internal group permissions for the currently logged-in person from groups connected to service roles. internalPerms contains event-level grants, while serviceGroups and services are maps keyed by master-data IDs. Only granted keys appear and their values are `true`; an empty area is returned as []. Role and service-group grants are collected across connected roles and do not require an assignment in this event.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithEventGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Events.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEvent403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Events.Item.WithEventResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculates event-related internal permissions for the current user. The response groups permissions that apply to the event itself, to service groups, and to individual services.
+        /// Calculates internal group permissions for the currently logged-in person from groups connected to service roles. internalPerms contains event-level grants, while serviceGroups and services are maps keyed by master-data IDs. Only granted keys appear and their values are `true`; an empty area is returned as []. Role and service-group grants are collected across connected roles and do not require an assignment in this event.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

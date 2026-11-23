@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Permissions.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithDomainTypeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/{domainType}", pathParameters)
+        public WithDomainTypeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/{domainType}{?domainId*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,58 +55,72 @@ namespace Fegmm.ChurchTools.Permissions.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithDomainTypeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/{domainType}", rawUrl)
+        public WithDomainTypeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/{domainType}{?domainId*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns raw permission assignments for the selected domain type. The special read-only domain types `group_type` and `group` return a combined view of group type role and group role permissions.
+        /// Lists stored permission assignments in one source domain; these are raw grants/revocations, not effective permissions. Optional domainId filters a specific assignment owner. group_type and group are combined read views and require domainId even on this short route; omitting it returns a validation error. group_type lists its role-template assignments, while group combines concrete group-role and corresponding group-type-role assignments. Returned rows retain their actual role domain/ID. Only authIds present in the currently loaded active definition table are included. No pagination, object-existence check or explicit ordering is applied. Intended access is administer persons in churchcore, with a limited post-administration fallback. That fallback currently uses an incomplete permission key and ignores its boolean result; with assertions enabled it may fail, and otherwise combined views are not restricted to the two post-creation authIds. Do not rely on this behavior as an authorization guarantee.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainType403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse?> GetAsWithDomainTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse?> GetAsWithDomainTypeGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse> GetAsWithDomainTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse> GetAsWithDomainTypeGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Permissions.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns raw permission assignments for the selected domain type. The special read-only domain types `group_type` and `group` return a combined view of group type role and group role permissions.
+        /// Lists stored permission assignments in one source domain; these are raw grants/revocations, not effective permissions. Optional domainId filters a specific assignment owner. group_type and group are combined read views and require domainId even on this short route; omitting it returns a validation error. group_type lists its role-template assignments, while group combines concrete group-role and corresponding group-type-role assignments. Returned rows retain their actual role domain/ID. Only authIds present in the currently loaded active definition table are included. No pagination, object-existence check or explicit ordering is applied. Intended access is administer persons in churchcore, with a limited post-administration fallback. That fallback currently uses an incomplete permission key and ignores its boolean result; with assertions enabled it may fail, and otherwise combined views are not restricted to the two post-creation authIds. Do not rely on this behavior as an authorization guarantee.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Item.WithDomainType403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithDomainTypeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Permissions.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Permissions.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns raw permission assignments for the selected domain type. The special read-only domain types `group_type` and `group` return a combined view of group type role and group role permissions.
+        /// Lists stored permission assignments in one source domain; these are raw grants/revocations, not effective permissions. Optional domainId filters a specific assignment owner. group_type and group are combined read views and require domainId even on this short route; omitting it returns a validation error. group_type lists its role-template assignments, while group combines concrete group-role and corresponding group-type-role assignments. Returned rows retain their actual role domain/ID. Only authIds present in the currently loaded active definition table are included. No pagination, object-existence check or explicit ordering is applied. Intended access is administer persons in churchcore, with a limited post-administration fallback. That fallback currently uses an incomplete permission key and ignores its boolean result; with assertions enabled it may fail, and otherwise combined views are not restricted to the two post-creation authIds. Do not rely on this behavior as an authorization guarantee.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -124,11 +138,21 @@ namespace Fegmm.ChurchTools.Permissions.Item
             return new global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Lists stored permission assignments in one source domain; these are raw grants/revocations, not effective permissions. Optional domainId filters a specific assignment owner. group_type and group are combined read views and require domainId even on this short route; omitting it returns a validation error. group_type lists its role-template assignments, while group combines concrete group-role and corresponding group-type-role assignments. Returned rows retain their actual role domain/ID. Only authIds present in the currently loaded active definition table are included. No pagination, object-existence check or explicit ordering is applied. Intended access is administer persons in churchcore, with a limited post-administration fallback. That fallback currently uses an incomplete permission key and ignores its boolean result; with assertions enabled it may fail, and otherwise combined views are not restricted to the two post-creation authIds. Do not rely on this behavior as an authorization guarantee.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithDomainTypeItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Optional owner ID for direct domains; required in practice for group and group_type combined views. Prefer the explicit /{domainId} route for these views.</summary>
+            [QueryParameter("domainId")]
+            public int? DomainId { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithDomainTypeItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithDomainTypeItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeItemRequestBuilder.WithDomainTypeItemRequestBuilderGetQueryParameters>
         {
         }
     }

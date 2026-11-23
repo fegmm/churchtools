@@ -17,10 +17,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The editCategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditCategory { get; set; }
+        public List<int?>? EditCategory { get; set; }
 #nullable restore
 #else
-        public List<double?> EditCategory { get; set; }
+        public List<int?> EditCategory { get; set; }
 #endif
         /// <summary>The editMasterdata property</summary>
         public bool? EditMasterdata { get; set; }
@@ -29,10 +29,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewCategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewCategory { get; set; }
+        public List<int?>? ViewCategory { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewCategory { get; set; }
+        public List<int?> ViewCategory { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data_churchwiki"/> and sets the default values.
@@ -59,10 +59,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "edit category", n => { EditCategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit category", n => { EditCategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view category", n => { ViewCategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view category", n => { ViewCategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -72,10 +72,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit category", EditCategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit category", EditCategory);
             writer.WriteBoolValue("edit masterdata", EditMasterdata);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view category", ViewCategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view category", ViewCategory);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

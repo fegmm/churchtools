@@ -12,7 +12,7 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\fieldmappings\{domainType}
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\fieldmappings\{domainType}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithDomainTypeItemRequestBuilder : BaseRequestBuilder
@@ -27,7 +27,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithDomainTypeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/fieldmappings/{domainType}", pathParameters)
+        public WithDomainTypeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/fieldmappings/{domainType}", pathParameters)
         {
         }
         /// <summary>
@@ -35,14 +35,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithDomainTypeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/fieldmappings/{domainType}", rawUrl)
+        public WithDomainTypeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/fieldmappings/{domainType}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete Mapping for domain type of external system.
+        /// Removes the stored field mapping and its entries for this connection and domain. A missing mapping also returns `204`.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -53,14 +55,22 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Sync Field Mappings for an external system of a specific domain type.
+        /// Returns mappings in both directions. If the connection exists but no mapping is stored for the domain, returns an unsaved mapping.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse?> GetAsWithDomainTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,14 +81,23 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Sync Field Mappings for an external system of a specific domain type.
+        /// Returns mappings in both directions. If the connection exists but no mapping is stored for the domain, returns an unsaved mapping.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithDomainTypeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,15 +109,24 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save Mapping for External System of Domain Type. Existing mappings will be removed beforehand.
+        /// Replaces both direction lists. Direction is inferred from the enclosing list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces both direction lists. The enclosing list sets `system`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse?> PutAsWithDomainTypePutResponseAsync(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -110,15 +138,24 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save Mapping for External System of Domain Type. Existing mappings will be removed beforehand.
+        /// Replaces both direction lists. Direction is inferred from the enclosing list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces both direction lists. The enclosing list sets `system`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithDomainTypePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,10 +168,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete Mapping for domain type of external system.
+        /// Removes the stored field mapping and its entries for this connection and domain. A missing mapping also returns `204`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,10 +192,11 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get Sync Field Mappings for an external system of a specific domain type.
+        /// Returns mappings in both directions. If the connection exists but no mapping is stored for the domain, returns an unsaved mapping.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,10 +215,10 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
             return requestInfo;
         }
         /// <summary>
-        /// Save Mapping for External System of Domain Type. Existing mappings will be removed beforehand.
+        /// Replaces both direction lists. Direction is inferred from the enclosing list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces both direction lists. The enclosing list sets `system`.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

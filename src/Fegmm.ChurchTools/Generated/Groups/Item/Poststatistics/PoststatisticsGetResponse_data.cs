@@ -7,17 +7,18 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
 {
+    /// <summary>
+    /// Counts currently published, unexpired, non-banned posts by their configured group visibility. Both counters are always present.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PoststatisticsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The group_intern property</summary>
-        public double? GroupIntern { get; set; }
-        /// <summary>The group_visible property</summary>
-        public double? GroupVisible { get; set; }
+        /// <summary>Posts restricted to group members.</summary>
+        public int? GroupIntern { get; set; }
+        /// <summary>Posts visible to people who can see the group.</summary>
+        public int? GroupVisible { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -43,8 +44,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "group_intern", n => { GroupIntern = n.GetDoubleValue(); } },
-                { "group_visible", n => { GroupVisible = n.GetDoubleValue(); } },
+                { "group_intern", n => { GroupIntern = n.GetIntValue(); } },
+                { "group_visible", n => { GroupVisible = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -54,8 +55,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Poststatistics
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("group_intern", GroupIntern);
-            writer.WriteDoubleValue("group_visible", GroupVisible);
+            writer.WriteIntValue("group_intern", GroupIntern);
+            writer.WriteIntValue("group_visible", GroupVisible);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

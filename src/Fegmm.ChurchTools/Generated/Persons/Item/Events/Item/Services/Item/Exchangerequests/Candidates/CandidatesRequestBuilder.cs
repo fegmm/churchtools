@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
         }
         /// <summary>
-        /// Returns all possible candidates for an exchange of a service
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse?> GetAsCandidatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all possible candidates for an exchange of a service
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCandidatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.Candidates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all possible candidates for an exchange of a service
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

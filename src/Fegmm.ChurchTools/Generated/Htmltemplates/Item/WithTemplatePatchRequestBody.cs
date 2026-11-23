@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Htmltemplates.Item
 {
+    /// <summary>
+    /// Partial metadata/content update. Omission or null preserves existing values; null does not delete content. HTML/MJML are independent sources and are not rendered/compiled here.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithTemplatePatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>New HTML content. If provided, it replaces the stored HTML file content.</summary>
+        /// <summary>Replace HTML source when nonempty and truthy; null/omission and the string 0 preserve existing content. Empty string fails validation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Html { get; set; }
@@ -22,11 +23,11 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #else
         public string Html { get; set; }
 #endif
-        /// <summary>ID of an existing unbound HTML template file to attach. When this is used, the MJML file reference is cleared.</summary>
+        /// <summary>Attach a file in the html_template domain, either already belonging to this template or an unbound upload (domainId=-1) created by the current user. Evaluated after html/mjml updates; deletes other content files and clears mjmlFileId. Null/0/omission preserves the current reference.</summary>
         public int? HtmlFileId { get; set; }
-        /// <summary>Whether the template should be globally available for its domain type.</summary>
+        /// <summary>Change shared availability; null/omission preserves it. Membership-document and donation-receipt templates must stay global.</summary>
         public bool? IsGlobal { get; set; }
-        /// <summary>New MJML content. If provided, it replaces the stored MJML file content.</summary>
+        /// <summary>Replace MJML source independently; null/omission and the string 0 preserve it. Empty string fails validation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mjml { get; set; }
@@ -34,7 +35,7 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #else
         public string Mjml { get; set; }
 #endif
-        /// <summary>New display name of the HTML template.</summary>
+        /// <summary>New trimmed display name; null/omission preserves it. The current service also ignores the otherwise valid name 0.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }

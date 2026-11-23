@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Statements
 {
+    /// <summary>
+    /// Movement counts for one account. States without movements are omitted.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatementsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accountId property</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The booked property</summary>
+        /// <summary>Number of movements that have been booked.</summary>
         public int? Booked { get; set; }
-        /// <summary>The ignored property</summary>
+        /// <summary>Number of movements that have been ignored.</summary>
         public int? Ignored { get; set; }
-        /// <summary>The open property</summary>
+        /// <summary>Number of movements that are still open.</summary>
         public int? Open { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Statements.StatementsGetResponse_data"/> and sets the default values.

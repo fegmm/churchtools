@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TaxratesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/taxrates", pathParameters)
+        public TaxratesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/taxrates{?accounting_period_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +55,17 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TaxratesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/taxrates", rawUrl)
+        public TaxratesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/taxrates{?accounting_period_id*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get all tax rates ordered by id
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Returns an unpaginated list. Optionally restrict results to the linked accounts’ accounting period. No result order is guaranteed; an unknown period returns an empty list. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse?> GetAsTaxratesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesRequestBuilder.TaxratesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all tax rates ordered by id
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Returns an unpaginated list. Optionally restrict results to the linked accounts’ accounting period. No result order is guaranteed; an unknown period returns an empty list. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTaxratesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,23 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new tax rate
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Requires finance “edit masterdata”. Returns HTTP 200 on success. The combination of taxTypeId, rate and accountId must be unique. The target account must belong to an open accounting period.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse?> PostAsTaxratesPostResponseAsync(global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +130,24 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new tax rate
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Requires finance “edit masterdata”. Returns HTTP 200 on success. The combination of taxTypeId, rate and accountId must be unique. The target account must belong to an open accounting period.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTaxratesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +160,16 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Taxrates.Taxrates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all tax rates ordered by id
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Returns an unpaginated list. Optionally restrict results to the linked accounts’ accounting period. No result order is guaranteed; an unknown period returns an empty list. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -150,16 +182,16 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesRequestBuilder.TaxratesRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/taxrates?accounting_period_id={accounting_period_id}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Create new tax rate
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Requires finance “edit masterdata”. Returns HTTP 200 on success. The combination of taxTypeId, rate and accountId must be unique. The target account must belong to an open accounting period.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,12 +219,12 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
             return new global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all tax rates ordered by id
+        /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account. Returns an unpaginated list. Optionally restrict results to the linked accounts’ accounting period. No result order is guaranteed; an unknown period returns an empty list. meta.count is the number returned.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TaxratesRequestBuilderGetQueryParameters 
         {
-            /// <summary>ID of accounting period to get master data for</summary>
+            /// <summary>Only return entries linked to accounts in this accounting period. Omit to return all periods.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
         }

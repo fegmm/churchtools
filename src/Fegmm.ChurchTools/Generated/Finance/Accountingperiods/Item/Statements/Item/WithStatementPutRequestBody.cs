@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.Item
 {
+    /// <summary>
+    /// New display name for an imported statement.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithStatementPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Stored as supplied; whitespace and an empty string are accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,8 +23,6 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The statementId property</summary>
-        public double? StatementId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.Item.WithStatementPutRequestBody"/> and sets the default values.
         /// </summary>
@@ -50,7 +49,6 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "statementId", n => { StatementId = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -61,7 +59,6 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("name", Name);
-            writer.WriteDoubleValue("statementId", StatementId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

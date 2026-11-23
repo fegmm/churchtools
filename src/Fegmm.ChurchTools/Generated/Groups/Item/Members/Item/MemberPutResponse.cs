@@ -22,6 +22,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_data Data { get; set; }
 #endif
+        /// <summary>Legacy compatibility mapping emitted by this endpoint.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_meta Meta { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse"/> and sets the default values.
         /// </summary>
@@ -48,6 +64,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_data.CreateFromDiscriminatorValue); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_Deprecated>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_Deprecated.CreateFromDiscriminatorValue); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_meta>(global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,6 +76,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_Deprecated>("@deprecated", Deprecated);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberPutResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

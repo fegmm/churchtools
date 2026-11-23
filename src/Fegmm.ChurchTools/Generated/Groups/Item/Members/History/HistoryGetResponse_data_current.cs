@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.History
 {
+    /// <summary>
+    /// State after this change.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class HistoryGetResponse_data_current : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Membership comment at this point; empty strings and the string 0 serialize as null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -25,18 +26,24 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.History
 #endif
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? EndDate { get; set; }
-        /// <summary>The fields property</summary>
+        /// <summary>Historical field values by display name. Values and labels reflect the saved snapshot; legacy malformed numeric keys may serialize as an array. Null means no stored field snapshot.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fields? Fields { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields? Fields { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fields Fields { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields Fields { get; set; }
 #endif
-        /// <summary>The memberRoleId property</summary>
+        /// <summary>Group-type role ID at this point, or null when there is no membership.</summary>
         public int? MemberRoleId { get; set; }
-        /// <summary>The membershipStatus property</summary>
-        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatus? MembershipStatus { get; set; }
+        /// <summary>Membership workflow state at this point, or null after removal/before creation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus? MembershipStatus { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus MembershipStatus { get; set; }
+#endif
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? StartDate { get; set; }
         /// <summary>
@@ -66,9 +73,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.History
             {
                 { "comment", n => { Comment = n.GetStringValue(); } },
                 { "endDate", n => { EndDate = n.GetDateValue(); } },
-                { "fields", n => { Fields = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fields>(global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fields.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields>(global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields.CreateFromDiscriminatorValue); } },
                 { "memberRoleId", n => { MemberRoleId = n.GetIntValue(); } },
-                { "membershipStatus", n => { MembershipStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatus>(); } },
+                { "membershipStatus", n => { MembershipStatus = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus>(global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus.CreateFromDiscriminatorValue); } },
                 { "startDate", n => { StartDate = n.GetDateValue(); } },
             };
         }
@@ -81,11 +88,161 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.History
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("comment", Comment);
             writer.WriteDateValue("endDate", EndDate);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fields>("fields", Fields);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields>("fields", Fields);
             writer.WriteIntValue("memberRoleId", MemberRoleId);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatus>("membershipStatus", MembershipStatus);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus>("membershipStatus", MembershipStatus);
             writer.WriteDateValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember3"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HistoryGetResponse_data_current_fields : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember1? HistoryGetResponseDataCurrentFieldsMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember1 HistoryGetResponseDataCurrentFieldsMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember2? HistoryGetResponseDataCurrentFieldsMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember2 HistoryGetResponseDataCurrentFieldsMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember3? HistoryGetResponseDataCurrentFieldsMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember3 HistoryGetResponseDataCurrentFieldsMember3 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_fields();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(HistoryGetResponseDataCurrentFieldsMember1 != null)
+                {
+                    return HistoryGetResponseDataCurrentFieldsMember1.GetFieldDeserializers();
+                }
+                else if(HistoryGetResponseDataCurrentFieldsMember2 != null)
+                {
+                    return HistoryGetResponseDataCurrentFieldsMember2.GetFieldDeserializers();
+                }
+                else if(HistoryGetResponseDataCurrentFieldsMember3 != null)
+                {
+                    return HistoryGetResponseDataCurrentFieldsMember3.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(HistoryGetResponseDataCurrentFieldsMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember1>(null, HistoryGetResponseDataCurrentFieldsMember1);
+                }
+                else if(HistoryGetResponseDataCurrentFieldsMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember2>(null, HistoryGetResponseDataCurrentFieldsMember2);
+                }
+                else if(HistoryGetResponseDataCurrentFieldsMember3 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_fieldsMember3>(null, HistoryGetResponseDataCurrentFieldsMember3);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatusMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class HistoryGetResponse_data_current_membershipStatus : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatusMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatusMember1? HistoryGetResponseDataCurrentMembershipStatusMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatusMember1 HistoryGetResponseDataCurrentMembershipStatusMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current.HistoryGetResponse_data_current_membershipStatus();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(HistoryGetResponseDataCurrentMembershipStatusMember1 != null)
+                {
+                    return HistoryGetResponseDataCurrentMembershipStatusMember1.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(HistoryGetResponseDataCurrentMembershipStatusMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.History.HistoryGetResponse_data_current_membershipStatusMember1>(null, HistoryGetResponseDataCurrentMembershipStatusMember1);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 {
+    /// <summary>
+    /// Placeholder lookups made while rendering one visible person’s content. Conditional branches affect which placeholders are evaluated.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PlaceholderstatisticsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Placeholders in the order they appear in the content</summary>
+        /// <summary>Unique evaluated placeholder names in first-lookup order, excluding internal .all/.person names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Order { get; set; }
@@ -22,15 +23,15 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 #else
         public List<string> Order { get; set; }
 #endif
-        /// <summary>ID of the person these statistics belong to</summary>
+        /// <summary>Recipient represented by this entry.</summary>
         public int? PersonId { get; set; }
-        /// <summary>Placeholder names mapped to status values: `0` means available, `1` means empty, and `2` means not accessible.</summary>
+        /// <summary>Map of evaluated placeholder names to availability codes. An empty map can serialize as []. Internal names ending in .all or .person are omitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data_stats? Stats { get; set; }
+        public List<int?>? Stats { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data_stats Stats { get; set; }
+        public List<int?> Stats { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data"/> and sets the default values.
@@ -59,7 +60,7 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
             {
                 { "order", n => { Order = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
-                { "stats", n => { Stats = n.GetObjectValue<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data_stats>(global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data_stats.CreateFromDiscriminatorValue); } },
+                { "stats", n => { Stats = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -71,7 +72,7 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("order", Order);
             writer.WriteIntValue("personId", PersonId);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse_data_stats>("stats", Stats);
+            writer.WriteCollectionOfPrimitiveValues<int?>("stats", Stats);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

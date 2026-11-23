@@ -7,21 +7,22 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accounts.Exporttemplate
 {
+    /// <summary>
+    /// Selection for an XLSX account-import workbook. All fields are optional.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExporttemplatePostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The clientId property</summary>
-        public double? ClientId { get; set; }
-        /// <summary>The templateId property</summary>
-        public double? TemplateId { get; set; }
-        /// <summary>if set to true, export also contains the columns &quot;client&quot; and &quot;booking year&quot;</summary>
+        /// <summary>Filter existing accounts by client. Ignored when templateId is supplied.</summary>
+        public int? ClientId { get; set; }
+        /// <summary>Finance-template file ID. Takes precedence over year and clientId; account rows are read from the template.</summary>
+        public int? TemplateId { get; set; }
+        /// <summary>Prepend client and booking-year columns. With templateId, these cells are left blank.</summary>
         public bool? WithClients { get; set; }
-        /// <summary>The year property</summary>
-        public double? Year { get; set; }
+        /// <summary>Calendar year of the accounting-period start date. Without year or templateId, the workbook contains headings and instructions but no accounts.</summary>
+        public int? Year { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accounts.Exporttemplate.ExporttemplatePostRequestBody"/> and sets the default values.
         /// </summary>
@@ -48,10 +49,10 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Exporttemplate
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "clientId", n => { ClientId = n.GetDoubleValue(); } },
-                { "templateId", n => { TemplateId = n.GetDoubleValue(); } },
+                { "clientId", n => { ClientId = n.GetIntValue(); } },
+                { "templateId", n => { TemplateId = n.GetIntValue(); } },
                 { "withClients", n => { WithClients = n.GetBoolValue(); } },
-                { "year", n => { Year = n.GetDoubleValue(); } },
+                { "year", n => { Year = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -61,10 +62,10 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Exporttemplate
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("clientId", ClientId);
-            writer.WriteDoubleValue("templateId", TemplateId);
+            writer.WriteIntValue("clientId", ClientId);
+            writer.WriteIntValue("templateId", TemplateId);
             writer.WriteBoolValue("withClients", WithClients);
-            writer.WriteDoubleValue("year", Year);
+            writer.WriteIntValue("year", Year);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

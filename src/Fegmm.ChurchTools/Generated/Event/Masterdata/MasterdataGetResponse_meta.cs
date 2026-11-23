@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Event.Masterdata
 {
+    /// <summary>
+    /// Number of records in each corresponding data array. These are counts, not version numbers or pagination totals.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_meta : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The absenceReasons property</summary>
         public int? AbsenceReasons { get; set; }

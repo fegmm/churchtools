@@ -3,11 +3,14 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 {
+    /// <summary>Booking field for which a value is suggested.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum UserrulesPutRequestBody_rules_suggestionType
-    #pragma warning restore CS1591
     {
+        [EnumMember(Value = "accountId")]
+        #pragma warning disable CS1591
+        AccountId,
+        #pragma warning restore CS1591
         [EnumMember(Value = "contraAccountId")]
         #pragma warning disable CS1591
         ContraAccountId,

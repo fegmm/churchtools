@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Resources.Item
 {
+    /// <summary>
+    /// An individual bookable resource, such as a room, vehicle or item of equipment. A resource type groups similar resources. Bookings reserve this resource for specific dates.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithResourcePutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The adminIds property</summary>
+        /// <summary>Persons responsible for this resource. Resource administrators can view and administer its bookings; changing resource settings still requires permission to edit resource master data.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AdminIds { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public List<int?> AdminIds { get; set; }
 #endif
-        /// <summary>The description property</summary>
+        /// <summary>Additional information about the resource, such as capacity or available equipment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -30,10 +31,10 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>use `needsAppointment` instead</summary>
+        /// <summary>Use `needsAppointment` instead.</summary>
         [Obsolete("")]
         public bool? DoesRequireCalEntry { get; set; }
-        /// <summary>The iCalLocation property</summary>
+        /// <summary>Location text used in the resource’s iCalendar export.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ICalLocation { get; set; }
@@ -43,11 +44,19 @@ namespace Fegmm.ChurchTools.Resources.Item
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The isAutoAccept property</summary>
+        /// <summary>Included with `include[]=involvedPersonsDomainObjects`. Contains person references for resolvable `adminIds`; missing persons are omitted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_involvedPersonsDomainObjects? InvolvedPersonsDomainObjects { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_involvedPersonsDomainObjects InvolvedPersonsDomainObjects { get; set; }
+#endif
+        /// <summary>Automatically approves pending bookings when there are no conflicts. For virtual resources, automatic approval bypasses the conflict check. This does not grant permission to edit resource settings.</summary>
         public bool? IsAutoAccept { get; set; }
-        /// <summary>The isVirtual property</summary>
+        /// <summary>Whether this is a virtual resource. Virtual bookings have a separate creation permission and bypass conflicts when checking automatic approval.</summary>
         public bool? IsVirtual { get; set; }
-        /// <summary>The location property</summary>
+        /// <summary>Internal location of the resource.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Location { get; set; }
@@ -55,7 +64,15 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public string Location { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_meta Meta { get; set; }
+#endif
+        /// <summary>Name of the individual resource, for example a room or vehicle.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -63,7 +80,7 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Resource name translated for the current language, falling back to name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -71,9 +88,11 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The needsAppointment property</summary>
+        /// <summary>Whether bookings must be linked to a calendar appointment. Legacy resources can return null.</summary>
         public bool? NeedsAppointment { get; set; }
-        /// <summary>The randomString property</summary>
+        /// <summary>Number of units available for simultaneous bookings.</summary>
+        public int? Quantity { get; set; }
+        /// <summary>Access token used by the legacy public iCalendar export. Changing or clearing it invalidates subscriptions using the previous token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RandomString { get; set; }
@@ -81,9 +100,9 @@ namespace Fegmm.ChurchTools.Resources.Item
 #else
         public string RandomString { get; set; }
 #endif
-        /// <summary>The resourceTypeId property</summary>
+        /// <summary>Resource type used to group this resource, such as rooms or vehicles. Resource types are available from `/resourcetypes`.</summary>
         public int? ResourceTypeId { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Sort value for displaying resources.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data"/> and sets the default values.
@@ -91,6 +110,9 @@ namespace Fegmm.ChurchTools.Resources.Item
         public WithResourcePutResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsAutoAccept = false;
+            IsVirtual = false;
+            Quantity = 1;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -115,12 +137,15 @@ namespace Fegmm.ChurchTools.Resources.Item
                 { "doesRequireCalEntry", n => { DoesRequireCalEntry = n.GetBoolValue(); } },
                 { "iCalLocation", n => { ICalLocation = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "involvedPersonsDomainObjects", n => { InvolvedPersonsDomainObjects = n.GetObjectValue<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_involvedPersonsDomainObjects>(global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_involvedPersonsDomainObjects.CreateFromDiscriminatorValue); } },
                 { "isAutoAccept", n => { IsAutoAccept = n.GetBoolValue(); } },
                 { "isVirtual", n => { IsVirtual = n.GetBoolValue(); } },
                 { "location", n => { Location = n.GetStringValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_meta>(global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "needsAppointment", n => { NeedsAppointment = n.GetBoolValue(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "randomString", n => { RandomString = n.GetStringValue(); } },
                 { "resourceTypeId", n => { ResourceTypeId = n.GetIntValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
@@ -138,12 +163,15 @@ namespace Fegmm.ChurchTools.Resources.Item
             writer.WriteBoolValue("doesRequireCalEntry", DoesRequireCalEntry);
             writer.WriteStringValue("iCalLocation", ICalLocation);
             writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_involvedPersonsDomainObjects>("involvedPersonsDomainObjects", InvolvedPersonsDomainObjects);
             writer.WriteBoolValue("isAutoAccept", IsAutoAccept);
             writer.WriteBoolValue("isVirtual", IsVirtual);
             writer.WriteStringValue("location", Location);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteBoolValue("needsAppointment", NeedsAppointment);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteStringValue("randomString", RandomString);
             writer.WriteIntValue("resourceTypeId", ResourceTypeId);
             writer.WriteIntValue("sortKey", SortKey);

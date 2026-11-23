@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Bulkletters.Item.Persons
         {
         }
         /// <summary>
-        /// Returns the receivers of the bulkletter. Only persons that the current user is allowed to view are returned.
+        /// Lists scheduled recipient persons whose person records the caller may view. Requires edit bulkletter or create print labels permission. Returns data only, without meta or pagination. Address fields reflect current person data. This endpoint does not apply the job-owner restriction of the detail read; a nonexistent job normally yields an empty list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse?> GetAsPersonsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Bulkletters.Item.Persons
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the receivers of the bulkletter. Only persons that the current user is allowed to view are returned.
+        /// Lists scheduled recipient persons whose person records the caller may view. Requires edit bulkletter or create print labels permission. Returns data only, without meta or pagination. Address fields reflect current person data. This endpoint does not apply the job-owner restriction of the detail read; a nonexistent job normally yields an empty list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsPersonsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Bulkletters.Item.Persons
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bulkletters.Item.Persons.Persons404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Item.Persons.PersonsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the receivers of the bulkletter. Only persons that the current user is allowed to view are returned.
+        /// Lists scheduled recipient persons whose person records the caller may view. Requires edit bulkletter or create print labels permission. Returns data only, without meta or pagination. Address fields reflect current person data. This endpoint does not apply the job-owner restriction of the detail read; a nonexistent job normally yields an empty list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

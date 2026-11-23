@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Notes.Item.Item
 {
+    /// <summary>
+    /// All linked domains, including links not independently authorized by the requested route. Only the last link for each domain type is serialized.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainPostResponse_data_links : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The follow_up property</summary>
+        /// <summary>Link from a note to a business object, with the visibility settings for that domain. Several links can share the same note text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_follow_up? FollowUp { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #else
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_follow_up FollowUp { get; set; }
 #endif
-        /// <summary>The group property</summary>
+        /// <summary>Link from a note to a business object, with the visibility settings for that domain. Several links can share the same note text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_group? Group { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #else
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_group Group { get; set; }
 #endif
-        /// <summary>The person property</summary>
+        /// <summary>Link from a note to a business object, with the visibility settings for that domain. Several links can share the same note text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_person? Person { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #else
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_person Person { get; set; }
 #endif
-        /// <summary>The song_arrangement property</summary>
+        /// <summary>Link from a note to a business object, with the visibility settings for that domain. Several links can share the same note text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_song_arrangement? SongArrangement { get; set; }

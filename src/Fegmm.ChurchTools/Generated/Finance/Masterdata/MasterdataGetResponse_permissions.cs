@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// Finance UI capabilities for the current caller. Resource-specific authorization still applies.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_permissions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The canViewAllTransactions property</summary>
+        /// <summary>Whether the caller has global view or edit accounting period permission for the selected period.</summary>
         public bool? CanViewAllTransactions { get; set; }
-        /// <summary>The canViewBudgets property</summary>
+        /// <summary>UI flag for budget visibility through global period or group permissions.</summary>
         public bool? CanViewBudgets { get; set; }
-        /// <summary>The canViewDonators property</summary>
+        /// <summary>UI flag for donor visibility derived from global period rights or group permissions. It does not authorize access to each donor.</summary>
         public bool? CanViewDonators { get; set; }
-        /// <summary>The canViewReports property</summary>
+        /// <summary>Whether the caller has global period view/edit permission or finance master-data permission.</summary>
         public bool? CanViewReports { get; set; }
-        /// <summary>The canViewTransactions property</summary>
+        /// <summary>UI flag for transaction access through global period or group permissions. Individual transaction visibility is checked separately.</summary>
         public bool? CanViewTransactions { get; set; }
-        /// <summary>The editMasterData property</summary>
+        /// <summary>Whether the caller may edit finance master data.</summary>
         public bool? EditMasterData { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_permissions"/> and sets the default values.

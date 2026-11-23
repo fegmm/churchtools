@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Wiki.Pages
 {
+    /// <summary>
+    /// Wiki page metadata for one version. Text and previews are optional enrichments depending on the endpoint. A page is addressed by category ID and stable GUID; version identifies its revision.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PagesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The Deprecated property</summary>
+        /// <summary>Compatibility marker used by existing clients.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_Deprecated? Deprecated { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>The guid property</summary>
+        /// <summary>Stable page GUID across versions in its category.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Guid { get; set; }
@@ -39,7 +40,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The isMarkdown property</summary>
+        /// <summary>Whether page text is Markdown rather than legacy HTML.</summary>
         public bool? IsMarkdown { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -49,9 +50,9 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The onStartpage property</summary>
+        /// <summary>Whether the page is configured to appear on the wiki start page.</summary>
         public bool? OnStartpage { get; set; }
-        /// <summary>The permissions property</summary>
+        /// <summary>Page editing/deletion capabilities for the current user; system pages have additional restrictions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_permissions? Permissions { get; set; }
@@ -59,7 +60,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_permissions Permissions { get; set; }
 #endif
-        /// <summary>The redirectTo property</summary>
+        /// <summary>Stored redirect title. API reads return the page and this value; they do not follow the redirect.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RedirectTo { get; set; }
@@ -75,7 +76,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public string SearchPreview { get; set; }
 #endif
-        /// <summary>Page text. Present in the all-pages endpoint only when `include[]=text` is requested.</summary>
+        /// <summary>Markdown source or sanitized legacy HTML. Absent from category lists and from /wiki/pages unless include[]=text is requested. Null stored content is returned as an empty string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }
@@ -83,7 +84,7 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public string Text { get; set; }
 #endif
-        /// <summary>Start-of-page preview from normalized page text. Present in the all-pages endpoint only when `include[]=preview` is requested.</summary>
+        /// <summary>Unrendered prefix of stored page text, truncated by Unicode characters. May contain raw HTML or incomplete markup. Present only with include[]=preview; not sanitized like text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TextPreview { get; set; }
@@ -99,9 +100,9 @@ namespace Fegmm.ChurchTools.Wiki.Pages
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The version property</summary>
+        /// <summary>Revision number of this page.</summary>
         public int? Version { get; set; }
-        /// <summary>The wikiCategory property</summary>
+        /// <summary>A category organizes wiki pages and is the unit of wiki access permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Wiki.Pages.PagesGetResponse_data_wikiCategory? WikiCategory { get; set; }

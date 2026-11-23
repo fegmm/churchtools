@@ -14,7 +14,15 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The namePluralTranslated property</summary>
+        /// <summary>Creation and last modification timestamps and person IDs for this group type.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse_data_meta Meta { get; set; }
+#endif
+        /// <summary>Plural display name translated into the current language, if a translation exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NamePluralTranslated { get; set; }
@@ -22,7 +30,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
 #else
         public string NamePluralTranslated { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Singular display name translated into the current language, if a translation exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -55,6 +63,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse_data_meta>(global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "namePluralTranslated", n => { NamePluralTranslated = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
             };
@@ -66,6 +75,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("namePluralTranslated", NamePluralTranslated);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteAdditionalData(AdditionalData);

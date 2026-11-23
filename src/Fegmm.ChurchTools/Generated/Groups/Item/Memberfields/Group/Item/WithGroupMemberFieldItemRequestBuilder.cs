@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
         {
         }
         /// <summary>
-        /// Deletes a custom group member field definition from the group.
+        /// Deletes the group-specific field definition, its selection options and all stored member values for that field. Requires permission to edit member fields of the path group. Supply a field belonging to that group. This operation has no delete-preview workflow and returns 204 without a body. Global person fields and person-field values are unaffected.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,15 +49,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Partially updates a group member field. Only provided fields are updated. When replacing options for a select-like field, send existing options with their numeric option ids and new options without an id (or with `id: null`).
+        /// Updates only supplied fields of a field belonging to the path group. Requires permission to edit group member fields. Empty {} is accepted and preserves the definition. fieldTypeCode is ignored; a field’s type cannot be changed here. When updating choices, send the full list with numeric IDs for retained choices; omitted IDs are deleted and removed from all member selections and the default. Use options=[] to remove all choices; omit options to preserve it. Avoid options=null because the current implementation reallocates IDs and can clear existing selections. Unlike create and PUT, PATCH does not check uniqueness of the display name, but it checks changed reference names.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse"/></returns>
-        /// <param name="body">Request body for partially updating a group member field.</param>
+        /// <param name="body">Partial membership field update. Omitted fields are preserved. options, when supplied, replaces the full list and can modify stored member selections. Field type cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse?> PatchAsWithGroupMemberFieldPatchResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +76,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Partially updates a group member field. Only provided fields are updated. When replacing options for a select-like field, send existing options with their numeric option ids and new options without an id (or with `id: null`).
+        /// Updates only supplied fields of a field belonging to the path group. Requires permission to edit group member fields. Empty {} is accepted and preserves the definition. fieldTypeCode is ignored; a field’s type cannot be changed here. When updating choices, send the full list with numeric IDs for retained choices; omitted IDs are deleted and removed from all member selections and the default. Use options=[] to remove all choices; omit options to preserve it. Avoid options=null because the current implementation reallocates IDs and can clear existing selections. Unlike create and PUT, PATCH does not check uniqueness of the display name, but it checks changed reference names.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse"/></returns>
-        /// <param name="body">Request body for partially updating a group member field.</param>
+        /// <param name="body">Partial membership field update. Omitted fields are preserved. options, when supplied, replaces the full list and can modify stored member selections. Field type cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithGroupMemberFieldPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,15 +104,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the given group member field definition. The same option rules as for PATCH apply: existing select-like options should be sent with numeric ids, new options without ids. The `referenceName` is required for this full update endpoint.
+        /// Updates a field belonging to the path group. Requires permission to edit group member fields and the required name/referenceName/securityLevel/registration flags. Unlike PATCH, omitted notes, signup labels and defaultValue are cleared, and sortKey resets to zero. The display name and reference name must be unique within the group. The field type is unchanged. Send the full option list with numeric IDs for retained choices: removed choices are removed from member selections and defaults. Omitting options or sending null currently reallocates existing choice IDs and can clear selections. The returned object is the saved field definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse"/></returns>
-        /// <param name="body">Request body for replacing a group member field definition.</param>
+        /// <param name="body">Full update of a membership field. Requires name, referenceName, securityLevel and both registration flags. Omitted notes, signup labels and defaultValue are cleared; sortKey resets to zero. Supply options with existing IDs to preserve selections.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse?> PutAsWithGroupMemberFieldPutResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,15 +131,22 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the given group member field definition. The same option rules as for PATCH apply: existing select-like options should be sent with numeric ids, new options without ids. The `referenceName` is required for this full update endpoint.
+        /// Updates a field belonging to the path group. Requires permission to edit group member fields and the required name/referenceName/securityLevel/registration flags. Unlike PATCH, omitted notes, signup labels and defaultValue are cleared, and sortKey resets to zero. The display name and reference name must be unique within the group. The field type is unchanged. Send the full option list with numeric IDs for retained choices: removed choices are removed from member selections and defaults. Omitting options or sending null currently reallocates existing choice IDs and can clear selections. The returned object is the saved field definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse"/></returns>
-        /// <param name="body">Request body for replacing a group member field definition.</param>
+        /// <param name="body">Full update of a membership field. Requires name, referenceName, securityLevel and both registration flags. Omitted notes, signup labels and defaultValue are cleared; sortKey resets to zero. Supply options with existing IDs to preserve selections.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithGroupMemberFieldPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,10 +159,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a custom group member field definition from the group.
+        /// Deletes the group-specific field definition, its selection options and all stored member values for that field. Requires permission to edit member fields of the path group. Supply a field belonging to that group. This operation has no delete-preview workflow and returns 204 without a body. Global person fields and person-field values are unaffected.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -147,14 +182,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Partially updates a group member field. Only provided fields are updated. When replacing options for a select-like field, send existing options with their numeric option ids and new options without an id (or with `id: null`).
+        /// Updates only supplied fields of a field belonging to the path group. Requires permission to edit group member fields. Empty {} is accepted and preserves the definition. fieldTypeCode is ignored; a field’s type cannot be changed here. When updating choices, send the full list with numeric IDs for retained choices; omitted IDs are deleted and removed from all member selections and the default. Use options=[] to remove all choices; omit options to preserve it. Avoid options=null because the current implementation reallocates IDs and can clear existing selections. Unlike create and PUT, PATCH does not check uniqueness of the display name, but it checks changed reference names.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Request body for partially updating a group member field.</param>
+        /// <param name="body">Partial membership field update. Omitted fields are preserved. options, when supplied, replaces the full list and can modify stored member selections. Field type cannot be changed.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -173,10 +208,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the given group member field definition. The same option rules as for PATCH apply: existing select-like options should be sent with numeric ids, new options without ids. The `referenceName` is required for this full update endpoint.
+        /// Updates a field belonging to the path group. Requires permission to edit group member fields and the required name/referenceName/securityLevel/registration flags. Unlike PATCH, omitted notes, signup labels and defaultValue are cleared, and sortKey resets to zero. The display name and reference name must be unique within the group. The field type is unchanged. Send the full option list with numeric IDs for retained choices: removed choices are removed from member selections and defaults. Omitting options or sending null currently reallocates existing choice IDs and can clear selections. The returned object is the saved field definition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Request body for replacing a group member field definition.</param>
+        /// <param name="body">Full update of a membership field. Requires name, referenceName, securityLevel and both registration flags. Omitted notes, signup labels and defaultValue are cleared; sortKey resets to zero. Supply options with existing IDs to preserve selections.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -7,37 +7,38 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Statistics
 {
+    /// <summary>
+    /// Statistics for one authorized requested field. Group membership fields precede person fields; request order is preserved within each set.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatisticsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Person date fields return earliest/latest records. Other fields return frequency buckets, normally sorted by descending count.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_data>? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data>? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_data> Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data> Data { get; set; }
 #endif
-        /// <summary>The fieldType property</summary>
+        /// <summary>Identifies the namespace of key.</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldType? FieldType { get; set; }
+        /// <summary>Input/storage type. select and radioselect use one option, multiselect uses multiple options. text and textarea require a configured length when created. api identifies an application-specific field type.</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldTypeCode? FieldTypeCode { get; set; }
+        /// <summary>Integer membership-field ID for groupMemberField; database field key for personField.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? FieldType { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key? Key { get; set; }
 #nullable restore
 #else
-        public string FieldType { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key Key { get; set; }
 #endif
-        /// <summary>The key property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Key { get; set; }
-#nullable restore
-#else
-        public string Key { get; set; }
-#endif
+        /// <summary>Missing values. Membership-field defaults may supply absent values; treatment differs between select-like and other field types.</summary>
+        public int? Missing { get; set; }
+        /// <summary>For membership fields and person date fields: matching non-archived memberships. For other person fields: count with non-empty values, excluding missing.</summary>
+        public int? Total { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -63,9 +64,12 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Statistics
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_data>(global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_data.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "fieldType", n => { FieldType = n.GetStringValue(); } },
-                { "key", n => { Key = n.GetStringValue(); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data>(global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "fieldType", n => { FieldType = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldType>(); } },
+                { "fieldTypeCode", n => { FieldTypeCode = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldTypeCode>(); } },
+                { "key", n => { Key = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key>(global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key.CreateFromDiscriminatorValue); } },
+                { "missing", n => { Missing = n.GetIntValue(); } },
+                { "total", n => { Total = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -75,10 +79,141 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Statistics
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_data>("data", Data);
-            writer.WriteStringValue("fieldType", FieldType);
-            writer.WriteStringValue("key", Key);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data>("data", Data);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldType>("fieldType", FieldType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_fieldTypeCode>("fieldTypeCode", FieldTypeCode);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key>("key", Key);
+            writer.WriteIntValue("missing", Missing);
+            writer.WriteIntValue("total", Total);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class StatisticsGetResponse_data_data : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember1? StatisticsGetResponseDataDataMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember1 StatisticsGetResponseDataDataMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember2? StatisticsGetResponseDataDataMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember2 StatisticsGetResponseDataDataMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_data();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(StatisticsGetResponseDataDataMember1 != null)
+                {
+                    return StatisticsGetResponseDataDataMember1.GetFieldDeserializers();
+                }
+                else if(StatisticsGetResponseDataDataMember2 != null)
+                {
+                    return StatisticsGetResponseDataDataMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(StatisticsGetResponseDataDataMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember1>(null, StatisticsGetResponseDataDataMember1);
+                }
+                else if(StatisticsGetResponseDataDataMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data_dataMember2>(null, StatisticsGetResponseDataDataMember2);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class StatisticsGetResponse_data_key : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Members.Statistics.StatisticsGetResponse_data.StatisticsGetResponse_data_key();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

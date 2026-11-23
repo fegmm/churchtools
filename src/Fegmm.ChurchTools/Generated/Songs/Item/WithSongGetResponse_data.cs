@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Songs.Item
 {
     /// <summary>
-    /// Song information
+    /// Song with its category and all arrangements. Agenda-specific selection, order and timing belong to agenda items, not to this song record.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithSongGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>All arrangements for that song</summary>
+        /// <summary>All musical versions, always returned by the current API, even without include=arrangements. Each version has its own key, tempo and attachments.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -32,7 +32,7 @@ namespace Fegmm.ChurchTools.Songs.Item
 #else
         public string Author { get; set; }
 #endif
-        /// <summary>The category property</summary>
+        /// <summary>Configurable category for organizing songs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_category? Category { get; set; }
@@ -40,7 +40,7 @@ namespace Fegmm.ChurchTools.Songs.Item
 #else
         public global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_category Category { get; set; }
 #endif
-        /// <summary>The ccli property</summary>
+        /// <summary>CCLI song number, stored as text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Ccli { get; set; }
@@ -55,6 +55,14 @@ namespace Fegmm.ChurchTools.Songs.Item
 #nullable restore
 #else
         public string Copyright { get; set; }
+#endif
+        /// <summary>Compatibility markers included in serialized song records.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
@@ -74,7 +82,7 @@ namespace Fegmm.ChurchTools.Songs.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Deprecated compatibility field, returned as an empty string.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,8 +91,24 @@ namespace Fegmm.ChurchTools.Songs.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The shouldPractice property</summary>
+        /// <summary>Whether the song is marked for rehearsal.</summary>
         public bool? ShouldPractice { get; set; }
+        /// <summary>Song tags, included only when GET requests use include=tags. An empty array means no tags are assigned. The count on each tag defaults to 1; it is not a total across all songs.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_tags>? Tags { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_tags> Tags { get; set; }
+#endif
+        /// <summary>Included only with include=usage. Occurrences from the first day of the month 11 months ago up to, but not including, the first day of next month, in the application timezone. Includes scheduled uses later this month. Sorted by date, event ID and arrangement ID. Each arrangement is counted once per event, even if repeated in its agenda. Items hidden for that event are excluded. An empty array means no usage in this window.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_usage>? Usage { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_usage> Usage { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -115,11 +139,14 @@ namespace Fegmm.ChurchTools.Songs.Item
                 { "category", n => { Category = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_category>(global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_category.CreateFromDiscriminatorValue); } },
                 { "ccli", n => { Ccli = n.GetStringValue(); } },
                 { "copyright", n => { Copyright = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_meta>(global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "shouldPractice", n => { ShouldPractice = n.GetBoolValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_tags>(global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_tags.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "usage", n => { Usage = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_usage>(global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_usage.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -134,11 +161,14 @@ namespace Fegmm.ChurchTools.Songs.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_category>("category", Category);
             writer.WriteStringValue("ccli", Ccli);
             writer.WriteStringValue("copyright", Copyright);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("note", Note);
             writer.WriteBoolValue("shouldPractice", ShouldPractice);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_tags>("tags", Tags);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Songs.Item.WithSongGetResponse_data_usage>("usage", Usage);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

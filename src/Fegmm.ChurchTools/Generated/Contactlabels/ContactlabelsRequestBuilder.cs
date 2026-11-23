@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Contactlabels
         {
         }
         /// <summary>
-        /// Fetch all contact labels.
+        /// Returns all email contact labels, ordered by `sortKey` and then `name`, both ascending. Labels classify addresses such as private and work.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse?> GetAsContactlabelsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Contactlabels
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all contact labels.
+        /// Returns all email contact labels, ordered by `sortKey` and then `name`, both ascending. Labels classify addresses such as private and work.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsContactlabelsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,21 @@ namespace Fegmm.ChurchTools.Contactlabels
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new contact label.
+        /// Creates a reusable email contact label. Requires &quot;edit masterdata&quot; permission in `churchdb`. Setting `isDefault` to `true` replaces the existing default.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Label used to distinguish a person’s email addresses, for example private and work. Names must be unique.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse?> PostAsContactlabelsPostResponseAsync(global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +125,22 @@ namespace Fegmm.ChurchTools.Contactlabels
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Contactlabels.Contactlabels400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new contact label.
+        /// Creates a reusable email contact label. Requires &quot;edit masterdata&quot; permission in `churchdb`. Setting `isDefault` to `true` replaces the existing default.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Label used to distinguish a person’s email addresses, for example private and work. Names must be unique.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsContactlabelsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +153,15 @@ namespace Fegmm.ChurchTools.Contactlabels
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Contactlabels.Contactlabels400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Contactlabels.Contactlabels403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse>(requestInfo, global::Fegmm.ChurchTools.Contactlabels.ContactlabelsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all contact labels.
+        /// Returns all email contact labels, ordered by `sortKey` and then `name`, both ascending. Labels classify addresses such as private and work.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +180,10 @@ namespace Fegmm.ChurchTools.Contactlabels
             return requestInfo;
         }
         /// <summary>
-        /// Save new contact label.
+        /// Creates a reusable email contact label. Requires &quot;edit masterdata&quot; permission in `churchdb`. Setting `isDefault` to `true` replaces the existing default.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Label used to distinguish a person’s email addresses, for example private and work. Names must be unique.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

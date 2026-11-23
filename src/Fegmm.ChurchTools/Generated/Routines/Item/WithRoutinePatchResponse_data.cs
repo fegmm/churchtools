@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Routines.Item
 {
+    /// <summary>
+    /// Automation definition, including enabled and disabled steps as a nested tree. Domain context bindings and per-membership execution progress are separate resources.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithRoutinePatchResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -36,9 +37,9 @@ namespace Fegmm.ChurchTools.Routines.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The priority property</summary>
+        /// <summary>Execution order for routines bound to the same trigger. Lower values run first; routines with equal priority run by ascending ID.</summary>
         public int? Priority { get; set; }
-        /// <summary>The steps property</summary>
+        /// <summary>Root steps in sort order, with children nested on their parent steps. Empty child arrays are omitted by the serializer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Steps { get; set; }
@@ -46,6 +47,8 @@ namespace Fegmm.ChurchTools.Routines.Item
 #else
         public UntypedNode Steps { get; set; }
 #endif
+        /// <summary>Registered trigger that starts this routine.</summary>
+        public global::Fegmm.ChurchTools.Routines.Item.WithRoutinePatchResponse_data_triggerKey? TriggerKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Routines.Item.WithRoutinePatchResponse_data"/> and sets the default values.
         /// </summary>
@@ -80,6 +83,7 @@ namespace Fegmm.ChurchTools.Routines.Item
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetIntValue(); } },
                 { "steps", n => { Steps = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "triggerKey", n => { TriggerKey = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.Item.WithRoutinePatchResponse_data_triggerKey>(); } },
             };
         }
         /// <summary>
@@ -96,6 +100,7 @@ namespace Fegmm.ChurchTools.Routines.Item
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("priority", Priority);
             writer.WriteObjectValue<UntypedNode>("steps", Steps);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.Item.WithRoutinePatchResponse_data_triggerKey>("triggerKey", TriggerKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

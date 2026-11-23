@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Eventtemplates
         {
         }
         /// <summary>
-        /// Returns all event templates visible to the current user. Event templates contain reusable defaults for creating event data such as services, service groups, facts, notes, and default start time information.
+        /// Returns all event templates as an unpaginated list, sorted by `sortKey` ascending. No per-template visibility filter is applied.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Eventtemplates.Eventtemplates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse?> GetAsEventtemplatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +49,19 @@ namespace Fegmm.ChurchTools.Eventtemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Eventtemplates.Eventtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all event templates visible to the current user. Event templates contain reusable defaults for creating event data such as services, service groups, facts, notes, and default start time information.
+        /// Returns all event templates as an unpaginated list, sorted by `sortKey` ascending. No per-template visibility filter is applied.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Eventtemplates.Eventtemplates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsEventtemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +73,14 @@ namespace Fegmm.ChurchTools.Eventtemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Eventtemplates.Eventtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Eventtemplates.EventtemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all event templates visible to the current user. Event templates contain reusable defaults for creating event data such as services, service groups, facts, notes, and default start time information.
+        /// Returns all event templates as an unpaginated list, sorted by `sortKey` ascending. No per-template visibility filter is applied.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

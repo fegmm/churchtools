@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Followups.Statistics
 {
+    /// <summary>
+    /// Counts within the current user’s follow-up scope, excluding archived subject persons. Pending categories use the effective due date after postponements and the server’s current date. Completed and dismissed items both count as done. All counters are present, including zero.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatisticsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Number of follow-ups already completed</summary>
+        /// <summary>Number of completed or dismissed follow-ups (doneDate is set).</summary>
         public int? CountDone { get; set; }
         /// <summary>Number of pending follow-ups due after today</summary>
         public int? CountDueAfterToday { get; set; }

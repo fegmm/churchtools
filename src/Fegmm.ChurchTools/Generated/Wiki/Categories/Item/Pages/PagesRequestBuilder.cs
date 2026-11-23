@@ -46,11 +46,13 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
         {
         }
         /// <summary>
-        /// Returns all wiki pages in the given category. Only the latest version of each page is returned and the page `text` is omitted to keep the response small; use the single-page endpoint to fetch the full content.
+        /// Lists the latest version of each non-system page in this category, including redirect pages. Requires churchwiki view category permission. Page text and previews are omitted. Results are ordered by display title (main uses the category name), then GUID, without pagination; meta.count is the number of returned pages. The nested wikiCategory.permissions object is normally empty, while page.permissions contains canEdit/canDelete.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse?> GetAsPagesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +63,21 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all wiki pages in the given category. Only the latest version of each page is returned and the page `text` is omitted to keep the response small; use the single-page endpoint to fetch the full content.
+        /// Lists the latest version of each non-system page in this category, including redirect pages. Requires churchwiki view category permission. Page text and previews are omitted. Results are ordered by display title (main uses the category name), then GUID, without pagination; meta.count is the number of returned pages. The nested wikiCategory.permissions object is normally empty, while page.permissions contains canEdit/canDelete.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsPagesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +89,23 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new wiki page in the given category. The page is created at version 1 and a GUID is generated automatically. The optional `text` defaults to `null` and `isMarkdown`/`onStartpage` default to `false`.
+        /// Creates a page with a generated stable GUID and version 1. Requires churchwiki edit category; creating a title that resolves to a protected system page additionally requires a super administrator. The trimmed title must be unique in the category across stored versions. Unicode ellipsis is normalized to three periods. Omitted text is stored as null but returned as an empty string. isMarkdown and onStartpage default to false; this differs from the main page automatically created with a new category, which starts with Markdown enabled.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse?> PostAsPagesPostResponseAsync(global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +117,24 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new wiki page in the given category. The page is created at version 1 and a GUID is generated automatically. The optional `text` defaults to `null` and `isMarkdown`/`onStartpage` default to `false`.
+        /// Creates a page with a generated stable GUID and version 1. Requires churchwiki edit category; creating a title that resolves to a protected system page additionally requires a super administrator. The trimmed title must be unique in the category across stored versions. Unicode ellipsis is normalized to three periods. Omitted text is stored as null but returned as an empty string. isMarkdown and onStartpage default to false; this differs from the main page automatically created with a new category, which starts with Markdown enabled.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsPagesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +147,16 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Pages404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.PagesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all wiki pages in the given category. Only the latest version of each page is returned and the page `text` is omitted to keep the response small; use the single-page endpoint to fetch the full content.
+        /// Lists the latest version of each non-system page in this category, including redirect pages. Requires churchwiki view category permission. Page text and previews are omitted. Results are ordered by display title (main uses the category name), then GUID, without pagination; meta.count is the number of returned pages. The nested wikiCategory.permissions object is normally empty, while page.permissions contains canEdit/canDelete.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +175,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new wiki page in the given category. The page is created at version 1 and a GUID is generated automatically. The optional `text` defaults to `null` and `isMarkdown`/`onStartpage` default to `false`.
+        /// Creates a page with a generated stable GUID and version 1. Requires churchwiki edit category; creating a title that resolves to a protected system page additionally requires a super administrator. The trimmed title must be unique in the category across stored versions. Unicode ellipsis is normalized to three periods. Omitted text is stored as null but returned as an empty string. isMarkdown and onStartpage default to false; this differs from the main page automatically created with a new category, which starts with Markdown enabled.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

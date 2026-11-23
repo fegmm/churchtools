@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bookings
 {
+    /// <summary>
+    /// Included with `include[]=involvedPersonsDomainObjects`. The person for whom the booking was made and the person who answered can be null.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BookingsPostResponse_data_involvedPersonsDomainObjects : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>The answeredBy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_answeredBy? AnsweredBy { get; set; }
+        public UntypedNode? AnsweredBy { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_answeredBy AnsweredBy { get; set; }
+        public UntypedNode AnsweredBy { get; set; }
 #endif
         /// <summary>Person as Domain Object</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -38,13 +39,13 @@ namespace Fegmm.ChurchTools.Bookings
 #else
         public global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_modifiedBy ModifiedBy { get; set; }
 #endif
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>The onBehalfOf property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_onBehalfOf? OnBehalfOf { get; set; }
+        public UntypedNode? OnBehalfOf { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_onBehalfOf OnBehalfOf { get; set; }
+        public UntypedNode OnBehalfOf { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects"/> and sets the default values.
@@ -71,10 +72,10 @@ namespace Fegmm.ChurchTools.Bookings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "answeredBy", n => { AnsweredBy = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_answeredBy>(global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_answeredBy.CreateFromDiscriminatorValue); } },
+                { "answeredBy", n => { AnsweredBy = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "createdBy", n => { CreatedBy = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_createdBy>(global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_createdBy.CreateFromDiscriminatorValue); } },
                 { "modifiedBy", n => { ModifiedBy = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_modifiedBy>(global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_modifiedBy.CreateFromDiscriminatorValue); } },
-                { "onBehalfOf", n => { OnBehalfOf = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_onBehalfOf>(global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_onBehalfOf.CreateFromDiscriminatorValue); } },
+                { "onBehalfOf", n => { OnBehalfOf = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -84,10 +85,10 @@ namespace Fegmm.ChurchTools.Bookings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_answeredBy>("answeredBy", AnsweredBy);
+            writer.WriteObjectValue<UntypedNode>("answeredBy", AnsweredBy);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_createdBy>("createdBy", CreatedBy);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_modifiedBy>("modifiedBy", ModifiedBy);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsPostResponse_data_involvedPersonsDomainObjects_onBehalfOf>("onBehalfOf", OnBehalfOf);
+            writer.WriteObjectValue<UntypedNode>("onBehalfOf", OnBehalfOf);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

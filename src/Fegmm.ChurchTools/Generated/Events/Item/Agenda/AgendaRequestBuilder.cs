@@ -4,6 +4,7 @@ using Fegmm.ChurchTools.Events.Item.Agenda.Export;
 using Fegmm.ChurchTools.Events.Item.Agenda.Integrate;
 using Fegmm.ChurchTools.Events.Item.Agenda.Items;
 using Fegmm.ChurchTools.Events.Item.Agenda.Lock;
+using Fegmm.ChurchTools.Events.Item.Agenda.Print;
 using Fegmm.ChurchTools.Events.Item.Agenda.Songs;
 using Fegmm.ChurchTools.Events.Item.Agenda.Unlock;
 using Microsoft.Kiota.Abstractions.Extensions;
@@ -42,6 +43,11 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
             get => new global::Fegmm.ChurchTools.Events.Item.Agenda.Lock.LockRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The print property</summary>
+        public global::Fegmm.ChurchTools.Events.Item.Agenda.Print.PrintRequestBuilder Print
+        {
+            get => new global::Fegmm.ChurchTools.Events.Item.Agenda.Print.PrintRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The songs property</summary>
         public global::Fegmm.ChurchTools.Events.Item.Agenda.Songs.SongsRequestBuilder Songs
         {
@@ -69,10 +75,11 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
         }
         /// <summary>
-        /// Delete the agenda for the specified event.
+        /// Removes only the link between the event and its agenda. Other events sharing this agenda retain their links and content. If no event links remain, the unused agenda is cleaned up later. A locked agenda can also be detached. Requires agenda editing access for the event.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -83,14 +90,20 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the agenda for the specified event.
+        /// Returns the event&apos;s running plan, including all ordered items, shared lock state and calculated times for linked events. Header, text and song items use different response fields; hidden items remain in `items` with a `null` entry in `startTimes`. Responsibility placeholders are resolved for the requested event and service-group notes are visibility-filtered.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse?> GetAsAgendaGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -101,14 +114,21 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the agenda for the specified event.
+        /// Returns the event&apos;s running plan, including all ordered items, shared lock state and calculated times for linked events. Header, text and song items use different response fields; hidden items remain in `items` with a `null` entry in `startTimes`. Responsibility placeholders are resolved for the requested event and service-group notes are visibility-filtered.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAgendaGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -120,10 +140,15 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Agenda.Agenda403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create or update the agenda for an event
+        /// Creates an agenda for an event that has none, or updates its existing agenda. The operation always returns `200`. Supply `calendarId` when creating without a copy source. On update, the agenda must be unlocked; changes to a shared agenda affect every linked event. Requires agenda editing permission for the target and viewing permission for a selected source agenda or template.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -143,7 +168,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create or update the agenda for an event
+        /// Creates an agenda for an event that has none, or updates its existing agenda. The operation always returns `200`. Supply `calendarId` when creating without a copy source. On update, the agenda must be unlocked; changes to a shared agenda affect every linked event. Requires agenda editing permission for the target and viewing permission for a selected source agenda or template.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -164,7 +189,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the agenda for the specified event.
+        /// Removes only the link between the event and its agenda. Other events sharing this agenda retain their links and content. If no event links remain, the unused agenda is cleaned up later. A locked agenda can also be detached. Requires agenda editing access for the event.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -179,11 +204,11 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the agenda for the specified event.
+        /// Returns the event&apos;s running plan, including all ordered items, shared lock state and calculated times for linked events. Header, text and song items use different response fields; hidden items remain in `items` with a `null` entry in `startTimes`. Responsibility placeholders are resolved for the requested event and service-group notes are visibility-filtered.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -202,7 +227,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
             return requestInfo;
         }
         /// <summary>
-        /// Create or update the agenda for an event
+        /// Creates an agenda for an event that has none, or updates its existing agenda. The operation always returns `200`. Supply `calendarId` when creating without a copy source. On update, the agenda must be unlocked; changes to a shared agenda affect every linked event. Requires agenda editing permission for the target and viewing permission for a selected source agenda or template.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -249,15 +274,15 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
         {
         }
         /// <summary>
-        /// Create or update the agenda for an event
+        /// Creates an agenda for an event that has none, or updates its existing agenda. The operation always returns `200`. Supply `calendarId` when creating without a copy source. On update, the agenda must be unlocked; changes to a shared agenda affect every linked event. Requires agenda editing permission for the target and viewing permission for a selected source agenda or template.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AgendaRequestBuilderPutQueryParameters 
         {
-            /// <summary>ID of an existing event whose agenda should be copied. If provided, the new agenda will be populated with items from that event&apos;s agenda. Cannot be used together with &apos;template_id&apos;, or &apos;items&apos;.</summary>
+            /// <summary>Event whose agenda should be copied. Must differ from the target event ID. Replaces target items with copies and supplies fallback metadata values. Mutually exclusive with `template_id` and the items body field.</summary>
             [QueryParameter("event_id")]
             public int? EventId { get; set; }
-            /// <summary>ID of an agenda template to copy items from. If provided, the new agenda will be populated with items from the specified template. Cannot be used together with &apos;event_id&apos;, or &apos;items&apos;.</summary>
+            /// <summary>Agenda template to copy. Replaces the target items with copies and supplies fallback metadata values. Mutually exclusive with `event_id` and the items body field.</summary>
             [QueryParameter("template_id")]
             public int? TemplateId { get; set; }
         }

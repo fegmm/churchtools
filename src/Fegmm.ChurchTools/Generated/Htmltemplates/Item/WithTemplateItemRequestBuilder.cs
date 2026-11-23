@@ -57,10 +57,14 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
         }
         /// <summary>
-        /// Deletes an existing HTML template and its content and asset files. When `dryRun` is `true`, the deletion is only simulated and dependencies are checked without deleting the template.
+        /// Requires permission to edit the template (ownership or the domain’s global-template editing permission). Send dryRun explicitly. dryRun=true always returns 409 with a dependency report, even when deletion is allowed; it never returns a successful 204 preview. dryRun=false deletes an unblocked template, its HTML/MJML content files and image assets, then returns 204 without a body. References from group membership emails, bulk letters and group-role document configuration can block deletion, along with registered database dependency checks. An already missing template returns 404. Deleting a global template also invalidates cached authorization data.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateItemRequestBuilder.WithTemplateItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,14 +75,24 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a single HTML template if it is visible to the current user.
+        /// Returns metadata and content-file IDs for one visible template. Owners may view their own private or global templates; other users need the matching domain’s permission to view a global template. This endpoint does not return HTML/MJML source or asset contents. Use the html/mjml content routes or export for those. A template may exist with both content-file IDs null. Missing templates return 404; an existing inaccessible template returns 403.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse?> GetAsWithTemplateGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -89,14 +103,23 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a single HTML template if it is visible to the current user.
+        /// Returns metadata and content-file IDs for one visible template. Owners may view their own private or global templates; other users need the matching domain’s permission to view a global template. This endpoint does not return HTML/MJML source or asset contents. Use the html/mjml content routes or export for those. A template may exist with both content-file IDs null. Missing templates return 404; an existing inaccessible template returns 403.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithTemplateGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,15 +131,24 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates selected properties of an HTML template. Sending `html` or `mjml` replaces the stored content file. Sending `htmlFileId` links an existing unbound HTML template file to this template and clears the MJML file.
+        /// Requires template editing permission. If the resulting template is global, the domain’s global-template administration permission is additionally required, even when isGlobal is omitted. The template owner is retained when changing visibility. Private templates are allowed only for email/bulkletter; an email template referenced by group membership emails cannot become private. Omitted/null values preserve fields; content cannot be cleared by sending null. HTML and MJML replacements run first. A truthy htmlFileId is processed last, must belong to this template or be the current user’s unbound html_template upload, and replaces the HTML reference while deleting other content files and clearing MJML. Supply either content or htmlFileId to avoid unintentionally replacing just-written files. domainType and owner are not changed by this route.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial metadata/content update. Omission or null preserves existing values; null does not delete content. HTML/MJML are independent sources and are not rendered/compiled here.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse?> PatchAsWithTemplatePatchResponseAsync(global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -128,15 +160,24 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates selected properties of an HTML template. Sending `html` or `mjml` replaces the stored content file. Sending `htmlFileId` links an existing unbound HTML template file to this template and clears the MJML file.
+        /// Requires template editing permission. If the resulting template is global, the domain’s global-template administration permission is additionally required, even when isGlobal is omitted. The template owner is retained when changing visibility. Private templates are allowed only for email/bulkletter; an email template referenced by group membership emails cannot become private. Omitted/null values preserve fields; content cannot be cleared by sending null. HTML and MJML replacements run first. A truthy htmlFileId is processed last, must belong to this template or be the current user’s unbound html_template upload, and replaces the HTML reference while deleting other content files and clearing MJML. Supply either content or htmlFileId to avoid unintentionally replacing just-written files. domainType and owner are not changed by this route.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial metadata/content update. Omission or null preserves existing values; null does not delete content. HTML/MJML are independent sources and are not rendered/compiled here.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithTemplatePatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,10 +190,16 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes an existing HTML template and its content and asset files. When `dryRun` is `true`, the deletion is only simulated and dependencies are checked without deleting the template.
+        /// Requires permission to edit the template (ownership or the domain’s global-template editing permission). Send dryRun explicitly. dryRun=true always returns 409 with a dependency report, even when deletion is allowed; it never returns a successful 204 preview. dryRun=false deletes an unblocked template, its HTML/MJML content files and image assets, then returns 204 without a body. References from group membership emails, bulk letters and group-role document configuration can block deletion, along with registered database dependency checks. An already missing template returns 404. Deleting a global template also invalidates cached authorization data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -167,11 +214,11 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/htmltemplates/{templateId}?dryRun={dryRun}", PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Returns a single HTML template if it is visible to the current user.
+        /// Returns metadata and content-file IDs for one visible template. Owners may view their own private or global templates; other users need the matching domain’s permission to view a global template. This endpoint does not return HTML/MJML source or asset contents. Use the html/mjml content routes or export for those. A template may exist with both content-file IDs null. Missing templates return 404; an existing inaccessible template returns 403.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -190,10 +237,10 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates selected properties of an HTML template. Sending `html` or `mjml` replaces the stored content file. Sending `htmlFileId` links an existing unbound HTML template file to this template and clears the MJML file.
+        /// Requires template editing permission. If the resulting template is global, the domain’s global-template administration permission is additionally required, even when isGlobal is omitted. The template owner is retained when changing visibility. Private templates are allowed only for email/bulkletter; an email template referenced by group membership emails cannot become private. Omitted/null values preserve fields; content cannot be cleared by sending null. HTML and MJML replacements run first. A truthy htmlFileId is processed last, must belong to this template or be the current user’s unbound html_template upload, and replaces the HTML reference while deleting other content files and clearing MJML. Supply either content or htmlFileId to avoid unintentionally replacing just-written files. domainType and owner are not changed by this route.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial metadata/content update. Omission or null preserves existing values; null does not delete content. HTML/MJML are independent sources and are not rendered/compiled here.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -221,12 +268,12 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
             return new global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplateItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Deletes an existing HTML template and its content and asset files. When `dryRun` is `true`, the deletion is only simulated and dependencies are checked without deleting the template.
+        /// Requires permission to edit the template (ownership or the domain’s global-template editing permission). Send dryRun explicitly. dryRun=true always returns 409 with a dependency report, even when deletion is allowed; it never returns a successful 204 preview. dryRun=false deletes an unblocked template, its HTML/MJML content files and image assets, then returns 204 without a body. References from group membership emails, bulk letters and group-role document configuration can block deletion, along with registered database dependency checks. An already missing template returns 404. Deleting a global template also invalidates cached authorization data.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithTemplateItemRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>If `true`, the deletion is simulated and a list of dependencies is returned instead of actually deleting the template.</summary>
+            /// <summary>True: only return a 409 dependency report. False: perform deletion if no blocker exists. No default is provided by the validator.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
         }

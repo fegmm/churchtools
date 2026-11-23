@@ -7,13 +7,22 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Departments
 {
+    /// <summary>
+    /// Person-related department used to organize the directory and its access rules. It is distinct from campuses, groups and service groups.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DepartmentsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Departments.DepartmentsGetResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Departments.DepartmentsGetResponse_data_Deprecated Deprecated { get; set; }
+#endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The name property</summary>
@@ -76,6 +85,7 @@ namespace Fegmm.ChurchTools.Departments
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Departments.DepartmentsGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Departments.DepartmentsGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
@@ -91,6 +101,7 @@ namespace Fegmm.ChurchTools.Departments
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Departments.DepartmentsGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);

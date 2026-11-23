@@ -7,14 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 {
+    /// <summary>
+    /// Action definition for a source membership state. An empty object requests no action.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The handleMembership property</summary>
+        /// <summary>Leaving out a value or setting it to null is handled identically: When creating a membership the default value is used, when updating a membership the value is left unchanged. Target groupMemberStatus none requests deletion of an existing membership. For queryResultOnly, use an actual membership state to create a membership.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested_handleMembership? HandleMembership { get; set; }
@@ -22,13 +21,6 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 #else
         public global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested_handleMembership HandleMembership { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested"/> and sets the default values.
-        /// </summary>
-        public RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -58,7 +50,6 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet_process_groupAndQueryResult_requested_handleMembership>("handleMembership", HandleMembership);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

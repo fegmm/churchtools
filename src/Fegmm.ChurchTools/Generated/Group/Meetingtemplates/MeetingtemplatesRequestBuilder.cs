@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
     public partial class MeetingtemplatesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.meetingtemplates.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the feedback template returned by GET /group/meetingtemplates.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("meetingTemplateId", position);
+                return new global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.meetingtemplates.item collection</summary>
+        /// <param name="position">ID of the feedback template returned by GET /group/meetingtemplates.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("meetingTemplateId", position);
                 return new global::Fegmm.ChurchTools.Group.Meetingtemplates.Item.WithMeetingTemplateItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,12 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
         {
         }
         /// <summary>
-        /// Get group meeting templates
+        /// Returns all configured group-meeting feedback templates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires authentication, but no master-data editing permission. Accepts no filter or pagination parameters. Results are sorted by name ascending. meta.count is the number of returned templates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse?> GetAsMeetingtemplatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +75,19 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get group meeting templates
+        /// Returns all configured group-meeting feedback templates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires authentication, but no master-data editing permission. Accepts no filter or pagination parameters. Results are sorted by name ascending. meta.count is the number of returned templates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMeetingtemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +99,21 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a group meeting template
+        /// Creates a reusable group-meeting feedback template. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires the churchgroup permission &quot;edit masterdata&quot;. Send name and the complete template array. Each field requires label and type. select fields also require non-empty options, preferably an array of non-blank strings; legacy comma-separated strings are accepted. Other field types must omit options or use null. An empty template array is allowed. Names and labels are trimmed. Returns the created template with its generated ID and metadata. Creating a template does not assign it to any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse?> PostAsMeetingtemplatesPostResponseAsync(global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +125,22 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a group meeting template
+        /// Creates a reusable group-meeting feedback template. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires the churchgroup permission &quot;edit masterdata&quot;. Send name and the complete template array. Each field requires label and type. select fields also require non-empty options, preferably an array of non-blank strings; legacy comma-separated strings are accepted. Other field types must omit options or use null. An empty template array is allowed. Names and labels are trimmed. Returns the created template with its generated ID and metadata. Creating a template does not assign it to any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsMeetingtemplatesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +153,15 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Meetingtemplates.Meetingtemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get group meeting templates
+        /// Returns all configured group-meeting feedback templates. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires authentication, but no master-data editing permission. Accepts no filter or pagination parameters. Results are sorted by name ascending. meta.count is the number of returned templates.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +180,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
             return requestInfo;
         }
         /// <summary>
-        /// Create a group meeting template
+        /// Creates a reusable group-meeting feedback template. A template defines an ordered feedback form for group meetings. It is selected through settings.groupMeeting.templateId on a group. Meeting answers are stored separately in pollResult; the template does not schedule meetings or record attendance.Requires the churchgroup permission &quot;edit masterdata&quot;. Send name and the complete template array. Each field requires label and type. select fields also require non-empty options, preferably an array of non-blank strings; legacy comma-separated strings are accepted. Other field types must omit options or use null. An empty template array is allowed. Names and labels are trimmed. Returns the created template with its generated ID and metadata. Creating a template does not assign it to any groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

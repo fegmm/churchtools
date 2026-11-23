@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Group.Memberstatus
         {
         }
         /// <summary>
-        /// Get all member status. The member status are used to define the membership status of a person in a group.
+        /// Returns the fixed membership-status values with their names translated into the current language. A status describes a person&apos;s membership state in a group; their role (for example leader or participant) is a separate property.active means an active membership, requested a membership awaiting confirmation, waiting a place on the waiting list, and to_delete a membership pending removal. to_delete is still a stored membership state, not an already deleted record. These values are shared across group types. Use id in API requests and name for display.Requires authentication. This endpoint takes no parameters and returns a plain array, without a data wrapper or meta object. It lists possible statuses, not the transitions that a particular user may perform for a particular membership.
         /// </summary>
         /// <returns>A List&lt;global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<List<global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,11 +49,15 @@ namespace Fegmm.ChurchTools.Group.Memberstatus
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus>(requestInfo, global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus403Error.CreateFromDiscriminatorValue },
+            };
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus>(requestInfo, global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Get all member status. The member status are used to define the membership status of a person in a group.
+        /// Returns the fixed membership-status values with their names translated into the current language. A status describes a person&apos;s membership state in a group; their role (for example leader or participant) is a separate property.active means an active membership, requested a membership awaiting confirmation, waiting a place on the waiting list, and to_delete a membership pending removal. to_delete is still a stored membership state, not an already deleted record. These values are shared across group types. Use id in API requests and name for display.Requires authentication. This endpoint takes no parameters and returns a plain array, without a data wrapper or meta object. It lists possible statuses, not the transitions that a particular user may perform for a particular membership.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -18,18 +18,18 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates
         /// <summary>The args property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Args { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_args>? Args { get; set; }
 #nullable restore
 #else
-        public List<string> Args { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_args> Args { get; set; }
 #endif
         /// <summary>The errors property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Errors { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_errors>? Errors { get; set; }
 #nullable restore
 #else
-        public List<string> Errors { get; set; }
+        public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_errors> Errors { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => MessageEscaped ?? string.Empty; }
@@ -82,8 +82,8 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "args", n => { Args = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "errors", n => { Errors = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "args", n => { Args = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_args>(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_args.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_errors>(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_errors.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "message", n => { MessageEscaped = n.GetStringValue(); } },
                 { "messageKey", n => { MessageKey = n.GetStringValue(); } },
                 { "translatedMessage", n => { TranslatedMessage = n.GetStringValue(); } },
@@ -96,8 +96,8 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("args", Args);
-            writer.WriteCollectionOfPrimitiveValues<string>("errors", Errors);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_args>("args", Args);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error_errors>("errors", Errors);
             writer.WriteStringValue("message", MessageEscaped);
             writer.WriteStringValue("messageKey", MessageKey);
             writer.WriteStringValue("translatedMessage", TranslatedMessage);

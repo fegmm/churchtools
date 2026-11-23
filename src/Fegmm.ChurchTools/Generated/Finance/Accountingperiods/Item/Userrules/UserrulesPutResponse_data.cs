@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 {
+    /// <summary>
+    /// Stored statement suggestion rule. Historical values are returned as stored, including unsupported values accepted by the write validator.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class UserrulesPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountIds property</summary>
+        /// <summary>Accounts whose statement movements are eligible when allAccounts is false. An empty list then matches no accounts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountIds { get; set; }
@@ -20,19 +21,25 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #else
         public List<int?> AccountIds { get; set; }
 #endif
-        /// <summary>The accountingPeriodId property</summary>
+        /// <summary>Accounting period owning these rules.</summary>
         public int? AccountingPeriodId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allAccounts property</summary>
+        /// <summary>Apply to all statement accounts in this accounting period instead of accountIds.</summary>
         public bool? AllAccounts { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Generated ID, replaced when the rule set is saved.</summary>
         public int? Id { get; set; }
-        /// <summary>The isIncome property</summary>
+        /// <summary>True matches incoming movements, false matches outgoing movements.</summary>
         public bool? IsIncome { get; set; }
-        /// <summary>The operator property</summary>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_operator? Operator { get; set; }
-        /// <summary>The searchString property</summary>
+        /// <summary>contains and = compare case-insensitively. regex uses PHP preg_match with the supplied pattern and flags. The storage API also accepts other strings; unsupported search types/operators produce no match.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Operator { get; set; }
+#nullable restore
+#else
+        public string Operator { get; set; }
+#endif
+        /// <summary>Text to match against the movement purpose, or a complete PHP regular expression including delimiters for regex (for example /donation/i).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SearchString { get; set; }
@@ -40,13 +47,25 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #else
         public string SearchString { get; set; }
 #endif
-        /// <summary>The searchType property</summary>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_searchType? SearchType { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Movement field to search. Only purpose is implemented. The storage API also accepts other strings; unsupported search types/operators produce no match.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SearchType { get; set; }
+#nullable restore
+#else
+        public string SearchType { get; set; }
+#endif
+        /// <summary>Ascending rule order. IDs are regenerated when the complete rule set is replaced.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The suggestionType property</summary>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_suggestionType? SuggestionType { get; set; }
-        /// <summary>The suggestionValue property</summary>
+        /// <summary>Booking field for which a value is suggested. The storage API also accepts other strings; unsupported search types/operators produce no match.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SuggestionType { get; set; }
+#nullable restore
+#else
+        public string SuggestionType { get; set; }
+#endif
+        /// <summary>Suggested account or cost-center ID encoded as a string. Referenced IDs are not validated when saving the rules.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SuggestionValue { get; set; }
@@ -84,11 +103,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
                 { "allAccounts", n => { AllAccounts = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isIncome", n => { IsIncome = n.GetBoolValue(); } },
-                { "operator", n => { Operator = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_operator>(); } },
+                { "operator", n => { Operator = n.GetStringValue(); } },
                 { "searchString", n => { SearchString = n.GetStringValue(); } },
-                { "searchType", n => { SearchType = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_searchType>(); } },
+                { "searchType", n => { SearchType = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
-                { "suggestionType", n => { SuggestionType = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_suggestionType>(); } },
+                { "suggestionType", n => { SuggestionType = n.GetStringValue(); } },
                 { "suggestionValue", n => { SuggestionValue = n.GetStringValue(); } },
             };
         }
@@ -104,11 +123,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
             writer.WriteBoolValue("allAccounts", AllAccounts);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isIncome", IsIncome);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_operator>("operator", Operator);
+            writer.WriteStringValue("operator", Operator);
             writer.WriteStringValue("searchString", SearchString);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_searchType>("searchType", SearchType);
+            writer.WriteStringValue("searchType", SearchType);
             writer.WriteIntValue("sortKey", SortKey);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse_data_suggestionType>("suggestionType", SuggestionType);
+            writer.WriteStringValue("suggestionType", SuggestionType);
             writer.WriteStringValue("suggestionValue", SuggestionValue);
             writer.WriteAdditionalData(AdditionalData);
         }

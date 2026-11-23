@@ -14,6 +14,14 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The data property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse_data? Data { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse_data Data { get; set; }
+#endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The name property</summary>
@@ -24,6 +32,9 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The sortkey property</summary>
+        [Obsolete("")]
+        public int? SecuritylevelsPostResponseSortkey { get; set; }
         /// <summary>The sortKey property</summary>
         public int? SortKey { get; set; }
         /// <summary>
@@ -51,8 +62,10 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse_data>(global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse_data.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "sortkey", n => { SecuritylevelsPostResponseSortkey = n.GetIntValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
         }
@@ -63,8 +76,10 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse_data>("data", Data);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("sortkey", SecuritylevelsPostResponseSortkey);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
         }

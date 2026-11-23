@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Servicegroups.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A category of service roles, such as Music or Technical team, optionally associated with a campus. It is not a group of persons.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data? Data { get; set; }

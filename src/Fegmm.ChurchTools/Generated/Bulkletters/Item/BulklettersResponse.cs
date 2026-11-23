@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters.Item
 {
+    /// <summary>
+    /// A mail-merge rendering job. Generates one PDF per selected recipient (or address group) and makes those PDFs available together in a ZIP archive. It does not send email or postal mail. The legacy response uses mixed snake_case and camelCase fields.
+    /// </summary>
     [Obsolete("This class is obsolete. Use BulklettersGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BulklettersResponse : global::Fegmm.ChurchTools.Bulkletters.Item.BulklettersGetResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

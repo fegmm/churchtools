@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConflictsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/conflicts{?domain_types%5B%5D*,source_ids%5B%5D*,types%5B%5D*}", pathParameters)
+        public ConflictsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/conflicts{?domain_types%5B%5D*,limit*,page*,source_ids%5B%5D*,types%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +55,17 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConflictsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/conflicts{?domain_types%5B%5D*,source_ids%5B%5D*,types%5B%5D*}", rawUrl)
+        public ConflictsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/conflicts{?domain_types%5B%5D*,limit*,page*,source_ids%5B%5D*,types%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// When synchronizing two systems conflicts may appear. You can fetch know conflicts using this endpoint.
+        /// Filters on source and domain refer to the linked entity mapping. Conflict `jobId` identifies the producing sync run, not a job configuration. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse?> GetAsConflictsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsRequestBuilder.ConflictsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// When synchronizing two systems conflicts may appear. You can fetch know conflicts using this endpoint.
+        /// Filters on source and domain refer to the linked entity mapping. Conflict `jobId` identifies the producing sync run, not a job configuration. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsConflictsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,23 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new sync conflict in ChurchTools.
+        /// Creates a conflict record. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse?> PostAsConflictsPostResponseAsync(global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +130,24 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new sync conflict in ChurchTools.
+        /// Creates a conflict record. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsConflictsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +160,16 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// When synchronizing two systems conflicts may appear. You can fetch know conflicts using this endpoint.
+        /// Filters on source and domain refer to the linked entity mapping. Conflict `jobId` identifies the producing sync run, not a job configuration. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,7 +188,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
             return requestInfo;
         }
         /// <summary>
-        /// Save new sync conflict in ChurchTools.
+        /// Creates a conflict record. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -187,12 +219,13 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
             return new global::Fegmm.ChurchTools.Sync.Conflicts.ConflictsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// When synchronizing two systems conflicts may appear. You can fetch know conflicts using this endpoint.
+        /// Filters on source and domain refer to the linked entity mapping. Conflict `jobId` identifies the producing sync run, not a job configuration. Requires &quot;churchcore: administer persons&quot; permission.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ConflictsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter Response by Domain Types of Related Entity Mappings</summary>
+            /// <summary>Domains of linked entity mappings.</summary>
+            [Obsolete("This property is deprecated, use DomainTypesAsGetDomainTypesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("domain_types%5B%5D")]
@@ -202,7 +235,23 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
             [QueryParameter("domain_types%5B%5D")]
             public string[] DomainTypes { get; set; }
 #endif
-            /// <summary>Filter Response by Source Ids of Related Entity Mappings</summary>
+            /// <summary>Domains of linked entity mappings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("domain_types%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Conflicts.GetDomain_typesQueryParameterType[]? DomainTypesAsGetDomainTypesQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("domain_types%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Conflicts.GetDomain_typesQueryParameterType[] DomainTypesAsGetDomainTypesQueryParameterType { get; set; }
+#endif
+            /// <summary>Number of results per page.</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+            /// <summary>External connection IDs of linked entity mappings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("source_ids%5B%5D")]
@@ -212,7 +261,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
             [QueryParameter("source_ids%5B%5D")]
             public int?[] SourceIds { get; set; }
 #endif
-            /// <summary>Filter Response by Conflict Type</summary>
+            /// <summary>Conflict categories.</summary>
             [Obsolete("This property is deprecated, use TypesAsGetTypesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -223,7 +272,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts
             [QueryParameter("types%5B%5D")]
             public string[] Types { get; set; }
 #endif
-            /// <summary>Filter Response by Conflict Type</summary>
+            /// <summary>Conflict categories.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("types%5B%5D")]

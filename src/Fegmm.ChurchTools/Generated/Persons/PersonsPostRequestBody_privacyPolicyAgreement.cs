@@ -9,8 +9,9 @@ using System;
 namespace Fegmm.ChurchTools.Persons
 {
     /// <summary>
-    /// This object can be optional or required. Depending on your ChurchTools data security settings.
+    /// Legacy representation of the privacy agreement. Use the three flat `privacyPolicyAgreement*` fields instead. When this object is used, all three values must be provided if privacy agreement fields are mandatory.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PersonsPostRequestBody_privacyPolicyAgreement : IAdditionalDataHolder, IParsable
     {
@@ -18,9 +19,9 @@ namespace Fegmm.ChurchTools.Persons
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The date property</summary>
         public Date? Date { get; set; }
-        /// <summary>The typeId property</summary>
+        /// <summary>How the agreement was obtained: 1 group registration, 2 self-confirmation, 3 outside ChurchTools, 4 check-in.</summary>
         public int? TypeId { get; set; }
-        /// <summary>The whoId property</summary>
+        /// <summary>Who gave the agreement: 1 the person themself, 2 a parent, 10000 the person responsible for a group signup.</summary>
         public int? WhoId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.PersonsPostRequestBody_privacyPolicyAgreement"/> and sets the default values.

@@ -18,15 +18,28 @@ namespace Fegmm.ChurchTools.Registrations
     public partial class RegistrationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.registrations.item collection</summary>
-        /// <param name="position">GUID for Entity</param>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.Item.WithGuItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Registrations.Item.WithGuItemRequestBuilder this[string position]
+        /// <param name="position">GUID of the pending self-registration</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder"/></returns>
+        public global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder this[Guid position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("guid", position);
-                return new global::Fegmm.ChurchTools.Registrations.Item.WithGuItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("registrationGuid", position);
+                return new global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.registrations.item collection</summary>
+        /// <param name="position">GUID of the pending self-registration</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("registrationGuid", position);
+                return new global::Fegmm.ChurchTools.Registrations.Item.WithRegistrationGuItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>
@@ -46,59 +59,80 @@ namespace Fegmm.ChurchTools.Registrations
         {
         }
         /// <summary>
-        /// Registers a new self-registration and sends an e-mail to the given e-mail address, asking the user to confirm the registration. If the account already exists or is blocked, another e-mail will be sent and the response is a &apos;204 No Content&apos;.
+        /// Starts account self-registration for the configuration GUID and emails a confirmation link. Requires an active, complete configuration and an enabled default login. Blacklisted email addresses, blocked accounts and recognized existing login accounts receive an informational email and return `204` without creating a registration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Registrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Registrations404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse?> PostAsRegistrationsPostResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse?> PostAsRegistrationsPostResponseAsync(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse> PostAsRegistrationsPostResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse> PostAsRegistrationsPostResponseAsync(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Registrations400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Registrations404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Registers a new self-registration and sends an e-mail to the given e-mail address, asking the user to confirm the registration. If the account already exists or is blocked, another e-mail will be sent and the response is a &apos;204 No Content&apos;.
+        /// Starts account self-registration for the configuration GUID and emails a confirmation link. Requires an active, complete configuration and an enabled default login. Blacklisted email addresses, blocked accounts and recognized existing login accounts receive an informational email and return `204` without creating a registration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.RegistrationsResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Registrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Registrations404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRegistrationsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse?> PostAsync(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse> PostAsync(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.RegistrationsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Registrations400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Registrations404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.RegistrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.RegistrationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Registers a new self-registration and sends an e-mail to the given e-mail address, asking the user to confirm the registration. If the account already exists or is blocked, another e-mail will be sent and the response is a &apos;204 No Content&apos;.
+        /// Starts account self-registration for the configuration GUID and emails a confirmation link. Requires an active, complete configuration and an enabled default login. Blacklisted email addresses, blocked accounts and recognized existing login accounts receive an informational email and return `204` without creating a registration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.RegistrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

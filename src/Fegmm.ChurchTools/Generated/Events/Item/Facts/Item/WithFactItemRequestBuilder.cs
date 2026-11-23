@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithFactItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event%2Did}/facts/{factId}{?dry_run*}", pathParameters)
+        public WithFactItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event%2Did}/facts/{factId}", pathParameters)
         {
         }
         /// <summary>
@@ -29,32 +29,44 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithFactItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event%2Did}/facts/{factId}{?dry_run*}", rawUrl)
+        public WithFactItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/events/{event%2Did}/facts/{factId}", rawUrl)
         {
         }
         /// <summary>
-        /// Deletes the value of the specified fact for the given event. Use this to remove an event-specific fact value without deleting the fact definition itself.
+        /// Removes the stored value for this event and fact definition, preserving the reusable definition and the event. Requires access to the event and edit permission for the fact definition. Returns `204` even if no value was stored for the pair.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder.WithFactItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder.WithFactItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one specific fact value for the given event and fact definition. The current user must be allowed to view the requested fact on that event.
+        /// Returns the stored value for the event and fact definition identified by the path. Requires access to the event and view or edit permission for the fact definition. Returns `404` when no value has been recorded for this pair; this is distinct from a recorded numeric zero.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse?> GetAsWithFactGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +77,23 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one specific fact value for the given event and fact definition. The current user must be allowed to view the requested fact on that event.
+        /// Returns the stored value for the event and fact definition identified by the path. Requires access to the event and view or edit permission for the fact definition. Returns `404` when no value has been recorded for this pair; this is distinct from a recorded numeric zero.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithFactGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,16 +105,24 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates or updates the value of the specified fact for the given event. Numeric facts require a numeric value, while select facts require one of the configured options for the fact definition.
+        /// Stores one value for the event and fact definition identified by the path. Returns `200` for both insertion and replacement. Requires access to the event and edit permission for the fact definition. Numeric facts accept JSON numbers or numeric strings and return a JSON number; select facts accept an option configured in the definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the value of an event fact, or creates it if none is stored yet. The same validation applies to creation and replacement.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutResponse?> PutAsWithFactPutResponseAsync(global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,17 +137,21 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates or updates the value of the specified fact for the given event. Numeric facts require a numeric value, while select facts require one of the configured options for the fact definition.
+        /// Stores one value for the event and fact definition identified by the path. Returns `200` for both insertion and replacement. Requires access to the event and edit permission for the fact definition. Numeric facts accept JSON numbers or numeric strings and return a JSON number; select facts accept an option configured in the definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the value of an event fact, or creates it if none is stored yet. The same validation applies to creation and replacement.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithFactPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,30 +167,32 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the value of the specified fact for the given event. Use this to remove an event-specific fact value without deleting the fact definition itself.
+        /// Removes the stored value for this event and fact definition, preserving the reusable definition and the event. Requires access to the event and edit permission for the fact definition. Returns `204` even if no value was stored for the pair.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder.WithFactItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder.WithFactItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Returns one specific fact value for the given event and fact definition. The current user must be allowed to view the requested fact on that event.
+        /// Returns the stored value for the event and fact definition identified by the path. Requires access to the event and view or edit permission for the fact definition. Returns `404` when no value has been recorded for this pair; this is distinct from a recorded numeric zero.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -176,10 +211,10 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Creates or updates the value of the specified fact for the given event. Numeric facts require a numeric value, while select facts require one of the configured options for the fact definition.
+        /// Stores one value for the event and fact definition identified by the path. Returns `200` for both insertion and replacement. Requires access to the event and edit permission for the fact definition. Numeric facts accept JSON numbers or numeric strings and return a JSON number; select facts accept an option configured in the definition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the value of an event fact, or creates it if none is stored yet. The same validation applies to creation and replacement.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -207,22 +242,11 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
             return new global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Deletes the value of the specified fact for the given event. Use this to remove an event-specific fact value without deleting the fact definition itself.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithFactItemRequestBuilderDeleteQueryParameters 
-        {
-            #pragma warning disable CS1591
-            [QueryParameter("dry_run")]
-            public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
-        }
-        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithFactItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactItemRequestBuilder.WithFactItemRequestBuilderDeleteQueryParameters>
+        public partial class WithFactItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
         /// <summary>

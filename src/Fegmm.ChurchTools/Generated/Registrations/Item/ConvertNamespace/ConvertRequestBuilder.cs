@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
 {
     /// <summary>
-    /// Builds and executes requests for operations under \registrations\{guid}\convert
+    /// Builds and executes requests for operations under \registrations\{registrationGuid}\convert
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConvertRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConvertRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/convert?token={token}", pathParameters)
+        public ConvertRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/convert", pathParameters)
         {
         }
         /// <summary>
@@ -29,46 +29,56 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConvertRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/convert?token={token}", rawUrl)
+        public ConvertRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/convert", rawUrl)
         {
         }
         /// <summary>
-        /// Convert the specified self-registration to a new user account.
+        /// Completes an email-confirmed, unconverted registration using its token. Creates a new person or links `personId` to an active person with the same default email. Requires an active/complete configuration and enabled default login. `formData` supplies consent and configured fields by field ID or modern person field name (ID takes precedence); unknown/unconfigured fields are discarded. Required configured fields and person data are validated. A new person receives configured status, departments, tags and campus group memberships; a sole campus is selected automatically, otherwise `formData.campusId` must match a configured campus. Existing persons receive supplied fields, configured existing-person tags and the registration password. Success marks conversion complete and logs in that person in the current session.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task PostAsync(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder.ConvertRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task PostAsync(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task PostAsync(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder.ConvertRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task PostAsync(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.Convert404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Convert the specified self-registration to a new user account.
+        /// Completes an email-confirmed, unconverted registration using its token. Creates a new person or links `personId` to an active person with the same default email. Requires an active/complete configuration and enabled default login. `formData` supplies consent and configured fields by field ID or modern person field name (ID takes precedence); unknown/unconfigured fields are discarded. Required configured fields and person data are validated. A new person receives configured status, departments, tags and campus group memberships; a sole campus is selected automatically, otherwise `formData.campusId` must match a configured campus. Existing persons receive supplied fields, configured existing-person tags and the registration password. Success marks conversion complete and logs in that person in the current session.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder.ConvertRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder.ConvertRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
@@ -82,31 +92,11 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
             return new global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Convert the specified self-registration to a new user account.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ConvertRequestBuilderPostQueryParameters 
-        {
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("token")]
-            public string? Token { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("token")]
-            public string Token { get; set; }
-            #pragma warning restore CS1591
-#endif
-        }
-        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ConvertRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertRequestBuilder.ConvertRequestBuilderPostQueryParameters>
+        public partial class ConvertRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

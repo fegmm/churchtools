@@ -65,11 +65,14 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs
         {
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Lists persisted runs with isReady=true for this routine. with_potential_domain_objects=true appends eligible memberships without a run as not-started entries with id=null and meta=null; these are previews, not newly persisted runs. No pagination or explicit ordering. include[]=domainObject adds the resolved membership domain object or null if it cannot be resolved. Loop iteration and wait-start date are included only when available; terminal runs omit them.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse?> GetAsRunsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsRequestBuilder.RunsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,14 +83,23 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.RunsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Lists persisted runs with isReady=true for this routine. with_potential_domain_objects=true appends eligible memberships without a run as not-started entries with id=null and meta=null; these are previews, not newly persisted runs. No pagination or explicit ordering. include[]=domainObject adds the resolved membership domain object or null if it cannot be resolved. Loop iteration and wait-start date are included only when available; terminal runs omit them.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.RunsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Runs404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRunsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,10 +111,16 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.RunsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Runs404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.RunsResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.RunsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Lists persisted runs with isReady=true for this routine. with_potential_domain_objects=true appends eligible memberships without a run as not-started entries with id=null and meta=null; these are previews, not newly persisted runs. No pagination or explicit ordering. include[]=domainObject adds the resolved membership domain object or null if it cannot be resolved. Loop iteration and wait-start date are included only when available; terminal runs omit them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,7 +148,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs
             return new global::Fegmm.ChurchTools.Routines.Item.Runs.RunsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Lists persisted runs with isReady=true for this routine. with_potential_domain_objects=true appends eligible memberships without a run as not-started entries with id=null and meta=null; these are previews, not newly persisted runs. No pagination or explicit ordering. include[]=domainObject adds the resolved membership domain object or null if it cannot be resolved. Loop iteration and wait-start date are included only when available; terminal runs omit them.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RunsRequestBuilderGetQueryParameters 
@@ -156,10 +174,9 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs
             [QueryParameter("include")]
             public global::Fegmm.ChurchTools.Routines.Item.Runs.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Append unpersisted candidate runs with null IDs.</summary>
             [QueryParameter("with_potential_domain_objects")]
             public bool? WithPotentialDomainObjects { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

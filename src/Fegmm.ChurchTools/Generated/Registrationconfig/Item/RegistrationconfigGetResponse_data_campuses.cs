@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #endif
         /// <summary>The campusId property</summary>
         public int? CampusId { get; set; }
-        /// <summary>The groupIds property</summary>
+        /// <summary>Automatic membership groups for new persons; administrators only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? GroupIds { get; set; }

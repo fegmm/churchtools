@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
 {
+    /// <summary>
+    /// Selected job field. `valueMapping` and `others` are resolved from the referenced field mapping.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PropertiesPutResponse_data_properties_propertyMappingsMasterToES : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The fieldMappingId property</summary>
+        /// <summary>Field mapping whose domain must match the job.</summary>
         public int? FieldMappingId { get; set; }
-        /// <summary>The from property</summary>
+        /// <summary>Source field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? From { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
 #else
         public string From { get; set; }
 #endif
-        /// <summary>The fromFilter property</summary>
+        /// <summary>Adapter-specific source-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FromFilter { get; set; }
@@ -32,15 +33,17 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
 #else
         public string FromFilter { get; set; }
 #endif
-        /// <summary>The system property</summary>
+        /// <summary>The others property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? System { get; set; }
+        public UntypedNode? Others { get; set; }
 #nullable restore
 #else
-        public string System { get; set; }
+        public UntypedNode Others { get; set; }
 #endif
-        /// <summary>The to property</summary>
+        /// <summary>Side of synchronization: `master` is ChurchTools and `es` is the configured external system.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties.PropertiesPutResponse_data_properties_propertyMappingsMasterToES_system? System { get; set; }
+        /// <summary>Target field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? To { get; set; }
@@ -48,13 +51,21 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
 #else
         public string To { get; set; }
 #endif
-        /// <summary>The toFilter property</summary>
+        /// <summary>Adapter-specific target-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ToFilter { get; set; }
 #nullable restore
 #else
         public string ToFilter { get; set; }
+#endif
+        /// <summary>The valueMapping property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? ValueMapping { get; set; }
+#nullable restore
+#else
+        public UntypedNode ValueMapping { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties.PropertiesPutResponse_data_properties_propertyMappingsMasterToES"/> and sets the default values.
@@ -84,9 +95,11 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
                 { "fieldMappingId", n => { FieldMappingId = n.GetIntValue(); } },
                 { "from", n => { From = n.GetStringValue(); } },
                 { "fromFilter", n => { FromFilter = n.GetStringValue(); } },
-                { "system", n => { System = n.GetStringValue(); } },
+                { "others", n => { Others = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "system", n => { System = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties.PropertiesPutResponse_data_properties_propertyMappingsMasterToES_system>(); } },
                 { "to", n => { To = n.GetStringValue(); } },
                 { "toFilter", n => { ToFilter = n.GetStringValue(); } },
+                { "valueMapping", n => { ValueMapping = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -99,9 +112,11 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
             writer.WriteIntValue("fieldMappingId", FieldMappingId);
             writer.WriteStringValue("from", From);
             writer.WriteStringValue("fromFilter", FromFilter);
-            writer.WriteStringValue("system", System);
+            writer.WriteObjectValue<UntypedNode>("others", Others);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties.PropertiesPutResponse_data_properties_propertyMappingsMasterToES_system>("system", System);
             writer.WriteStringValue("to", To);
             writer.WriteStringValue("toFilter", ToFilter);
+            writer.WriteObjectValue<UntypedNode>("valueMapping", ValueMapping);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

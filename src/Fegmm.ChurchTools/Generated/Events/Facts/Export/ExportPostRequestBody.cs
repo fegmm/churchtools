@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Facts.Export
 {
+    /// <summary>
+    /// Calendar selection and optional event-start date range for a facts export. For a complete calendar month, use its first day as from and the first day of the next month as to.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExportPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Calendar ids to filter events by.</summary>
+        /// <summary>Calendars containing the appointments linked to the service-planning events. Only events visible to the current user are exported.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? CalendarIds { get; set; }
@@ -23,9 +24,9 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
 #else
         public List<int?> CalendarIds { get; set; }
 #endif
-        /// <summary>Include events with start date &gt;= from.</summary>
+        /// <summary>Inclusive lower bound for the event start date in the installation’s timezone.</summary>
         public Date? From { get; set; }
-        /// <summary>Include events with start date &lt; to.</summary>
+        /// <summary>Exclusive upper bound for the event start date in the installation’s timezone. Must be later than from when both are supplied.</summary>
         public Date? To { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Facts.Export.ExportPostRequestBody"/> and sets the default values.

@@ -7,20 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields.Item
 {
+    /// <summary>
+    /// Compatibility mappings emitted by the backend.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class WithFieldPutResponse_data_Deprecated : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class WithFieldPutResponse_data_Deprecated : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated"/> and sets the default values.
-        /// </summary>
-        public WithFieldPutResponse_data_Deprecated()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>The notConfigurable property</summary>
+        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_notConfigurable? NotConfigurable { get; set; }
+        /// <summary>The nullable property</summary>
+        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_nullable? Nullable { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -39,6 +35,8 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "notConfigurable", n => { NotConfigurable = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_notConfigurable>(); } },
+                { "nullable", n => { Nullable = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_nullable>(); } },
             };
         }
         /// <summary>
@@ -48,7 +46,8 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteAdditionalData(AdditionalData);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_notConfigurable>("notConfigurable", NotConfigurable);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse_data_Deprecated_nullable>("nullable", Nullable);
         }
     }
 }

@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 {
     /// <summary>
-    /// Map of year to array of additional account IDs
+    /// Year-to-account-ID mapping for the main client only. Currently non-empty ID lists are rejected by a misplaced Unique validator; use the separate account-selection endpoints after creating the draft.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SubmissionsPostRequestBody_additionalAccountsPerYear : IAdditionalDataHolder, IParsable

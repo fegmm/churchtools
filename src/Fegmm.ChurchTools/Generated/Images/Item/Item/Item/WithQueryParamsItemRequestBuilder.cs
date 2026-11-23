@@ -33,12 +33,13 @@ namespace Fegmm.ChurchTools.Images.Item.Item.Item
         {
         }
         /// <summary>
-        /// Returns the image with the given file ID and hash. The `queryParams` path parameter contains URL-encoded image manipulation parameters in the same format as a regular query string, for example `fm%3Dwebp%26q%3D80%26w%3D700%26h%3Dauto`. Only the path-encoded parameters are used; additional query parameters are ignored. The parameters are passed to the League Glide image manipulation service; see the Glide documentation for supported manipulation parameters such as `w`, `h`, `fit`, `crop`, `fm`, and `q`. ChurchTools also supports `crop=original` to bypass the stored crop. The requested output format can also be supplied as a suffix on the hash, for example `{hash}.webp`.
+        /// Returns a public image with Glide transformations encoded in the final path segment. Image handling is otherwise identical to `GET /images/{fileId}/{hash}`.
         /// League Glide manipulation parameters <see href="https://glide.thephpleague.com/3.0/api/quick-reference/" />
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Item.Item.WithQueryParams404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -49,10 +50,14 @@ namespace Fegmm.ChurchTools.Images.Item.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "404", global::Fegmm.ChurchTools.Images.Item.Item.Item.WithQueryParams404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the image with the given file ID and hash. The `queryParams` path parameter contains URL-encoded image manipulation parameters in the same format as a regular query string, for example `fm%3Dwebp%26q%3D80%26w%3D700%26h%3Dauto`. Only the path-encoded parameters are used; additional query parameters are ignored. The parameters are passed to the League Glide image manipulation service; see the Glide documentation for supported manipulation parameters such as `w`, `h`, `fit`, `crop`, `fm`, and `q`. ChurchTools also supports `crop=original` to bypass the stored crop. The requested output format can also be supplied as a suffix on the hash, for example `{hash}.webp`.
+        /// Returns a public image with Glide transformations encoded in the final path segment. Image handling is otherwise identical to `GET /images/{fileId}/{hash}`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -67,7 +72,7 @@ namespace Fegmm.ChurchTools.Images.Item.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "image/avif, image/gif, image/heic, image/jpeg, image/png, image/tiff, image/webp");
+            requestInfo.Headers.TryAdd("Accept", "application/octet-stream, image/avif, image/gif, image/heic, image/jpeg, image/png, image/tiff, image/webp, application/json");
             return requestInfo;
         }
         /// <summary>

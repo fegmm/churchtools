@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Registrations.Item.Confirm
 {
     /// <summary>
-    /// Builds and executes requests for operations under \registrations\{guid}\confirm
+    /// Builds and executes requests for operations under \registrations\{registrationGuid}\confirm
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConfirmRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Registrations.Item.Confirm
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConfirmRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/confirm?token={token}", pathParameters)
+        public ConfirmRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/confirm", pathParameters)
         {
         }
         /// <summary>
@@ -29,63 +29,84 @@ namespace Fegmm.ChurchTools.Registrations.Item.Confirm
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ConfirmRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{guid}/confirm?token={token}", rawUrl)
+        public ConfirmRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/registrations/{registrationGuid}/confirm", rawUrl)
         {
         }
         /// <summary>
-        /// Confirm the specified self-registration, using the token from the e-mail that was sent in response to the self-registration.
+        /// Verifies the emailed token for an unconverted registration and records the confirmation time. Returns active persons with the same default email as `possibleMatches`, including configured form fields and `hasPassword`. Repeated confirmation is accepted while the registration is unconverted.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse?> PostAsConfirmPostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse?> PostAsConfirmPostResponseAsync(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse> PostAsConfirmPostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse> PostAsConfirmPostResponseAsync(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Confirm the specified self-registration, using the token from the e-mail that was sent in response to the self-registration.
+        /// Verifies the emailed token for an unconverted registration and records the confirmation time. Returns active persons with the same default email as `possibleMatches`, including configured form fields and `hasPassword`. Repeated confirmation is accepted while the registration is unconverted.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsConfirmPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse?> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse?> PostAsync(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse> PostAsync(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Registrations.Item.Confirm.Confirm404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse>(requestInfo, global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Confirm the specified self-registration, using the token from the e-mail that was sent in response to the self-registration.
+        /// Verifies the emailed token for an unconverted registration and records the confirmation time. Returns active persons with the same default email as `possibleMatches`, including configured form fields and `hasPassword`. Repeated confirmation is accepted while the registration is unconverted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
@@ -98,31 +119,11 @@ namespace Fegmm.ChurchTools.Registrations.Item.Confirm
             return new global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Confirm the specified self-registration, using the token from the e-mail that was sent in response to the self-registration.
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ConfirmRequestBuilderPostQueryParameters 
-        {
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("token")]
-            public string? Token { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("token")]
-            public string Token { get; set; }
-            #pragma warning restore CS1591
-#endif
-        }
-        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ConfirmRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Registrations.Item.Confirm.ConfirmRequestBuilder.ConfirmRequestBuilderPostQueryParameters>
+        public partial class ConfirmRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

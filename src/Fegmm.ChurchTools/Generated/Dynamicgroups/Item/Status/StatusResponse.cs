@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
 {
+    /// <summary>
+    /// Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.
+    /// </summary>
     [Obsolete("This class is obsolete. Use StatusGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatusResponse : global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

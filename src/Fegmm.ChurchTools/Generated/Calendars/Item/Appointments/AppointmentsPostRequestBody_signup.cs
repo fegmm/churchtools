@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 {
+    /// <summary>
+    /// Configure groups used to collect registrations for individual appointment occurrences. These are separate ChurchTools groups, not meeting invitations or service-planning events.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsPostRequestBody_signup : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The signupDaysArchiveGroupNo property</summary>
+        /// <summary>How many days after the appointment registration groups are archived.</summary>
         public int? SignupDaysArchiveGroupNo { get; set; }
-        /// <summary>The signupDaysForwardNo property</summary>
+        /// <summary>How many days ahead registration groups are created.</summary>
         public int? SignupDaysForwardNo { get; set; }
-        /// <summary>The signupGroupTypeId property</summary>
+        /// <summary>Group type used for the registration groups.</summary>
         public int? SignupGroupTypeId { get; set; }
-        /// <summary>The signupTemplateGroupId property</summary>
+        /// <summary>Group used as a template for registration groups.</summary>
         public int? SignupTemplateGroupId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_signup"/> and sets the default values.

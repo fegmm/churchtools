@@ -7,14 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Images.Item
 {
+    /// <summary>
+    /// Image metadata update used by both image update routes.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class FilePatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The annotation property</summary>
+        /// <summary>Whether the image was generated with AI.</summary>
+        public bool? AiGenerated { get; set; }
+        /// <summary>Image credit or attribution.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Annotation { get; set; }
@@ -22,7 +25,7 @@ namespace Fegmm.ChurchTools.Images.Item
 #else
         public string Annotation { get; set; }
 #endif
-        /// <summary>The annotation_link property</summary>
+        /// <summary>Attribution link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AnnotationLink { get; set; }
@@ -30,7 +33,7 @@ namespace Fegmm.ChurchTools.Images.Item
 #else
         public string AnnotationLink { get; set; }
 #endif
-        /// <summary>The description property</summary>
+        /// <summary>Alternative text describing the image for screen readers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -38,7 +41,16 @@ namespace Fegmm.ChurchTools.Images.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The options property</summary>
+        /// <summary>Legacy alias for `options`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ImageOptions { get; set; }
+#nullable restore
+#else
+        public string ImageOptions { get; set; }
+#endif
+        /// <summary>JSON-encoded image options. `crop` contains the `top`, `right`, `bottom` and `left` margins relative to the original dimensions. `focus` contains `x` and `y` coordinates relative to the original top-left corner.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Options { get; set; }
@@ -71,9 +83,11 @@ namespace Fegmm.ChurchTools.Images.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "aiGenerated", n => { AiGenerated = n.GetBoolValue(); } },
                 { "annotation", n => { Annotation = n.GetStringValue(); } },
-                { "annotation_link", n => { AnnotationLink = n.GetStringValue(); } },
+                { "annotationLink", n => { AnnotationLink = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "image_options", n => { ImageOptions = n.GetStringValue(); } },
                 { "options", n => { Options = n.GetStringValue(); } },
             };
         }
@@ -84,9 +98,11 @@ namespace Fegmm.ChurchTools.Images.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("aiGenerated", AiGenerated);
             writer.WriteStringValue("annotation", Annotation);
-            writer.WriteStringValue("annotation_link", AnnotationLink);
+            writer.WriteStringValue("annotationLink", AnnotationLink);
             writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("image_options", ImageOptions);
             writer.WriteStringValue("options", Options);
             writer.WriteAdditionalData(AdditionalData);
         }

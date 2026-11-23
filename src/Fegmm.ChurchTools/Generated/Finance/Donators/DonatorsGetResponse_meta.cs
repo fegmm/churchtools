@@ -18,6 +18,8 @@ namespace Fegmm.ChurchTools.Finance.Donators
         public int? All { get; set; }
         /// <summary>The count property</summary>
         public int? Count { get; set; }
+        /// <summary>The incompleteCount property</summary>
+        public int? IncompleteCount { get; set; }
         /// <summary>The pagination property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -53,6 +55,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             {
                 { "all", n => { All = n.GetIntValue(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
+                { "incompleteCount", n => { IncompleteCount = n.GetIntValue(); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination.CreateFromDiscriminatorValue); } },
             };
         }
@@ -65,6 +68,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("all", All);
             writer.WriteIntValue("count", Count);
+            writer.WriteIntValue("incompleteCount", IncompleteCount);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination>("pagination", Pagination);
             writer.WriteAdditionalData(AdditionalData);
         }

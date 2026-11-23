@@ -46,21 +46,21 @@ namespace Fegmm.ChurchTools.Addresses.Search
 #else
         public string District { get; set; }
 #endif
-        /// <summary>The latitude property</summary>
+        /// <summary>Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Latitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude? Latitude { get; set; }
 #nullable restore
 #else
-        public string Latitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude Latitude { get; set; }
 #endif
-        /// <summary>The longitude property</summary>
+        /// <summary>Coordinate transitioning to numeric values. Legacy responses may contain strings, including an empty string for missing coordinates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Longitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude? Longitude { get; set; }
 #nullable restore
 #else
-        public string Longitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude Longitude { get; set; }
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -115,8 +115,8 @@ namespace Fegmm.ChurchTools.Addresses.Search
                 { "city", n => { City = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "district", n => { District = n.GetStringValue(); } },
-                { "latitude", n => { Latitude = n.GetStringValue(); } },
-                { "longitude", n => { Longitude = n.GetStringValue(); } },
+                { "latitude", n => { Latitude = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude>(global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude.CreateFromDiscriminatorValue); } },
+                { "longitude", n => { Longitude = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude>(global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "street", n => { Street = n.GetStringValue(); } },
                 { "zip", n => { Zip = n.GetStringValue(); } },
@@ -133,12 +133,168 @@ namespace Fegmm.ChurchTools.Addresses.Search
             writer.WriteStringValue("city", City);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("district", District);
-            writer.WriteStringValue("latitude", Latitude);
-            writer.WriteStringValue("longitude", Longitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude>("latitude", Latitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude>("longitude", Longitude);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("street", Street);
             writer.WriteStringValue("zip", Zip);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SearchGetResponse_data_address_latitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1? SearchGetResponseDataAddressLatitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1 SearchGetResponseDataAddressLatitudeMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_latitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.SearchGetResponseDataAddressLatitudeMember1 = new global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(SearchGetResponseDataAddressLatitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SearchGetResponseDataAddressLatitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_latitudeMember1>(null, SearchGetResponseDataAddressLatitudeMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SearchGetResponse_data_address_longitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1? SearchGetResponseDataAddressLongitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1 SearchGetResponseDataAddressLongitudeMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address.SearchGetResponse_data_address_longitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.SearchGetResponseDataAddressLongitudeMember1 = new global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(SearchGetResponseDataAddressLongitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(SearchGetResponseDataAddressLongitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse_data_address_longitudeMember1>(null, SearchGetResponseDataAddressLongitudeMember1);
+                }
+            }
         }
     }
 }

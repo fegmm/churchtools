@@ -7,28 +7,29 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Send
 {
+    /// <summary>
+    /// Stored check-in ticket for one person and group. A ticket is distinct from membership and attendance: reading it does not create a membership or check the person in. Ticket lifecycle timestamps may remain null.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SendPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>ChurchTools group ID.</summary>
         public int? DomainId { get; set; }
-        /// <summary>The domainType property</summary>
+        /// <summary>Ticket domain for these routes.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Send.SendPostResponse_data_domainType? DomainType { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Most recent PDF-link generation recorded as downloaded; this does not prove the PDF was retrieved.</summary>
         public DateTimeOffset? DownloadedDate { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Optional ticket expiry. Group check-in tickets are currently created without an expiry.</summary>
         public DateTimeOffset? ExpiryDate { get; set; }
-        /// <summary>The isQueued property</summary>
+        /// <summary>Whether an email job is currently queued; this does not confirm delivery.</summary>
         public bool? IsQueued { get; set; }
-        /// <summary>The personId property</summary>
+        /// <summary>Person for whom the ticket was issued.</summary>
         public int? PersonId { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Most recent recorded email-send time; null until marked sent.</summary>
         public DateTimeOffset? SentDate { get; set; }
-        /// <summary>The token property</summary>
+        /// <summary>Opaque ticket credential encoded with the person/group IDs in the QR code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Send
 #else
         public string Token { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Most recent recorded ticket use; this field alone does not prove attendance was successfully saved.</summary>
         public DateTimeOffset? UsedDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Send.SendPostResponse_data"/> and sets the default values.

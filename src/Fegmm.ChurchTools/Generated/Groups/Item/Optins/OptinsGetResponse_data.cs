@@ -7,28 +7,29 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Optins
 {
+    /// <summary>
+    /// Stored subscription/consent state for a group. Collections use maps when populated and [] when empty; this response does not refresh live provider state.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class OptinsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The newsletter property</summary>
+        /// <summary>Mappings for currently active providers, keyed by provider:listId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_newsletter? Newsletter { get; set; }
+        public UntypedNode? Newsletter { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_newsletter Newsletter { get; set; }
+        public UntypedNode Newsletter { get; set; }
 #endif
-        /// <summary>The persons property</summary>
+        /// <summary>Newsletter-person records keyed by person ID. Includes stored records without filtering current membership/person visibility individually; entries for inactive providers may have an empty newsletter map.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_persons? Persons { get; set; }
+        public UntypedNode? Persons { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_persons Persons { get; set; }
+        public UntypedNode Persons { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data"/> and sets the default values.
@@ -55,8 +56,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Optins
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "newsletter", n => { Newsletter = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_newsletter>(global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_newsletter.CreateFromDiscriminatorValue); } },
-                { "persons", n => { Persons = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_persons>(global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_persons.CreateFromDiscriminatorValue); } },
+                { "newsletter", n => { Newsletter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "persons", n => { Persons = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -66,8 +67,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Optins
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_newsletter>("newsletter", Newsletter);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data_persons>("persons", Persons);
+            writer.WriteObjectValue<UntypedNode>("newsletter", Newsletter);
+            writer.WriteObjectValue<UntypedNode>("persons", Persons);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

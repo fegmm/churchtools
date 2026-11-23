@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
     public partial class StatementsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item.statements.item collection</summary>
-        /// <param name="position">The statement ID.</param>
+        /// <param name="position">ID of the statement whose movements are returned.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("statementId", position);
+                return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.finance.accountingperiods.item.accounts.item.statements.item collection</summary>
+        /// <param name="position">ID of the statement whose movements are returned.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("statementId", position);
                 return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.WithStatementItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -45,9 +58,15 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         public StatementsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/accounts/{accountId}/statements", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns all statements for the account, sorted by startDate descending, without pagination. Each statement includes counts for open, booked and ignored movements and their sum. Requires edit accounting period permission. An account outside the path’s accounting period returns HTTP 404.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse?> GetAsStatementsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -58,11 +77,23 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns all statements for the account, sorted by startDate descending, without pagination. Each statement includes counts for open, booked and ignored movements and their sum. Requires edit accounting period permission. An account outside the path’s accounting period returns HTTP 404.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsStatementsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,8 +105,17 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Statements404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns all statements for the account, sorted by startDate descending, without pagination. Each statement includes counts for open, booked and ignored movements and their sum. Requires edit accounting period permission. An account outside the path’s accounting period returns HTTP 404.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

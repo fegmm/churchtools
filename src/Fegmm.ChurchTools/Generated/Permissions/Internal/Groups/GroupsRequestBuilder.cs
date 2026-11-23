@@ -59,7 +59,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
         {
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Group`. This endpoint calculates the result of all group internal permissions. That means, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+add person: true`. This means, the current user can add persons to this group based on this group internal permissions on that group or superior groups through inheritance.
+        /// Calculates the authenticated user’s group-internal permissions from active memberships, role assignments and inheritance through the group hierarchy. Returns an unpaginated map keyed by target group ID, or [] when there are no calculated groups. Values are grouped by active module, including false/0 defaults for registered keys without grants. This is an internal-permission calculation, not a list of visible groups or a complete authorization decision: global grants and object policies are separate. No permission-administration grant is required. The legacy +create posts flag is derived only by the single-group endpoint, not here.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Group`. This endpoint calculates the result of all group internal permissions. That means, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+add person: true`. This means, the current user can add persons to this group based on this group internal permissions on that group or superior groups through inheritance.
+        /// Calculates the authenticated user’s group-internal permissions from active memberships, role assignments and inheritance through the group hierarchy. Returns an unpaginated map keyed by target group ID, or [] when there are no calculated groups. Values are grouped by active module, including false/0 defaults for registered keys without grants. This is an internal-permission calculation, not a list of visible groups or a complete authorization decision: global grants and object policies are separate. No permission-administration grant is required. The legacy +create posts flag is derived only by the single-group endpoint, not here.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -96,7 +96,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Group internal permissions can affect different entities in ChurchTools such as `Group`. This endpoint calculates the result of all group internal permissions. That means, the response is the result for the current user, to find out if s/he can do certain actions based on group internal permissions.Example: The API response has `+add person: true`. This means, the current user can add persons to this group based on this group internal permissions on that group or superior groups through inheritance.
+        /// Calculates the authenticated user’s group-internal permissions from active memberships, role assignments and inheritance through the group hierarchy. Returns an unpaginated map keyed by target group ID, or [] when there are no calculated groups. Values are grouped by active module, including false/0 defaults for registered keys without grants. This is an internal-permission calculation, not a list of visible groups or a complete authorization decision: global grants and object policies are separate. No permission-administration grant is required. The legacy +create posts flag is derived only by the single-group endpoint, not here.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

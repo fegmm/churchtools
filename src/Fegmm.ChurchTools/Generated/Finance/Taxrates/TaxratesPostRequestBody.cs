@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Taxrates
 {
+    /// <summary>
+    /// A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TaxratesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the existing ledger account receiving this amount. It also determines the accounting period.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Description, trimmed before storage. Omitted, null or blank clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -24,9 +25,9 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The rate property</summary>
-        public float? Rate { get; set; }
-        /// <summary>The taxTypeId property</summary>
+        /// <summary>Percentage points: 7 means 7%, not 0.07. The API validates a number but does not enforce a percentage range.</summary>
+        public double? Rate { get; set; }
+        /// <summary>Existing tax type from /finance/taxtypes.</summary>
         public int? TaxTypeId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Taxrates.TaxratesPostRequestBody"/> and sets the default values.
@@ -55,7 +56,7 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
             {
                 { "accountId", n => { AccountId = n.GetIntValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "rate", n => { Rate = n.GetFloatValue(); } },
+                { "rate", n => { Rate = n.GetDoubleValue(); } },
                 { "taxTypeId", n => { TaxTypeId = n.GetIntValue(); } },
             };
         }
@@ -68,7 +69,7 @@ namespace Fegmm.ChurchTools.Finance.Taxrates
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accountId", AccountId);
             writer.WriteStringValue("note", Note);
-            writer.WriteFloatValue("rate", Rate);
+            writer.WriteDoubleValue("rate", Rate);
             writer.WriteIntValue("taxTypeId", TaxTypeId);
             writer.WriteAdditionalData(AdditionalData);
         }

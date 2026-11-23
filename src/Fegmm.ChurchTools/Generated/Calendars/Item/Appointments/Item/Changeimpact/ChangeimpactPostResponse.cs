@@ -17,10 +17,18 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_data? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_data Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data> Data { get; set; }
+#endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse"/> and sets the default values.
@@ -47,7 +55,8 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_data>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_data.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_meta>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,8 +66,92 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_data>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember1"/>, <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember2"/>, <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember3"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ChangeimpactPostResponse_data : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember1? ChangeimpactPostResponseDataMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember1 ChangeimpactPostResponseDataMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember2? ChangeimpactPostResponseDataMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember2 ChangeimpactPostResponseDataMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember3? ChangeimpactPostResponseDataMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember3 ChangeimpactPostResponseDataMember3 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.ChangeimpactPostResponse_data();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ChangeimpactPostResponseDataMember1 != null)
+                {
+                    return ChangeimpactPostResponseDataMember1.GetFieldDeserializers();
+                }
+                else if(ChangeimpactPostResponseDataMember2 != null)
+                {
+                    return ChangeimpactPostResponseDataMember2.GetFieldDeserializers();
+                }
+                else if(ChangeimpactPostResponseDataMember3 != null)
+                {
+                    return ChangeimpactPostResponseDataMember3.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(ChangeimpactPostResponseDataMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember1>(null, ChangeimpactPostResponseDataMember1);
+                }
+                else if(ChangeimpactPostResponseDataMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember2>(null, ChangeimpactPostResponseDataMember2);
+                }
+                else if(ChangeimpactPostResponseDataMember3 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse_dataMember3>(null, ChangeimpactPostResponseDataMember3);
+                }
+            }
         }
     }
 }

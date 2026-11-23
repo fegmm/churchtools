@@ -18,9 +18,9 @@ namespace Fegmm.ChurchTools.Resourcetypes
     public partial class ResourcetypesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.resourcetypes.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the resource category.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypeItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypeItemRequestBuilder this[double position]
+        public global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypeItemRequestBuilder this[int position]
         {
             get
             {
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Resourcetypes
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.resourcetypes.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the resource category.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypeItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Resourcetypes.Item.WithResourceTypeItemRequestBuilder this[string position]
@@ -59,7 +59,7 @@ namespace Fegmm.ChurchTools.Resourcetypes
         {
         }
         /// <summary>
-        /// Get all resource types.
+        /// Returns all resource categories, such as rooms or vehicles, without filtering by resource visibility. A type may have no resources visible to the reader.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Fegmm.ChurchTools.Resourcetypes
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all resource types.
+        /// Returns all resource categories, such as rooms or vehicles, without filtering by resource visibility. A type may have no resources visible to the reader.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -96,12 +96,14 @@ namespace Fegmm.ChurchTools.Resourcetypes
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new resource type.
+        /// Creates a category used to group resources. `campusId` optionally associates the type with an organizational campus.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A category for resources, such as rooms or vehicles. A campus is an organizational location in ChurchTools; `campusId` is optional.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse?> PostAsResourcetypesPostResponseAsync(global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +115,22 @@ namespace Fegmm.ChurchTools.Resourcetypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new resource type.
+        /// Creates a category used to group resources. `campusId` optionally associates the type with an organizational campus.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A category for resources, such as rooms or vehicles. A campus is an organizational location in ChurchTools; `campusId` is optional.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsResourcetypesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +143,15 @@ namespace Fegmm.ChurchTools.Resourcetypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resourcetypes.Resourcetypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse>(requestInfo, global::Fegmm.ChurchTools.Resourcetypes.ResourcetypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all resource types.
+        /// Returns all resource categories, such as rooms or vehicles, without filtering by resource visibility. A type may have no resources visible to the reader.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +170,10 @@ namespace Fegmm.ChurchTools.Resourcetypes
             return requestInfo;
         }
         /// <summary>
-        /// Create a new resource type.
+        /// Creates a category used to group resources. `campusId` optionally associates the type with an organizational campus.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">A category for resources, such as rooms or vehicles. A campus is an organizational location in ChurchTools; `campusId` is optional.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

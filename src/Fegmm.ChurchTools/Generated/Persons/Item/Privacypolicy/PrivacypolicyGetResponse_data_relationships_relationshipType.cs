@@ -22,6 +22,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string DegreeOfRelationship { get; set; }
 #endif
+        /// <summary>ID of this relationship instance, not the relationship type.</summary>
+        public int? Id { get; set; }
         /// <summary>The relationshipName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +60,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "degreeOfRelationship", n => { DegreeOfRelationship = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "relationshipName", n => { RelationshipName = n.GetStringValue(); } },
                 { "relationshipTypeId", n => { RelationshipTypeId = n.GetIntValue(); } },
             };
@@ -70,6 +73,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("degreeOfRelationship", DegreeOfRelationship);
+            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("relationshipName", RelationshipName);
             writer.WriteIntValue("relationshipTypeId", RelationshipTypeId);
             writer.WriteAdditionalData(AdditionalData);

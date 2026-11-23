@@ -894,6 +894,8 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string EvangelischeTermineVid { get; set; }
 #endif
+        /// <summary>Enables the Advent sheep search for the German interface.</summary>
+        public bool? FeatureAdventSearch { get; set; }
         /// <summary>The feature_appointment_search property</summary>
         public bool? FeatureAppointmentSearch { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
@@ -908,16 +910,22 @@ namespace Fegmm.ChurchTools.Config
         public bool? FeatureEubp { get; set; }
         /// <summary>The feature_event_fact_widget property</summary>
         public bool? FeatureEventFactWidget { get; set; }
+        /// <summary>The feature_finance_donators_datatable property</summary>
+        public bool? FeatureFinanceDonatorsDatatable { get; set; }
         /// <summary>The feature_flags_ui property</summary>
         public bool? FeatureFlagsUi { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group? FeatureGroup { get; set; }
-        /// <summary>The feature_markdown_group property</summary>
+        /// <summary>Deprecated compatibility flag that is always true.</summary>
+        [Obsolete("")]
         public bool? FeatureMarkdownGroup { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_mobile_groups? FeatureMobileGroups { get; set; }
-        /// <summary>The feature_newsfeed_comment_reactions property</summary>
+        /// <summary>Deprecated compatibility flag that is always true.</summary>
+        [Obsolete("")]
         public bool? FeatureNewsfeedCommentReactions { get; set; }
+        /// <summary>Enables unseen-post badges and excludes seen posts from summary emails. Seen tracking is always active.</summary>
+        public bool? FeatureNewsfeedSeen { get; set; }
         /// <summary>The feature_org_chart_groups property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -926,12 +934,18 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string FeatureOrgChartGroups { get; set; }
 #endif
+        /// <summary>The feature_permission_new property</summary>
+        public bool? FeaturePermissionNew { get; set; }
+        /// <summary>The feature_person_probe_filter property</summary>
+        public bool? FeaturePersonProbeFilter { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts? FeaturePosts { get; set; }
+        /// <summary>The feature_resource_quantity property</summary>
+        public bool? FeatureResourceQuantity { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_resources_app? FeatureResourcesApp { get; set; }
-        /// <summary>The feature_saml_settings property</summary>
-        public bool? FeatureSamlSettings { get; set; }
+        /// <summary>The feature_resource_settings property</summary>
+        public bool? FeatureResourceSettings { get; set; }
         /// <summary>The feature_sessionless_login property</summary>
         public bool? FeatureSessionlessLogin { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
@@ -1522,6 +1536,14 @@ namespace Fegmm.ChurchTools.Config
 #endif
         /// <summary>The site_offline property</summary>
         public bool? SiteOffline { get; set; }
+        /// <summary>The site_region property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SiteRegion { get; set; }
+#nullable restore
+#else
+        public string SiteRegion { get; set; }
+#endif
         /// <summary>The site_startpage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1540,8 +1562,8 @@ namespace Fegmm.ChurchTools.Config
 #endif
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? SupportUserActiveSince { get; set; }
-        /// <summary>This is a string that can only be true or false.</summary>
-        public global::Fegmm.ChurchTools.Config.ConfigGetResponse_test? Test { get; set; }
+        /// <summary>Whether this installation is configured as a test system.</summary>
+        public bool? Test { get; set; }
         /// <summary>The timezone property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1640,6 +1662,10 @@ namespace Fegmm.ChurchTools.Config
         public ConfigGetResponse()
         {
             AdditionalData = new Dictionary<string, object>();
+            FeatureAdventSearch = false;
+            FeaturePersonProbeFilter = false;
+            FeatureResourceQuantity = false;
+            FeatureResourceSettings = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -1826,6 +1852,7 @@ namespace Fegmm.ChurchTools.Config
                 { "evangelische_termine_name", n => { EvangelischeTermineName = n.GetStringValue(); } },
                 { "evangelische_termine_url", n => { EvangelischeTermineUrl = n.GetStringValue(); } },
                 { "evangelische_termine_vid", n => { EvangelischeTermineVid = n.GetStringValue(); } },
+                { "feature_advent_search", n => { FeatureAdventSearch = n.GetBoolValue(); } },
                 { "feature_appointment_search", n => { FeatureAppointmentSearch = n.GetBoolValue(); } },
                 { "feature_automation", n => { FeatureAutomation = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_automation>(); } },
                 { "feature_custommodule", n => { FeatureCustommodule = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_custommodule>(); } },
@@ -1833,15 +1860,20 @@ namespace Fegmm.ChurchTools.Config
                 { "feature_dynamic_groups", n => { FeatureDynamicGroups = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_dynamic_groups>(); } },
                 { "feature_eubp", n => { FeatureEubp = n.GetBoolValue(); } },
                 { "feature_event_fact_widget", n => { FeatureEventFactWidget = n.GetBoolValue(); } },
+                { "feature_finance_donators_datatable", n => { FeatureFinanceDonatorsDatatable = n.GetBoolValue(); } },
                 { "feature_flags_ui", n => { FeatureFlagsUi = n.GetBoolValue(); } },
                 { "feature_group", n => { FeatureGroup = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group>(); } },
                 { "feature_markdown_group", n => { FeatureMarkdownGroup = n.GetBoolValue(); } },
                 { "feature_mobile_groups", n => { FeatureMobileGroups = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_mobile_groups>(); } },
                 { "feature_newsfeed_comment_reactions", n => { FeatureNewsfeedCommentReactions = n.GetBoolValue(); } },
+                { "feature_newsfeed_seen", n => { FeatureNewsfeedSeen = n.GetBoolValue(); } },
                 { "feature_org_chart_groups", n => { FeatureOrgChartGroups = n.GetStringValue(); } },
+                { "feature_permission_new", n => { FeaturePermissionNew = n.GetBoolValue(); } },
+                { "feature_person_probe_filter", n => { FeaturePersonProbeFilter = n.GetBoolValue(); } },
                 { "feature_posts", n => { FeaturePosts = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts>(); } },
+                { "feature_resource_quantity", n => { FeatureResourceQuantity = n.GetBoolValue(); } },
+                { "feature_resource_settings", n => { FeatureResourceSettings = n.GetBoolValue(); } },
                 { "feature_resources_app", n => { FeatureResourcesApp = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_resources_app>(); } },
-                { "feature_saml_settings", n => { FeatureSamlSettings = n.GetBoolValue(); } },
                 { "feature_sessionless_login", n => { FeatureSessionlessLogin = n.GetBoolValue(); } },
                 { "feature_sync", n => { FeatureSync = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_sync>(); } },
                 { "feature_usechurchquery", n => { FeatureUsechurchquery = n.GetStringValue(); } },
@@ -1957,10 +1989,11 @@ namespace Fegmm.ChurchTools.Config
                 { "site_mail", n => { SiteMail = n.GetStringValue(); } },
                 { "site_name", n => { SiteName = n.GetStringValue(); } },
                 { "site_offline", n => { SiteOffline = n.GetBoolValue(); } },
+                { "site_region", n => { SiteRegion = n.GetStringValue(); } },
                 { "site_startpage", n => { SiteStartpage = n.GetStringValue(); } },
                 { "site_url", n => { SiteUrl = n.GetStringValue(); } },
                 { "support-user-active-since", n => { SupportUserActiveSince = n.GetDateTimeOffsetValue(); } },
-                { "test", n => { Test = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_test>(); } },
+                { "test", n => { Test = n.GetBoolValue(); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
                 { "url_metadata_url", n => { UrlMetadataUrl = n.GetStringValue(); } },
                 { "verificationStatus", n => { VerificationStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_verificationStatus>(); } },
@@ -2150,6 +2183,7 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteStringValue("evangelische_termine_name", EvangelischeTermineName);
             writer.WriteStringValue("evangelische_termine_url", EvangelischeTermineUrl);
             writer.WriteStringValue("evangelische_termine_vid", EvangelischeTermineVid);
+            writer.WriteBoolValue("feature_advent_search", FeatureAdventSearch);
             writer.WriteBoolValue("feature_appointment_search", FeatureAppointmentSearch);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_automation>("feature_automation", FeatureAutomation);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_custommodule>("feature_custommodule", FeatureCustommodule);
@@ -2157,15 +2191,20 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_dynamic_groups>("feature_dynamic_groups", FeatureDynamicGroups);
             writer.WriteBoolValue("feature_eubp", FeatureEubp);
             writer.WriteBoolValue("feature_event_fact_widget", FeatureEventFactWidget);
+            writer.WriteBoolValue("feature_finance_donators_datatable", FeatureFinanceDonatorsDatatable);
             writer.WriteBoolValue("feature_flags_ui", FeatureFlagsUi);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group>("feature_group", FeatureGroup);
             writer.WriteBoolValue("feature_markdown_group", FeatureMarkdownGroup);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_mobile_groups>("feature_mobile_groups", FeatureMobileGroups);
             writer.WriteBoolValue("feature_newsfeed_comment_reactions", FeatureNewsfeedCommentReactions);
+            writer.WriteBoolValue("feature_newsfeed_seen", FeatureNewsfeedSeen);
             writer.WriteStringValue("feature_org_chart_groups", FeatureOrgChartGroups);
+            writer.WriteBoolValue("feature_permission_new", FeaturePermissionNew);
+            writer.WriteBoolValue("feature_person_probe_filter", FeaturePersonProbeFilter);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts>("feature_posts", FeaturePosts);
+            writer.WriteBoolValue("feature_resource_quantity", FeatureResourceQuantity);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_resources_app>("feature_resources_app", FeatureResourcesApp);
-            writer.WriteBoolValue("feature_saml_settings", FeatureSamlSettings);
+            writer.WriteBoolValue("feature_resource_settings", FeatureResourceSettings);
             writer.WriteBoolValue("feature_sessionless_login", FeatureSessionlessLogin);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_sync>("feature_sync", FeatureSync);
             writer.WriteStringValue("feature_usechurchquery", FeatureUsechurchquery);
@@ -2281,10 +2320,11 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteStringValue("site_mail", SiteMail);
             writer.WriteStringValue("site_name", SiteName);
             writer.WriteBoolValue("site_offline", SiteOffline);
+            writer.WriteStringValue("site_region", SiteRegion);
             writer.WriteStringValue("site_startpage", SiteStartpage);
             writer.WriteStringValue("site_url", SiteUrl);
             writer.WriteDateTimeOffsetValue("support-user-active-since", SupportUserActiveSince);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_test>("test", Test);
+            writer.WriteBoolValue("test", Test);
             writer.WriteStringValue("timezone", Timezone);
             writer.WriteStringValue("url_metadata_url", UrlMetadataUrl);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_verificationStatus>("verificationStatus", VerificationStatus);

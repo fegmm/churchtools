@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate
         {
         }
         /// <summary>
-        /// Generates the export files for an euBP submission, saves them as a ZIP archive on the server, and returns a download URL. Requires a treasurer to be set on the client.
+        /// Generates and stores a new ZIP of transmission files and returns its download URL. This updates fileId/downloadUrl but neither sends data nor changes the workflow status. Requires the main client’s treasurer and a business number. File numbers are simulated without reserving transmission numbers. This operation is permitted in any submission state. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse?> PostAsGeneratePostResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GeneratePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates the export files for an euBP submission, saves them as a ZIP archive on the server, and returns a download URL. Requires a treasurer to be set on the client.
+        /// Generates and stores a new ZIP of transmission files and returns its download URL. This updates fileId/downloadUrl but neither sends data nor changes the workflow status. Requires the main client’s treasurer and a business number. File numbers are simulated without reserving transmission numbers. This operation is permitted in any submission state. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GenerateResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsGeneratePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GenerateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GenerateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.Generate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GenerateResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Generate.GenerateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates the export files for an euBP submission, saves them as a ZIP archive on the server, and returns a download URL. Requires a treasurer to be set on the client.
+        /// Generates and stores a new ZIP of transmission files and returns its download URL. This updates fileId/downloadUrl but neither sends data nor changes the workflow status. Requires the main client’s treasurer and a business number. File numbers are simulated without reserving transmission numbers. This operation is permitted in any submission state. Requires finance edit masterdata permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

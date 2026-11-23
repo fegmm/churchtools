@@ -7,13 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Sexes.Item
 {
+    /// <summary>
+    /// Configurable sex master-data entry, including localized salutations and audit metadata.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SexesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Catalog ID referenced by person records. IDs 1 and 2 are protected against deletion.</summary>
+        public int? Id { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,7 +25,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>Translated name of sex</summary>
+        /// <summary>Stored name or translation key. Use nameTranslated for display in the current language.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>Display name translated for the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -30,7 +41,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>Translated formal salutation for this sex</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SalutationFormal { get; set; }
+#nullable restore
+#else
+        public string SalutationFormal { get; set; }
+#endif
+        /// <summary>Localized salutation; empty string when the stored salutation is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationFormalTranslated { get; set; }
@@ -38,7 +57,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string SalutationFormalTranslated { get; set; }
 #endif
-        /// <summary>Translated informal salutation for this sex</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SalutationInformal { get; set; }
+#nullable restore
+#else
+        public string SalutationInformal { get; set; }
+#endif
+        /// <summary>Localized salutation; empty string when the stored salutation is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationInformalTranslated { get; set; }
@@ -46,12 +73,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string SalutationInformalTranslated { get; set; }
 #endif
+        /// <summary>Sort order. Omission or null becomes 0.</summary>
+        public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse_data"/> and sets the default values.
         /// </summary>
         public SexesGetResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
+            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -71,10 +101,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse_data_meta>(global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse_data_meta.CreateFromDiscriminatorValue); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
+                { "salutationFormal", n => { SalutationFormal = n.GetStringValue(); } },
                 { "salutationFormalTranslated", n => { SalutationFormalTranslated = n.GetStringValue(); } },
+                { "salutationInformal", n => { SalutationInformal = n.GetStringValue(); } },
                 { "salutationInformalTranslated", n => { SalutationInformalTranslated = n.GetStringValue(); } },
+                { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -84,10 +119,15 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Person.Sexes.Item.SexesGetResponse_data_meta>("meta", Meta);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
+            writer.WriteStringValue("salutationFormal", SalutationFormal);
             writer.WriteStringValue("salutationFormalTranslated", SalutationFormalTranslated);
+            writer.WriteStringValue("salutationInformal", SalutationInformal);
             writer.WriteStringValue("salutationInformalTranslated", SalutationInformalTranslated);
+            writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

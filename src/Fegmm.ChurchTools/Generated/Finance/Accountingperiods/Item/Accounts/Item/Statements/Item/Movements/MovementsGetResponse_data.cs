@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements
 {
+    /// <summary>
+    /// One imported bank-statement movement and its proposed booking fields. Suggestions are always included; include[]=bills additionally expands supporting documents on the suggestions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MovementsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>amount in cents</summary>
+        /// <summary>Movement amount in minor currency units. isDebit distinguishes outgoing from incoming funds.</summary>
         public int? Amount { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -37,11 +38,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The isDebit property</summary>
+        /// <summary>True for outgoing funds, false for incoming funds.</summary>
         public bool? IsDebit { get; set; }
-        /// <summary>The isDonation property</summary>
+        /// <summary>Donation indicator recorded by the import.</summary>
         public bool? IsDonation { get; set; }
-        /// <summary>The numberInStatement property</summary>
+        /// <summary>Original sequence number used as the secondary sort key.</summary>
         public int? NumberInStatement { get; set; }
         /// <summary>The personName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,8 +60,14 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string Purpose { get; set; }
 #endif
-        /// <summary>The state property</summary>
-        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_state? State { get; set; }
+        /// <summary>Normally open, booked or ignored. The current mutation endpoint also stores other strings without validating an enum.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? State { get; set; }
+#nullable restore
+#else
+        public string State { get; set; }
+#endif
         /// <summary>The suggestions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,7 +84,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string TransactionCode { get; set; }
 #endif
-        /// <summary>The transactionId property</summary>
+        /// <summary>Associated transaction, or null before booking. For a split booking this identifies the first non-tax child, not the split parent.</summary>
         public int? TransactionId { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? Valuta { get; set; }
@@ -116,7 +123,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
                 { "numberInStatement", n => { NumberInStatement = n.GetIntValue(); } },
                 { "personName", n => { PersonName = n.GetStringValue(); } },
                 { "purpose", n => { Purpose = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_state>(); } },
+                { "state", n => { State = n.GetStringValue(); } },
                 { "suggestions", n => { Suggestions = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_suggestions>(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_suggestions.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "transactionCode", n => { TransactionCode = n.GetStringValue(); } },
                 { "transactionId", n => { TransactionId = n.GetIntValue(); } },
@@ -140,7 +147,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
             writer.WriteIntValue("numberInStatement", NumberInStatement);
             writer.WriteStringValue("personName", PersonName);
             writer.WriteStringValue("purpose", Purpose);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_state>("state", State);
+            writer.WriteStringValue("state", State);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_suggestions>("suggestions", Suggestions);
             writer.WriteStringValue("transactionCode", TransactionCode);
             writer.WriteIntValue("transactionId", TransactionId);

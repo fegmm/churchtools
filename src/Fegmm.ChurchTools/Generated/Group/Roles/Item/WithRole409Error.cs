@@ -15,16 +15,34 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>The deletable property</summary>
+        public bool? Deletable { get; set; }
+        /// <summary>The deletionBlockers property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_data? DataEscaped { get; set; }
+        public List<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_deletionBlockers>? DeletionBlockers { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_data DataEscaped { get; set; }
+        public List<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_deletionBlockers> DeletionBlockers { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
-        public override string Message { get => base.Message; }
+        public override string Message { get => MessageEscaped ?? string.Empty; }
+        /// <summary>The message property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageEscaped { get; set; }
+#nullable restore
+#else
+        public string MessageEscaped { get; set; }
+#endif
+        /// <summary>The references property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_references>? References { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_references> References { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error"/> and sets the default values.
         /// </summary>
@@ -50,7 +68,10 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { DataEscaped = n.GetObjectValue<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_data>(global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_data.CreateFromDiscriminatorValue); } },
+                { "deletable", n => { Deletable = n.GetBoolValue(); } },
+                { "deletionBlockers", n => { DeletionBlockers = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_deletionBlockers>(global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_deletionBlockers.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "message", n => { MessageEscaped = n.GetStringValue(); } },
+                { "references", n => { References = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_references>(global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_references.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -60,7 +81,10 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_data>("data", DataEscaped);
+            writer.WriteBoolValue("deletable", Deletable);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_deletionBlockers>("deletionBlockers", DeletionBlockers);
+            writer.WriteStringValue("message", MessageEscaped);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error_references>("references", References);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

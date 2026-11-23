@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Login.Token
 {
+    /// <summary>
+    /// Persistent person login token. A previously issued token is reused rather than rotated by this endpoint.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TokenPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The personId property</summary>
+        /// <summary>Person authenticated by the supplied credentials.</summary>
         public int? PersonId { get; set; }
-        /// <summary>The token property</summary>
+        /// <summary>Sensitive, persistent credential. Send as Authorization: Login &lt;token&gt; on API requests; this is not an OAuth Bearer token. Logout does not revoke it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get; set; }

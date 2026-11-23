@@ -38,6 +38,8 @@ namespace Fegmm.ChurchTools.Menu
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Menu.MenuGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Menu.Menu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Menu.Menu404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Menu.MenuGetResponse?> GetAsMenuGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +50,12 @@ namespace Fegmm.ChurchTools.Menu
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Menu.MenuGetResponse>(requestInfo, global::Fegmm.ChurchTools.Menu.MenuGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Menu.Menu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Menu.Menu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Menu.MenuGetResponse>(requestInfo, global::Fegmm.ChurchTools.Menu.MenuGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get the CT-Menu
@@ -56,6 +63,8 @@ namespace Fegmm.ChurchTools.Menu
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Menu.MenuResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Menu.Menu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Menu.Menu404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMenuGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,12 @@ namespace Fegmm.ChurchTools.Menu
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Menu.MenuResponse>(requestInfo, global::Fegmm.ChurchTools.Menu.MenuResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Menu.Menu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Menu.Menu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Menu.MenuResponse>(requestInfo, global::Fegmm.ChurchTools.Menu.MenuResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get the CT-Menu

@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Sync.Adapters
         {
         }
         /// <summary>
-        /// Returns the available sync adapters
+        /// Lists registered adapter services. An adapter translates between the Sync worker and a system-specific API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse?> GetAsAdaptersGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Sync.Adapters
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the available sync adapters
+        /// Lists registered adapter services. An adapter translates between the Sync worker and a system-specific API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAdaptersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,22 @@ namespace Fegmm.ChurchTools.Sync.Adapters
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new sync adapter
+        /// Registers the service URL and authentication token of an adapter. Registration does not configure an external connection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registration of a sync adapter service. Names are configured by the installation, not a fixed list of vendors.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse?> PostAsAdaptersPostResponseAsync(global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +126,24 @@ namespace Fegmm.ChurchTools.Sync.Adapters
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Adapters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Adapters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new sync adapter
+        /// Registers the service URL and authentication token of an adapter. Registration does not configure an external connection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registration of a sync adapter service. Names are configured by the installation, not a fixed list of vendors.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Adapters404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAdaptersPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +156,16 @@ namespace Fegmm.ChurchTools.Sync.Adapters
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Adapters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Adapters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Adapters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.AdaptersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the available sync adapters
+        /// Lists registered adapter services. An adapter translates between the Sync worker and a system-specific API.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +184,10 @@ namespace Fegmm.ChurchTools.Sync.Adapters
             return requestInfo;
         }
         /// <summary>
-        /// Create new sync adapter
+        /// Registers the service URL and authentication token of an adapter. Registration does not configure an external connection.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registration of a sync adapter service. Names are configured by the installation, not a fixed list of vendors.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

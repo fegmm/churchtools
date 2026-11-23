@@ -8,22 +8,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements
 {
+    /// <summary>
+    /// Imported bank statement with balances and movement counts. Actual finance transactions are created separately when movements are booked.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatementsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The duplicates property</summary>
+        /// <summary>Number of source movements skipped as duplicates during import.</summary>
         public int? Duplicates { get; set; }
-        /// <summary>amount in cents</summary>
-        public double? EndAmount { get; set; }
+        /// <summary>Balance in minor currency units (cents for EUR), which can be negative.</summary>
+        public int? EndAmount { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? EndDate { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The identifier property</summary>
+        /// <summary>Account identifier detected in the source, such as an IBAN; null if the format provides none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get; set; }
@@ -39,8 +40,8 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>amount in cents</summary>
-        public double? StartAmount { get; set; }
+        /// <summary>Balance in minor currency units (cents for EUR), which can be negative.</summary>
+        public int? StartAmount { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? StartDate { get; set; }
         /// <summary>The statistics property</summary>
@@ -77,12 +78,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "duplicates", n => { Duplicates = n.GetIntValue(); } },
-                { "endAmount", n => { EndAmount = n.GetDoubleValue(); } },
+                { "endAmount", n => { EndAmount = n.GetIntValue(); } },
                 { "endDate", n => { EndDate = n.GetDateValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "startAmount", n => { StartAmount = n.GetDoubleValue(); } },
+                { "startAmount", n => { StartAmount = n.GetIntValue(); } },
                 { "startDate", n => { StartDate = n.GetDateValue(); } },
                 { "statistics", n => { Statistics = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse_data_statistics>(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse_data_statistics.CreateFromDiscriminatorValue); } },
             };
@@ -95,12 +96,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("duplicates", Duplicates);
-            writer.WriteDoubleValue("endAmount", EndAmount);
+            writer.WriteIntValue("endAmount", EndAmount);
             writer.WriteDateValue("endDate", EndDate);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteStringValue("name", Name);
-            writer.WriteDoubleValue("startAmount", StartAmount);
+            writer.WriteIntValue("startAmount", StartAmount);
             writer.WriteDateValue("startDate", StartDate);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse_data_statistics>("statistics", Statistics);
             writer.WriteAdditionalData(AdditionalData);

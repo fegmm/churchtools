@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
 {
     /// <summary>
-    /// Preview data for an euBP submission
+    /// Structural client/year preview and missing-period warnings. This is not a validation of the complete generated transmission file.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PreviewGetResponse_data : IAdditionalDataHolder, IParsable

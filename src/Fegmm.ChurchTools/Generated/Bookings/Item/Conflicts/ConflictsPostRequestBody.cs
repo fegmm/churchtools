@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 {
+    /// <summary>
+    /// Replacement schedule to preview against the stored booking’s resource. The current booking is excluded from conflicts. No data is saved and resourceId is not used.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ConflictsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -23,7 +24,7 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 #else
         public List<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_additionals> Additionals { get; set; }
 #endif
-        /// <summary>The endDate property</summary>
+        /// <summary>End of the base occurrence. For timed appointments it must be later than startDate. For all-day appointments this date is inclusive and may equal startDate for a one-day appointment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_endDate? EndDate { get; set; }
@@ -39,17 +40,17 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 #else
         public List<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_exceptions> Exceptions { get; set; }
 #endif
-        /// <summary>The repeatFrequency property</summary>
+        /// <summary>Number of resource units reserved by each occurrence.</summary>
+        public int? Quantity { get; set; }
+        /// <summary>Interval between repetitions; use a positive integer for automatic patterns, for example 2 with repeatId=7 for every two weeks. Irrelevant for once/manual patterns.</summary>
         public int? RepeatFrequency { get; set; }
-        /// <summary>The repeatId property</summary>
+        /// <summary>Recurrence pattern: 0 = once, 1 = daily, 7 = weekly, 31 = monthly by date, 32 = monthly by weekday, 365 = yearly, 999 = manually selected dates. Automatic patterns use repeatFrequency and repeatUntil; manual dates use additionals.</summary>
         public int? RepeatId { get; set; }
-        /// <summary>The repeatOption property</summary>
+        /// <summary>For repeatId=32, ordinal of the weekday within the month: 1–5 for first through fifth, 6 for last. The weekday comes from startDate.</summary>
         public int? RepeatOption { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Inclusive last date of an automatic series. Supply this with automatic recurrence; omission does not represent an unlimited series in these write endpoints.</summary>
         public Date? RepeatUntil { get; set; }
-        /// <summary>The resourceId property</summary>
-        public int? ResourceId { get; set; }
-        /// <summary>The startDate property</summary>
+        /// <summary>Start of the base occurrence. For all-day appointments, send YYYY-MM-DD.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_startDate? StartDate { get; set; }
@@ -63,6 +64,7 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
         public ConflictsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Quantity = 1;
             RepeatId = 0;
         }
         /// <summary>
@@ -86,11 +88,11 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
                 { "additionals", n => { Additionals = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_additionals>(global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_additionals.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "endDate", n => { EndDate = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_endDate>(global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_endDate.CreateFromDiscriminatorValue); } },
                 { "exceptions", n => { Exceptions = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_exceptions>(global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_exceptions.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "repeatFrequency", n => { RepeatFrequency = n.GetIntValue(); } },
                 { "repeatId", n => { RepeatId = n.GetIntValue(); } },
                 { "repeatOption", n => { RepeatOption = n.GetIntValue(); } },
                 { "repeatUntil", n => { RepeatUntil = n.GetDateValue(); } },
-                { "resourceId", n => { ResourceId = n.GetIntValue(); } },
                 { "startDate", n => { StartDate = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_startDate>(global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_startDate.CreateFromDiscriminatorValue); } },
             };
         }
@@ -104,11 +106,11 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_additionals>("additionals", Additionals);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_endDate>("endDate", EndDate);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody_exceptions>("exceptions", Exceptions);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteIntValue("repeatFrequency", RepeatFrequency);
             writer.WriteIntValue("repeatId", RepeatId);
             writer.WriteIntValue("repeatOption", RepeatOption);
             writer.WriteDateValue("repeatUntil", RepeatUntil);
-            writer.WriteIntValue("resourceId", ResourceId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody.ConflictsPostRequestBody_startDate>("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }

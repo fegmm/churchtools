@@ -7,16 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
 {
+    /// <summary>
+    /// Stored link between one ChurchTools group and one external newsletter list. The provider/list ID pair can be linked to at most one group. This is configuration, not live delivery or subscriber status.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class NewsletterIntegrationsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupId property</summary>
+        /// <summary>ChurchTools group whose members are synchronized.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The listId property</summary>
+        /// <summary>ID of the ChurchTools mapping record; endpoint URLs identify it by group/provider/list instead.</summary>
+        public int? Id { get; set; }
+        /// <summary>Provider-specific list identifier. The list must not already be associated with another group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ListId { get; set; }
@@ -24,7 +27,7 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
 #else
         public string ListId { get; set; }
 #endif
-        /// <summary>The listName property</summary>
+        /// <summary>List display name cached when the mapping was created; may be null for legacy records and is not refreshed by this GET.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse_data.NewsletterIntegrationsPostResponse_data_listName? ListName { get; set; }
@@ -32,9 +35,9 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
 #else
         public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse_data.NewsletterIntegrationsPostResponse_data_listName ListName { get; set; }
 #endif
-        /// <summary>The optInRequired property</summary>
+        /// <summary>Whether subscriptions require consent; the provider or ChurchTools handles double opt-in depending on provider capability.</summary>
         public bool? OptInRequired { get; set; }
-        /// <summary>The provider property</summary>
+        /// <summary>Stored provider name. Use the canonical provider value returned by GET /newsletter-integrations when creating links.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Provider { get; set; }
@@ -68,6 +71,7 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "listId", n => { ListId = n.GetStringValue(); } },
                 { "listName", n => { ListName = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse_data.NewsletterIntegrationsPostResponse_data_listName>(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse_data.NewsletterIntegrationsPostResponse_data_listName.CreateFromDiscriminatorValue); } },
                 { "optInRequired", n => { OptInRequired = n.GetBoolValue(); } },
@@ -82,6 +86,7 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("groupId", GroupId);
+            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("listId", ListId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse_data.NewsletterIntegrationsPostResponse_data_listName>("listName", ListName);
             writer.WriteBoolValue("optInRequired", OptInRequired);

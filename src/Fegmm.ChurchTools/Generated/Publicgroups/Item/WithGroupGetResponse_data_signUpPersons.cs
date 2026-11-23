@@ -22,14 +22,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_person Person { get; set; }
 #endif
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        /// <summary>Existing membership/request status, or NOT_CLICKED for an eligible person not yet requested. CLICKED is a client state and is not returned.</summary>
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons"/> and sets the default values.
         /// </summary>
@@ -56,7 +50,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_person>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_person.CreateFromDiscriminatorValue); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_status>(); } },
             };
         }
         /// <summary>
@@ -67,7 +61,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_person>("person", Person);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

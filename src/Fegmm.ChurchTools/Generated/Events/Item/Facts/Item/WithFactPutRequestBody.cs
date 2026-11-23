@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Facts.Item
 {
+    /// <summary>
+    /// Replaces the value of an event fact, or creates it if none is stored yet. The same validation applies to creation and replacement.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithFactPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The value property</summary>
+        /// <summary>For numeric facts, prefer a JSON number. For select facts, send the configured option text from /facts/{id}.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFactPutRequestBody.WithFactPutRequestBody_value? Value { get; set; }

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Item.Item
 {
-    /// <summary>Whether to grant or revoke this permission. Revoked permissions are only supported for group_role permissions.</summary>
+    /// <summary>Grant a permission, or revoke a contribution for a concrete group_role. revoke is rejected for all other source domains.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithDomainPutRequestBody_type
     {

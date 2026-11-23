@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Children
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The visibility property</summary>
+        /// <summary>The visibility of a group.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Children.ChildrenGetResponse_data_domainAttributes_visibility? Visibility { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Children.ChildrenGetResponse_data_domainAttributes"/> and sets the default values.

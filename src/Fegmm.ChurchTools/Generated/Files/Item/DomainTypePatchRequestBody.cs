@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Files.Item
 {
+    /// <summary>
+    /// Updates one file and optionally copies it to another attachment context.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DomainTypePatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional target domain object to copy this file to</summary>
+        /// <summary>Target attachment context to which the file is copied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Files.Item.DomainTypePatchRequestBody_copyTo? CopyTo { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Files.Item
 #else
         public global::Fegmm.ChurchTools.Files.Item.DomainTypePatchRequestBody_copyTo CopyTo { get; set; }
 #endif
-        /// <summary>New display name for the file</summary>
+        /// <summary>Display name assigned to every matching file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Files.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>New sort key for the file</summary>
+        /// <summary>Sort key assigned to every matching file.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Files.Item.DomainTypePatchRequestBody"/> and sets the default values.

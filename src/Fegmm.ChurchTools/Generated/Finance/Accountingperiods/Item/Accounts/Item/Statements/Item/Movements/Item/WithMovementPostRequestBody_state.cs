@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.Item
 {
+    /// <summary>Target movement state. Returning from booked to another state does not undo or delete the existing transaction.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum WithMovementPostRequestBody_state
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "booked")]
         #pragma warning disable CS1591

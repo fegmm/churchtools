@@ -17,52 +17,52 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The editAgenda property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditAgenda { get; set; }
+        public List<int?>? EditAgenda { get; set; }
 #nullable restore
 #else
-        public List<double?> EditAgenda { get; set; }
+        public List<int?> EditAgenda { get; set; }
 #endif
         /// <summary>The editAgendaTemplates property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditAgendaTemplates { get; set; }
+        public List<int?>? EditAgendaTemplates { get; set; }
 #nullable restore
 #else
-        public List<double?> EditAgendaTemplates { get; set; }
+        public List<int?> EditAgendaTemplates { get; set; }
 #endif
         /// <summary>The editEvents property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditEvents { get; set; }
+        public List<int?>? EditEvents { get; set; }
 #nullable restore
 #else
-        public List<double?> EditEvents { get; set; }
+        public List<int?> EditEvents { get; set; }
 #endif
         /// <summary>The editFact property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditFact { get; set; }
+        public List<int?>? EditFact { get; set; }
 #nullable restore
 #else
-        public List<double?> EditFact { get; set; }
+        public List<int?> EditFact { get; set; }
 #endif
         /// <summary>The editMasterdata property</summary>
         public bool? EditMasterdata { get; set; }
         /// <summary>The editServicegroup property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditServicegroup { get; set; }
+        public List<int?>? EditServicegroup { get; set; }
 #nullable restore
 #else
-        public List<double?> EditServicegroup { get; set; }
+        public List<int?> EditServicegroup { get; set; }
 #endif
         /// <summary>The editSongcategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditSongcategory { get; set; }
+        public List<int?>? EditSongcategory { get; set; }
 #nullable restore
 #else
-        public List<double?> EditSongcategory { get; set; }
+        public List<int?> EditSongcategory { get; set; }
 #endif
         /// <summary>The editTemplate property</summary>
         public bool? EditTemplate { get; set; }
@@ -77,44 +77,44 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewAgenda property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewAgenda { get; set; }
+        public List<int?>? ViewAgenda { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewAgenda { get; set; }
+        public List<int?> ViewAgenda { get; set; }
 #endif
         /// <summary>The viewEvents property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewEvents { get; set; }
+        public List<int?>? ViewEvents { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewEvents { get; set; }
+        public List<int?> ViewEvents { get; set; }
 #endif
         /// <summary>The viewFact property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewFact { get; set; }
+        public List<int?>? ViewFact { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewFact { get; set; }
+        public List<int?> ViewFact { get; set; }
 #endif
         /// <summary>The viewHistory property</summary>
         public bool? ViewHistory { get; set; }
         /// <summary>The viewServicegroup property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewServicegroup { get; set; }
+        public List<int?>? ViewServicegroup { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewServicegroup { get; set; }
+        public List<int?> ViewServicegroup { get; set; }
 #endif
         /// <summary>The viewSongcategory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewSongcategory { get; set; }
+        public List<int?>? ViewSongcategory { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewSongcategory { get; set; }
+        public List<int?> ViewSongcategory { get; set; }
 #endif
         /// <summary>The viewSongStatistics property</summary>
         public bool? ViewSongStatistics { get; set; }
@@ -143,25 +143,25 @@ namespace Fegmm.ChurchTools.Permissions.Global
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "edit agenda", n => { EditAgenda = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit agenda templates", n => { EditAgendaTemplates = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit events", n => { EditEvents = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit fact", n => { EditFact = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit agenda", n => { EditAgenda = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit agenda templates", n => { EditAgendaTemplates = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit events", n => { EditEvents = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit fact", n => { EditFact = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
-                { "edit servicegroup", n => { EditServicegroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit songcategory", n => { EditSongcategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit servicegroup", n => { EditServicegroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit songcategory", n => { EditSongcategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit template", n => { EditTemplate = n.GetBoolValue(); } },
                 { "export facts", n => { ExportFacts = n.GetBoolValue(); } },
                 { "manage absent", n => { ManageAbsent = n.GetBoolValue(); } },
                 { "use ccli", n => { UseCcli = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view agenda", n => { ViewAgenda = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "view events", n => { ViewEvents = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "view fact", n => { ViewFact = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view agenda", n => { ViewAgenda = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view events", n => { ViewEvents = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view fact", n => { ViewFact = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view history", n => { ViewHistory = n.GetBoolValue(); } },
-                { "view servicegroup", n => { ViewServicegroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view servicegroup", n => { ViewServicegroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view song statistics", n => { ViewSongStatistics = n.GetBoolValue(); } },
-                { "view songcategory", n => { ViewSongcategory = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view songcategory", n => { ViewSongcategory = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -171,24 +171,24 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit agenda", EditAgenda);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit agenda templates", EditAgendaTemplates);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit events", EditEvents);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit fact", EditFact);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit agenda", EditAgenda);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit agenda templates", EditAgendaTemplates);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit events", EditEvents);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit fact", EditFact);
             writer.WriteBoolValue("edit masterdata", EditMasterdata);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit servicegroup", EditServicegroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit songcategory", EditSongcategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit servicegroup", EditServicegroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit songcategory", EditSongcategory);
             writer.WriteBoolValue("edit template", EditTemplate);
             writer.WriteBoolValue("export facts", ExportFacts);
             writer.WriteBoolValue("manage absent", ManageAbsent);
             writer.WriteBoolValue("use ccli", UseCcli);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view agenda", ViewAgenda);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view events", ViewEvents);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view fact", ViewFact);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view agenda", ViewAgenda);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view events", ViewEvents);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view fact", ViewFact);
             writer.WriteBoolValue("view history", ViewHistory);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view servicegroup", ViewServicegroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view songcategory", ViewSongcategory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view servicegroup", ViewServicegroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view songcategory", ViewSongcategory);
             writer.WriteBoolValue("view song statistics", ViewSongStatistics);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -7,16 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Eventservices
 {
+    /// <summary>
+    /// Change the number of service slots in one event.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventservicesPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The eventId property</summary>
-        public int? EventId { get; set; }
-        /// <summary>The services property</summary>
+        /// <summary>Desired counts for the listed services only. An empty array makes no changes. Supply each `serviceId` once: entries are processed against the initial slot snapshot, so repeated IDs do not represent successive updates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Eventservices.EventservicesPutRequestBody_services>? Services { get; set; }
@@ -49,7 +48,6 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "eventId", n => { EventId = n.GetIntValue(); } },
                 { "services", n => { Services = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Eventservices.EventservicesPutRequestBody_services>(global::Fegmm.ChurchTools.Events.Item.Eventservices.EventservicesPutRequestBody_services.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -60,7 +58,6 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("eventId", EventId);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Eventservices.EventservicesPutRequestBody_services>("services", Services);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Chat
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>ID of the group (`ctg`) or service-planning event (`cte`) associated with the room.</summary>
         public int? DomainId { get; set; }
-        /// <summary>The guid property</summary>
+        /// <summary>Stable ChurchTools chat identifier, not a Matrix room ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Guid { get; set; }
@@ -24,15 +24,9 @@ namespace Fegmm.ChurchTools.Chat
 #else
         public string Guid { get; set; }
 #endif
-        /// <summary>The prefix property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Prefix { get; set; }
-#nullable restore
-#else
-        public string Prefix { get; set; }
-#endif
-        /// <summary>The roomname property</summary>
+        /// <summary>`ctg` identifies a group and `cte` identifies a service-planning event.</summary>
+        public global::Fegmm.ChurchTools.Chat.ChatPostRequestBody_prefix? Prefix { get; set; }
+        /// <summary>Display name of the room.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Roomname { get; set; }
@@ -67,7 +61,7 @@ namespace Fegmm.ChurchTools.Chat
             {
                 { "domainId", n => { DomainId = n.GetIntValue(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
-                { "prefix", n => { Prefix = n.GetStringValue(); } },
+                { "prefix", n => { Prefix = n.GetEnumValue<global::Fegmm.ChurchTools.Chat.ChatPostRequestBody_prefix>(); } },
                 { "roomname", n => { Roomname = n.GetStringValue(); } },
             };
         }
@@ -80,7 +74,7 @@ namespace Fegmm.ChurchTools.Chat
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("domainId", DomainId);
             writer.WriteStringValue("guid", Guid);
-            writer.WriteStringValue("prefix", Prefix);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Chat.ChatPostRequestBody_prefix>("prefix", Prefix);
             writer.WriteStringValue("roomname", Roomname);
             writer.WriteAdditionalData(AdditionalData);
         }

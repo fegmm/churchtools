@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
 {
+    /// <summary>
+    /// Current user’s group-internal values for a target group, grouped by active module. Grants come from direct role assignments and inherited superior-group assignments. Flags default to false, maximum levels to 0, and selectable permissions can be 0 when absent or integer arrays when granted. Maximum unrestricted access uses 99999. Global grants and object policies are not included.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithGroupGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Group Internal Permission, which Affect a Person</summary>
+        /// <summary>Group-internal permission values from the churchdb module.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_churchdb? Churchdb { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
 #else
         public global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_churchdb Churchdb { get; set; }
 #endif
-        /// <summary>Group Internal Permission, which Affect a Person</summary>
+        /// <summary>Group-internal permission values from the churchservice module.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_churchservice? Churchservice { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
 #else
         public global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_churchservice Churchservice { get; set; }
 #endif
-        /// <summary>Group Internal Permission, which Affect a Person</summary>
+        /// <summary>Group-internal permission values from the finance module.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_finance? Finance { get; set; }

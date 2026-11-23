@@ -38,6 +38,8 @@ namespace Fegmm.ChurchTools.Addresses.Search
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Search.Search400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Search.Search403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse?> GetAsSearchGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Addresses.Search.SearchRequestBuilder.SearchRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +50,12 @@ namespace Fegmm.ChurchTools.Addresses.Search
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Addresses.Search.Search400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Addresses.Search.Search403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Search.SearchGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Searches for addresses across persons and a global geocoding service (e.g. Nominatim/Photon). Returns matching results from both sources. The query must be at least 2 characters long.
@@ -56,6 +63,8 @@ namespace Fegmm.ChurchTools.Addresses.Search
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Search.SearchResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Search.Search400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Search.Search403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSearchGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,12 @@ namespace Fegmm.ChurchTools.Addresses.Search
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Search.SearchResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Search.SearchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Addresses.Search.Search400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Addresses.Search.Search403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Search.SearchResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Search.SearchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Searches for addresses across persons and a global geocoding service (e.g. Nominatim/Photon). Returns matching results from both sources. The query must be at least 2 characters long.

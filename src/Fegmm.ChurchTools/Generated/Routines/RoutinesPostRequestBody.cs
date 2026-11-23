@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Routines
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Attributes of the context in which this routine is going to be executed.</summary>
+        /// <summary>Context for the currently supported group_membership domain. Group and role IDs are required by the domain handler.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainContext? DomainContext { get; set; }
@@ -34,7 +34,7 @@ namespace Fegmm.ChurchTools.Routines
         public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_domainType? DomainType { get; set; }
         /// <summary>The isEnabled property</summary>
         public bool? IsEnabled { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed automation name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -42,8 +42,10 @@ namespace Fegmm.ChurchTools.Routines
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The priority property</summary>
+        /// <summary>Execution order for routines bound to the same trigger. Lower values run first; routines with equal priority run by ascending ID.</summary>
         public int? Priority { get; set; }
+        /// <summary>Registered trigger whose domain type must match domainType. May be omitted while the selected domain type has exactly one trigger.</summary>
+        public global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_triggerKey? TriggerKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -77,6 +79,7 @@ namespace Fegmm.ChurchTools.Routines
                 { "isEnabled", n => { IsEnabled = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetIntValue(); } },
+                { "triggerKey", n => { TriggerKey = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_triggerKey>(); } },
             };
         }
         /// <summary>
@@ -92,6 +95,7 @@ namespace Fegmm.ChurchTools.Routines
             writer.WriteBoolValue("isEnabled", IsEnabled);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("priority", Priority);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.RoutinesPostRequestBody_triggerKey>("triggerKey", TriggerKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

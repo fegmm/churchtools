@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
         {
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. For update, supply at most one of currentIteration and waitingSince. currentIteration=0 is ignored by the current implementation; other integers have no minimum constraint. waitingSince is stored as a calendar date. A state change incompatible with the current step can return 422. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Only read for the update action. At most one state field can be supplied; an empty object is accepted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse?> PostAsWithRunActionPostResponseAsync(global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. For update, supply at most one of currentIteration and waitingSince. currentIteration=0 is ignored by the current implementation; other integers have no minimum constraint. waitingSince is stored as a calendar date. A state change incompatible with the current step can return 422. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Only read for the update action. At most one state field can be supplied; an empty object is accepted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithRunActionPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunAction404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionResponse>(requestInfo, global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available runs for the specified routine.
+        /// Requires routine administration for every associated group. Actions pause, resume, restart-routine, restart-step, skip-step and update change run state and then invoke the worker, so the returned status may already reflect further execution. For update, supply at most one of currentIteration and waitingSince. currentIteration=0 is ignored by the current implementation; other integers have no minimum constraint. waitingSince is stored as a calendar date. A state change incompatible with the current step can return 422. Use run IDs belonging to the route routine; the current backend authorizes routineId separately from the run lookup.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Only read for the update action. At most one state field can be supplied; an empty object is accepted.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

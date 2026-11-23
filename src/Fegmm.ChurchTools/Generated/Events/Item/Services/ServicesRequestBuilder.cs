@@ -16,14 +16,27 @@ namespace Fegmm.ChurchTools.Events.Item.Services
     public partial class ServicesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.services.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a reusable service role from /services</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("serviceId", position);
+                return new global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.services.item collection</summary>
+        /// <param name="position">ID of a reusable service role from /services</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("serviceId", position);
                 return new global::Fegmm.ChurchTools.Events.Item.Services.Item.WithServiceItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }

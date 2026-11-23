@@ -33,12 +33,14 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
         {
         }
         /// <summary>
-        /// Determine potential conflicts with booking.
+        /// Calculates overlapping occurrences of other pending or approved bookings for the proposed resource and schedule. Does not create a booking or reserve availability. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Preview conflicts for a proposed booking without saving it.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse?> PostAsConflictsPostResponseAsync(global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +52,22 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Determine potential conflicts with booking.
+        /// Calculates overlapping occurrences of other pending or approved bookings for the proposed resource and schedule. Does not create a booking or reserve availability. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Preview conflicts for a proposed booking without saving it.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsConflictsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +80,18 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Determine potential conflicts with booking.
+        /// Calculates overlapping occurrences of other pending or approved bookings for the proposed resource and schedule. Does not create a booking or reserve availability. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Preview conflicts for a proposed booking without saving it.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

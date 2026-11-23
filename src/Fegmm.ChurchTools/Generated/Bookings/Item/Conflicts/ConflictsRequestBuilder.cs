@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
         {
         }
         /// <summary>
-        /// Determine potential conflicts with updated booking.
+        /// Calculates conflicts for a replacement schedule using the stored booking’s resource. The booking itself is excluded; resourceId in the request is not used. Requires permission to update the booking. No changes are saved. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement schedule to preview against the stored booking’s resource. The current booking is excluded from conflicts. No data is saved and resourceId is not used.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse?> PostAsConflictsPostResponseAsync(global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Determine potential conflicts with updated booking.
+        /// Calculates conflicts for a replacement schedule using the stored booking’s resource. The booking itself is excluded; resourceId in the request is not used. Requires permission to update the booking. No changes are saved. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement schedule to preview against the stored booking’s resource. The current booking is excluded from conflicts. No data is saved and resourceId is not used.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsConflictsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.Conflicts.Conflicts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Determine potential conflicts with updated booking.
+        /// Calculates conflicts for a replacement schedule using the stored booking’s resource. The booking itself is excluded; resourceId in the request is not used. Requires permission to update the booking. No changes are saved. Returns the conflicting occurrences, whose titles may be anonymized. Adjacent timed bookings do not conflict. Repeated overlaps can return the same conflicting occurrence more than once. Conflicts that ended before or at the start of today in the installation&apos;s timezone are excluded; ongoing and today&apos;s all-day occurrences are included.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement schedule to preview against the stored booking’s resource. The current booking is excluded from conflicts. No data is saved and resourceId is not used.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

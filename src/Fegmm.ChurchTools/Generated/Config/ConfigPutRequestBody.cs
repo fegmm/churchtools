@@ -174,8 +174,30 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string ChurchdbBirthdaylistStatus { get; set; }
 #endif
+        /// <summary>The churchdb_cleverreach_client_id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChurchdbCleverreachClientId { get; set; }
+#nullable restore
+#else
+        public string ChurchdbCleverreachClientId { get; set; }
+#endif
+        /// <summary>The churchdb_cleverreach_client_secret property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChurchdbCleverreachClientSecret { get; set; }
+#nullable restore
+#else
+        public string ChurchdbCleverreachClientSecret { get; set; }
+#endif
         /// <summary>The churchdb_cleverreach_connected property</summary>
-        public global::Fegmm.ChurchTools.Config.ConfigPutRequestBody_churchdb_cleverreach_connected? ChurchdbCleverreachConnected { get; set; }
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected? ChurchdbCleverreachConnected { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected ChurchdbCleverreachConnected { get; set; }
+#endif
         /// <summary>The churchdb_emailseparator property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -666,6 +688,14 @@ namespace Fegmm.ChurchTools.Config
 #endif
         /// <summary>The site_offline property</summary>
         public bool? SiteOffline { get; set; }
+        /// <summary>The site_region property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SiteRegion { get; set; }
+#nullable restore
+#else
+        public string SiteRegion { get; set; }
+#endif
         /// <summary>The site_startpage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -754,7 +784,9 @@ namespace Fegmm.ChurchTools.Config
                 { "churchdb_archivedeletehistory", n => { ChurchdbArchivedeletehistory = n.GetBoolValue(); } },
                 { "churchdb_birthdaylist_station", n => { ChurchdbBirthdaylistStation = n.GetStringValue(); } },
                 { "churchdb_birthdaylist_status", n => { ChurchdbBirthdaylistStatus = n.GetStringValue(); } },
-                { "churchdb_cleverreach_connected", n => { ChurchdbCleverreachConnected = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody_churchdb_cleverreach_connected>(); } },
+                { "churchdb_cleverreach_client_id", n => { ChurchdbCleverreachClientId = n.GetStringValue(); } },
+                { "churchdb_cleverreach_client_secret", n => { ChurchdbCleverreachClientSecret = n.GetStringValue(); } },
+                { "churchdb_cleverreach_connected", n => { ChurchdbCleverreachConnected = n.GetObjectValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected>(global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected.CreateFromDiscriminatorValue); } },
                 { "churchdb_emailseparator", n => { ChurchdbEmailseparator = n.GetStringValue(); } },
                 { "churchdb_groupnotchoosable", n => { ChurchdbGroupnotchoosable = n.GetIntValue(); } },
                 { "churchdb_home_lat", n => { ChurchdbHomeLat = n.GetStringValue(); } },
@@ -859,6 +891,7 @@ namespace Fegmm.ChurchTools.Config
                 { "site_mail", n => { SiteMail = n.GetStringValue(); } },
                 { "site_name", n => { SiteName = n.GetStringValue(); } },
                 { "site_offline", n => { SiteOffline = n.GetBoolValue(); } },
+                { "site_region", n => { SiteRegion = n.GetStringValue(); } },
                 { "site_startpage", n => { SiteStartpage = n.GetStringValue(); } },
                 { "support-user-active-since", n => { SupportUserActiveSince = n.GetDateTimeOffsetValue(); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
@@ -909,7 +942,9 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteBoolValue("churchdb_archivedeletehistory", ChurchdbArchivedeletehistory);
             writer.WriteStringValue("churchdb_birthdaylist_station", ChurchdbBirthdaylistStation);
             writer.WriteStringValue("churchdb_birthdaylist_status", ChurchdbBirthdaylistStatus);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody_churchdb_cleverreach_connected>("churchdb_cleverreach_connected", ChurchdbCleverreachConnected);
+            writer.WriteStringValue("churchdb_cleverreach_client_id", ChurchdbCleverreachClientId);
+            writer.WriteStringValue("churchdb_cleverreach_client_secret", ChurchdbCleverreachClientSecret);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected>("churchdb_cleverreach_connected", ChurchdbCleverreachConnected);
             writer.WriteStringValue("churchdb_emailseparator", ChurchdbEmailseparator);
             writer.WriteIntValue("churchdb_groupnotchoosable", ChurchdbGroupnotchoosable);
             writer.WriteStringValue("churchdb_home_lat", ChurchdbHomeLat);
@@ -1014,11 +1049,72 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteStringValue("site_mail", SiteMail);
             writer.WriteStringValue("site_name", SiteName);
             writer.WriteBoolValue("site_offline", SiteOffline);
+            writer.WriteStringValue("site_region", SiteRegion);
             writer.WriteStringValue("site_startpage", SiteStartpage);
             writer.WriteDateTimeOffsetValue("support-user-active-since", SupportUserActiveSince);
             writer.WriteStringValue("timezone", Timezone);
             writer.WriteStringValue("welcome", Welcome);
             writer.WriteStringValue("welcome_subtext", WelcomeSubtext);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ConfigPutRequestBody_churchdb_cleverreach_connected : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Config.ConfigPutRequestBody.ConfigPutRequestBody_churchdb_cleverreach_connected();
+                if(parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

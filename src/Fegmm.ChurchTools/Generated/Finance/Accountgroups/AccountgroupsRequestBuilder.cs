@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
         {
         }
         /// <summary>
-        /// Get all account groups ordered by id
+        /// Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Returns the complete, unpaginated list ordered by sortKey, then name, ascending. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse?> GetAsAccountgroupsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all account groups ordered by id
+        /// Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Returns the complete, unpaginated list ordered by sortKey, then name, ascending. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAccountgroupsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,22 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new account group
+        /// Creates finance master data. Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Requires finance “edit masterdata”. Names must be unique across this resource. The successful response uses HTTP 200.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse?> PostAsAccountgroupsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +126,24 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new account group
+        /// Creates finance master data. Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Requires finance “edit masterdata”. Names must be unique across this resource. The successful response uses HTTP 200.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAccountgroupsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +156,16 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Accountgroups.Accountgroups404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all account groups ordered by id
+        /// Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Returns the complete, unpaginated list ordered by sortKey, then name, ascending. meta.count is the number returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +184,10 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
             return requestInfo;
         }
         /// <summary>
-        /// Create new account group
+        /// Creates finance master data. Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts. Requires finance “edit masterdata”. Names must be unique across this resource. The successful response uses HTTP 200.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

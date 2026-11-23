@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
     /// <summary>
-    /// Key-Value Mapping of person fields in group. Key: Person field name; Value: Input
+    /// Person fields to update after membership creation, keyed by API field name. Only names configured as person fields for this group are applied; other names are ignored. Send an empty object when no changes are needed.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PersonsPutRequestBody_group_personFields : IAdditionalDataHolder, IParsable

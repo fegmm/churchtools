@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Roles.Item
 {
+    /// <summary>
+    /// Change only the supplied settings for a role in one group; omitted fields retain their current values.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithRolePatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The canReadChat property</summary>
+        /// <summary>Allow members in this role to read the group chat.</summary>
         public bool? CanReadChat { get; set; }
-        /// <summary>The canWriteChat property</summary>
+        /// <summary>Allow members in this role to write in the group chat.</summary>
         public bool? CanWriteChat { get; set; }
-        /// <summary>The countsTowardsSeats property</summary>
+        /// <summary>Count memberships in this role towards the group&apos;s participant capacity.</summary>
         public bool? CountsTowardsSeats { get; set; }
-        /// <summary>The forceTwoFactorAuth property</summary>
+        /// <summary>Require members in this role to use two-factor authentication.</summary>
         public bool? ForceTwoFactorAuth { get; set; }
-        /// <summary>The growPathId property</summary>
+        /// <summary>Set the growth-path association for this role in this group. Send null to clear it; omit the field to keep the current value.</summary>
         public int? GrowPathId { get; set; }
-        /// <summary>The htmlTemplateIds property</summary>
+        /// <summary>Replace the list of HTML templates available for membership documents in this role. Send an empty array to clear the list; null is not accepted. Newly added templates must support group membership documents.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? HtmlTemplateIds { get; set; }
@@ -32,9 +33,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Roles.Item
 #else
         public List<int?> HtmlTemplateIds { get; set; }
 #endif
-        /// <summary>The isActive property</summary>
+        /// <summary>Enable or disable this role in the group. The default role cannot be deactivated. This does not set the membership status of individual people.</summary>
         public bool? IsActive { get; set; }
-        /// <summary>The receiveQRCode property</summary>
+        /// <summary>Enable check-in QR codes for members in this role.</summary>
         public bool? ReceiveQRCode { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Roles.Item.WithRolePatchRequestBody"/> and sets the default values.

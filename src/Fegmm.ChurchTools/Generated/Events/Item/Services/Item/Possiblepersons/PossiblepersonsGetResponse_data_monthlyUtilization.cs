@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 {
+    /// <summary>
+    /// Counts of valid assignments in the same service group, including outstanding and confirmed assignments. Keys are YYYY-MM, initialized from four months before the event and advanced six times by calendar months; values include zero. Counts are per assignment, not per distinct event.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PossiblepersonsGetResponse_data_monthlyUtilization : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

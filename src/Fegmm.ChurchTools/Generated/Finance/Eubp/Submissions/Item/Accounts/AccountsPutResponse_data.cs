@@ -8,12 +8,12 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
 {
     /// <summary>
-    /// Unified account view across submission periods
+    /// Accounts merged across selected client/year rows by exact number|name. Only accounts with bookings are listed; fields that differ by year/client are combined.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AccountsPutResponse_data : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Name of the account group</summary>
+        /// <summary>Account-group name of the first encountered merged account; other years/clients can have different groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountGroupName { get; set; }
@@ -23,9 +23,9 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether this is a donation account</summary>
+        /// <summary>Whether this is a donation account True when true for at least one merged account. True when true for at least one merged account.</summary>
         public bool? IsDonationAccount { get; set; }
-        /// <summary>Unique key in format &quot;number|name&quot;</summary>
+        /// <summary>Opaque selection key composed of account number, a vertical bar and account name. Reuse the returned key exactly.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get; set; }
@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
 #else
         public string Key { get; set; }
 #endif
-        /// <summary>Whether this account is mandatory for euBP</summary>
+        /// <summary>Whether this account is mandatory for euBP True when true for at least one merged account. True when true for at least one merged account.</summary>
         public bool? Mandatory { get; set; }
         /// <summary>Account name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,9 +51,9 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>Whether this account is selected</summary>
+        /// <summary>True if at least one merged account is mandatory, already transmitted or additionally selected.</summary>
         public bool? Selected { get; set; }
-        /// <summary>Whether this account was already transmitted</summary>
+        /// <summary>Whether this account was already transmitted True when true for at least one merged account. True when true for at least one merged account.</summary>
         public bool? Transmitted { get; set; }
         /// <summary>Years in which this account has bookings</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

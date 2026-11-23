@@ -7,15 +7,42 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Posts.Item
 {
+    /// <summary>
+    /// Public image metadata included with the post, also for anonymous readers who may view it. External posts use false/null when metadata is unavailable.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithPostGetResponse_data_imagesMeta : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The aspectRatio property</summary>
+        /// <summary>Whether the image was generated with AI.</summary>
+        public bool? AiGenerated { get; set; }
+        /// <summary>Image credit or attribution.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Annotation { get; set; }
+#nullable restore
+#else
+        public string Annotation { get; set; }
+#endif
+        /// <summary>Attribution link.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AnnotationLink { get; set; }
+#nullable restore
+#else
+        public string AnnotationLink { get; set; }
+#endif
+        /// <summary>Image width divided by height, if known.</summary>
         public double? AspectRatio { get; set; }
+        /// <summary>Alternative text describing the image for screen readers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>The imageUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,7 +76,11 @@ namespace Fegmm.ChurchTools.Posts.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "aiGenerated", n => { AiGenerated = n.GetBoolValue(); } },
+                { "annotation", n => { Annotation = n.GetStringValue(); } },
+                { "annotationLink", n => { AnnotationLink = n.GetStringValue(); } },
                 { "aspectRatio", n => { AspectRatio = n.GetDoubleValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
             };
         }
@@ -60,7 +91,11 @@ namespace Fegmm.ChurchTools.Posts.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("aiGenerated", AiGenerated);
+            writer.WriteStringValue("annotation", Annotation);
+            writer.WriteStringValue("annotationLink", AnnotationLink);
             writer.WriteDoubleValue("aspectRatio", AspectRatio);
+            writer.WriteStringValue("description", Description);
             writer.WriteStringValue("imageUrl", ImageUrl);
             writer.WriteAdditionalData(AdditionalData);
         }

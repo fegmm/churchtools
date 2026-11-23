@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Agendatemplates.Item.Export
 {
-    /// <summary>Agenda export output format</summary>
+    /// <summary>Target presentation software. SongBeamer exports `.sng` files; ProPresenter 6 exports `.pro6` files.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostFormatQueryParameterType
     {

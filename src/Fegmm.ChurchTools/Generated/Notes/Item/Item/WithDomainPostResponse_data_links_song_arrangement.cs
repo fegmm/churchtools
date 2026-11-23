@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Notes.Item.Item
 {
+    /// <summary>
+    /// Link from a note to a business object, with the visibility settings for that domain. Several links can share the same note text.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainPostResponse_data_links_song_arrangement : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The commentViewerId property</summary>
+        /// <summary>Person-comment visibility category. Used for person-domain filtering, not for other note domains.</summary>
         public int? CommentViewerId { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>ID of the linked business object.</summary>
         public int? DomainId { get; set; }
-        /// <summary>Domain types that notes can be used with</summary>
+        /// <summary>Kinds of objects with attached notes. Notes for `follow_up` can be read here but must be created through the follow-up API.</summary>
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_song_arrangement_domainType? DomainType { get; set; }
-        /// <summary>The securityLevelId property</summary>
+        /// <summary>Visibility threshold used for group notes. Other current domains do not filter note lists by this value.</summary>
         public int? SecurityLevelId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse_data_links_song_arrangement"/> and sets the default values.

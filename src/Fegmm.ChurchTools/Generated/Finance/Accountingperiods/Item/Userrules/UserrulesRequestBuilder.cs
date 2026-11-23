@@ -32,9 +32,14 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
         public UserrulesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/userrules", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns all suggestion rules for an accounting period, ordered by sortKey ascending, without pagination. Both reading and replacing these rules require edit accounting period permission. meta.count is the number returned.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse?> GetAsUserrulesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -45,11 +50,21 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns all suggestion rules for an accounting period, ordered by sortKey ascending, without pagination. Both reading and replacing these rules require edit accounting period permission. meta.count is the number returned.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsUserrulesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,15 +76,22 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Replaces the entire rule set for an accounting period and returns the new records ordered by sortKey. Send rules: [] to remove all rules. Existing IDs are discarded and newly inserted rules receive new IDs. Requires edit accounting period permission. This saves rules only; it does not regenerate existing movement suggestions. Deletion and insertion are not enclosed in a single transaction.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of an accounting period’s rules. Existing rule IDs are discarded.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse?> PutAsUserrulesPutResponseAsync(global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -81,15 +103,22 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Replaces the entire rule set for an accounting period and returns the new records ordered by sortKey. Send rules: [] to remove all rules. Existing IDs are discarded and newly inserted rules receive new IDs. Requires edit accounting period permission. This saves rules only; it does not regenerate existing movement suggestions. Deletion and insertion are not enclosed in a single transaction.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of an accounting period’s rules. Existing rule IDs are discarded.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsUserrulesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,8 +131,16 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.Userrules403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules.UserrulesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns all suggestion rules for an accounting period, ordered by sortKey ascending, without pagination. Both reading and replacing these rules require edit accounting period permission. meta.count is the number returned.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,10 +158,10 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
             return requestInfo;
         }
         /// <summary>
-        /// TODO 200
+        /// Replaces the entire rule set for an accounting period and returns the new records ordered by sortKey. Send rules: [] to remove all rules. Existing IDs are discarded and newly inserted rules receive new IDs. Requires edit accounting period permission. This saves rules only; it does not regenerate existing movement suggestions. Deletion and insertion are not enclosed in a single transaction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete replacement of an accounting period’s rules. Existing rule IDs are discarded.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

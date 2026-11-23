@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Reference records used by the Event module. IDs in assignments, event facts and song arrangements refer to these configurable records. Their names and IDs are installation-specific, not enums.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data? Data { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data Data { get; set; }
 #endif
-        /// <summary>The meta property</summary>
+        /// <summary>Number of records in each corresponding data array. These are counts, not version numbers or pagination totals.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_meta? Meta { get; set; }

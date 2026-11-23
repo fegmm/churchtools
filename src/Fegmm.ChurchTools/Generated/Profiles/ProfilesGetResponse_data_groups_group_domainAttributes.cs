@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Profiles
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The visibility property</summary>
+        /// <summary>The visibility of a group.</summary>
         public global::Fegmm.ChurchTools.Profiles.ProfilesGetResponse_data_groups_group_domainAttributes_visibility? Visibility { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Profiles.ProfilesGetResponse_data_groups_group_domainAttributes"/> and sets the default values.

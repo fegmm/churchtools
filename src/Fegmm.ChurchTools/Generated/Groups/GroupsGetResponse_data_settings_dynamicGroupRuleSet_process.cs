@@ -7,14 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups
 {
+    /// <summary>
+    /// Defines how a person is placed in the dynamic group.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class GroupsGetResponse_data_settings_dynamicGroupRuleSet_process : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupAndQueryResult property</summary>
+        /// <summary>People who are both current members and part of this rule’s result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult? GroupAndQueryResult { get; set; }
@@ -22,7 +21,7 @@ namespace Fegmm.ChurchTools.Groups
 #else
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult GroupAndQueryResult { get; set; }
 #endif
-        /// <summary>The groupOnly property</summary>
+        /// <summary>People who already belong to the group but are absent from this rule’s result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupOnly? GroupOnly { get; set; }
@@ -30,7 +29,7 @@ namespace Fegmm.ChurchTools.Groups
 #else
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupOnly GroupOnly { get; set; }
 #endif
-        /// <summary>The queryResultOnly property</summary>
+        /// <summary>People in the query result who are not current members; only the none source-state key is valid.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly? QueryResultOnly { get; set; }
@@ -38,13 +37,6 @@ namespace Fegmm.ChurchTools.Groups
 #else
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly QueryResultOnly { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process"/> and sets the default values.
-        /// </summary>
-        public GroupsGetResponse_data_settings_dynamicGroupRuleSet_process()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -78,7 +70,6 @@ namespace Fegmm.ChurchTools.Groups
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupAndQueryResult>("groupAndQueryResult", GroupAndQueryResult);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_groupOnly>("groupOnly", GroupOnly);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly>("queryResultOnly", QueryResultOnly);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

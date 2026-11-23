@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Meetingrequests.Reply
 {
+    /// <summary>
+    /// Reply forwarded by the external calendar-mail processor. The token alone identifies and authorizes one invitation; partstat is supplied separately from the ICS payload.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ReplyPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Raw ICS content from the external calendar reply email</summary>
+        /// <summary>Raw ICS reply used to compare appointment scope.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? IcsContent { get; set; }
@@ -22,9 +23,9 @@ namespace Fegmm.ChurchTools.Meetingrequests.Reply
 #else
         public string IcsContent { get; set; }
 #endif
-        /// <summary>The participation status from the ICS reply</summary>
+        /// <summary>Participation status supplied by the calendar-mail processor.</summary>
         public global::Fegmm.ChurchTools.Meetingrequests.Reply.ReplyPostRequestBody_partstat? Partstat { get; set; }
-        /// <summary>The reply token embedded in the ICS calendar invite</summary>
+        /// <summary>Reply token embedded in the invitation. Must exist in the meetingrequest_reply domain and remain valid. It is not consumed by this request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get; set; }

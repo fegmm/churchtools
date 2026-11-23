@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Growth path master data</summary>
+        /// <summary>A growth-path stage used to classify a person’s progress through group participation. Group-type roles and concrete group roles reference its ID. Person calculation selects the matching stage with the highest sortKey; this catalog is not a per-person activity history.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsPostResponse_data? Data { get; set; }

@@ -17,10 +17,10 @@ namespace Fegmm.ChurchTools.Person.Sexes
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public UntypedNode Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_data> Data { get; set; }
 #endif
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Fegmm.ChurchTools.Person.Sexes
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_data>(global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_meta>(global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Fegmm.ChurchTools.Person.Sexes
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }

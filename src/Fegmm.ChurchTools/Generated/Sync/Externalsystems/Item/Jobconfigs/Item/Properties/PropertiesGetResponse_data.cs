@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainType property</summary>
+        /// <summary>Domain configured for the job.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainType { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties
 #else
         public string DomainType { get; set; }
 #endif
-        /// <summary>The externalSystem property</summary>
+        /// <summary>Configured external connection with masked access credentials.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Properties.PropertiesGetResponse_data_externalSystem? ExternalSystem { get; set; }

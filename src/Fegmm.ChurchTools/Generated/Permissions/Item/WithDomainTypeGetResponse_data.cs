@@ -7,22 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Item
 {
+    /// <summary>
+    /// One raw stored grant or revocation. Effective access also depends on other sources, inheritance and object policies. A selectable permission uses one row per dataId; write requests accept several data IDs at once.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainTypeGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Numeric permission key from the internal authorization table</summary>
         public int? AuthId { get; set; }
-        /// <summary>Optional permission data ID, or null for unrestricted data access</summary>
+        /// <summary>Concrete selection ID, -1 for unrestricted access including future selections, or null for a permission without a data selection. Null must not be interpreted as unrestricted data access.</summary>
         public int? DataId { get; set; }
         /// <summary>ID of the object the permission belongs to</summary>
         public int? DomainId { get; set; }
-        /// <summary>Permission domain type</summary>
+        /// <summary>Assignment owner: person status, role template of a group type, role in a concrete group, or direct person assignment. These are assignment sources, not necessarily the objects on which the permission takes effect.</summary>
         public global::Fegmm.ChurchTools.Permissions.Item.WithDomainTypeGetResponse_data_domainType? DomainType { get; set; }
-        /// <summary>Whether the permission is inherited to subordinate objects</summary>
+        /// <summary>Whether this source applies through inheritance into subordinate groups; not a statement that the current response row was inherited.</summary>
         public bool? IsInherited { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

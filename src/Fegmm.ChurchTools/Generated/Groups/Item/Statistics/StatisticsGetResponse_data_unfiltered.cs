@@ -7,22 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Statistics
 {
+    /// <summary>
+    /// Group-wide capacity counters, independent of the caller’s individual member visibility. These counters have different role/status scopes and are not a partition of one common total.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatisticsGetResponse_data_unfiltered : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Count of all members (excluding hidden roles and to delete)</summary>
+        /// <summary>Non-archived memberships in non-hidden roles of this group type, excluding to_delete; includes requested/waiting memberships.</summary>
         public int? AllPlaces { get; set; }
-        /// <summary>Count of free places in group</summary>
+        /// <summary>maxMembers minus takenPlaces, clamped to zero. Null means no maximum is configured; requested/waiting places are not subtracted.</summary>
         public int? FreePlaces { get; set; }
-        /// <summary>Count of requested places</summary>
+        /// <summary>Non-archived requested/waiting memberships in seat-counting roles of this group type. Includes entries already assigned a waiting-list position.</summary>
         public int? RequestedPlaces { get; set; }
-        /// <summary>Count of taken places in group</summary>
+        /// <summary>Active, non-archived memberships in active, non-hidden group roles configured to count toward seats.</summary>
         public int? TakenPlaces { get; set; }
-        /// <summary>Count of people on waiting list</summary>
+        /// <summary>Subset of requestedPlaces with a non-null waiting-list position, or zero if the group’s waiting list is disabled.</summary>
         public int? WaitinglistPlaces { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Statistics.StatisticsGetResponse_data_unfiltered"/> and sets the default values.

@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Conflicts.Item
 {
     /// <summary>
-    /// A sync conflict object holds information about the type of conflict, the corresponding source and the entity mapping.
+    /// Stored conflict record. Updating or deleting this record does not itself synchronize or resolve the underlying entities.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ConflictsGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Array of relevant meta information</summary>
+        /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_data>? Data { get; set; }
@@ -23,18 +23,12 @@ namespace Fegmm.ChurchTools.Sync.Conflicts.Item
 #else
         public List<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_data> Data { get; set; }
 #endif
-        /// <summary>Entity Mapping Id</summary>
+        /// <summary>Relationship affected by the conflict.</summary>
         public int? EntityMappingId { get; set; }
-        /// <summary>Conflict Id</summary>
+        /// <summary>Conflict ID</summary>
         public int? Id { get; set; }
-        /// <summary>Job Id, where conflict appeared</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? JobId { get; set; }
-#nullable restore
-#else
-        public string JobId { get; set; }
-#endif
+        /// <summary>Identifier of the sync job run that produced the conflict; not the numeric job configuration ID.</summary>
+        public Guid? JobId { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -43,7 +37,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts.Item
 #else
         public global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>Conflict Type</summary>
+        /// <summary>Conflict category. Values use underscores and are case-sensitive; CT denotes ChurchTools.</summary>
         public global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data"/> and sets the default values.
@@ -73,7 +67,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts.Item
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_data>(global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "entityMappingId", n => { EntityMappingId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "jobId", n => { JobId = n.GetStringValue(); } },
+                { "jobId", n => { JobId = n.GetGuidValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_meta>(global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_type>(); } },
             };
@@ -88,7 +82,7 @@ namespace Fegmm.ChurchTools.Sync.Conflicts.Item
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_data>("data", Data);
             writer.WriteIntValue("entityMappingId", EntityMappingId);
             writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("jobId", JobId);
+            writer.WriteGuidValue("jobId", JobId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_meta>("meta", Meta);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Conflicts.Item.ConflictsGetResponse_data_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);

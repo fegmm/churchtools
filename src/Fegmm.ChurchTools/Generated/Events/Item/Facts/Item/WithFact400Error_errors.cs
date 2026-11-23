@@ -22,6 +22,8 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
 #else
         public global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors_args Args { get; set; }
 #endif
+        /// <summary>The date property</summary>
+        public DateTimeOffset? Date { get; set; }
         /// <summary>The fieldId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -45,6 +47,14 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
 #nullable restore
 #else
         public string MessageKey { get; set; }
+#endif
+        /// <summary>type unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Value { get; set; }
+#nullable restore
+#else
+        public UntypedNode Value { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors"/> and sets the default values.
@@ -72,9 +82,11 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "args", n => { Args = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors_args>(global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors_args.CreateFromDiscriminatorValue); } },
+                { "date", n => { Date = n.GetDateTimeOffsetValue(); } },
                 { "fieldId", n => { FieldId = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "messageKey", n => { MessageKey = n.GetStringValue(); } },
+                { "value", n => { Value = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -85,9 +97,11 @@ namespace Fegmm.ChurchTools.Events.Item.Facts.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Facts.Item.WithFact400Error_errors_args>("args", Args);
+            writer.WriteDateTimeOffsetValue("date", Date);
             writer.WriteStringValue("fieldId", FieldId);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("messageKey", MessageKey);
+            writer.WriteObjectValue<UntypedNode>("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

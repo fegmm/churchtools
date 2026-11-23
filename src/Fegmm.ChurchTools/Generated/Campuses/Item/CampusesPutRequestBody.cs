@@ -7,40 +7,44 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Campuses.Item
 {
+    /// <summary>
+    /// Partial campus update despite the PUT method. Every field is optional. Omitted or null values retain their existing values; an empty object leaves the campus unchanged. The ID comes from the URL.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CampusesPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>New name. Omitted or null retains the current value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Name { get; set; }
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name? Name { get; set; }
 #nullable restore
 #else
-        public string Name { get; set; }
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name Name { get; set; }
 #endif
-        /// <summary>The shorty property</summary>
+        /// <summary>New abbreviation. Omitted or null retains the current value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Shorty { get; set; }
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty? Shorty { get; set; }
 #nullable restore
 #else
-        public string Shorty { get; set; }
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
-        public int? SortKey { get; set; }
+        /// <summary>New display-order value. Omitted or null retains the current value.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey? SortKey { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey SortKey { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody"/> and sets the default values.
         /// </summary>
         public CampusesPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -60,10 +64,9 @@ namespace Fegmm.ChurchTools.Campuses.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
-                { "shorty", n => { Shorty = n.GetStringValue(); } },
-                { "sortKey", n => { SortKey = n.GetIntValue(); } },
+                { "name", n => { Name = n.GetObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name>(global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name.CreateFromDiscriminatorValue); } },
+                { "shorty", n => { Shorty = n.GetObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty>(global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty.CreateFromDiscriminatorValue); } },
+                { "sortKey", n => { SortKey = n.GetObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey>(global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -73,11 +76,208 @@ namespace Fegmm.ChurchTools.Campuses.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("shorty", Shorty);
-            writer.WriteIntValue("sortKey", SortKey);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name>("name", Name);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty>("shorty", Shorty);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey>("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class CampusesPutRequestBody_name : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1? CampusesPutRequestBodyNameMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1 CampusesPutRequestBodyNameMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_name();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.CampusesPutRequestBodyNameMember1 = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(CampusesPutRequestBodyNameMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CampusesPutRequestBodyNameMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_nameMember1>(null, CampusesPutRequestBodyNameMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class CampusesPutRequestBody_shorty : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1? CampusesPutRequestBodyShortyMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1 CampusesPutRequestBodyShortyMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_shorty();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.CampusesPutRequestBodyShortyMember1 = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(CampusesPutRequestBodyShortyMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CampusesPutRequestBodyShortyMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_shortyMember1>(null, CampusesPutRequestBodyShortyMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1"/>, <see cref="int"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class CampusesPutRequestBody_sortKey : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1? CampusesPutRequestBodySortKeyMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1 CampusesPutRequestBodySortKeyMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody.CampusesPutRequestBody_sortKey();
+                if(parseNode.GetIntValue() is int integerValue)
+                {
+                    result.Integer = integerValue;
+                }
+                else {
+                    result.CampusesPutRequestBodySortKeyMember1 = new global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(CampusesPutRequestBodySortKeyMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(CampusesPutRequestBodySortKeyMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Integer != null)
+                {
+                    writer.WriteIntValue(null, Integer);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody_sortKeyMember1>(null, CampusesPutRequestBodySortKeyMember1);
+                }
+            }
         }
     }
 }

@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
 {
     /// <summary>
-    /// Group Internal Permission, which Affect a Person
+    /// Group-internal permission values from the finance module.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithGroupGetResponse_data_finance : IAdditionalDataHolder, IParsable

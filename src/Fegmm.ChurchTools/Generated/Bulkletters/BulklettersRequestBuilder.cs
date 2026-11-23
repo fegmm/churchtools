@@ -65,11 +65,13 @@ namespace Fegmm.ChurchTools.Bulkletters
         {
         }
         /// <summary>
-        /// Returns all bulkletters that the current user has created (or that have no owner). The list is not wrapped in a `data` envelope.
+        /// Lists the current user’s mail-merge jobs and jobs with created_pid=0. Requires edit bulkletter permission. Returns a bare array without data or meta; no pagination, status filter or ordering is defined.
         /// </summary>
         /// <returns>A List&lt;global::Fegmm.ChurchTools.Bulkletters.Bulkletters&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<List<global::Fegmm.ChurchTools.Bulkletters.Bulkletters>?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,16 +82,24 @@ namespace Fegmm.ChurchTools.Bulkletters
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Fegmm.ChurchTools.Bulkletters.Bulkletters>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Bulkletters.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error.CreateFromDiscriminatorValue },
+            };
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Fegmm.ChurchTools.Bulkletters.Bulkletters>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.Bulkletters.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a new bulkletter and immediately schedules a background job to render the PDF. The created bulkletter starts with status `TODO` and transitions to `IN_PROGRESS`/`DONE` once the worker has finished. The response includes a `Location` header that points to the newly created bulkletter.
+        /// Schedules a mail-merge rendering job and starts the worker in the background. Requires edit bulkletter permission and access to the selected HTML template. Returns HTTP 200 with only {id}, plus a Location header for the job; it does not return the job object or finished PDF. Poll that URL until the job is DONE and has fileId/url. The final download is a ZIP containing individual PDFs. groupByHousehold groups exact addresses rather than family relationships.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a mail-merge job using an HTML template and selected person IDs. Requires edit bulkletter permission and visibility of the template. Successful creation only schedules rendering.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse?> PostAsBulklettersPostResponseAsync(global::Fegmm.ChurchTools.Bulkletters.BulklettersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -101,15 +111,24 @@ namespace Fegmm.ChurchTools.Bulkletters
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bulkletters.Bulkletters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new bulkletter and immediately schedules a background job to render the PDF. The created bulkletter starts with status `TODO` and transitions to `IN_PROGRESS`/`DONE` once the worker has finished. The response includes a `Location` header that points to the newly created bulkletter.
+        /// Schedules a mail-merge rendering job and starts the worker in the background. Requires edit bulkletter permission and access to the selected HTML template. Returns HTTP 200 with only {id}, plus a Location header for the job; it does not return the job object or finished PDF. Poll that URL until the job is DONE and has fileId/url. The final download is a ZIP containing individual PDFs. groupByHousehold groups exact addresses rather than family relationships.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkletters.BulklettersResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a mail-merge job using an HTML template and selected person IDs. Requires edit bulkletter permission and visibility of the template. Successful creation only schedules rendering.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bulkletters.Bulkletters404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsBulklettersPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,10 +141,16 @@ namespace Fegmm.ChurchTools.Bulkletters
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.BulklettersResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.BulklettersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bulkletters.Bulkletters400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bulkletters.Bulkletters403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bulkletters.Bulkletters404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bulkletters.BulklettersResponse>(requestInfo, global::Fegmm.ChurchTools.Bulkletters.BulklettersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all bulkletters that the current user has created (or that have no owner). The list is not wrapped in a `data` envelope.
+        /// Lists the current user’s mail-merge jobs and jobs with created_pid=0. Requires edit bulkletter permission. Returns a bare array without data or meta; no pagination, status filter or ordering is defined.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -144,10 +169,10 @@ namespace Fegmm.ChurchTools.Bulkletters
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new bulkletter and immediately schedules a background job to render the PDF. The created bulkletter starts with status `TODO` and transitions to `IN_PROGRESS`/`DONE` once the worker has finished. The response includes a `Location` header that points to the newly created bulkletter.
+        /// Schedules a mail-merge rendering job and starts the worker in the background. Requires edit bulkletter permission and access to the selected HTML template. Returns HTTP 200 with only {id}, plus a Location header for the job; it does not return the job object or finished PDF. Poll that URL until the job is DONE and has fileId/url. The final download is a ZIP containing individual PDFs. groupByHousehold groups exact addresses rather than family relationships.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a mail-merge job using an HTML template and selected person IDs. Requires edit bulkletter permission and visibility of the template. Successful creation only schedules rendering.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

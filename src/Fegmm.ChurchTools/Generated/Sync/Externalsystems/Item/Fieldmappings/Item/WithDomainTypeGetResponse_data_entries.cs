@@ -17,18 +17,18 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         /// <summary>The propertyMappingsESToMaster property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster? PropertyMappingsESToMaster { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster>? PropertyMappingsESToMaster { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster PropertyMappingsESToMaster { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster> PropertyMappingsESToMaster { get; set; }
 #endif
         /// <summary>The propertyMappingsMasterToES property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES? PropertyMappingsMasterToES { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES>? PropertyMappingsMasterToES { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES PropertyMappingsMasterToES { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES> PropertyMappingsMasterToES { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries"/> and sets the default values.
@@ -55,8 +55,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "propertyMappingsESToMaster", n => { PropertyMappingsESToMaster = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster.CreateFromDiscriminatorValue); } },
-                { "propertyMappingsMasterToES", n => { PropertyMappingsMasterToES = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES.CreateFromDiscriminatorValue); } },
+                { "propertyMappingsESToMaster", n => { PropertyMappingsESToMaster = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "propertyMappingsMasterToES", n => { PropertyMappingsMasterToES = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -66,8 +66,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster>("propertyMappingsESToMaster", PropertyMappingsESToMaster);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES>("propertyMappingsMasterToES", PropertyMappingsMasterToES);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsESToMaster>("propertyMappingsESToMaster", PropertyMappingsESToMaster);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES>("propertyMappingsMasterToES", PropertyMappingsMasterToES);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

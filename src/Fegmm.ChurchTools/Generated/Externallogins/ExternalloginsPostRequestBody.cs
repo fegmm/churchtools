@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Externallogins
 {
+    /// <summary>
+    /// Creates an external login provider. SAML configuration requires the SAML settings feature flag.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExternalloginsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,11 +23,15 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody.ExternalloginsPostRequestBody_config Config { get; set; }
 #endif
-        /// <summary>The createNewPerson property</summary>
+        /// <summary>Whether the login flow may create a ChurchTools person when no local identity mapping exists. The matching mode controls whether this happens automatically or requires an explicit choice.</summary>
         public bool? CreateNewPerson { get; set; }
-        /// <summary>The hasRegistration property</summary>
+        /// <summary>Whether the external provider offers a registration flow; support depends on the protocol handler.</summary>
         public bool? HasRegistration { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Whether this provider is listed among available SSO login choices. Hiding it is not the same as deleting its configuration or mappings.</summary>
+        public bool? IsVisible { get; set; }
+        /// <summary>Determines how an authenticated external identity without an existing person mapping is handled. Auto-match mode uses automatic name-and-email matching and optional person creation. Verified mode asks the user to either prove ownership of a local account or, when `createNewPerson` is enabled, explicitly create a person. Pre-provisioned mode rejects identities without a mapping.</summary>
+        public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_matchingMode? MatchingMode { get; set; }
+        /// <summary>Display name shown for this provider.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -34,15 +39,15 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The newPersonCampusId property</summary>
+        /// <summary>Default campus ID for newly created people. A numeric ID is required when createNewPerson is true; explicit null is required otherwise.</summary>
         public int? NewPersonCampusId { get; set; }
-        /// <summary>The newPersonDepartmentId property</summary>
+        /// <summary>Default department ID for newly created people. A numeric ID is required when createNewPerson is true; explicit null is required otherwise.</summary>
         public int? NewPersonDepartmentId { get; set; }
-        /// <summary>The newPersonStatusId property</summary>
+        /// <summary>Default person status ID for newly created people. A numeric ID is required when createNewPerson is true; explicit null is required otherwise.</summary>
         public int? NewPersonStatusId { get; set; }
-        /// <summary>The primaryLogin property</summary>
+        /// <summary>Marks the preferred external login. At most one provider may have this flag; choosing a second primary provider is rejected rather than automatically demoting the first.</summary>
         public bool? PrimaryLogin { get; set; }
-        /// <summary>The subtitle property</summary>
+        /// <summary>Secondary text on the login choice.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Subtitle { get; set; }
@@ -50,9 +55,9 @@ namespace Fegmm.ChurchTools.Externallogins
 #else
         public string Subtitle { get; set; }
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>Configured login protocol.</summary>
         public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_type? Type { get; set; }
-        /// <summary>The updateDataOnLogin property</summary>
+        /// <summary>Whether existing person data is updated from provider data after successful matching.</summary>
         public bool? UpdateDataOnLogin { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody"/> and sets the default values.
@@ -60,7 +65,6 @@ namespace Fegmm.ChurchTools.Externallogins
         public ExternalloginsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            PrimaryLogin = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -83,6 +87,8 @@ namespace Fegmm.ChurchTools.Externallogins
                 { "config", n => { Config = n.GetObjectValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody.ExternalloginsPostRequestBody_config>(global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody.ExternalloginsPostRequestBody_config.CreateFromDiscriminatorValue); } },
                 { "createNewPerson", n => { CreateNewPerson = n.GetBoolValue(); } },
                 { "hasRegistration", n => { HasRegistration = n.GetBoolValue(); } },
+                { "isVisible", n => { IsVisible = n.GetBoolValue(); } },
+                { "matchingMode", n => { MatchingMode = n.GetEnumValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_matchingMode>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "newPersonCampusId", n => { NewPersonCampusId = n.GetIntValue(); } },
                 { "newPersonDepartmentId", n => { NewPersonDepartmentId = n.GetIntValue(); } },
@@ -103,6 +109,8 @@ namespace Fegmm.ChurchTools.Externallogins
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody.ExternalloginsPostRequestBody_config>("config", Config);
             writer.WriteBoolValue("createNewPerson", CreateNewPerson);
             writer.WriteBoolValue("hasRegistration", HasRegistration);
+            writer.WriteBoolValue("isVisible", IsVisible);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_matchingMode>("matchingMode", MatchingMode);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("newPersonCampusId", NewPersonCampusId);
             writer.WriteIntValue("newPersonDepartmentId", NewPersonDepartmentId);
@@ -114,7 +122,7 @@ namespace Fegmm.ChurchTools.Externallogins
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember1"/>, <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember2"/>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember1"/>, <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember2"/>, <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember3"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExternalloginsPostRequestBody_config : IComposedTypeWrapper, IParsable
@@ -134,6 +142,14 @@ namespace Fegmm.ChurchTools.Externallogins
 #nullable restore
 #else
             public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember2 ExternalloginsPostRequestBodyConfigMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember3? ExternalloginsPostRequestBodyConfigMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember3 ExternalloginsPostRequestBodyConfigMember3 { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -161,6 +177,10 @@ namespace Fegmm.ChurchTools.Externallogins
                 {
                     return ExternalloginsPostRequestBodyConfigMember2.GetFieldDeserializers();
                 }
+                else if(ExternalloginsPostRequestBodyConfigMember3 != null)
+                {
+                    return ExternalloginsPostRequestBodyConfigMember3.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -177,6 +197,10 @@ namespace Fegmm.ChurchTools.Externallogins
                 else if(ExternalloginsPostRequestBodyConfigMember2 != null)
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember2>(null, ExternalloginsPostRequestBodyConfigMember2);
+                }
+                else if(ExternalloginsPostRequestBodyConfigMember3 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Externallogins.ExternalloginsPostRequestBody_configMember3>(null, ExternalloginsPostRequestBodyConfigMember3);
                 }
             }
         }

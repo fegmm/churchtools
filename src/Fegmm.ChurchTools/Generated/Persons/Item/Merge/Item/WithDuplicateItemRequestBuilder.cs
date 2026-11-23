@@ -35,20 +35,39 @@ namespace Fegmm.ChurchTools.Persons.Item.Merge.Item
         /// <summary>
         /// **Caution:** This API is published as Beta and subject to be changed. It is published such that customers can play evaluate it with production data.This retrieves the basis for a merge of two person records You will receive person data, relationships, groups etc. for both persons.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse?> GetAsWithDuplicateGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse> GetAsWithDuplicateGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// **Caution:** This API is published as Beta and subject to be changed. It is published such that customers can play evaluate it with production data.This retrieves the basis for a merge of two person records You will receive person data, relationships, groups etc. for both persons.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This method is obsolete. Use GetAsWithDuplicateGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Merge.Item.WithDuplicateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// **Caution:** This API is published as Beta and subject to be changed. It is published such that customers can play evaluate it with production data.Generally, you can provide any person field to save, but be aware that write access to the provided ields is required. Beware, that not all fields which are listed in the Person schema can be updated. E.g. `imageUrl` or `familyUrl`(see `PATCH /api/person/{id}`)* using PATCH you can perform the eventual merge, it will  + patch the person record  + replace the personId of the doublette with the Original in all related records.    * Group memberships    * Person relation    * Bookings    * Wiki-Entries    * Financial transactions    * ...* delete the doublette if `deleteDuplicate` is trueall to be done within one transaction.
@@ -107,6 +126,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Merge.Item
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

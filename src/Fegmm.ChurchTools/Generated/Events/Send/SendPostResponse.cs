@@ -14,45 +14,13 @@ namespace Fegmm.ChurchTools.Events.Send
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The args property</summary>
+        /// <summary>Effective scope of an event email queue operation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Events.Send.SendPostResponse_args? Args { get; set; }
+        public global::Fegmm.ChurchTools.Events.Send.SendPostResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Events.Send.SendPostResponse_args Args { get; set; }
-#endif
-        /// <summary>Array of DomainObjects with people, who have no eMail Addresses.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_errors>? Errors { get; set; }
-#nullable restore
-#else
-        public List<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_errors> Errors { get; set; }
-#endif
-        /// <summary>The message property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Message { get; set; }
-#nullable restore
-#else
-        public string Message { get; set; }
-#endif
-        /// <summary>The messageKey property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MessageKey { get; set; }
-#nullable restore
-#else
-        public string MessageKey { get; set; }
-#endif
-        /// <summary>The translatedMessage property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TranslatedMessage { get; set; }
-#nullable restore
-#else
-        public string TranslatedMessage { get; set; }
+        public global::Fegmm.ChurchTools.Events.Send.SendPostResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Send.SendPostResponse"/> and sets the default values.
@@ -79,11 +47,7 @@ namespace Fegmm.ChurchTools.Events.Send
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "args", n => { Args = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_args>(global::Fegmm.ChurchTools.Events.Send.SendPostResponse_args.CreateFromDiscriminatorValue); } },
-                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_errors>(global::Fegmm.ChurchTools.Events.Send.SendPostResponse_errors.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "message", n => { Message = n.GetStringValue(); } },
-                { "messageKey", n => { MessageKey = n.GetStringValue(); } },
-                { "translatedMessage", n => { TranslatedMessage = n.GetStringValue(); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_data>(global::Fegmm.ChurchTools.Events.Send.SendPostResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -93,11 +57,7 @@ namespace Fegmm.ChurchTools.Events.Send
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_args>("args", Args);
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_errors>("errors", Errors);
-            writer.WriteStringValue("message", Message);
-            writer.WriteStringValue("messageKey", MessageKey);
-            writer.WriteStringValue("translatedMessage", TranslatedMessage);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Send.SendPostResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

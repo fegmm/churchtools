@@ -8,18 +8,27 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 {
+    /// <summary>
+    /// A parent grouping ordinary accounting bookings into one gross amount. All submitted non-tax children share either their debit account or their credit account, and an account cannot occur on both sides. The parent is not itself an ordinary transaction row. Generated tax bookings also appear in splitChildren; their amounts plus the corresponding net children make up the gross total.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SplittransactionsPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Value is in currency&apos;s smallest denomination (e.g. cents).</summary>
+        /// <summary>Total amount in the currency&apos;s smallest denomination (e.g. cents). Must equal the sum of all `splitChildren` amounts.</summary>
         public int? Amount { get; set; }
+        /// <summary>Parent receipts, included when include[]=bills is requested.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_bills>? Bills { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_bills> Bills { get; set; }
+#endif
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? DocumentDate { get; set; }
-        /// <summary>The documentNumber property</summary>
+        /// <summary>Document number of the split transaction. Auto-generated when the accounting period increments document numbers, otherwise required.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentNumber { get; set; }
@@ -27,7 +36,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public string DocumentNumber { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>ID of the split parent, distinct from each ordinary child transaction ID.</summary>
         public int? Id { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -37,7 +46,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Free-text note describing the split booking.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -45,7 +54,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The splitChildren property</summary>
+        /// <summary>Ordinary child bookings, including generated tax rows. A fresh read orders them by transaction ID. Child IDs can be read through /finance/transactions/{id}; edit the group through the split endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_splitChildren>? SplitChildren { get; set; }
@@ -79,6 +88,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetIntValue(); } },
+                { "bills", n => { Bills = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_bills>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_bills.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "documentDate", n => { DocumentDate = n.GetDateValue(); } },
                 { "documentNumber", n => { DocumentNumber = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -95,6 +105,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("amount", Amount);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.SplittransactionsPutResponse_data_bills>("bills", Bills);
             writer.WriteDateValue("documentDate", DocumentDate);
             writer.WriteStringValue("documentNumber", DocumentNumber);
             writer.WriteIntValue("id", Id);

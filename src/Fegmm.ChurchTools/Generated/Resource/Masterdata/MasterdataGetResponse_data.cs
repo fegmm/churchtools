@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Resource.Masterdata
 {
+    /// <summary>
+    /// Resource planning reference data: all resource types and the resources visible to the current user.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The resources property</summary>
+        /// <summary>Resources the current user is allowed to view.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse_data_resources>? Resources { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Resource.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse_data_resources> Resources { get; set; }
 #endif
-        /// <summary>The resourceTypes property</summary>
+        /// <summary>All resource types ordered by sortKey ascending, including types without visible resources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse_data_resourceTypes>? ResourceTypes { get; set; }

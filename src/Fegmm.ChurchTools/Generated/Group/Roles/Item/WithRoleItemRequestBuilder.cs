@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
         {
         }
         /// <summary>
-        /// Delete role
+        /// Deletes a role definition and its group-specific settings, subject to deletion checks. Requires the churchgroup permission &quot;edit masterdata&quot;. Another default role must remain for the same group type; otherwise the request fails with 400, including during a dry run. Set another role as default before deleting the current default.Use dryRun=true to inspect deletion dependencies without deleting anything. A dry run returns 409 with the deletion report even when deletion would be possible. Actual successful deletion returns 204 with no response body.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +53,22 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get role
+        /// Returns one membership-role definition by its ID from GET /group/roles. This is the definition belonging to a group type. For the settings of a role in an individual group, use GET /groups/{groupId}/roles instead. Requires authentication, but no master-data editing permission. Returns 404 when the role does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse?> GetAsWithRoleGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +79,23 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get role
+        /// Returns one membership-role definition by its ID from GET /group/roles. This is the definition belonging to a group type. For the settings of a role in an individual group, use GET /groups/{groupId}/roles instead. Requires authentication, but no master-data editing permission. Returns 404 when the role does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithRoleGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +107,24 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update Role
+        /// Updates the shared role definition identified by roleId. Changes apply to the definition used by groups of its type; use PATCH /groups/{groupId}/roles/{roleId} to change settings for one group instead.Requires the churchgroup permission &quot;edit masterdata&quot;. Send all required fields; this is not a partial update. The ID is taken from the URL; no body id is required. groupTypeId is currently required by validation but does not move the role to another group type. Send the existing value.Setting isDefault to true clears the default flag on other roles of the same type. Setting it to false is rejected with 400 if no other default role remains. Returns the updated definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse?> PutAsWithRolePutResponseAsync(global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +136,24 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRolePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update Role
+        /// Updates the shared role definition identified by roleId. Changes apply to the definition used by groups of its type; use PATCH /groups/{groupId}/roles/{roleId} to change settings for one group instead.Requires the churchgroup permission &quot;edit masterdata&quot;. Send all required fields; this is not a partial update. The ID is taken from the URL; no body id is required. groupTypeId is currently required by validation but does not move the role to another group type. Send the existing value.Setting isDefault to true clears the default flag on other roles of the same type. Setting it to false is rejected with 400 if no other default role remains. Returns the updated definition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithRolePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +166,16 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Item.WithRole404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete role
+        /// Deletes a role definition and its group-specific settings, subject to deletion checks. Requires the churchgroup permission &quot;edit masterdata&quot;. Another default role must remain for the same group type; otherwise the request fails with 400, including during a dry run. Set another role as default before deleting the current default.Use dryRun=true to inspect deletion dependencies without deleting anything. A dry run returns 409 with the deletion report even when deletion would be possible. Actual successful deletion returns 204 with no response body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +194,7 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get role
+        /// Returns one membership-role definition by its ID from GET /group/roles. This is the definition belonging to a group type. For the settings of a role in an individual group, use GET /groups/{groupId}/roles instead. Requires authentication, but no master-data editing permission. Returns 404 when the role does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,7 +213,7 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update Role
+        /// Updates the shared role definition identified by roleId. Changes apply to the definition used by groups of its type; use PATCH /groups/{groupId}/roles/{roleId} to change settings for one group instead.Requires the churchgroup permission &quot;edit masterdata&quot;. Send all required fields; this is not a partial update. The ID is taken from the URL; no body id is required. groupTypeId is currently required by validation but does not move the role to another group type. Send the existing value.Setting isDefault to true clears the default flag on other roles of the same type. Setting it to false is rejected with 400 if no other default role remains. Returns the updated definition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -202,15 +244,14 @@ namespace Fegmm.ChurchTools.Group.Roles.Item
             return new global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete role
+        /// Deletes a role definition and its group-specific settings, subject to deletion checks. Requires the churchgroup permission &quot;edit masterdata&quot;. Another default role must remain for the same group type; otherwise the request fails with 400, including during a dry run. Set another role as default before deleting the current default.Use dryRun=true to inspect deletion dependencies without deleting anything. A dry run returns 409 with the deletion report even when deletion would be possible. Actual successful deletion returns 204 with no response body.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRoleItemRequestBuilderDeleteQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Inspect deletion dependencies without deleting; returns a 409 deletion report.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

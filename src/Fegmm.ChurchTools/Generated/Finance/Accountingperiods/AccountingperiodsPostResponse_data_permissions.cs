@@ -14,11 +14,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Flag if current user can make changes in this accounting periods, like filing new transactions and expert mode is enabled.</summary>
+        /// <summary>Whether the caller has resolved edit permission for finance expert-mode operations in this period. This does not replace finance master-data permission for changing period settings.</summary>
         public bool? CanUseExpertMode { get; set; }
-        /// <summary>Flag if current user can edit this accounting period, like changing the name.</summary>
+        /// <summary>Whether the caller has global finance edit accounting period permission for this period.</summary>
         public bool? EditAccountingPeriod { get; set; }
-        /// <summary>Flag if current user can view this accounting period, like see the name and dates.</summary>
+        /// <summary>Whether the caller has global finance view accounting period permission for this period. Visibility may also come from other permissions.</summary>
         public bool? ViewAccountingPeriod { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.AccountingperiodsPostResponse_data_permissions"/> and sets the default values.

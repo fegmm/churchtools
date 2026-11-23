@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Event.Masterdata
 {
+    /// <summary>
+    /// Reference records used by the Event module. IDs in assignments, event facts and song arrangements refer to these configurable records. Their names and IDs are installation-specific, not enums.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The absenceReasons property</summary>
+        /// <summary>Configured reasons for absences, such as holidays or illness. Referenced by absence records.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_absenceReasons>? AbsenceReasons { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The facts property</summary>
+        /// <summary>Definitions of event facts, such as attendance or collection totals. These are field definitions, not the values recorded for an event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Facts { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public UntypedNode Facts { get; set; }
 #endif
-        /// <summary>The serviceGroups property</summary>
+        /// <summary>Service groups organize related roles, such as music or technical teams. A service refers to its group through `serviceGroupId`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_serviceGroups>? ServiceGroups { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_serviceGroups> ServiceGroups { get; set; }
 #endif
-        /// <summary>The services property</summary>
+        /// <summary>Service-role definitions, such as worship leader or sound operator. A role is distinct from a person&apos;s assignment to that role at an event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_services>? Services { get; set; }
@@ -46,7 +47,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_services> Services { get; set; }
 #endif
-        /// <summary>The songCategories property</summary>
+        /// <summary>Categories used to organize songs. Song records refer to these categories.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories>? SongCategories { get; set; }
@@ -54,7 +55,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories> SongCategories { get; set; }
 #endif
-        /// <summary>The songSources property</summary>
+        /// <summary>Sources used by song arrangements, such as hymnals or song collections.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources>? SongSources { get; set; }

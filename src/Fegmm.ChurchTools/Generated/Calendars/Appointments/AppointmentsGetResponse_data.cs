@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Appointments
 {
+    /// <summary>
+    /// Calculated occurrence returned by appointment list endpoints.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,7 +23,8 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_appointment Appointment { get; set; }
 #endif
-        /// <summary>The base property</summary>
+        /// <summary>Legacy alias for appointment.base.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base? Base { get; set; }
@@ -30,7 +32,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base Base { get; set; }
 #endif
-        /// <summary>The bookings property</summary>
+        /// <summary>Resource-booking occurrences, when requested and visible.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_bookings>? Bookings { get; set; }
@@ -38,7 +40,8 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_bookings> Bookings { get; set; }
 #endif
-        /// <summary>The calculated property</summary>
+        /// <summary>Legacy alias for appointment.calculated.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_calculated? Calculated { get; set; }
@@ -46,15 +49,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_calculated Calculated { get; set; }
 #endif
-        /// <summary>The Deprecated property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_Deprecated? Deprecated { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_Deprecated Deprecated { get; set; }
-#endif
-        /// <summary>The event property</summary>
+        /// <summary>Service-planning event for this occurrence, or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Event { get; set; }
@@ -62,7 +57,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public UntypedNode Event { get; set; }
 #endif
-        /// <summary>The group property</summary>
+        /// <summary>Visible registration group for this occurrence, or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Group { get; set; }
@@ -70,13 +65,29 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public UntypedNode Group { get; set; }
 #endif
-        /// <summary>The meetingRequests property</summary>
+        /// <summary>Requests for the whole appointment or series.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_meetingRequests>? MeetingRequests { get; set; }
 #nullable restore
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_meetingRequests> MeetingRequests { get; set; }
+#endif
+        /// <summary>Tags assigned to the stored appointment, included with tags.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_tags>? Tags { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_tags> Tags { get; set; }
+#endif
+        /// <summary>Text derived from configured service assignments, included with titleSuffix.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TitleSuffix { get; set; }
+#nullable restore
+#else
+        public string TitleSuffix { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data"/> and sets the default values.
@@ -107,10 +118,11 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
                 { "base", n => { Base = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base.CreateFromDiscriminatorValue); } },
                 { "bookings", n => { Bookings = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_bookings>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_bookings.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "calculated", n => { Calculated = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_calculated>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_calculated.CreateFromDiscriminatorValue); } },
-                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "event", n => { Event = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "group", n => { Group = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "meetingRequests", n => { MeetingRequests = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_meetingRequests>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_meetingRequests.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_tags>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_tags.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "titleSuffix", n => { TitleSuffix = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -124,10 +136,11 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base>("base", Base);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_bookings>("bookings", Bookings);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_calculated>("calculated", Calculated);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteObjectValue<UntypedNode>("event", Event);
             writer.WriteObjectValue<UntypedNode>("group", Group);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_meetingRequests>("meetingRequests", MeetingRequests);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_tags>("tags", Tags);
+            writer.WriteStringValue("titleSuffix", TitleSuffix);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

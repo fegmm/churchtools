@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Event.Masterdata
 {
     /// <summary>
-    /// Source of a song resp. arrangement
+    /// Source associated with song arrangements, such as a hymnal or songbook.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MasterdataGetResponse_data_songSources : IAdditionalDataHolder, IParsable
@@ -25,13 +25,21 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Stored, configurable name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
 #nullable restore
 #else
         public string Name { get; set; }
+#endif
+        /// <summary>Display name after translation, or the original name when no translation is available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NameTranslated { get; set; }
+#nullable restore
+#else
+        public string NameTranslated { get; set; }
 #endif
         /// <summary>The shorty property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -41,7 +49,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order; lower values come first.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources"/> and sets the default values.
@@ -71,6 +79,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources_meta>(global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "shorty", n => { Shorty = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
@@ -85,6 +94,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songSources_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteStringValue("shorty", Shorty);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);

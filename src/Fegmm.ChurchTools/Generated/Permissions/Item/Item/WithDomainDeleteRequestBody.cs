@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Item.Item
 {
+    /// <summary>
+    /// Select raw assignments to delete. Omitting dataId, null or [] removes every data selection for the selected owner/authId/inheritance mode; this does not revoke access from other sources.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainDeleteRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Numeric permission key to grant or revoke. For status, person and group_type_role domains this must be lower than 10000. Auth ID 10127 is no longer supported.</summary>
+        /// <summary>Permission ID. status and person require values below 10000. Role domains also accept internal permission IDs. 10127 is obsolete and returns 410.</summary>
         public int? AuthId { get; set; }
-        /// <summary>Optional permission data IDs. Omit for unrestricted data access.</summary>
+        /// <summary>Concrete selections to delete. Omission, null or an empty array removes all selection rows, including the null row. A nonempty array uses exact IDs; -1 only matches the unrestricted row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? DataId { get; set; }
@@ -24,18 +25,8 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
 #else
         public List<int?> DataId { get; set; }
 #endif
-        /// <summary>Whether the permission is inherited. Only group_role and group_type_role permissions may be inherited.</summary>
+        /// <summary>Select inherited-source rows when true, otherwise direct rows. Only role domains allow true.</summary>
         public bool? IsInherited { get; set; }
-        /// <summary>Optional reason why this permission is assigned</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Reason { get; set; }
-#nullable restore
-#else
-        public string Reason { get; set; }
-#endif
-        /// <summary>Whether to grant or revoke this permission. Revoked permissions are only supported for group_role permissions.</summary>
-        public global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainDeleteRequestBody_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainDeleteRequestBody"/> and sets the default values.
         /// </summary>
@@ -43,7 +34,6 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
         {
             AdditionalData = new Dictionary<string, object>();
             IsInherited = false;
-            Type = global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainDeleteRequestBody_type.Grant;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -66,8 +56,6 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
                 { "authId", n => { AuthId = n.GetIntValue(); } },
                 { "dataId", n => { DataId = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "isInherited", n => { IsInherited = n.GetBoolValue(); } },
-                { "reason", n => { Reason = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainDeleteRequestBody_type>(); } },
             };
         }
         /// <summary>
@@ -80,8 +68,6 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
             writer.WriteIntValue("authId", AuthId);
             writer.WriteCollectionOfPrimitiveValues<int?>("dataId", DataId);
             writer.WriteBoolValue("isInherited", IsInherited);
-            writer.WriteStringValue("reason", Reason);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainDeleteRequestBody_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

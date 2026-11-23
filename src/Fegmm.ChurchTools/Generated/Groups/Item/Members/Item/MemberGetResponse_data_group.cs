@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 {
+    /// <summary>
+    /// Group to which this membership belongs.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MemberGetResponse_data_group : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The apiUrl property</summary>
+        /// <summary>URL for the full API resource, if available. Some legacy domain implementations produce inconsistent URLs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApiUrl { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public string ApiUrl { get; set; }
 #endif
-        /// <summary>The color property</summary>
+        /// <summary>Optional display color.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberGetResponse_data_group.MemberGetResponse_data_group_color? Color { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberGetResponse_data_group_domainAttributes DomainAttributes { get; set; }
 #endif
-        /// <summary>The domainIdentifier property</summary>
+        /// <summary>Opaque identifier within the domain; do not assume that every domain uses a numeric ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainIdentifier { get; set; }
@@ -58,7 +59,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #endif
         /// <summary>The icon property</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Members.Item.MemberGetResponse_data_group_icon? Icon { get; set; }
-        /// <summary>The imageUrl property</summary>
+        /// <summary>Optional image URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageUrl { get; set; }
@@ -66,7 +67,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public string ImageUrl { get; set; }
 #endif
-        /// <summary>The infos property</summary>
+        /// <summary>Additional localized display lines; not structured resource fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Infos { get; set; }
@@ -74,7 +75,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public List<string> Infos { get; set; }
 #endif
-        /// <summary>The initials property</summary>
+        /// <summary>Optional initials for an avatar fallback.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Initials { get; set; }
@@ -82,7 +83,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Item
 #else
         public string Initials { get; set; }
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Display title of the referenced object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
 {
+    /// <summary>
+    /// Installation-specific category of absence, such as vacation or sickness. Use its id as absenceReasonId. Labels are configurable and must not be treated as an enum.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AbsencesPutResponse_data_absenceReason : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of the absence reason.</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Stored label or translation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Label translated for the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -32,7 +33,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences.Item
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Item.AbsencesPutResponse_data_absenceReason"/> and sets the default values.

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate
 {
+    /// <summary>
+    /// A cost center assigns income and expenses to a purpose, project or group within one accounting period. Budgets and balances use integer minor currency units (for example cents). Linking a group also enables access through group-internal finance permissions. Serialized entity without the expanded group.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BulkcreatePostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accountingPeriodId property</summary>
         public int? AccountingPeriodId { get; set; }
@@ -26,22 +27,14 @@ namespace Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate
 #endif
         /// <summary>Budget is in cent.</summary>
         public int? Budget { get; set; }
-        /// <summary>Remaining amount. (Budget - Cost Center Expenses). Budget balance is in cent.</summary>
+        /// <summary>Budget plus cash-account income minus cash-account expenses, in minor currency units. Null without a budget or before calculation.</summary>
         public int? BudgetBalance { get; set; }
-        /// <summary>Budget balance of matching cost center from last period in euro cent.</summary>
+        /// <summary>Remaining budget of the matching cost center in the previous period, in minor currency units. Null when unavailable or not calculated; an unmatched center can have 0.</summary>
         public int? BudgetBalanceLastPeriod { get; set; }
-        /// <summary>Budget for the cost center with the same number in the previous accounting period.</summary>
+        /// <summary>Budget of the cost center with the same number in the previous period of this client, in minor currency units. Null when unavailable or not calculated.</summary>
         public int? BudgetLastPeriod { get; set; }
-        /// <summary>Cost Center Expences. (Outcome - Income). In cent</summary>
+        /// <summary>Cash-account expenses minus cash-account income, in minor currency units. Can be negative. Null if not calculated, for example immediately after creation.</summary>
         public int? BudgetSpent { get; set; }
-        /// <summary>The group property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public UntypedNode? Group { get; set; }
-#nullable restore
-#else
-        public UntypedNode Group { get; set; }
-#endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The meta property</summary>
@@ -100,7 +93,6 @@ namespace Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate
                 { "budgetBalanceLastPeriod", n => { BudgetBalanceLastPeriod = n.GetIntValue(); } },
                 { "budgetLastPeriod", n => { BudgetLastPeriod = n.GetIntValue(); } },
                 { "budgetSpent", n => { BudgetSpent = n.GetIntValue(); } },
-                { "group", n => { Group = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate.BulkcreatePostResponse_data_meta>(global::Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate.BulkcreatePostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -121,7 +113,6 @@ namespace Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate
             writer.WriteIntValue("budgetBalanceLastPeriod", BudgetBalanceLastPeriod);
             writer.WriteIntValue("budgetLastPeriod", BudgetLastPeriod);
             writer.WriteIntValue("budgetSpent", BudgetSpent);
-            writer.WriteObjectValue<UntypedNode>("group", Group);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Costcenters.Bulkcreate.BulkcreatePostResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);

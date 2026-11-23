@@ -18,6 +18,8 @@ namespace Fegmm.ChurchTools.Sync.Executions
         public int? Create { get; set; }
         /// <summary>The delete property</summary>
         public int? Delete { get; set; }
+        /// <summary>The link property</summary>
+        public int? Link { get; set; }
         /// <summary>The update property</summary>
         public int? Update { get; set; }
         /// <summary>
@@ -47,6 +49,7 @@ namespace Fegmm.ChurchTools.Sync.Executions
             {
                 { "create", n => { Create = n.GetIntValue(); } },
                 { "delete", n => { Delete = n.GetIntValue(); } },
+                { "link", n => { Link = n.GetIntValue(); } },
                 { "update", n => { Update = n.GetIntValue(); } },
             };
         }
@@ -59,6 +62,7 @@ namespace Fegmm.ChurchTools.Sync.Executions
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("create", Create);
             writer.WriteIntValue("delete", Delete);
+            writer.WriteIntValue("link", Link);
             writer.WriteIntValue("update", Update);
             writer.WriteAdditionalData(AdditionalData);
         }

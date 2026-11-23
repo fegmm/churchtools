@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Self-registration form configuration. Administrative properties are included for callers with &quot;churchcore administer persons&quot; permission.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data? Data { get; set; }

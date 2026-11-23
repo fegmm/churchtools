@@ -7,17 +7,20 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
 {
+    /// <summary>
+    /// Assignment returned after undoing an acceptance or decline.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class UndoPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The agreed property</summary>
+        /// <summary>Use `isAccepted` instead</summary>
         [Obsolete("")]
         public bool? Agreed { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>The allowChat property</summary>
+        public bool? AllowChat { get; set; }
+        /// <summary>Confirmation or decline comment. Null when absent or hidden by permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -25,17 +28,41 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The counter property</summary>
+        /// <summary>Use `index` instead</summary>
         [Obsolete("")]
-        public double? Counter { get; set; }
-        /// <summary>The id property</summary>
+        public int? Counter { get; set; }
+        /// <summary>The Deprecated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>The event property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_event? Event { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_event Event { get; set; }
+#endif
+        /// <summary>ID of this particular assignment record. Updating or answering a request may create a new record; use the ID returned by the operation.</summary>
         public int? Id { get; set; }
-        /// <summary>The index property</summary>
+        /// <summary>Slot index when an event requires several persons for the same service; null if no index is assigned.</summary>
         public int? Index { get; set; }
-        /// <summary>The isAccepted property</summary>
+        /// <summary>Whether this record was confirmed. Interpret together with isValid, as an older confirmed record can be invalid.</summary>
         public bool? IsAccepted { get; set; }
-        /// <summary>The isValid property</summary>
+        /// <summary>Whether this record is still the active assignment for its slot. Superseded and declined records are invalid.</summary>
         public bool? IsValid { get; set; }
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_meta Meta { get; set; }
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -44,18 +71,27 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>Optional computed assignment permissions. These request endpoints do not populate them and normally return null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_person? Person { get; set; }
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_permissions? Permissions { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_person Person { get; set; }
+        public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_permissions Permissions { get; set; }
+#endif
+        /// <summary>The person property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? Person { get; set; }
+#nullable restore
+#else
+        public UntypedNode Person { get; set; }
 #endif
         /// <summary>The personId property</summary>
         [Obsolete("")]
         public int? PersonId { get; set; }
-        /// <summary>The requestedDate property</summary>
+        /// <summary>Deprecated alias for `meta.modifiedDate`.</summary>
+        [Obsolete("")]
         public DateTimeOffset? RequestedDate { get; set; }
         /// <summary>Person as Domain Object</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -68,8 +104,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
         /// <summary>The requesterPersonId property</summary>
         [Obsolete("")]
         public int? RequesterPersonId { get; set; }
-        /// <summary>The serviceId property</summary>
+        /// <summary>ID of the reusable service role from /services, not the request ID.</summary>
         public int? ServiceId { get; set; }
+        /// <summary>The serviceName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ServiceName { get; set; }
+#nullable restore
+#else
+        public string ServiceName { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -96,19 +140,25 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agreed", n => { Agreed = n.GetBoolValue(); } },
+                { "allowChat", n => { AllowChat = n.GetBoolValue(); } },
                 { "comment", n => { Comment = n.GetStringValue(); } },
-                { "counter", n => { Counter = n.GetDoubleValue(); } },
+                { "counter", n => { Counter = n.GetIntValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_Deprecated>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
+                { "event", n => { Event = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_event>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_event.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "index", n => { Index = n.GetIntValue(); } },
                 { "isAccepted", n => { IsAccepted = n.GetBoolValue(); } },
                 { "isValid", n => { IsValid = n.GetBoolValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_meta>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_person>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_person.CreateFromDiscriminatorValue); } },
+                { "permissions", n => { Permissions = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_permissions>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_permissions.CreateFromDiscriminatorValue); } },
+                { "person", n => { Person = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
                 { "requestedDate", n => { RequestedDate = n.GetDateTimeOffsetValue(); } },
                 { "requesterPerson", n => { RequesterPerson = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_requesterPerson>(global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_requesterPerson.CreateFromDiscriminatorValue); } },
                 { "requesterPersonId", n => { RequesterPersonId = n.GetIntValue(); } },
                 { "serviceId", n => { ServiceId = n.GetIntValue(); } },
+                { "serviceName", n => { ServiceName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -119,19 +169,25 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("agreed", Agreed);
+            writer.WriteBoolValue("allowChat", AllowChat);
             writer.WriteStringValue("comment", Comment);
-            writer.WriteDoubleValue("counter", Counter);
+            writer.WriteIntValue("counter", Counter);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_Deprecated>("@deprecated", Deprecated);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_event>("event", Event);
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("index", Index);
             writer.WriteBoolValue("isAccepted", IsAccepted);
             writer.WriteBoolValue("isValid", IsValid);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_person>("person", Person);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_permissions>("permissions", Permissions);
+            writer.WriteObjectValue<UntypedNode>("person", Person);
             writer.WriteIntValue("personId", PersonId);
             writer.WriteDateTimeOffsetValue("requestedDate", RequestedDate);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data_requesterPerson>("requesterPerson", RequesterPerson);
             writer.WriteIntValue("requesterPersonId", RequesterPersonId);
             writer.WriteIntValue("serviceId", ServiceId);
+            writer.WriteStringValue("serviceName", ServiceName);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

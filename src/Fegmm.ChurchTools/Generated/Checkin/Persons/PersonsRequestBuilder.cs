@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/checkin/persons", pathParameters)
+        public PersonsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/checkin/persons{?without_privacy_policy_agreement*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,68 +29,73 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/checkin/persons", rawUrl)
+        public PersonsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/checkin/persons{?without_privacy_policy_agreement*}", rawUrl)
         {
         }
         /// <summary>
-        /// Create new person and add to group
+        /// Creates a person and admits them to a group for the check-in workflow. Requires administer persons, or create person in churchcheckin plus group meeting permission and a person security level covering the selected status. Masterdata IDs are installation-specific. Ordinary duplicate-person confirmation is bypassed; a unique GUID and license limits still apply. A creation note and optional tag are saved before the membership. This request does not record meeting attendance or print a label; perform the actual check-in separately. Failure can leave earlier steps saved because the whole workflow is not one transaction. The response is the legacy person model, not the regular Person representation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a new person, adds a check-in creation note, optionally tags the person and creates a group membership.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse?> PostAsPersonsPostResponseAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse?> PostAsPersonsPostResponseAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse> PostAsPersonsPostResponseAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse> PostAsPersonsPostResponseAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "409", global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new person and add to group
+        /// Creates a person and admits them to a group for the check-in workflow. Requires administer persons, or create person in churchcheckin plus group meeting permission and a person security level covering the selected status. Masterdata IDs are installation-specific. Ordinary duplicate-person confirmation is bypassed; a unique GUID and license limits still apply. A creation note and optional tag are saved before the membership. This request does not record meeting attendance or print a label; perform the actual check-in separately. Failure can leave earlier steps saved because the whole workflow is not one transaction. The response is the legacy person model, not the regular Person representation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a new person, adds a check-in creation note, optionally tags the person and creates a group membership.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsPersonsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse?> PostAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse?> PostAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse> PostAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse> PostAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "409", global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Put existing person into group
+        /// Admits an existing person to a group using its default role and check-in membership origin, optionally adds a tag, and updates person fields configured for that group. Requires administer persons or group meeting permission. Existing membership is a conflict, not an idempotent success. The operation does not record attendance or print labels. Tag changes occur before membership creation and can remain after a failed request. The returned legacy person-model representation differs from the regular Person API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Admits an existing person to a group and updates the group’s configured person fields. This is not a general person update or an attendance check-in.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutResponse?> PutAsPersonsPutResponseAsync(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,18 +109,20 @@ namespace Fegmm.ChurchTools.Checkin.Persons
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "409", global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Put existing person into group
+        /// Admits an existing person to a group using its default role and check-in membership origin, optionally adds a tag, and updates person fields configured for that group. Requires administer persons or group meeting permission. Existing membership is a conflict, not an idempotent success. The operation does not record attendance or print labels. Tag changes occur before membership creation and can remain after a failed request. The returned legacy person-model representation differs from the regular Person API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Admits an existing person to a group and updates the group’s configured person fields. This is not a general person update or an attendance check-in.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsPersonsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,23 +137,24 @@ namespace Fegmm.ChurchTools.Checkin.Persons
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "409", global::Fegmm.ChurchTools.Checkin.Persons.Persons409Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Checkin.Persons.Persons403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Checkin.Persons.Persons404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Checkin.Persons.PersonsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new person and add to group
+        /// Creates a person and admits them to a group for the check-in workflow. Requires administer persons, or create person in churchcheckin plus group meeting permission and a person security level covering the selected status. Masterdata IDs are installation-specific. Ordinary duplicate-person confirmation is bypassed; a unique GUID and license limits still apply. A creation note and optional tag are saved before the membership. This request does not record meeting attendance or print a label; perform the actual check-in separately. Failure can leave earlier steps saved because the whole workflow is not one transaction. The response is the legacy person model, not the regular Person representation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates a new person, adds a check-in creation note, optionally tags the person and creates a group membership.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -157,10 +165,10 @@ namespace Fegmm.ChurchTools.Checkin.Persons
             return requestInfo;
         }
         /// <summary>
-        /// Put existing person into group
+        /// Admits an existing person to a group using its default role and check-in membership origin, optionally adds a tag, and updates person fields configured for that group. Requires administer persons or group meeting permission. Existing membership is a conflict, not an idempotent success. The operation does not record attendance or print labels. Tag changes occur before membership creation and can remain after a failed request. The returned legacy person-model representation differs from the regular Person API.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Admits an existing person to a group and updates the group’s configured person fields. This is not a general person update or an attendance check-in.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,11 +196,21 @@ namespace Fegmm.ChurchTools.Checkin.Persons
             return new global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Creates a person and admits them to a group for the check-in workflow. Requires administer persons, or create person in churchcheckin plus group meeting permission and a person security level covering the selected status. Masterdata IDs are installation-specific. Ordinary duplicate-person confirmation is bypassed; a unique GUID and license limits still apply. A creation note and optional tag are saved before the membership. This request does not record meeting attendance or print a label; perform the actual check-in separately. Failure can leave earlier steps saved because the whole workflow is not one transaction. The response is the legacy person model, not the regular Person representation.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PersonsRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Omits the otherwise mandatory privacy policy agreement fields. Only effective when `privacy_policy_fields_mandatory_api` is disabled in the ChurchTools configuration. Clients must verify that configuration before using this parameter and must not use it as a fallback for missing agreement information.</summary>
+            [QueryParameter("without_privacy_policy_agreement")]
+            public bool? WithoutPrivacyPolicyAgreement { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class PersonsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class PersonsRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Checkin.Persons.PersonsRequestBuilder.PersonsRequestBuilderPostQueryParameters>
         {
         }
         /// <summary>

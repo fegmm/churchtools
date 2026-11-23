@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Missing
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The status property</summary>
+        /// <summary>Attendance state to assign to currently unsure records.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Missing.MissingPostRequestBody_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Missing.MissingPostRequestBody"/> and sets the default values.

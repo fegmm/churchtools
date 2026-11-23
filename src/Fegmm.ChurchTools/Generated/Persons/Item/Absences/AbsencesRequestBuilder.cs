@@ -59,11 +59,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
         {
         }
         /// <summary>
-        /// This endpoint returns absences for a person. Absences are sorted by startDate that means, the newest absence is first.The endpoint uses a time window. If no query parameter are present only absences between two weeks ago and two weeks in the future are returned.
+        /// Returns this person’s absences that overlap the requested date range, sorted by start. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse?> GetAsAbsencesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesRequestBuilder.AbsencesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +76,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns absences for a person. Absences are sorted by startDate that means, the newest absence is first.The endpoint uses a time window. If no query parameter are present only absences between two weeks ago and two weeks in the future are returned.
+        /// Returns this person’s absences that overlap the requested date range, sorted by start. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAbsencesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +102,23 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new absence for this person.
+        /// Creates an absence for the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates an absence for the person identified by the path. A Time field takes precedence over the corresponding Date field, but every supplied boundary participates in chronological validation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse?> PostAsAbsencesPostResponseAsync(global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +130,24 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save new absence for this person.
+        /// Creates an absence for the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates an absence for the person identified by the path. A Time field takes precedence over the corresponding Date field, but every supplied boundary participates in chronological validation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Absences.Absences404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAbsencesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +160,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Absences.Absences404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns absences for a person. Absences are sorted by startDate that means, the newest absence is first.The endpoint uses a time window. If no query parameter are present only absences between two weeks ago and two weeks in the future are returned.
+        /// Returns this person’s absences that overlap the requested date range, sorted by start. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +188,10 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
             return requestInfo;
         }
         /// <summary>
-        /// Save new absence for this person.
+        /// Creates an absence for the person. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Creates an absence for the person identified by the path. A Time field takes precedence over the corresponding Date field, but every supplied boundary participates in chronological validation.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,35 +219,45 @@ namespace Fegmm.ChurchTools.Persons.Item.Absences
             return new global::Fegmm.ChurchTools.Persons.Item.Absences.AbsencesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This endpoint returns absences for a person. Absences are sorted by startDate that means, the newest absence is first.The endpoint uses a time window. If no query parameter are present only absences between two weeks ago and two weeks in the future are returned.
+        /// Returns this person’s absences that overlap the requested date range, sorted by start. Access requires the person themselves or &quot;manage absent&quot; or &quot;churchservice +view absence&quot; permission together with access to the person.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AbsencesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Return entities starting from this date.</summary>
+            /// <summary>Start of the overlap window. Defaults to midnight two weeks ago.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("from")]
-            public Date? From { get; set; }
+            public string? From { get; set; }
+#nullable restore
+#else
+            [QueryParameter("from")]
+            public string From { get; set; }
+#endif
+            /// <summary>Order by absence start.</summary>
             [Obsolete("This property is deprecated, use OrderDirectionAsGetOrderDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("order_direction")]
             public string? OrderDirection { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("order_direction")]
             public string OrderDirection { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Order by absence start.</summary>
             [QueryParameter("order_direction")]
             public global::Fegmm.ChurchTools.Persons.Item.Absences.GetOrder_directionQueryParameterType? OrderDirectionAsGetOrderDirectionQueryParameterType { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>Return entities up to (but not including) this date.</summary>
+            /// <summary>End of the overlap window. Defaults to midnight two weeks from today.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("to")]
-            public Date? To { get; set; }
+            public string? To { get; set; }
+#nullable restore
+#else
+            [QueryParameter("to")]
+            public string To { get; set; }
+#endif
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

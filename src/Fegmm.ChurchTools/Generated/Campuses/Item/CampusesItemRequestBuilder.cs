@@ -37,6 +37,8 @@ namespace Fegmm.ChurchTools.Campuses.Item
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,7 +49,12 @@ namespace Fegmm.ChurchTools.Campuses.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a specific campus
@@ -55,6 +62,8 @@ namespace Fegmm.ChurchTools.Campuses.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse?> GetAsCampusesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,7 +74,12 @@ namespace Fegmm.ChurchTools.Campuses.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a specific campus
@@ -73,6 +87,8 @@ namespace Fegmm.ChurchTools.Campuses.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsCampusesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +100,22 @@ namespace Fegmm.ChurchTools.Campuses.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update campus
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial campus update despite the PUT method. Every field is optional. Omitted or null values retain their existing values; an empty object leaves the campus unchanged. The ID comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse?> PutAsCampusesPutResponseAsync(global::Fegmm.ChurchTools.Campuses.Item.CampusesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +127,22 @@ namespace Fegmm.ChurchTools.Campuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update campus
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial campus update despite the PUT method. Every field is optional. Omitted or null values retain their existing values; an empty object leaves the campus unchanged. The ID comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsCampusesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,7 +155,12 @@ namespace Fegmm.ChurchTools.Campuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete a campus
@@ -143,7 +178,7 @@ namespace Fegmm.ChurchTools.Campuses.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
@@ -169,7 +204,7 @@ namespace Fegmm.ChurchTools.Campuses.Item
         /// Update campus
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial campus update despite the PUT method. Every field is optional. Omitted or null values retain their existing values; an empty object leaves the campus unchanged. The ID comes from the URL.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

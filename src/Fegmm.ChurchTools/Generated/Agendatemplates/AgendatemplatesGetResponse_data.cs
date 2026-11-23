@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Agendatemplates
 {
+    /// <summary>
+    /// Ordered running plan for an event, such as a worship service, or a reusable agenda template. Several events can share the same agenda and item IDs. Their dates and hidden items can differ, so item `startTimes` are calculated separately for each event. Changes to shared content and the lock state affect every linked event.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AgendatemplatesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The calendarId property</summary>
+        /// <summary>Calendar assigned to the agenda. Linking another event does not replace this value with the target event&apos;s calendar ID.</summary>
         public int? CalendarId { get; set; }
-        /// <summary>The Deprecated property</summary>
+        /// <summary>Compatibility mapping included in the response.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_Deprecated? Deprecated { get; set; }
@@ -24,16 +25,24 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #else
         public global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>Position in the agenda where the event starts (0-based).</summary>
+        /// <summary>Linked event IDs visible to the current user. Events the user cannot view are omitted. Always present for event agendas, possibly empty; omitted for templates.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? EventIds { get; set; }
+#nullable restore
+#else
+        public List<int?> EventIds { get; set; }
+#endif
+        /// <summary>Zero-based index in the complete ordered items array where the event begins. Earlier items are marked isBeforeEvent and their visible, non-header durations are subtracted from the event start. Hidden items and headers still occupy positions in the array.</summary>
         public int? EventStartPosition { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of the shared agenda, not the event. Integrated events return the same agenda ID.</summary>
         public int? Id { get; set; }
         /// <summary>Use `isLocked` instead.</summary>
         [Obsolete("")]
         public bool? IsFinal { get; set; }
-        /// <summary>If true, the agenda is locked for changes.</summary>
+        /// <summary>Shared lock state. Content editing is blocked while `true`; linking or detaching events is still possible.</summary>
         public bool? IsLocked { get; set; }
-        /// <summary>The items property</summary>
+        /// <summary>All agenda items ordered by sort key, including headers and items hidden for the requested event. Use `startTimes`[`eventId`] to identify hidden items.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Items { get; set; }
@@ -49,7 +58,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #else
         public global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>For an event agenda, a display name derived from the requested event&apos;s date and appointment title. For templates, the stored template name. The display name can differ between events sharing one agenda.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -57,7 +66,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The series property</summary>
+        /// <summary>Optional free-text series name, for example a sermon series. This is independent of calendar recurrence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Series { get; set; }
@@ -65,7 +74,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #else
         public string Series { get; set; }
 #endif
-        /// <summary>Total of agenda items (without headers)</summary>
+        /// <summary>Number of non-header items in the complete shared agenda, including items hidden for the requested event. This is a count, not a duration.</summary>
         public int? Total { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data"/> and sets the default values.
@@ -94,6 +103,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
             {
                 { "calendarId", n => { CalendarId = n.GetIntValue(); } },
                 { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
+                { "eventIds", n => { EventIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "eventStartPosition", n => { EventStartPosition = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isFinal", n => { IsFinal = n.GetBoolValue(); } },
@@ -114,6 +124,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("calendarId", CalendarId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse_data_Deprecated>("@deprecated", Deprecated);
+            writer.WriteCollectionOfPrimitiveValues<int?>("eventIds", EventIds);
             writer.WriteIntValue("eventStartPosition", EventStartPosition);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isFinal", IsFinal);

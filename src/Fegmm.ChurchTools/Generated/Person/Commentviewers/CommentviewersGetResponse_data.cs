@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Commentviewers
 {
+    /// <summary>
+    /// Visibility category for person comments and person-linked notes. This is a master-data label referenced by commentViewerId, not a ChurchTools group or a list of people. Access is assigned through the view comments permission for this ID.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CommentviewersGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of comment viewer group</summary>
+        /// <summary>Category ID used as commentViewerId and as a selection of churchdb view comments.</summary>
         public int? Id { get; set; }
-        /// <summary>Name of comment viewer group</summary>
+        /// <summary>Stored category name or translation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Translated name of comment viewer group</summary>
+        /// <summary>Name translated for the current language, falling back to the stored name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -32,7 +33,7 @@ namespace Fegmm.ChurchTools.Person.Commentviewers
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>Position of the comment viewer group in sorted lists</summary>
+        /// <summary>Display sort key. Lists are sorted by sortKey, then stored name, both ascending.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.CommentviewersGetResponse_data"/> and sets the default values.

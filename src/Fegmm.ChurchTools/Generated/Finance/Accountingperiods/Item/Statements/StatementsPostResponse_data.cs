@@ -8,16 +8,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements
 {
+    /// <summary>
+    /// Parsed statement preview. Amounts are in minor currency units.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatementsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The duplicates property</summary>
+        /// <summary>Movements matching existing movements across all accounts in the parsed date range.</summary>
         public int? Duplicates { get; set; }
-        /// <summary>end amount in cents</summary>
+        /// <summary>End balance in cents.</summary>
         public int? EndAmount { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? EndDate { get; set; }
@@ -29,15 +30,9 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements
 #else
         public string FileName { get; set; }
 #endif
-        /// <summary>The fileType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FileType { get; set; }
-#nullable restore
-#else
-        public string FileType { get; set; }
-#endif
-        /// <summary>The identifier property</summary>
+        /// <summary>Detected parser format.</summary>
+        public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.StatementsPostResponse_data_fileType? FileType { get; set; }
+        /// <summary>Account identifier detected in the source, such as an IBAN; null if the format provides none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get; set; }
@@ -45,12 +40,14 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The movements property</summary>
+        /// <summary>Movement count after cross-account duplicate comparison.</summary>
         public int? Movements { get; set; }
-        /// <summary>start amount in cents</summary>
+        /// <summary>Start balance in cents.</summary>
         public int? StartAmount { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? StartDate { get; set; }
+        /// <summary>Number of movements with an amount of zero that would be skipped on import.</summary>
+        public int? WithoutAmount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.StatementsPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -80,11 +77,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements
                 { "endAmount", n => { EndAmount = n.GetIntValue(); } },
                 { "endDate", n => { EndDate = n.GetDateValue(); } },
                 { "fileName", n => { FileName = n.GetStringValue(); } },
-                { "fileType", n => { FileType = n.GetStringValue(); } },
+                { "fileType", n => { FileType = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.StatementsPostResponse_data_fileType>(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "movements", n => { Movements = n.GetIntValue(); } },
                 { "startAmount", n => { StartAmount = n.GetIntValue(); } },
                 { "startDate", n => { StartDate = n.GetDateValue(); } },
+                { "withoutAmount", n => { WithoutAmount = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -98,11 +96,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements
             writer.WriteIntValue("endAmount", EndAmount);
             writer.WriteDateValue("endDate", EndDate);
             writer.WriteStringValue("fileName", FileName);
-            writer.WriteStringValue("fileType", FileType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Statements.StatementsPostResponse_data_fileType>("fileType", FileType);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteIntValue("movements", Movements);
             writer.WriteIntValue("startAmount", StartAmount);
             writer.WriteDateValue("startDate", StartDate);
+            writer.WriteIntValue("withoutAmount", WithoutAmount);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

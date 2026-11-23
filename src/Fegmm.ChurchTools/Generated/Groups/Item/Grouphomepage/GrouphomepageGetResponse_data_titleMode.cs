@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
-    /// <summary>Selects whether the header title is hidden, inherited from the group, or custom.</summary>
+    /// <summary>Header rendering choice: none hides the heading, group uses name, custom uses customTitle. The API returns the individual fields rather than a resolved display title.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GrouphomepageGetResponse_data_titleMode
     {

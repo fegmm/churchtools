@@ -12,6 +12,10 @@ namespace Fegmm.ChurchTools.Posts.Item
         #pragma warning disable CS1591
         Comments,
         #pragma warning restore CS1591
+        [EnumMember(Value = "hasSeen")]
+        #pragma warning disable CS1591
+        HasSeen,
+        #pragma warning restore CS1591
         [EnumMember(Value = "reactions")]
         #pragma warning disable CS1591
         Reactions,

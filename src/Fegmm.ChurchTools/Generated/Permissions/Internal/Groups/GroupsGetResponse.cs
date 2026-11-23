@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Group-ID map of the current user’s internal permissions. An empty result is serialized as [] instead of {}.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data> Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data>(global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data>(global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

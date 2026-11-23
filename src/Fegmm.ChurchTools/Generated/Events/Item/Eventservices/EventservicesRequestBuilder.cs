@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
     public partial class EventservicesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.eventservices.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a concrete event-service assignment, exposed as `serviceId` on legacy routes</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceItemRequestBuilder"/></returns>
         [Obsolete("")]
         public global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceItemRequestBuilder this[int position]
@@ -31,7 +31,7 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.events.item.eventservices.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of a concrete event-service assignment, exposed as `serviceId` on legacy routes</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServiceItemRequestBuilder this[string position]
@@ -60,11 +60,13 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
         {
         }
         /// <summary>
-        /// Update the event services of an event. The request body must contain an array of event service objects. Each object must contain the serviceId and the count for that service.
+        /// Changes the active slot count only for the listed service roles, in one transaction. Increasing a count creates unassigned slots. Decreasing it removes unassigned slots but retains occupied slots. A failed reduction returns `422` and rolls back the update; changing counts requires event administration or editing access for every affected service.
         /// </summary>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Change the number of service slots in one event.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Eventservices403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Eventservices404Error">When receiving a 404 status code</exception>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,13 +79,18 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Events.Item.Eventservices.Eventservices403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Eventservices.Eventservices404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the event services of an event. The request body must contain an array of event service objects. Each object must contain the serviceId and the count for that service.
+        /// Changes the active slot count only for the listed service roles, in one transaction. Increasing a count creates unassigned slots. Decreasing it removes unassigned slots but retains occupied slots. A failed reduction returns `422` and rolls back the update; changing counts requires event administration or editing access for every affected service.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Change the number of service slots in one event.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -98,7 +105,7 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.PUT, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

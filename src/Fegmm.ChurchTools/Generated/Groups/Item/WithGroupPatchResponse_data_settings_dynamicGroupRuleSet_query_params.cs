@@ -30,13 +30,13 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The filter property</summary>
+        /// <summary>JSON expression evaluated as the query filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_filter? Filter { get; set; }
+        public UntypedNode? Filter { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_filter Filter { get; set; }
+        public UntypedNode Filter { get; set; }
 #endif
         /// <summary>The groupBy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -78,6 +78,14 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public List<string> ResponseFields { get; set; }
 #endif
+        /// <summary>Only if the query is used in a unit test</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_test? Test { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_test Test { get; set; }
+#endif
         /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,12 +121,13 @@ namespace Fegmm.ChurchTools.Groups.Item
             {
                 { "computedFields", n => { ComputedFields = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_computedFields>(global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_computedFields.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "filter", n => { Filter = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_filter>(global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_filter.CreateFromDiscriminatorValue); } },
+                { "filter", n => { Filter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "groupBy", n => { GroupBy = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "orderBy", n => { OrderBy = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "outfileNamePart", n => { OutfileNamePart = n.GetStringValue(); } },
                 { "primaryEntityAlias", n => { PrimaryEntityAlias = n.GetStringValue(); } },
                 { "responseFields", n => { ResponseFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "test", n => { Test = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_test>(global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_test.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
         }
@@ -131,12 +140,13 @@ namespace Fegmm.ChurchTools.Groups.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_computedFields>("computedFields", ComputedFields);
             writer.WriteStringValue("description", Description);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_filter>("filter", Filter);
+            writer.WriteObjectValue<UntypedNode>("filter", Filter);
             writer.WriteCollectionOfPrimitiveValues<string>("groupBy", GroupBy);
             writer.WriteCollectionOfPrimitiveValues<string>("orderBy", OrderBy);
             writer.WriteStringValue("outfileNamePart", OutfileNamePart);
             writer.WriteStringValue("primaryEntityAlias", PrimaryEntityAlias);
             writer.WriteCollectionOfPrimitiveValues<string>("responseFields", ResponseFields);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query_params_test>("test", Test);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);
         }

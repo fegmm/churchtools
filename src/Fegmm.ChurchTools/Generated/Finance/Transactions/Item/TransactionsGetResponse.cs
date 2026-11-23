@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A single accounting transaction (a booking). Every transaction posts a given `amount` between a debit account (`accountId`) and a credit account (`contraAccountId`) within one accounting period. Equal account IDs represent a transfer from `costCenterId` to `contraCostCenterId`. Monetary values are always integers in the currency&apos;s smallest denomination (e.g. cents). A transaction that belongs to a split transaction references its parent via `splitTransactionId` and cannot be edited or deleted on its own.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data>? Data { get; set; }
+        public global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data> Data { get; set; }
+        public global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data>(global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data>(global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Transactions.Item.TransactionsGetResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

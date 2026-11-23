@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber
         {
         }
         /// <summary>
-        /// Returns a suggested next document number for new transactions in the given accounting period, derived from the most recently used document number. The suggestion is returned as a string (e.g. `&quot;1&quot;` when the period has no transactions yet).
+        /// Suggests a document number for a new booking. Uses the most recently inserted non-synced, non-cancellation transaction as its base, not the greatest existing number. For split children the child suffix is removed; the copy suffix -Kopie is removed as well. A trailing number is incremented with its zero padding preserved; a base without digits receives -1. Existing normalized non-cancellation numbers are skipped. With no eligible base transaction, returns the string 1. Requires visibility of the accounting period. The suggestion is not reserved and concurrent clients can receive the same number.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse?> GetAsNextdocumentnumberGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberRequestBuilder.NextdocumentnumberRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a suggested next document number for new transactions in the given accounting period, derived from the most recently used document number. The suggestion is returned as a string (e.g. `&quot;1&quot;` when the period has no transactions yet).
+        /// Suggests a document number for a new booking. Uses the most recently inserted non-synced, non-cancellation transaction as its base, not the greatest existing number. For split children the child suffix is removed; the copy suffix -Kopie is removed as well. A trailing number is incremented with its zero padding preserved; a base without digits receives -1. Existing normalized non-cancellation numbers are skipped. With no eligible base transaction, returns the string 1. Requires visibility of the accounting period. The suggestion is not reserved and concurrent clients can receive the same number.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsNextdocumentnumberGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.Nextdocumentnumber403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a suggested next document number for new transactions in the given accounting period, derived from the most recently used document number. The suggestion is returned as a string (e.g. `&quot;1&quot;` when the period has no transactions yet).
+        /// Suggests a document number for a new booking. Uses the most recently inserted non-synced, non-cancellation transaction as its base, not the greatest existing number. For split children the child suffix is removed; the copy suffix -Kopie is removed as well. A trailing number is incremented with its zero padding preserved; a base without digits receives -1. Existing normalized non-cancellation numbers are skipped. With no eligible base transaction, returns the string 1. Requires visibility of the accounting period. The suggestion is not reserved and concurrent clients can receive the same number.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +112,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber
             return new global::Fegmm.ChurchTools.Finance.Transactions.Nextdocumentnumber.NextdocumentnumberRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a suggested next document number for new transactions in the given accounting period, derived from the most recently used document number. The suggestion is returned as a string (e.g. `&quot;1&quot;` when the period has no transactions yet).
+        /// Suggests a document number for a new booking. Uses the most recently inserted non-synced, non-cancellation transaction as its base, not the greatest existing number. For split children the child suffix is removed; the copy suffix -Kopie is removed as well. A trailing number is incremented with its zero padding preserved; a base without digits receives -1. Existing normalized non-cancellation numbers are skipped. With no eligible base transaction, returns the string 1. Requires visibility of the accounting period. The suggestion is not reserved and concurrent clients can receive the same number.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class NextdocumentnumberRequestBuilderGetQueryParameters 

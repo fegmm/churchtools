@@ -7,13 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 {
+    /// <summary>
+    /// Privacy-consent view for the selected person and their child relationships (relationship type 1). Privacy consent is separate from the confidentiality agreement. Display flags guide the consent UI; mutations still perform their own permission checks.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PrivacypolicyGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Minimum age for independent consent and self-registration, even when registration is disabled.</summary>
+        public int? MinimumAge { get; set; }
         /// <summary>The owner property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -30,9 +33,9 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public List<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships> Relationships { get; set; }
 #endif
-        /// <summary>The showBanner property</summary>
+        /// <summary>Whether the configured banner should be shown for outstanding own or child consent.</summary>
         public bool? ShowBanner { get; set; }
-        /// <summary>The text property</summary>
+        /// <summary>Configured own-consent confirmation text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }
@@ -40,7 +43,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string Text { get; set; }
 #endif
-        /// <summary>The textRelations property</summary>
+        /// <summary>Configured child-consent confirmation text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TextRelations { get; set; }
@@ -48,9 +51,9 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string TextRelations { get; set; }
 #endif
-        /// <summary>The typeId property</summary>
+        /// <summary>Suggested consent type: self-confirmation.</summary>
         public int? TypeId { get; set; }
-        /// <summary>The whoId property</summary>
+        /// <summary>Suggested consent-giver category: the person themselves.</summary>
         public int? WhoId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data"/> and sets the default values.
@@ -77,6 +80,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "minimumAge", n => { MinimumAge = n.GetIntValue(); } },
                 { "owner", n => { Owner = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner>(global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner.CreateFromDiscriminatorValue); } },
                 { "relationships", n => { Relationships = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships>(global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "showBanner", n => { ShowBanner = n.GetBoolValue(); } },
@@ -93,6 +97,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("minimumAge", MinimumAge);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_owner>("owner", Owner);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships>("relationships", Relationships);
             writer.WriteBoolValue("showBanner", ShowBanner);

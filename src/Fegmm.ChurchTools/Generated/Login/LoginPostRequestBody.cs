@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Login
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The password property</summary>
+        /// <summary>Account password; preserve spaces exactly.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Password { get; set; }
@@ -22,9 +22,9 @@ namespace Fegmm.ChurchTools.Login
 #else
         public string Password { get; set; }
 #endif
-        /// <summary>The rememberMe property</summary>
+        /// <summary>Request persistent browser login.</summary>
         public bool? RememberMe { get; set; }
-        /// <summary>Can be username or email</summary>
+        /// <summary>Login name or email address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Username { get; set; }

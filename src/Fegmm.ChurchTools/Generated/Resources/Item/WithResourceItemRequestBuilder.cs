@@ -27,7 +27,7 @@ namespace Fegmm.ChurchTools.Resources.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithResourceItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resources/{resourceId}", pathParameters)
+        public WithResourceItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resources/{resourceId}{?include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,15 +35,17 @@ namespace Fegmm.ChurchTools.Resources.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithResourceItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resources/{resourceId}", rawUrl)
+        public WithResourceItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resources/{resourceId}{?include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete specified resource.
+        /// Deletes the resource.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource409Error">When receiving a 409 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -56,54 +58,77 @@ namespace Fegmm.ChurchTools.Resources.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "409", global::Fegmm.ChurchTools.Resources.Item.WithResource409Error.CreateFromDiscriminatorValue },
+                { "400", global::Fegmm.ChurchTools.Resources.Item.WithResource400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resources.Item.WithResource403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Resources.Item.WithResource404Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified resource.
+        /// Returns one resource and its booking settings. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Use `include[]` to resolve administrators.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse?> GetAsWithResourceGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse?> GetAsWithResourceGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse> GetAsWithResourceGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse> GetAsWithResourceGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resources.Item.WithResource400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resources.Item.WithResource403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Resources.Item.WithResource404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified resource.
+        /// Returns one resource and its booking settings. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Use `include[]` to resolve administrators.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithResourceGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resources.Item.WithResource400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resources.Item.WithResource403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Resources.Item.WithResource404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified resource.
+        /// Replaces the resource configuration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete resource configuration. The resource ID is supplied in the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse?> PutAsWithResourcePutResponseAsync(global::Fegmm.ChurchTools.Resources.Item.WithResourcePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -115,15 +140,24 @@ namespace Fegmm.ChurchTools.Resources.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resources.Item.WithResource400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resources.Item.WithResource403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Resources.Item.WithResource404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourcePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified resource.
+        /// Replaces the resource configuration.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete resource configuration. The resource ID is supplied in the path.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Resources.Item.WithResource404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithResourcePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -136,10 +170,16 @@ namespace Fegmm.ChurchTools.Resources.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resources.Item.WithResource400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Resources.Item.WithResource403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Resources.Item.WithResource404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse>(requestInfo, global::Fegmm.ChurchTools.Resources.Item.WithResourceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete specified resource.
+        /// Deletes the resource.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -158,17 +198,17 @@ namespace Fegmm.ChurchTools.Resources.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified resource.
+        /// Returns one resource and its booking settings. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Use `include[]` to resolve administrators.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -177,10 +217,10 @@ namespace Fegmm.ChurchTools.Resources.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified resource.
+        /// Replaces the resource configuration.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Complete resource configuration. The resource ID is supplied in the path.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -216,11 +256,39 @@ namespace Fegmm.ChurchTools.Resources.Item
         {
         }
         /// <summary>
+        /// Returns one resource and its booking settings. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Use `include[]` to resolve administrators.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithResourceItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Optional enrichment with person references for resource administrators.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public string[]? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public string[] Include { get; set; }
+#endif
+            /// <summary>Optional enrichment with person references for resource administrators.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Resources.Item.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Resources.Item.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithResourceItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithResourceItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Resources.Item.WithResourceItemRequestBuilder.WithResourceItemRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

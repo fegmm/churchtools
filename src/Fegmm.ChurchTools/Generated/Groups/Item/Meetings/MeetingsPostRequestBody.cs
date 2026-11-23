@@ -14,9 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>End of the group meeting in UTC / Zulu format</summary>
-        public DateTimeOffset? EndDate { get; set; }
-        /// <summary>Start of the group meeting in UTC / Zulu format</summary>
+        /// <summary>Start of the meeting in UTC.</summary>
         public DateTimeOffset? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsPostRequestBody"/> and sets the default values.
@@ -43,7 +41,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "endDate", n => { EndDate = n.GetDateTimeOffsetValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -54,7 +51,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDateTimeOffsetValue("endDate", EndDate);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }

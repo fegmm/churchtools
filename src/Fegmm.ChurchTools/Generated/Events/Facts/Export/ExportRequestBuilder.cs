@@ -33,12 +33,14 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
         {
         }
         /// <summary>
-        /// Exports event facts for the selected calendars and optional date range. The export format is selected with the `format` query parameter and the generated file contains the visible facts for matching events.
+        /// Downloads a CSV or XLSX file with one row per visible service-planning event in the selected calendars, including events without recorded fact values. Requires permission to export facts (the &quot;export facts&quot; permission for the service planning domain). Events are filtered by event visibility, and fact columns are limited to definitions the user may view or edit. Rows are ordered by event start time, then event ID.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Calendar selection and optional event-start date range for a facts export. For a complete calendar month, use its first day as from and the first day of the next month as to.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Export.Export400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Facts.Export.Export403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> PostAsync(global::Fegmm.ChurchTools.Events.Facts.Export.ExportPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Facts.Export.ExportRequestBuilder.ExportRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,13 +52,18 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Facts.Export.Export400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Facts.Export.Export403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exports event facts for the selected calendars and optional date range. The export format is selected with the `format` query parameter and the generated file contains the visible facts for matching events.
+        /// Downloads a CSV or XLSX file with one row per visible service-planning event in the selected calendars, including events without recorded fact values. Requires permission to export facts (the &quot;export facts&quot; permission for the service planning domain). Events are filtered by event visibility, and fact columns are limited to definitions the user may view or edit. Rows are ordered by event start time, then event ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Calendar selection and optional event-start date range for a facts export. For a complete calendar month, use its first day as from and the first day of the next month as to.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,7 +77,7 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
@@ -84,12 +91,12 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
             return new global::Fegmm.ChurchTools.Events.Facts.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Exports event facts for the selected calendars and optional date range. The export format is selected with the `format` query parameter and the generated file contains the visible facts for matching events.
+        /// Downloads a CSV or XLSX file with one row per visible service-planning event in the selected calendars, including events without recorded fact values. Requires permission to export facts (the &quot;export facts&quot; permission for the service planning domain). Events are filtered by event visibility, and fact columns are limited to definitions the user may view or edit. Rows are ordered by event start time, then event ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExportRequestBuilderPostQueryParameters 
         {
-            /// <summary>Format of export file</summary>
+            /// <summary>Download format.</summary>
             [Obsolete("This property is deprecated, use FormatAsPostFormatQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -100,7 +107,7 @@ namespace Fegmm.ChurchTools.Events.Facts.Export
             [QueryParameter("format")]
             public string Format { get; set; }
 #endif
-            /// <summary>Format of export file</summary>
+            /// <summary>Download format.</summary>
             [QueryParameter("format")]
             public global::Fegmm.ChurchTools.Events.Facts.Export.PostFormatQueryParameterType? FormatAsPostFormatQueryParameterType { get; set; }
         }

@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 {
+    /// <summary>
+    /// Saved appointment defaults plus the template ID and metadata.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithTemplateGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The address property</summary>
+        /// <summary>Location entered with an appointment template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Address { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_address? Address { get; set; }
 #nullable restore
 #else
-        public UntypedNode Address { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_address Address { get; set; }
 #endif
-        /// <summary>The allDay property</summary>
+        /// <summary>Whether the template proposes an all-day appointment.</summary>
         public bool? AllDay { get; set; }
-        /// <summary>The bookings property</summary>
+        /// <summary>Stored resource-booking defaults in the legacy template format.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_bookings>? Bookings { get; set; }
@@ -32,11 +33,14 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_bookings> Bookings { get; set; }
 #endif
-        /// <summary>The calendarId property</summary>
+        /// <summary>Calendar for which the template provides defaults.</summary>
         public int? CalendarId { get; set; }
-        /// <summary>The daysArchiveGroupNo property</summary>
+        /// <summary>Use `calendarId` instead.</summary>
+        [Obsolete("")]
+        public int? CategoryId { get; set; }
+        /// <summary>Days after the appointment for archiving registration groups.</summary>
         public int? DaysArchiveGroupNo { get; set; }
-        /// <summary>The daysForwardNo property</summary>
+        /// <summary>Days ahead for creating registration groups.</summary>
         public int? DaysForwardNo { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -46,9 +50,9 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Duration in seconds</summary>
+        /// <summary>Difference between end and start in seconds. With allDay=true, 0 represents one all-day date because the appointment end date is inclusive.</summary>
         public int? Duration { get; set; }
-        /// <summary>The events property</summary>
+        /// <summary>Stored service-planning event template selections. Applying them is part of appointment creation, not saving this template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_events>? Events { get; set; }
@@ -56,17 +60,17 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_events> Events { get; set; }
 #endif
-        /// <summary>The grouptypeId property</summary>
+        /// <summary>Group type for registration groups created for appointment occurrences.</summary>
         public int? GrouptypeId { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Template ID; not an appointment ID.</summary>
         public int? Id { get; set; }
         /// <summary>The image property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Image { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image? Image { get; set; }
 #nullable restore
 #else
-        public UntypedNode Image { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image Image { get; set; }
 #endif
         /// <summary>The isInternal property</summary>
         public bool? IsInternal { get; set; }
@@ -88,15 +92,15 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #endif
         /// <summary>The onBehalfOfPid property</summary>
         public int? OnBehalfOfPid { get; set; }
-        /// <summary>The repeatDuration property</summary>
+        /// <summary>Seconds from the chosen appointment start to the series end used when applying this template.</summary>
         public int? RepeatDuration { get; set; }
-        /// <summary>The repeatFrequency property</summary>
+        /// <summary>Interval between repetitions; use a positive integer for automatic patterns, for example 2 with repeatId=7 for every two weeks. Irrelevant for once/manual patterns.</summary>
         public int? RepeatFrequency { get; set; }
-        /// <summary>The repeatId property</summary>
+        /// <summary>Recurrence pattern: 0 = once, 1 = daily, 7 = weekly, 31 = monthly by date, 32 = monthly by weekday, 365 = yearly, 999 = manually selected dates. Automatic patterns use repeatFrequency and repeatUntil; manual dates use additionals.</summary>
         public int? RepeatId { get; set; }
-        /// <summary>The repeatOptionId property</summary>
+        /// <summary>Monthly-by-weekday ordinal, using the template field name repeatOptionId. The resulting appointment uses repeatOption.</summary>
         public int? RepeatOptionId { get; set; }
-        /// <summary>The startTime property</summary>
+        /// <summary>Local start time used when applying the template, conventionally HH:mm.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StartTime { get; set; }
@@ -112,7 +116,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #else
         public string Subtitle { get; set; }
 #endif
-        /// <summary>List of tag IDs assigned to the appointment template</summary>
+        /// <summary>Existing appointment-tag IDs saved in the template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Tags { get; set; }
@@ -120,9 +124,9 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
 #else
         public List<int?> Tags { get; set; }
 #endif
-        /// <summary>The templateGroupId property</summary>
+        /// <summary>Group used as a template for registration groups.</summary>
         public int? TemplateGroupId { get; set; }
-        /// <summary>The title property</summary>
+        /// <summary>Title proposed for appointments created from this template.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }
@@ -155,10 +159,11 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "address", n => { Address = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "address", n => { Address = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_address>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_address.CreateFromDiscriminatorValue); } },
                 { "allDay", n => { AllDay = n.GetBoolValue(); } },
                 { "bookings", n => { Bookings = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_bookings>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_bookings.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "calendarId", n => { CalendarId = n.GetIntValue(); } },
+                { "categoryId", n => { CategoryId = n.GetIntValue(); } },
                 { "daysArchiveGroupNo", n => { DaysArchiveGroupNo = n.GetIntValue(); } },
                 { "daysForwardNo", n => { DaysForwardNo = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -166,7 +171,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
                 { "events", n => { Events = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_events>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_events.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "grouptypeId", n => { GrouptypeId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "image", n => { Image = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "image", n => { Image = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image.CreateFromDiscriminatorValue); } },
                 { "isInternal", n => { IsInternal = n.GetBoolValue(); } },
                 { "link", n => { Link = n.GetStringValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_meta>(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_meta.CreateFromDiscriminatorValue); } },
@@ -189,10 +194,11 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("address", Address);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_address>("address", Address);
             writer.WriteBoolValue("allDay", AllDay);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_bookings>("bookings", Bookings);
             writer.WriteIntValue("calendarId", CalendarId);
+            writer.WriteIntValue("categoryId", CategoryId);
             writer.WriteIntValue("daysArchiveGroupNo", DaysArchiveGroupNo);
             writer.WriteIntValue("daysForwardNo", DaysForwardNo);
             writer.WriteStringValue("description", Description);
@@ -200,7 +206,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_events>("events", Events);
             writer.WriteIntValue("grouptypeId", GrouptypeId);
             writer.WriteIntValue("id", Id);
-            writer.WriteObjectValue<UntypedNode>("image", Image);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image>("image", Image);
             writer.WriteBoolValue("isInternal", IsInternal);
             writer.WriteStringValue("link", Link);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_meta>("meta", Meta);
@@ -215,6 +221,63 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates.Item
             writer.WriteIntValue("templateGroupId", TemplateGroupId);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1"/>, <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithTemplateGetResponse_data_image : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1? WithTemplateGetResponseDataImageMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1 WithTemplateGetResponseDataImageMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember2? WithTemplateGetResponseDataImageMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember2 WithTemplateGetResponseDataImageMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data.WithTemplateGetResponse_data_image();
+                result.WithTemplateGetResponseDataImageMember1 = new global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1();
+                result.WithTemplateGetResponseDataImageMember2 = new global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithTemplateGetResponseDataImageMember1 != null || WithTemplateGetResponseDataImageMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithTemplateGetResponseDataImageMember1, WithTemplateGetResponseDataImageMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Item.WithTemplateGetResponse_data_imageMember1>(null, WithTemplateGetResponseDataImageMember1, WithTemplateGetResponseDataImageMember2);
+            }
         }
     }
 }

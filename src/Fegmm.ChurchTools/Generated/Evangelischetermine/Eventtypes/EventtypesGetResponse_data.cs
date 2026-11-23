@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Evangelischetermine.Eventtypes
 {
+    /// <summary>
+    /// Event classification returned by the configured Evangelische Termine server. Keys and labels are supplied by that server and are not a fixed ChurchTools enum.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EventtypesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>External event-type identifier to use in integration settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Key { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Evangelischetermine.Eventtypes
 #else
         public string Key { get; set; }
 #endif
-        /// <summary>The value property</summary>
+        /// <summary>Display label supplied by Evangelische Termine.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }

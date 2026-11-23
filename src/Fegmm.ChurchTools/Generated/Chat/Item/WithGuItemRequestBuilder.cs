@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Chat.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithGuItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat/{guid}", pathParameters)
+        public WithGuItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat/{guid}{?nonce*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,33 +29,42 @@ namespace Fegmm.ChurchTools.Chat.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithGuItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat/{guid}", rawUrl)
+        public WithGuItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/chat/{guid}{?nonce*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete a chat
+        /// Deletes the local chat room record. A missing record is treated as already deleted.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder.WithGuItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder.WithGuItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Chat.Item.WithGu400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Chat.Item.WithGu403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a chat
+        /// Updates chat room metadata or requests a lifecycle transition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields used to update chat metadata or change its lifecycle status. When `status` is set, the request performs a lifecycle transition.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse?> PatchAsWithGuPatchResponseAsync(global::Fegmm.ChurchTools.Chat.Item.WithGuPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +76,22 @@ namespace Fegmm.ChurchTools.Chat.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Chat.Item.WithGu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Chat.Item.WithGu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.Item.WithGuPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a chat
+        /// Updates chat room metadata or requests a lifecycle transition.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Chat.Item.WithGuResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields used to update chat metadata or change its lifecycle status. When `status` is set, the request performs a lifecycle transition.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Chat.Item.WithGu404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithGuPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,32 +104,37 @@ namespace Fegmm.ChurchTools.Chat.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.Item.WithGuResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.Item.WithGuResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Chat.Item.WithGu403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Chat.Item.WithGu404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Chat.Item.WithGuResponse>(requestInfo, global::Fegmm.ChurchTools.Chat.Item.WithGuResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a chat
+        /// Deletes the local chat room record. A missing record is treated as already deleted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder.WithGuItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder.WithGuItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Update a chat
+        /// Updates chat room metadata or requests a lifecycle transition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields used to update chat metadata or change its lifecycle status. When `status` is set, the request performs a lifecycle transition.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,11 +162,28 @@ namespace Fegmm.ChurchTools.Chat.Item
             return new global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Deletes the local chat room record. A missing record is treated as already deleted.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithGuItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Synchronization token for central chat service callbacks.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("nonce")]
+            public string? Nonce { get; set; }
+#nullable restore
+#else
+            [QueryParameter("nonce")]
+            public string Nonce { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithGuItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithGuItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Chat.Item.WithGuItemRequestBuilder.WithGuItemRequestBuilderDeleteQueryParameters>
         {
         }
         /// <summary>

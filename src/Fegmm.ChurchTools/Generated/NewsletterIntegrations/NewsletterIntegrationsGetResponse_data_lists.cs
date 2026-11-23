@@ -14,7 +14,15 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Name of the group associated with this list. Omitted when the list is unassigned or the current user cannot view the associated group.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AssignedGroupName { get; set; }
+#nullable restore
+#else
+        public string AssignedGroupName { get; set; }
+#endif
+        /// <summary>Provider-specific remote list ID, normalized to string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -22,7 +30,9 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Whether any stored ChurchTools group mapping uses this provider/list pair, regardless of visibility or current activity of the mapped group.</summary>
+        public bool? IsAssigned { get; set; }
+        /// <summary>Current remote display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -55,7 +65,9 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "assignedGroupName", n => { AssignedGroupName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "isAssigned", n => { IsAssigned = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -66,7 +78,9 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("assignedGroupName", AssignedGroupName);
             writer.WriteStringValue("id", Id);
+            writer.WriteBoolValue("isAssigned", IsAssigned);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Person.Sexes
         {
         }
         /// <summary>
-        /// Get all configured sexes.
+        /// Lists the configured sex catalog used by person records and salutations. Requires view permission for Persons (churchdb). Ordered by sortKey and stored name ascending; localized display text can have a different order. The complete catalog is returned without pagination.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse?> GetAsSexesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Person.Sexes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all configured sexes.
+        /// Lists the configured sex catalog used by person records and salutations. Requires view permission for Persons (churchdb). Ordered by sortKey and stored name ascending; localized display text can have a different order. The complete catalog is returned without pagination.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.SexesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSexesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,21 @@ namespace Fegmm.ChurchTools.Person.Sexes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new sex.
+        /// Creates a sex catalog entry, not a person. Requires edit masterdata permission for Persons (churchdb). Text is trimmed; omitted salutations are null and sortKey defaults to 0. Name and salutation values may be translation keys or literal text. Creation is transactional.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse"/></returns>
-        /// <param name="body">Request body for creating a sex.</param>
+        /// <param name="body">Writable catalog values for a person’s sex and associated salutations. Text is trimmed; translation keys and literal display text are accepted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse?> PostAsSexesPostResponseAsync(global::Fegmm.ChurchTools.Person.Sexes.SexesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +125,22 @@ namespace Fegmm.ChurchTools.Person.Sexes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new sex.
+        /// Creates a sex catalog entry, not a person. Requires edit masterdata permission for Persons (churchdb). Text is trimmed; omitted salutations are null and sortKey defaults to 0. Name and salutation values may be translation keys or literal text. Creation is transactional.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Sexes.SexesResponse"/></returns>
-        /// <param name="body">Request body for creating a sex.</param>
+        /// <param name="body">Writable catalog values for a person’s sex and associated salutations. Text is trimmed; translation keys and literal display text are accepted.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSexesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +153,15 @@ namespace Fegmm.ChurchTools.Person.Sexes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Person.Sexes.Sexes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Person.Sexes.Sexes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Sexes.SexesResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Sexes.SexesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all configured sexes.
+        /// Lists the configured sex catalog used by person records and salutations. Requires view permission for Persons (churchdb). Ordered by sortKey and stored name ascending; localized display text can have a different order. The complete catalog is returned without pagination.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +180,10 @@ namespace Fegmm.ChurchTools.Person.Sexes
             return requestInfo;
         }
         /// <summary>
-        /// Create a new sex.
+        /// Creates a sex catalog entry, not a person. Requires edit masterdata permission for Persons (churchdb). Text is trimmed; omitted salutations are null and sortKey defaults to 0. Name and salutation values may be translation keys or literal text. Creation is transactional.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Request body for creating a sex.</param>
+        /// <param name="body">Writable catalog values for a person’s sex and associated salutations. Text is trimmed; translation keys and literal display text are accepted.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

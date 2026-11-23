@@ -24,14 +24,27 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
             get => new global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.dbfields.item.options.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Option row ID in this field’s backing table.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("optionId", position);
+                return new global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.dbfields.item.options.item collection</summary>
+        /// <param name="position">Option row ID in this field’s backing table.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("optionId", position);
                 return new global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOptionItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -52,11 +65,13 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
         {
         }
         /// <summary>
-        /// The response varies depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Lists option rows from the field’s backing masterdata table. Rows are ordered by `sortKey` when available. Fields without a backing table return an empty list. Read the option metadata to interpret row keys.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse?> GetAsOptionsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,14 +82,21 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response varies depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Lists option rows from the field’s backing masterdata table. Rows are ordered by `sortKey` when available. Fields without a backing table return an empty list. Read the option metadata to interpret row keys.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsOptionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,15 +108,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Creates an option in the selected field’s backing table. Use the metadata endpoint to determine the complete request shape. Fields without a backing table do not support this operation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Option row for the selected field’s underlying masterdata table. Read `/dbfields/{fieldId}/options/metadata` first: provide every column whose `isAutoIncrement` is `false`, using its API name. There is no universal set of writable keys across all fields. For custom selection tables, `name` and `sortKey` are both required.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse?> PostAsOptionsPostResponseAsync(global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -106,15 +135,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Creates an option in the selected field’s backing table. Use the metadata endpoint to determine the complete request shape. Fields without a backing table do not support this operation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Option row for the selected field’s underlying masterdata table. Read `/dbfields/{fieldId}/options/metadata` first: provide every column whose `isAutoIncrement` is `false`, using its API name. There is no universal set of writable keys across all fields. For custom selection tables, `name` and `sortKey` are both required.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsOptionsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,10 +163,15 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response varies depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Lists option rows from the field’s backing masterdata table. Rows are ordered by `sortKey` when available. Fields without a backing table return an empty list. Read the option metadata to interpret row keys.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,10 +190,10 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
             return requestInfo;
         }
         /// <summary>
-        /// The request body and response body vary depending on the field id. See /dbfields/{fieldId}/options/metadata for details
+        /// Creates an option in the selected field’s backing table. Use the metadata endpoint to determine the complete request shape. Fields without a backing table do not support this operation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Option row for the selected field’s underlying masterdata table. Read `/dbfields/{fieldId}/options/metadata` first: provide every column whose `isAutoIncrement` is `false`, using its API name. There is no universal set of writable keys across all fields. For custom selection tables, `name` and `sortKey` are both required.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

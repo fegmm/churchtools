@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.Item
 {
+    /// <summary>
+    /// Answer a meeting request as its invitee. This updates the series-level invitation response.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithMeetingRequestPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The answer to the meeting request</summary>
+        /// <summary>Answer accepted by meeting-request response endpoints.</summary>
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.Item.WithMeetingRequestPutRequestBody_answer? Answer { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.Item.WithMeetingRequestPutRequestBody"/> and sets the default values.

@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BillsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/bills", pathParameters)
+        public BillsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/bills{?limit*,order_by*,order_direction*,page*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,58 +29,72 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BillsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/bills", rawUrl)
+        public BillsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/accountingperiods/{id}/bills{?limit*,order_by*,order_direction*,page*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get bills for accounting period
+        /// Returns a page of supporting documents for an accounting period. Requires permission to view or edit the whole accounting period; access to individual transactions alone is insufficient for this list. Explicit order_by=submittedDate sorts by submission date and then bill ID in the same direction. Without order_by no order is guaranteed. The only supported query parameters are pagination and ordering; submitter/date/text filters are not exposed by this endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse?> GetAsBillsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse?> GetAsBillsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse> GetAsBillsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse> GetAsBillsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get bills for accounting period
+        /// Returns a page of supporting documents for an accounting period. Requires permission to view or edit the whole accounting period; access to individual transactions alone is insufficient for this list. Explicit order_by=submittedDate sorts by submission date and then bill ID in the same direction. Without order_by no order is guaranteed. The only supported query parameters are pagination and ordering; submitter/date/text filters are not exposed by this endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsBillsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.Bills403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get bills for accounting period
+        /// Returns a page of supporting documents for an accounting period. Requires permission to view or edit the whole accounting period; access to individual transactions alone is insufficient for this list. Explicit order_by=submittedDate sorts by submission date and then bill ID in the same direction. Without order_by no order is guaranteed. The only supported query parameters are pagination and ordering; submitter/date/text filters are not exposed by this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -98,11 +112,52 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills
             return new global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns a page of supporting documents for an accounting period. Requires permission to view or edit the whole accounting period; access to individual transactions alone is insufficient for this list. Explicit order_by=submittedDate sorts by submission date and then bill ID in the same direction. Without order_by no order is guaranteed. The only supported query parameters are pagination and ordering; submitter/date/text filters are not exposed by this endpoint.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BillsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Maximum documents per page.</summary>
+            [QueryParameter("limit")]
+            public int? Limit { get; set; }
+            /// <summary>Enable sorting by submission date, with bill ID as a tie-breaker.</summary>
+            [Obsolete("This property is deprecated, use OrderByAsGetOrderByQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("order_by")]
+            public string? OrderBy { get; set; }
+#nullable restore
+#else
+            [QueryParameter("order_by")]
+            public string OrderBy { get; set; }
+#endif
+            /// <summary>Enable sorting by submission date, with bill ID as a tie-breaker.</summary>
+            [QueryParameter("order_by")]
+            public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.GetOrder_byQueryParameterType? OrderByAsGetOrderByQueryParameterType { get; set; }
+            /// <summary>Direction used when order_by is supplied.</summary>
+            [Obsolete("This property is deprecated, use OrderDirectionAsGetOrderDirectionQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("order_direction")]
+            public string? OrderDirection { get; set; }
+#nullable restore
+#else
+            [QueryParameter("order_direction")]
+            public string OrderDirection { get; set; }
+#endif
+            /// <summary>Direction used when order_by is supplied.</summary>
+            [QueryParameter("order_direction")]
+            public global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.GetOrder_directionQueryParameterType? OrderDirectionAsGetOrderDirectionQueryParameterType { get; set; }
+            /// <summary>Page number, starting at one.</summary>
+            [QueryParameter("page")]
+            public int? Page { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BillsRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class BillsRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Bills.BillsRequestBuilder.BillsRequestBuilderGetQueryParameters>
         {
         }
     }

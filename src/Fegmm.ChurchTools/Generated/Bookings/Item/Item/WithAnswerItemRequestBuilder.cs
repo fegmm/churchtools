@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Bookings.Item.Item
         {
         }
         /// <summary>
-        /// Update the status of the specified booking.
+        /// Changes the status of the entire booking: `approve` sets approved (2), `reject` sets rejected (3), and `reset` sets pending (1). `cancel` is a legacy alias for `reject`. Requires permission to update the booking to the target status.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse?> PutAsWithAnswerPutResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Bookings.Item.Item
         {
 #endif
             var requestInfo = ToPutRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the status of the specified booking.
+        /// Changes the status of the entire booking: `approve` sets approved (2), `reject` sets rejected (3), and `reset` sets pending (1). `cancel` is a legacy alias for `reject`. Requires permission to update the booking to the target status.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithAnswerPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Bookings.Item.Item
         {
 #endif
             var requestInfo = ToPutRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswer404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the status of the specified booking.
+        /// Changes the status of the entire booking: `approve` sets approved (2), `reject` sets rejected (3), and `reset` sets pending (1). `cancel` is a legacy alias for `reject`. Requires permission to update the booking to the target status.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

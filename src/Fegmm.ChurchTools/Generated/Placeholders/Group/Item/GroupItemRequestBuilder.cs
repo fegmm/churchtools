@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Placeholders.Group.Item
         {
         }
         /// <summary>
-        /// Returns the recursive placeholder menu for a group. The response contains group and group membership placeholders grouped for display in an editor menu.
+        /// Returns the editor’s available group and group-membership placeholders, including this group’s custom membership fields. id must be numeric; GUIDs are not accepted by this controller. No group/member values are rendered. The handler loads the group without a separate group-visibility check. The response data is a recursive menu: groups have name and items, selectable leaves have placeholder and label, optionally menuLabel. Labels are translated. Insert the supplied expression verbatim; ordinary values use triple braces, while block helpers use double braces. The set of fields depends on configuration, so names are not a fixed enum. This object-backed tree has no meta.count envelope.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse?> GetAsGroupGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Placeholders.Group.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the recursive placeholder menu for a group. The response contains group and group membership placeholders grouped for display in an editor menu.
+        /// Returns the editor’s available group and group-membership placeholders, including this group’s custom membership fields. id must be numeric; GUIDs are not accepted by this controller. No group/member values are rendered. The handler loads the group without a separate group-visibility check. The response data is a recursive menu: groups have name and items, selectable leaves have placeholder and label, optionally menuLabel. Labels are translated. Insert the supplied expression verbatim; ordinary values use triple braces, while block helpers use double braces. The set of fields depends on configuration, so names are not a fixed enum. This object-backed tree has no meta.count envelope.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Placeholders.Group.Item.Group404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGroupGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Placeholders.Group.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupResponse>(requestInfo, global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Placeholders.Group.Item.Group404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupResponse>(requestInfo, global::Fegmm.ChurchTools.Placeholders.Group.Item.GroupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the recursive placeholder menu for a group. The response contains group and group membership placeholders grouped for display in an editor menu.
+        /// Returns the editor’s available group and group-membership placeholders, including this group’s custom membership fields. id must be numeric; GUIDs are not accepted by this controller. No group/member values are rendered. The handler loads the group without a separate group-visibility check. The response data is a recursive menu: groups have name and items, selectable leaves have placeholder and label, optionally menuLabel. Labels are translated. Insert the supplied expression verbatim; ordinary values use triple braces, while block helpers use double braces. The set of fields depends on configuration, so names are not a fixed enum. This object-backed tree has no meta.count envelope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

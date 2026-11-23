@@ -7,22 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Notes.Item.Item
 {
+    /// <summary>
+    /// A note can be linked to multiple business objects. The top-level `domainType`, `domainId`, `securityLevelId`, and `commentViewerId` come from the first stored link, which may differ from the requested route. The note text is shared by every link.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The commentViewerId property</summary>
+        /// <summary>Person-comment visibility category. Used for person-domain filtering, not for other note domains.</summary>
         public int? CommentViewerId { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>ID of the linked business object.</summary>
         public int? DomainId { get; set; }
-        /// <summary>Domain types that notes can be used with</summary>
+        /// <summary>Kinds of objects with attached notes. Notes for `follow_up` can be read here but must be created through the follow-up API.</summary>
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse_data_domainType? DomainType { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The links property</summary>
+        /// <summary>All linked domains, including links not independently authorized by the requested route. Only the last link for each domain type is serialized.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse_data_links? Links { get; set; }
@@ -38,9 +39,9 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #else
         public global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The securityLevelId property</summary>
+        /// <summary>Visibility threshold used for group notes. Other current domains do not filter note lists by this value.</summary>
         public int? SecurityLevelId { get; set; }
-        /// <summary>The text property</summary>
+        /// <summary>Shared note content as stored; historical notes may not match current create/update input constraints.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }

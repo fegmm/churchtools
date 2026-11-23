@@ -38,6 +38,8 @@ namespace Fegmm.ChurchTools.Groups.Grouped
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Grouped.Grouped400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Grouped.Grouped403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse?> GetAsGroupedGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Grouped.GroupedRequestBuilder.GroupedRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +50,12 @@ namespace Fegmm.ChurchTools.Groups.Grouped
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Grouped.Grouped400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Grouped.Grouped403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Grouped.GroupedGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns visible groups grouped by the requested group attribute. Each group contains a preview list limited by `limit` and the total number of matching groups in `all`.
@@ -56,6 +63,8 @@ namespace Fegmm.ChurchTools.Groups.Grouped
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Grouped.GroupedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Grouped.Grouped400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Grouped.Grouped403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGroupedGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,12 @@ namespace Fegmm.ChurchTools.Groups.Grouped
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Grouped.GroupedResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Grouped.GroupedResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Grouped.Grouped400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Grouped.Grouped403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Grouped.GroupedResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Grouped.GroupedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns visible groups grouped by the requested group attribute. Each group contains a preview list limited by `limit` and the total number of matching groups in `all`.

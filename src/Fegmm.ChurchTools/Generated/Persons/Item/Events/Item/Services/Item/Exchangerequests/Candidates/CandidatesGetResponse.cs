@@ -14,31 +14,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The eventDate property</summary>
+        /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? EventDate { get; set; }
+        public List<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public string EventDate { get; set; }
+        public List<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_data> Data { get; set; }
 #endif
-        /// <summary>The eventServiceId property</summary>
-        public int? EventServiceId { get; set; }
-        /// <summary>The eventTitle property</summary>
+        /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? EventTitle { get; set; }
+        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_meta? Meta { get; set; }
 #nullable restore
 #else
-        public string EventTitle { get; set; }
-#endif
-        /// <summary>Person Domain Object</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_person? Person { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_person Person { get; set; }
+        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse"/> and sets the default values.
@@ -65,10 +55,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "eventDate", n => { EventDate = n.GetStringValue(); } },
-                { "eventServiceId", n => { EventServiceId = n.GetIntValue(); } },
-                { "eventTitle", n => { EventTitle = n.GetStringValue(); } },
-                { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_person>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_person.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_data>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_meta>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -78,10 +66,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("eventDate", EventDate);
-            writer.WriteIntValue("eventServiceId", EventServiceId);
-            writer.WriteStringValue("eventTitle", EventTitle);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_person>("person", Person);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

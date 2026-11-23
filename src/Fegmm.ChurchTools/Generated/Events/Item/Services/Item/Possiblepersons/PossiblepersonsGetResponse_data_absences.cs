@@ -9,12 +9,12 @@ using System;
 namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 {
     /// <summary>
-    /// Absence for a person, like vacation or sickness.
+    /// An absence from service planning for one person, such as vacation or sickness. Both boundaries are stored in the application time zone. If both are midnight, startTime and endTime are `null`; otherwise both contain full UTC timestamps. startDate and endDate always contain the local calendar dates.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PossiblepersonsGetResponse_data_absences : IAdditionalDataHolder, IParsable
     {
-        /// <summary>The absenceReason property</summary>
+        /// <summary>Installation-specific category of absence, such as vacation or sickness. Use its id as absenceReasonId. Labels are configurable and must not be treated as an enum.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_absences_absenceReason? AbsenceReason { get; set; }
@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name, description for absence</summary>
+        /// <summary>Stored comment; absent comments are returned as an empty string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }

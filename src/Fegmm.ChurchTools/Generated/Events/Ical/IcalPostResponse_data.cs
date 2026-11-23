@@ -7,30 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Ical
 {
+    /// <summary>
+    /// Personal setting containing the secret used by a roster calendar subscription.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class IcalPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The attribute property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Attribute { get; set; }
-#nullable restore
-#else
-        public string Attribute { get; set; }
-#endif
+        public global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_attribute? Attribute { get; set; }
         /// <summary>The module property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Module { get; set; }
-#nullable restore
-#else
-        public string Module { get; set; }
-#endif
-        /// <summary>The value property</summary>
+        public global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_module? Module { get; set; }
+        /// <summary>Secret identifying the person in the subscription URL. Creating a new roster link replaces this value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }
@@ -63,8 +52,8 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "attribute", n => { Attribute = n.GetStringValue(); } },
-                { "module", n => { Module = n.GetStringValue(); } },
+                { "attribute", n => { Attribute = n.GetEnumValue<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_attribute>(); } },
+                { "module", n => { Module = n.GetEnumValue<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_module>(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
             };
         }
@@ -75,8 +64,8 @@ namespace Fegmm.ChurchTools.Events.Ical
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("attribute", Attribute);
-            writer.WriteStringValue("module", Module);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_attribute>("attribute", Attribute);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse_data_module>("module", Module);
             writer.WriteStringValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }

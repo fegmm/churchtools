@@ -33,12 +33,14 @@ namespace Fegmm.ChurchTools.Login.Token
         {
         }
         /// <summary>
-        /// Verifies a user&apos;s credentials and returns their persistent login token without creating a session. Login tokens are not issued to users with activated two-factor authentication.
+        /// Verifies username/email and password and returns the person’s existing persistent login token, creating one only if none exists. No browser login is completed by this operation. The configured default-login policy applies. Accounts with activated two-factor authentication are rejected with 400. Token retrieval is blocked during non-support simulation. The returned credential has no expiry field and remains independent of logout. Failed credential checks can increment local account error counters. This route shares the configured login rate limit with the other login steps.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Login.Token.TokenPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Password credentials. The same username may be a ChurchTools login name or an email address. LDAP is tried first when configured, followed by local authentication.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Token.Token400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Token.Token403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Login.Token.TokenPostResponse?> PostAsTokenPostResponseAsync(global::Fegmm.ChurchTools.Login.Token.TokenPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +52,22 @@ namespace Fegmm.ChurchTools.Login.Token
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Token.TokenPostResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Token.TokenPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Login.Token.Token400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Login.Token.Token403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Token.TokenPostResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Token.TokenPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Verifies a user&apos;s credentials and returns their persistent login token without creating a session. Login tokens are not issued to users with activated two-factor authentication.
+        /// Verifies username/email and password and returns the person’s existing persistent login token, creating one only if none exists. No browser login is completed by this operation. The configured default-login policy applies. Accounts with activated two-factor authentication are rejected with 400. Token retrieval is blocked during non-support simulation. The returned credential has no expiry field and remains independent of logout. Failed credential checks can increment local account error counters. This route shares the configured login rate limit with the other login steps.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Login.Token.TokenResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Password credentials. The same username may be a ChurchTools login name or an email address. LDAP is tried first when configured, followed by local authentication.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Token.Token400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Login.Token.Token403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTokenPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +80,18 @@ namespace Fegmm.ChurchTools.Login.Token
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Token.TokenResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Token.TokenResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Login.Token.Token400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Login.Token.Token403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Login.Token.TokenResponse>(requestInfo, global::Fegmm.ChurchTools.Login.Token.TokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Verifies a user&apos;s credentials and returns their persistent login token without creating a session. Login tokens are not issued to users with activated two-factor authentication.
+        /// Verifies username/email and password and returns the person’s existing persistent login token, creating one only if none exists. No browser login is completed by this operation. The configured default-login policy applies. Accounts with activated two-factor authentication are rejected with 400. Token retrieval is blocked during non-support simulation. The returned credential has no expiry field and remains independent of logout. Failed credential checks can increment local account error counters. This route shares the configured login rate limit with the other login steps.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Password credentials. The same username may be a ChurchTools login name or an email address. LDAP is tried first when configured, followed by local authentication.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

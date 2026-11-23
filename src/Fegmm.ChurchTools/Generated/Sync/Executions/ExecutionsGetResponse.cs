@@ -30,14 +30,6 @@ namespace Fegmm.ChurchTools.Sync.Executions
 #else
         public global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_meta Meta { get; set; }
 #endif
-        /// <summary>The NOTICE property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? NOTICE { get; set; }
-#nullable restore
-#else
-        public string NOTICE { get; set; }
-#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse"/> and sets the default values.
         /// </summary>
@@ -65,7 +57,6 @@ namespace Fegmm.ChurchTools.Sync.Executions
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data>(global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_meta>(global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_meta.CreateFromDiscriminatorValue); } },
-                { "NOTICE", n => { NOTICE = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -77,7 +68,6 @@ namespace Fegmm.ChurchTools.Sync.Executions
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_meta>("meta", Meta);
-            writer.WriteStringValue("NOTICE", NOTICE);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

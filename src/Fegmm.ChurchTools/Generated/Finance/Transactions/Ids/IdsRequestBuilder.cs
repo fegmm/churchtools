@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Ids
         {
         }
         /// <summary>
-        /// Returns the IDs of all transactions the user is allowed to see. When `accounting_period_id` is provided, the response `data` is a flat array of transaction IDs for that accounting period. When it is omitted, the response `data` is an object keyed by accounting period ID, where each value is an array of transaction IDs for that period.
+        /// Returns ordinary transaction IDs for visible accounting periods, including split children, tax bookings and cancellations. With accounting_period_id, data is a flat array of decimal ID strings. Without it, data is an object keyed by accounting-period ID; periods without transactions are omitted and an entirely empty result is serialized as an empty array. Ordering is unspecified. The endpoint checks period visibility and does not apply the transaction list&apos;s account or cost-center filters; an ID in this result does not guarantee access to the corresponding transaction. Use the paginated transaction list for that purpose.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse?> GetAsIdsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsRequestBuilder.IdsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Ids
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the IDs of all transactions the user is allowed to see. When `accounting_period_id` is provided, the response `data` is a flat array of transaction IDs for that accounting period. When it is omitted, the response `data` is an object keyed by accounting period ID, where each value is an array of transaction IDs for that period.
+        /// Returns ordinary transaction IDs for visible accounting periods, including split children, tax bookings and cancellations. With accounting_period_id, data is a flat array of decimal ID strings. Without it, data is an object keyed by accounting-period ID; periods without transactions are omitted and an entirely empty result is serialized as an empty array. Ordering is unspecified. The endpoint checks period visibility and does not apply the transaction list&apos;s account or cost-center filters; an ID in this result does not guarantee access to the corresponding transaction. Use the paginated transaction list for that purpose.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsIdsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Ids
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Ids.Ids403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the IDs of all transactions the user is allowed to see. When `accounting_period_id` is provided, the response `data` is a flat array of transaction IDs for that accounting period. When it is omitted, the response `data` is an object keyed by accounting period ID, where each value is an array of transaction IDs for that period.
+        /// Returns ordinary transaction IDs for visible accounting periods, including split children, tax bookings and cancellations. With accounting_period_id, data is a flat array of decimal ID strings. Without it, data is an object keyed by accounting-period ID; periods without transactions are omitted and an entirely empty result is serialized as an empty array. Ordering is unspecified. The endpoint checks period visibility and does not apply the transaction list&apos;s account or cost-center filters; an ID in this result does not guarantee access to the corresponding transaction. Use the paginated transaction list for that purpose.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +112,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Ids
             return new global::Fegmm.ChurchTools.Finance.Transactions.Ids.IdsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the IDs of all transactions the user is allowed to see. When `accounting_period_id` is provided, the response `data` is a flat array of transaction IDs for that accounting period. When it is omitted, the response `data` is an object keyed by accounting period ID, where each value is an array of transaction IDs for that period.
+        /// Returns ordinary transaction IDs for visible accounting periods, including split children, tax bookings and cancellations. With accounting_period_id, data is a flat array of decimal ID strings. Without it, data is an object keyed by accounting-period ID; periods without transactions are omitted and an entirely empty result is serialized as an empty array. Ordering is unspecified. The endpoint checks period visibility and does not apply the transaction list&apos;s account or cost-center filters; an ID in this result does not guarantee access to the corresponding transaction. Use the paginated transaction list for that purpose.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IdsRequestBuilderGetQueryParameters 

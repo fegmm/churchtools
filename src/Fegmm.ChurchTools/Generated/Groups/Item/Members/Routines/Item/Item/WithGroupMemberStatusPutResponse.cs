@@ -14,21 +14,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupId property</summary>
-        public int? GroupId { get; set; }
-        /// <summary>The groupMemberStatus property</summary>
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_groupMemberStatus? GroupMemberStatus { get; set; }
-        /// <summary>The groupTypeRoleId property</summary>
-        public int? GroupTypeRoleId { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The routine property</summary>
+        /// <summary>Binds a routine to one group, group-type role and membership status. Matching memberships use this binding to select their automation; the nested routine contains configuration, not execution history.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_routine? Routine { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_routine Routine { get; set; }
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse"/> and sets the default values.
@@ -55,11 +47,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "groupId", n => { GroupId = n.GetIntValue(); } },
-                { "groupMemberStatus", n => { GroupMemberStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_groupMemberStatus>(); } },
-                { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetIntValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "routine", n => { Routine = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_routine>(global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_routine.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,11 +57,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("groupId", GroupId);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
-            writer.WriteIntValue("groupTypeRoleId", GroupTypeRoleId);
-            writer.WriteIntValue("id", Id);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_routine>("routine", Routine);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Routines.Item.Item.WithGroupMemberStatusPutResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Archive
         {
         }
         /// <summary>
-        /// archives or undos an archive of a person
+        /// Archives a person. Restoring with `archived: false` is deprecated; use `POST /persons/{personId}/unarchive` instead.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Archive
             await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// archives or undos an archive of a person
+        /// Archives a person. Restoring with `archived: false` is deprecated; use `POST /persons/{personId}/unarchive` instead.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

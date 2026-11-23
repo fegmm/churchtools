@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The field property</summary>
+        /// <summary>Adapter field to filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Field { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 #else
         public string Field { get; set; }
 #endif
-        /// <summary>The operator property</summary>
+        /// <summary>Adapter-specific comparison operator. ChurchTools does not enforce a fixed operator list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Operator { get; set; }
@@ -30,21 +30,15 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 #else
         public string Operator { get; set; }
 #endif
-        /// <summary>The system property</summary>
+        /// <summary>Side of synchronization: `master` is ChurchTools and `es` is the configured external system.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutRequestBody_master_system? System { get; set; }
+        /// <summary>Filter values passed to the adapter. Value types depend on the field and adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? System { get; set; }
+        public UntypedNode? Values { get; set; }
 #nullable restore
 #else
-        public string System { get; set; }
-#endif
-        /// <summary>The values property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? Values { get; set; }
-#nullable restore
-#else
-        public List<string> Values { get; set; }
+        public UntypedNode Values { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutRequestBody_master"/> and sets the default values.
@@ -52,6 +46,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         public FilterPutRequestBody_master()
         {
             AdditionalData = new Dictionary<string, object>();
+            Operator = "=";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -73,8 +68,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
             {
                 { "field", n => { Field = n.GetStringValue(); } },
                 { "operator", n => { Operator = n.GetStringValue(); } },
-                { "system", n => { System = n.GetStringValue(); } },
-                { "values", n => { Values = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "system", n => { System = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutRequestBody_master_system>(); } },
+                { "values", n => { Values = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -86,8 +81,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("field", Field);
             writer.WriteStringValue("operator", Operator);
-            writer.WriteStringValue("system", System);
-            writer.WriteCollectionOfPrimitiveValues<string>("values", Values);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutRequestBody_master_system>("system", System);
+            writer.WriteObjectValue<UntypedNode>("values", Values);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

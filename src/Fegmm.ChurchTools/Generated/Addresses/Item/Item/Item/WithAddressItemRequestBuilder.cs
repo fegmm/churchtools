@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
         {
         }
         /// <summary>
-        /// Deletes an existing address by its ID for the given domain type and domain identifier.
+        /// Deletes the stored address identified by addressId. Only domainType=group is registered. Requires permission to edit the meeting-place field (treffpunkt) of the group in the path. The group itself remains. This operation has no dry-run mode; an unknown address ID returns 404.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,15 +50,24 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing address for the given domain type, domain identifier and address ID. All address fields are required but may be null.
+        /// Replaces a stored meeting-place address. Omitted body fields are cleared; send all values to retain. Only domainType=group is registered. Requires permission to edit the group’s meeting-place field (treffpunkt). Ownership and address ID are supplied in the path. Coordinates are accepted as numbers or decimal strings and returned as strings or null. The request does not geocode a postal address automatically.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement address details. Omitted fields are cleared, so send all values to retain. No body id is required; addressId comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse?> PutAsWithAddressPutResponseAsync(global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +79,24 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an existing address for the given domain type, domain identifier and address ID. All address fields are required but may be null.
+        /// Replaces a stored meeting-place address. Omitted body fields are cleared; send all values to retain. Only domainType=group is registered. Requires permission to edit the group’s meeting-place field (treffpunkt). Ownership and address ID are supplied in the path. Coordinates are accepted as numbers or decimal strings and returned as strings or null. The request does not geocode a postal address automatically.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement address details. Omitted fields are cleared, so send all values to retain. No body id is required; addressId comes from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithAddressPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,10 +109,16 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddress404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressResponse>(requestInfo, global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes an existing address by its ID for the given domain type and domain identifier.
+        /// Deletes the stored address identified by addressId. Only domainType=group is registered. Requires permission to edit the meeting-place field (treffpunkt) of the group in the path. The group itself remains. This operation has no dry-run mode; an unknown address ID returns 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,14 +133,14 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Updates an existing address for the given domain type, domain identifier and address ID. All address fields are required but may be null.
+        /// Replaces a stored meeting-place address. Omitted body fields are cleared; send all values to retain. Only domainType=group is registered. Requires permission to edit the group’s meeting-place field (treffpunkt). Ownership and address ID are supplied in the path. Coordinates are accepted as numbers or decimal strings and returned as strings or null. The request does not geocode a postal address automatically.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement address details. Omitted fields are cleared, so send all values to retain. No body id is required; addressId comes from the URL.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

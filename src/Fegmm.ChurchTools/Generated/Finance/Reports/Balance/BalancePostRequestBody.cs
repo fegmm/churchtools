@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Reports.Balance
 {
+    /// <summary>
+    /// Balance-sheet selection. The API parses both dates but does not reject reversed or out-of-period ranges.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BalancePostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>ID of the accounting period to report on</summary>
+        /// <summary>Accounting period owning the accounts. Requires finance edit masterdata or explicit view/edit permission for this period.</summary>
         public int? AccountingPeriodId { get; set; }
-        /// <summary>Optional account type IDs to include</summary>
+        /// <summary>Account-type IDs. Omission, null or [] selects all types. Existing IDs must be JSON integers; numeric strings do not match. Unknown IDs are ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountTypes { get; set; }
@@ -25,15 +26,15 @@ namespace Fegmm.ChurchTools.Finance.Reports.Balance
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>End date of the report range</summary>
+        /// <summary>Last document date to include.</summary>
         public Date? EndDate { get; set; }
-        /// <summary>Output format for the selected financial report</summary>
+        /// <summary>PDF creates a file and returns its URL with HTTP 201. CSV/XLSX return the file directly with HTTP 200. Accept: text/html overrides this selection.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.Balance.BalancePostRequestBody_format? Format { get; set; }
-        /// <summary>Group accounts by account group in the report</summary>
+        /// <summary>Include account-group grouping/columns in the report.</summary>
         public bool? ShowAccountGroups { get; set; }
-        /// <summary>Include accounts without transactions</summary>
+        /// <summary>Include zero-value accounts according to the selected report’s balance/activity calculation.</summary>
         public bool? ShowEmptyAccounts { get; set; }
-        /// <summary>Start date of the report range</summary>
+        /// <summary>First document date to include.</summary>
         public Date? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Reports.Balance.BalancePostRequestBody"/> and sets the default values.
@@ -41,6 +42,7 @@ namespace Fegmm.ChurchTools.Finance.Reports.Balance
         public BalancePostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Fegmm.ChurchTools.Finance.Reports.Balance.BalancePostRequestBody_format.Pdf;
             ShowAccountGroups = false;
             ShowEmptyAccounts = false;
         }

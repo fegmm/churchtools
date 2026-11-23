@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Cashdiscounts
 {
+    /// <summary>
+    /// A cash discount defines a percentage for early-payment discounts and the ledger account to which the discount is posted. Its accounting period is determined by that account.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CashdiscountsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the existing ledger account receiving this amount. It also determines the accounting period.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -26,7 +27,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
 #else
         public global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Trimmed description. Supply a nonblank value because the stored model requires a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -34,8 +35,8 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The rate property</summary>
-        public float? Rate { get; set; }
+        /// <summary>Percentage points: 2 means 2%. Stored values are floating-point numbers, although this API currently accepts only integer input.</summary>
+        public double? Rate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -65,7 +66,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostResponse_data_meta>(global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "rate", n => { Rate = n.GetFloatValue(); } },
+                { "rate", n => { Rate = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -79,7 +80,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("note", Note);
-            writer.WriteFloatValue("rate", Rate);
+            writer.WriteDoubleValue("rate", Rate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

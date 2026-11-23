@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
         }
         /// <summary>
-        /// Returns the roster iCal subscription setting for the requested person. If no roster secret exists yet, the endpoint creates one and returns the setting together with the generated iCal URL in `meta.iCalUrl`.
+        /// Returns the personal roster subscription as JSON. If no secret exists, this `GET` creates one; otherwise it preserves the existing link. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse?> GetAsIcalGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Ical.IcalRequestBuilder.IcalRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Ical.Ical400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Ical.Ical403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Ical.Ical404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the roster iCal subscription setting for the requested person. If no roster secret exists yet, the endpoint creates one and returns the setting together with the generated iCal URL in `meta.iCalUrl`.
+        /// Returns the personal roster subscription as JSON. If no secret exists, this `GET` creates one; otherwise it preserves the existing link. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Ical.IcalResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsIcalGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,14 +79,23 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Ical.Ical400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Ical.Ical403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Ical.Ical404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new roster iCal subscription secret for the requested person and returns the updated setting plus the generated iCal URL. Existing roster links for that person are replaced by the newly created secret.
+        /// Creates a new personal roster subscription secret and returns the link as JSON. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse?> PostAsIcalPostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.Ical.IcalRequestBuilder.IcalRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -85,14 +106,23 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Ical.Ical400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Ical.Ical403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Ical.Ical404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new roster iCal subscription secret for the requested person and returns the updated setting plus the generated iCal URL. Existing roster links for that person are replaced by the newly created secret.
+        /// Creates a new personal roster subscription secret and returns the link as JSON. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Ical.IcalResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Ical.Ical404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsIcalPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -104,10 +134,16 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Ical.Ical400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Ical.Ical403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Ical.Ical404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Ical.IcalResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Ical.IcalResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the roster iCal subscription setting for the requested person. If no roster secret exists yet, the endpoint creates one and returns the setting together with the generated iCal URL in `meta.iCalUrl`.
+        /// Returns the personal roster subscription as JSON. If no secret exists, this `GET` creates one; otherwise it preserves the existing link. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +162,7 @@ namespace Fegmm.ChurchTools.Events.Ical
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new roster iCal subscription secret for the requested person and returns the updated setting plus the generated iCal URL. Existing roster links for that person are replaced by the newly created secret.
+        /// Creates a new personal roster subscription secret and returns the link as JSON. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -154,15 +190,14 @@ namespace Fegmm.ChurchTools.Events.Ical
             return new global::Fegmm.ChurchTools.Events.Ical.IcalRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the roster iCal subscription setting for the requested person. If no roster secret exists yet, the endpoint creates one and returns the setting together with the generated iCal URL in `meta.iCalUrl`.
+        /// Returns the personal roster subscription as JSON. If no secret exists, this `GET` creates one; otherwise it preserves the existing link. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IcalRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>ID of person</summary>
             [QueryParameter("personId")]
             public int? PersonId { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
@@ -173,12 +208,12 @@ namespace Fegmm.ChurchTools.Events.Ical
         {
         }
         /// <summary>
-        /// Creates a new roster iCal subscription secret for the requested person and returns the updated setting plus the generated iCal URL. Existing roster links for that person are replaced by the newly created secret.
+        /// Creates a new personal roster subscription secret and returns the link as JSON. Use `meta.iCalUrl` to fetch the actual iCalendar feed. A roster contains the person&apos;s service assignments at events, including pending requests and confirmed assignments.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class IcalRequestBuilderPostQueryParameters 
         {
-            /// <summary>Person ID to create a new iCal roster link for.</summary>
+            /// <summary>ID of person</summary>
             [QueryParameter("personId")]
             public int? PersonId { get; set; }
         }

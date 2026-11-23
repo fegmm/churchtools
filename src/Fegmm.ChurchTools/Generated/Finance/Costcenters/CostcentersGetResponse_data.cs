@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Costcenters
 {
+    /// <summary>
+    /// A cost center assigns income and expenses to a purpose, project or group within one accounting period. Budgets and balances use integer minor currency units (for example cents). Linking a group also enables access through group-internal finance permissions. Includes the linked group, or null when there is none.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CostcentersGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accountingPeriodId property</summary>
         public int? AccountingPeriodId { get; set; }
@@ -26,15 +27,15 @@ namespace Fegmm.ChurchTools.Finance.Costcenters
 #endif
         /// <summary>Budget is in cent.</summary>
         public int? Budget { get; set; }
-        /// <summary>Remaining amount. (Budget - Cost Center Expenses). Budget balance is in cent.</summary>
+        /// <summary>Budget plus cash-account income minus cash-account expenses, in minor currency units. Null without a budget or before calculation.</summary>
         public int? BudgetBalance { get; set; }
-        /// <summary>Budget balance of matching cost center from last period in euro cent.</summary>
+        /// <summary>Remaining budget of the matching cost center in the previous period, in minor currency units. Null when unavailable or not calculated; an unmatched center can have 0.</summary>
         public int? BudgetBalanceLastPeriod { get; set; }
-        /// <summary>Budget for the cost center with the same number in the previous accounting period.</summary>
+        /// <summary>Budget of the cost center with the same number in the previous period of this client, in minor currency units. Null when unavailable or not calculated.</summary>
         public int? BudgetLastPeriod { get; set; }
-        /// <summary>Cost Center Expences. (Outcome - Income). In cent</summary>
+        /// <summary>Cash-account expenses minus cash-account income, in minor currency units. Can be negative. Null if not calculated, for example immediately after creation.</summary>
         public int? BudgetSpent { get; set; }
-        /// <summary>The group property</summary>
+        /// <summary>Linked group as a domain object, or null. The response does not include a separate groupId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Group { get; set; }

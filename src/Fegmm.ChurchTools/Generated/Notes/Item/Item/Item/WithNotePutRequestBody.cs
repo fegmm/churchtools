@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Notes.Item.Item.Item
 {
+    /// <summary>
+    /// Replaces note text and visibility values for the first link matching the path `domainType`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithNotePutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The commentViewerId property</summary>
+        /// <summary>Person-comment visibility category. The update handler does not repeat the category permission check used on create.</summary>
         public int? CommentViewerId { get; set; }
-        /// <summary>The securityLevelId property</summary>
+        /// <summary>Group-note security level. Unlike create, the update does not accept legacy string representations.</summary>
         public int? SecurityLevelId { get; set; }
-        /// <summary>The text property</summary>
+        /// <summary>Note content shared by all links.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }

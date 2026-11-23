@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Bulk
     public partial class BulkRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.routines.item.runs.bulk.item collection</summary>
-        /// <param name="position">The action to apply to the runs</param>
+        /// <param name="position">Run transition; some actions may immediately continue execution.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Routines.Item.Runs.Bulk.Item.WithRunActionItemRequestBuilder this[string position]
         {

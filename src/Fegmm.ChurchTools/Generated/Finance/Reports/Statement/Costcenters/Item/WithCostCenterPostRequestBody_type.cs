@@ -3,8 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item
 {
-    /// <summary>Output format for the selected financial report</summary>
+    /// <summary>Legacy alias for format.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    [Obsolete("")]
     public enum WithCostCenterPostRequestBody_type
     {
         [EnumMember(Value = "csv")]

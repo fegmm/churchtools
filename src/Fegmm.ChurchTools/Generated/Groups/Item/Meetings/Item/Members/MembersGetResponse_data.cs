@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
 {
+    /// <summary>
+    /// One person in the meeting attendance view. The person ID and attendance remain available even when a current visible active membership cannot be included.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MembersGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The isCheckedIn property</summary>
+        /// <summary>True exactly when status is present.</summary>
         public bool? IsCheckedIn { get; set; }
-        /// <summary>The member property</summary>
+        /// <summary>Current visible active membership, or null if none is available. A null value can represent a former member or a person whose membership details are not visible.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data.MembersGetResponse_data_member? Member { get; set; }
@@ -24,9 +25,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data.MembersGetResponse_data_member Member { get; set; }
 #endif
-        /// <summary>The personId property</summary>
+        /// <summary>Person ID. Use this value as memberId when changing this person&apos;s meeting attendance.</summary>
         public int? PersonId { get; set; }
-        /// <summary>The status property</summary>
+        /// <summary>Attendance at one meeting, independent of membership status: present means recorded as attending; absent means recorded as not attending; unsure means attendance has not been decided. not-in-group is also used when no attendance record exists for that person and meeting, so it does not prove that the person is currently outside the group.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data"/> and sets the default values.

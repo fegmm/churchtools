@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SplittransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions", pathParameters)
+        public SplittransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions{?ignoreDonationConstraint*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,63 +55,81 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SplittransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions", rawUrl)
+        public SplittransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/splittransactions{?ignoreDonationConstraint*}", rawUrl)
         {
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates a grouped booking from new children or existing standalone booking IDs. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Input for a grouped booking. At least one child is needed; child amounts must sum exactly to amount. All children must share one debit or one credit account, with no account used on both sides. Parent and child notes may be null. A single child is saved as an ordinary transaction and yields HTTP 204.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse?> PostAsSplittransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse?> PostAsSplittransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse> PostAsSplittransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse> PostAsSplittransactionsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates a grouped booking from new children or existing standalone booking IDs. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Input for a grouped booking. At least one child is needed; child amounts must sum exactly to amount. All children must share one debit or one credit account, with no account used on both sides. Parent and child notes may be null. A single child is saved as an ordinary transaction and yields HTTP 204.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSplittransactionsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Splittransactions.Splittransactions404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new transaction
+        /// Creates a grouped booking from new children or existing standalone booking IDs. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Input for a grouped booking. At least one child is needed; child amounts must sum exactly to amount. All children must share one debit or one credit account, with no account used on both sides. Parent and child notes may be null. A single child is saved as an ordinary transaction and yields HTTP 204.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -131,11 +149,21 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
             return new global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Creates a grouped booking from new children or existing standalone booking IDs. Child notes, amounts, accounts and assignments are supplied separately; document date and number come from the parent. New child accounts must allow posting; supplied existing child accounts require period edit permission. Children must meet the shared-account and amount-sum rules. A new child must belong to an open period containing the document date. Generated tax amounts are derived from the gross child inputs. With one child the group is converted to an ordinary booking and HTTP 204 is returned without its ID. For multiple children, returns the split parent with child booking data.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SplittransactionsRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Skip the normal donation-account/donor constraint. Must be a query parameter. Joint-donor consistency checks still apply in the child service.</summary>
+            [QueryParameter("ignoreDonationConstraint")]
+            public bool? IgnoreDonationConstraint { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SplittransactionsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class SplittransactionsRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsRequestBuilder.SplittransactionsRequestBuilderPostQueryParameters>
         {
         }
     }

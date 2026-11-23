@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
         {
         }
         /// <summary>
-        /// Deleting settings is sometimes useful or necessary. This endpoint can be used to delete one specific setting.
+        /// Deletes the exact stored setting and returns 204, including if it did not exist. Requires the person themselves, a super administrator, or administer persons permission. The administer global views (churchgroup) exception also applies to churchdb/group-custom-views without restricting the target person. Unlike PUT, DELETE does not enforce the setting write allowlist. For personId=-1, &quot;administer global filters&quot; (churchdb) also permits deleting churchdb/myFilter[name]. No setting-specific update hook is run.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +49,22 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// To retrieve a specific person setting, use this endpoint. A setting is identifies by `module` and `attribute`.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns the exact stored module/attribute pair. A missing setting returns 404 rather than a default value. Readability does not mean the setting can be changed through the PUT endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse?> GetAsWithAttributeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +75,23 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// To retrieve a specific person setting, use this endpoint. A setting is identifies by `module` and `attribute`.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns the exact stored module/attribute pair. A missing setting returns 404 rather than a default value. Readability does not mean the setting can be changed through the PUT endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithAttributeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +103,23 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;strong&gt;Important:&lt;/strong&gt; Not all settings are supported to update over this endpoint. The API will tell you if you are allowed to update a setting.&lt;br&gt;This endpoint can be used to update a value of an existing setting or create it if it does not exists, yet.
+        /// Creates or replaces one allowlisted setting; arbitrary module/attribute pairs return 400. Requires the person themselves, a super administrator, or administer persons permission. Additionally, administer global views (churchgroup) permits writes to churchdb/group-custom-views; the current policy does not restrict that exception to personId=-1. For personId=-1, &quot;administer global filters&quot; (churchdb) also permits writing churchdb/myFilter[name]. Named filter and export-template attributes require a nonempty name without square brackets; URL-encode the attribute. The churchdb filterStatus, filterBereich and filterStation values are JSON-array text. The response contains the value returned by the service, which can have a different JSON numeric type from a later GET. The three churchcal calendar-filter settings require JSON-array text and normalize referenced calendar IDs. See PersonSettingUpdate for supported pairs and value types.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Value for one allowed person setting. numeric accepts JSON numbers or numeric strings; boolean requires a JSON boolean; array accepts lists or associative objects; string requires a string. Null is not accepted. The module and attribute are taken from the URL.Supported module/attribute pairs and value categories:| Module | Attributes (value type) || --- | --- || churchcore | `saml-id` (numeric), `hidden-hints` (array), `hidden-hints-temporarily` (string), `alpha-consent` (numeric), `language` (string), `tour-completion-stats` (array), `permission-comparisons` (array) || churchhome | `startpageWidgets` (array), `hiddenStartpageWidgets` (array) || churchdb | `group-custom-views` (string), `favorite-groups` (array), `mailerBCC` (numeric), `sendBCCMail` (numeric), `signature` (string), `labelTemplateSelection` (string), `automaticActivateFollowupOverdue` (boolean), `hideStatus` (numeric), `showOnlyActiveGroups` (boolean), `newPersonBereich` (numeric), `newPersonStatus` (numeric), `newPersonStation` (numeric), `selectedGroupType` (numeric), `filterStatus` (string), `filterBereich` (string), `filterStation` (string), `selectedMyGroup` (string), `filterWithSubgroups` (boolean), `subgroupsInMyGroups` (boolean), `hideSimulateQuestion` (boolean), `myFilter[name]` (array/object), `exportTemplate[name]` (array/object) || churchcal | `filterGemeindekalendar` (string), `filterGruppenKalender` (string), `filterPersonalKalender` (string), `currentBirthdayScope` (string) || churchservice | `file_attachToAllEvents` (numeric), `agendaExportSettings` (array), `filterSongcategory` (string: category ID or empty string to clear the filter), `searchStandard` (string: `&quot;true&quot;` or `&quot;false&quot;` for showing arrangements in the song view) || churchcheckin | `category_id` (numeric), `distrikt_id` (numeric), `group_id` (string), `event_datum` (string), `rolename` (string), `viewCheckin` (string), `sortnames` (string), `printer_id` (string), `starthelpReaded` (string), `printgrouplist` (boolean), `station_id` (string), `status_id` (string), `bereich_id` (string), `personsSortBy` (string) || finance | `selected-client` (numeric), `transaction-mode` (string), `selected-accounting-period` (array), `selected-donation-receipt-letter-template` (string), `selected-donation-receipt-attachment-template` (string), `show-purposes-in-import` (numeric), `donation-download-mode` (string), `donation-download-double-page` (string), `show-entries-without-budget` (boolean), `eubp-mock-scenario` (string), `statements-document-number-type` (array), `statements-booking-number-template` (array) || wiki | `showMarkdownHints` (numeric) || global | `recent-searches` (array), `recent-persons` (array), `recent-groups` (array), `recent-wiki_pages` (array), `recent-songs` (array), `recent-appointments` (array), `simulatedPersons` (array), `station` (string) || app | `excluded-calendars` (array), `excluded-widgets` (array), `sorted-widgets` (array) || push | `birthday-type` (string), `disableGroupSignUpNotifications` (numeric), `groupSignUpNotificationsAgeGroupIds` (array), `groupSignUpNotificationsTargetGroupIds` (array), `groupSignUpNotificationsCategoryIds` (array) |</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse?> PutAsWithAttributePutResponseAsync(global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +131,22 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;strong&gt;Important:&lt;/strong&gt; Not all settings are supported to update over this endpoint. The API will tell you if you are allowed to update a setting.&lt;br&gt;This endpoint can be used to update a value of an existing setting or create it if it does not exists, yet.
+        /// Creates or replaces one allowlisted setting; arbitrary module/attribute pairs return 400. Requires the person themselves, a super administrator, or administer persons permission. Additionally, administer global views (churchgroup) permits writes to churchdb/group-custom-views; the current policy does not restrict that exception to personId=-1. For personId=-1, &quot;administer global filters&quot; (churchdb) also permits writing churchdb/myFilter[name]. Named filter and export-template attributes require a nonempty name without square brackets; URL-encode the attribute. The churchdb filterStatus, filterBereich and filterStation values are JSON-array text. The response contains the value returned by the service, which can have a different JSON numeric type from a later GET. The three churchcal calendar-filter settings require JSON-array text and normalize referenced calendar IDs. See PersonSettingUpdate for supported pairs and value types.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Value for one allowed person setting. numeric accepts JSON numbers or numeric strings; boolean requires a JSON boolean; array accepts lists or associative objects; string requires a string. Null is not accepted. The module and attribute are taken from the URL.Supported module/attribute pairs and value categories:| Module | Attributes (value type) || --- | --- || churchcore | `saml-id` (numeric), `hidden-hints` (array), `hidden-hints-temporarily` (string), `alpha-consent` (numeric), `language` (string), `tour-completion-stats` (array), `permission-comparisons` (array) || churchhome | `startpageWidgets` (array), `hiddenStartpageWidgets` (array) || churchdb | `group-custom-views` (string), `favorite-groups` (array), `mailerBCC` (numeric), `sendBCCMail` (numeric), `signature` (string), `labelTemplateSelection` (string), `automaticActivateFollowupOverdue` (boolean), `hideStatus` (numeric), `showOnlyActiveGroups` (boolean), `newPersonBereich` (numeric), `newPersonStatus` (numeric), `newPersonStation` (numeric), `selectedGroupType` (numeric), `filterStatus` (string), `filterBereich` (string), `filterStation` (string), `selectedMyGroup` (string), `filterWithSubgroups` (boolean), `subgroupsInMyGroups` (boolean), `hideSimulateQuestion` (boolean), `myFilter[name]` (array/object), `exportTemplate[name]` (array/object) || churchcal | `filterGemeindekalendar` (string), `filterGruppenKalender` (string), `filterPersonalKalender` (string), `currentBirthdayScope` (string) || churchservice | `file_attachToAllEvents` (numeric), `agendaExportSettings` (array), `filterSongcategory` (string: category ID or empty string to clear the filter), `searchStandard` (string: `&quot;true&quot;` or `&quot;false&quot;` for showing arrangements in the song view) || churchcheckin | `category_id` (numeric), `distrikt_id` (numeric), `group_id` (string), `event_datum` (string), `rolename` (string), `viewCheckin` (string), `sortnames` (string), `printer_id` (string), `starthelpReaded` (string), `printgrouplist` (boolean), `station_id` (string), `status_id` (string), `bereich_id` (string), `personsSortBy` (string) || finance | `selected-client` (numeric), `transaction-mode` (string), `selected-accounting-period` (array), `selected-donation-receipt-letter-template` (string), `selected-donation-receipt-attachment-template` (string), `show-purposes-in-import` (numeric), `donation-download-mode` (string), `donation-download-double-page` (string), `show-entries-without-budget` (boolean), `eubp-mock-scenario` (string), `statements-document-number-type` (array), `statements-booking-number-template` (array) || wiki | `showMarkdownHints` (numeric) || global | `recent-searches` (array), `recent-persons` (array), `recent-groups` (array), `recent-wiki_pages` (array), `recent-songs` (array), `recent-appointments` (array), `simulatedPersons` (array), `station` (string) || app | `excluded-calendars` (array), `excluded-widgets` (array), `sorted-widgets` (array) || push | `birthday-type` (string), `disableGroupSignUpNotifications` (numeric), `groupSignUpNotificationsAgeGroupIds` (array), `groupSignUpNotificationsTargetGroupIds` (array), `groupSignUpNotificationsCategoryIds` (array) |</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithAttributePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +159,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttribute403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deleting settings is sometimes useful or necessary. This endpoint can be used to delete one specific setting.
+        /// Deletes the exact stored setting and returns 204, including if it did not exist. Requires the person themselves, a super administrator, or administer persons permission. The administer global views (churchgroup) exception also applies to churchdb/group-custom-views without restricting the target person. Unlike PUT, DELETE does not enforce the setting write allowlist. For personId=-1, &quot;administer global filters&quot; (churchdb) also permits deleting churchdb/myFilter[name]. No setting-specific update hook is run.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,11 +182,11 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// To retrieve a specific person setting, use this endpoint. A setting is identifies by `module` and `attribute`.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns the exact stored module/attribute pair. A missing setting returns 404 rather than a default value. Readability does not mean the setting can be changed through the PUT endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -166,10 +205,10 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// &lt;strong&gt;Important:&lt;/strong&gt; Not all settings are supported to update over this endpoint. The API will tell you if you are allowed to update a setting.&lt;br&gt;This endpoint can be used to update a value of an existing setting or create it if it does not exists, yet.
+        /// Creates or replaces one allowlisted setting; arbitrary module/attribute pairs return 400. Requires the person themselves, a super administrator, or administer persons permission. Additionally, administer global views (churchgroup) permits writes to churchdb/group-custom-views; the current policy does not restrict that exception to personId=-1. For personId=-1, &quot;administer global filters&quot; (churchdb) also permits writing churchdb/myFilter[name]. Named filter and export-template attributes require a nonempty name without square brackets; URL-encode the attribute. The churchdb filterStatus, filterBereich and filterStation values are JSON-array text. The response contains the value returned by the service, which can have a different JSON numeric type from a later GET. The three churchcal calendar-filter settings require JSON-array text and normalize referenced calendar IDs. See PersonSettingUpdate for supported pairs and value types.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Value for one allowed person setting. numeric accepts JSON numbers or numeric strings; boolean requires a JSON boolean; array accepts lists or associative objects; string requires a string. Null is not accepted. The module and attribute are taken from the URL.Supported module/attribute pairs and value categories:| Module | Attributes (value type) || --- | --- || churchcore | `saml-id` (numeric), `hidden-hints` (array), `hidden-hints-temporarily` (string), `alpha-consent` (numeric), `language` (string), `tour-completion-stats` (array), `permission-comparisons` (array) || churchhome | `startpageWidgets` (array), `hiddenStartpageWidgets` (array) || churchdb | `group-custom-views` (string), `favorite-groups` (array), `mailerBCC` (numeric), `sendBCCMail` (numeric), `signature` (string), `labelTemplateSelection` (string), `automaticActivateFollowupOverdue` (boolean), `hideStatus` (numeric), `showOnlyActiveGroups` (boolean), `newPersonBereich` (numeric), `newPersonStatus` (numeric), `newPersonStation` (numeric), `selectedGroupType` (numeric), `filterStatus` (string), `filterBereich` (string), `filterStation` (string), `selectedMyGroup` (string), `filterWithSubgroups` (boolean), `subgroupsInMyGroups` (boolean), `hideSimulateQuestion` (boolean), `myFilter[name]` (array/object), `exportTemplate[name]` (array/object) || churchcal | `filterGemeindekalendar` (string), `filterGruppenKalender` (string), `filterPersonalKalender` (string), `currentBirthdayScope` (string) || churchservice | `file_attachToAllEvents` (numeric), `agendaExportSettings` (array), `filterSongcategory` (string: category ID or empty string to clear the filter), `searchStandard` (string: `&quot;true&quot;` or `&quot;false&quot;` for showing arrangements in the song view) || churchcheckin | `category_id` (numeric), `distrikt_id` (numeric), `group_id` (string), `event_datum` (string), `rolename` (string), `viewCheckin` (string), `sortnames` (string), `printer_id` (string), `starthelpReaded` (string), `printgrouplist` (boolean), `station_id` (string), `status_id` (string), `bereich_id` (string), `personsSortBy` (string) || finance | `selected-client` (numeric), `transaction-mode` (string), `selected-accounting-period` (array), `selected-donation-receipt-letter-template` (string), `selected-donation-receipt-attachment-template` (string), `show-purposes-in-import` (numeric), `donation-download-mode` (string), `donation-download-double-page` (string), `show-entries-without-budget` (boolean), `eubp-mock-scenario` (string), `statements-document-number-type` (array), `statements-booking-number-template` (array) || wiki | `showMarkdownHints` (numeric) || global | `recent-searches` (array), `recent-persons` (array), `recent-groups` (array), `recent-wiki_pages` (array), `recent-songs` (array), `recent-appointments` (array), `simulatedPersons` (array), `station` (string) || app | `excluded-calendars` (array), `excluded-widgets` (array), `sorted-widgets` (array) || push | `birthday-type` (string), `disableGroupSignUpNotifications` (numeric), `groupSignUpNotificationsAgeGroupIds` (array), `groupSignUpNotificationsTargetGroupIds` (array), `groupSignUpNotificationsCategoryIds` (array) |</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

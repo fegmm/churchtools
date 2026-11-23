@@ -7,16 +7,18 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
 {
+    /// <summary>
+    /// Update the assignment using personId from the path. The path already provides the assignee; do not supply an external name. The legacy agreed field is accepted as an alias for isAccepted.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithRequestPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Only true is allowed when updating.</summary>
+        /// <summary>Legacy alias for isAccepted. Prefer isAccepted in new integrations.</summary>
+        [Obsolete("")]
         public bool? Agreed { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Accepted for compatibility but ignored by this update operation; the replacement record starts without a comment. Use the accept or decline action for a response comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -24,12 +26,17 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
 #else
         public string Comment { get; set; }
 #endif
+        /// <summary>Accepted for compatibility; this flag does not control notifications in the current implementation. Notifications follow the assignment workflow.</summary>
+        public bool? InformPerson { get; set; }
+        /// <summary>true creates a confirmed assignment; false creates an assignment awaiting confirmation. false does not decline it.</summary>
+        public bool? IsAccepted { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.WithRequestPutRequestBody"/> and sets the default values.
         /// </summary>
         public WithRequestPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            InformPerson = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -51,6 +58,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
             {
                 { "agreed", n => { Agreed = n.GetBoolValue(); } },
                 { "comment", n => { Comment = n.GetStringValue(); } },
+                { "inform_person", n => { InformPerson = n.GetBoolValue(); } },
+                { "isAccepted", n => { IsAccepted = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +71,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("agreed", Agreed);
             writer.WriteStringValue("comment", Comment);
+            writer.WriteBoolValue("inform_person", InformPerson);
+            writer.WriteBoolValue("isAccepted", IsAccepted);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

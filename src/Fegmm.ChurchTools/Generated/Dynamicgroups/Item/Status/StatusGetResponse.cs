@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
 {
+    /// <summary>
+    /// Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatusGetResponse : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The dynamicGroupStatus property</summary>
+        /// <summary>Controls automatic membership refresh: active participates in scheduled and manual refreshes; manual allows explicit refresh only; inactive blocks both; none disables dynamic-group behavior without deleting stored rules or existing memberships.</summary>
         public global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse_dynamicGroupStatus? DynamicGroupStatus { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse"/> and sets the default values.

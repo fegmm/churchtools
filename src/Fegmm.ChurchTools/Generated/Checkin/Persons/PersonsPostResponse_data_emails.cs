@@ -7,32 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
+    /// <summary>
+    /// The internal email collection currently serializes as an object rather than the normal Person email array.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class PersonsPostResponse_data_emails : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class PersonsPostResponse_data_emails : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The contactLabelId property</summary>
-        public int? ContactLabelId { get; set; }
-        /// <summary>The email property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Email { get; set; }
-#nullable restore
-#else
-        public string Email { get; set; }
-#endif
-        /// <summary>The isDefault property</summary>
-        public bool? IsDefault { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPostResponse_data_emails"/> and sets the default values.
-        /// </summary>
-        public PersonsPostResponse_data_emails()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -51,9 +31,6 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "contactLabelId", n => { ContactLabelId = n.GetIntValue(); } },
-                { "email", n => { Email = n.GetStringValue(); } },
-                { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -63,10 +40,6 @@ namespace Fegmm.ChurchTools.Checkin.Persons
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("contactLabelId", ContactLabelId);
-            writer.WriteStringValue("email", Email);
-            writer.WriteBoolValue("isDefault", IsDefault);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -33,10 +33,12 @@ namespace Fegmm.ChurchTools.Statuses.Item
         {
         }
         /// <summary>
-        /// Delete a status
+        /// Deletes the status definition after checking dependent references. Requires &quot;edit masterdata&quot; permission in `churchdb`. Person assignments and other configuration can block deletion.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +49,20 @@ namespace Fegmm.ChurchTools.Statuses.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Statuses.Item.Statuses409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a specific status
+        /// Returns one person-status definition, including its translated name and abbreviation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse?> GetAsStatusesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +73,19 @@ namespace Fegmm.ChurchTools.Statuses.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a specific status
+        /// Returns one person-status definition, including its translated name and abbreviation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsStatusesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +97,82 @@ namespace Fegmm.ChurchTools.Statuses.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update status
+        /// Updates the supplied fields of the specified person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Omitted fields remain unchanged.
         /// </summary>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchResponse"/></returns>
+        /// <param name="body">Fields to update; omitted fields remain unchanged.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error">When receiving a 404 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchResponse?> PatchAsStatusesPatchResponseAsync(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchResponse> PatchAsStatusesPatchResponseAsync(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Updates the supplied fields of the specified person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Omitted fields remain unchanged.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse"/></returns>
+        /// <param name="body">Fields to update; omitted fields remain unchanged.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PatchAsStatusesPatchResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse?> PatchAsync(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse> PatchAsync(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Replaces a person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Existing persons retain the status ID. Use `PATCH /statuses/{id}` instead.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse"/></returns>
+        /// <param name="body">Person status definition, such as member or guest.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error">When receiving a 404 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse?> PutAsStatusesPutResponseAsync(global::Fegmm.ChurchTools.Statuses.Item.StatusesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +184,24 @@ namespace Fegmm.ChurchTools.Statuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update status
+        /// Replaces a person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Existing persons retain the status ID. Use `PATCH /statuses/{id}` instead.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Person status definition, such as member or guest.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsStatusesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +214,16 @@ namespace Fegmm.ChurchTools.Statuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Statuses.Item.Statuses400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Statuses.Item.Statuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Statuses.Item.Statuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse>(requestInfo, global::Fegmm.ChurchTools.Statuses.Item.StatusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a status
+        /// Deletes the status definition after checking dependent references. Requires &quot;edit masterdata&quot; permission in `churchdb`. Person assignments and other configuration can block deletion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +238,11 @@ namespace Fegmm.ChurchTools.Statuses.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get a specific status
+        /// Returns one person-status definition, including its translated name and abbreviation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,11 +261,34 @@ namespace Fegmm.ChurchTools.Statuses.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update status
+        /// Updates the supplied fields of the specified person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Omitted fields remain unchanged.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Fields to update; omitted fields remain unchanged.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Fegmm.ChurchTools.Statuses.Item.StatusesPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
+        /// Replaces a person-status definition. Requires &quot;edit masterdata&quot; permission in `churchdb`. Existing persons retain the status ID. Use `PATCH /statuses/{id}` instead.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Person status definition, such as member or guest.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::Fegmm.ChurchTools.Statuses.Item.StatusesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -209,6 +328,14 @@ namespace Fegmm.ChurchTools.Statuses.Item
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StatusesItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class StatusesItemRequestBuilderPatchRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
         /// <summary>

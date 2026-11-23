@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 {
+    /// <summary>
+    /// Address attached to a group, used as a meeting place. All body fields are optional and default to null. Ownership is taken from the path. This operation stores coordinates supplied by the client; it does not look them up from the postal address.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithAddressPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The addition property</summary>
+        /// <summary>Address addition. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Addition { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The city property</summary>
+        /// <summary>Address city. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? City { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string City { get; set; }
 #endif
-        /// <summary>The color property</summary>
+        /// <summary>Optional ChurchTools color. The special values default and parent select the default or owning group color. Omitted or null clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color? Color { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color Color { get; set; }
 #endif
-        /// <summary>A country&apos;s ISO-code</summary>
+        /// <summary>Country code, at most two characters. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Country { get; set; }
@@ -46,7 +47,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string Country { get; set; }
 #endif
-        /// <summary>The district property</summary>
+        /// <summary>Address district. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? District { get; set; }
@@ -54,17 +55,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string District { get; set; }
 #endif
-        /// <summary>The identifier of the domain object. This field is set automatically from the path parameter and should not be included in the request body.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainIdentifier { get; set; }
-#nullable restore
-#else
-        public string DomainIdentifier { get; set; }
-#endif
-        /// <summary>The domain type of the address. This field is set automatically from the path parameter and should not be included in the request body.</summary>
-        public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_domainType? DomainType { get; set; }
-        /// <summary>The icon property</summary>
+        /// <summary>Address icon. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Icon { get; set; }
@@ -72,25 +63,23 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string Icon { get; set; }
 #endif
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The latitude property</summary>
+        /// <summary>Coordinate as a number or decimal string. Omitted or null clears it; geographic range limits are not validated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Latitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude? Latitude { get; set; }
 #nullable restore
 #else
-        public string Latitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude Latitude { get; set; }
 #endif
-        /// <summary>The longitude property</summary>
+        /// <summary>Coordinate as a number or decimal string. Omitted or null clears it; geographic range limits are not validated.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Longitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude? Longitude { get; set; }
 #nullable restore
 #else
-        public string Longitude { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude Longitude { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Address name. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -98,7 +87,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The street property</summary>
+        /// <summary>Address street. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Street { get; set; }
@@ -106,7 +95,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
 #else
         public string Street { get; set; }
 #endif
-        /// <summary>The zip property</summary>
+        /// <summary>Address zip. Whitespace is trimmed; omitted, null or blank clears the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Zip { get; set; }
@@ -144,12 +133,9 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
                 { "color", n => { Color = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color>(global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "district", n => { District = n.GetStringValue(); } },
-                { "domainIdentifier", n => { DomainIdentifier = n.GetStringValue(); } },
-                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_domainType>(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "latitude", n => { Latitude = n.GetStringValue(); } },
-                { "longitude", n => { Longitude = n.GetStringValue(); } },
+                { "latitude", n => { Latitude = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude>(global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude.CreateFromDiscriminatorValue); } },
+                { "longitude", n => { Longitude = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude>(global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "street", n => { Street = n.GetStringValue(); } },
                 { "zip", n => { Zip = n.GetStringValue(); } },
@@ -167,12 +153,9 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color>("color", Color);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("district", District);
-            writer.WriteStringValue("domainIdentifier", DomainIdentifier);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_domainType>("domainType", DomainType);
             writer.WriteStringValue("icon", Icon);
-            writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("latitude", Latitude);
-            writer.WriteStringValue("longitude", Longitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude>("latitude", Latitude);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude>("longitude", Longitude);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("street", Street);
             writer.WriteStringValue("zip", Zip);
@@ -208,11 +191,13 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
             public static global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color CreateFromDiscriminatorValue(IParseNode parseNode)
             {
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_color();
                 if(parseNode.GetStringValue() is string stringValue)
                 {
                     result.String = stringValue;
+                }
+                else {
+                    result.WithAddressPutRequestBodyColorMember1 = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_colorMember1();
                 }
                 return result;
             }
@@ -224,7 +209,7 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
             {
                 if(WithAddressPutRequestBodyColorMember1 != null)
                 {
-                    return WithAddressPutRequestBodyColorMember1.GetFieldDeserializers();
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithAddressPutRequestBodyColorMember1);
                 }
                 return new Dictionary<string, Action<IParseNode>>();
             }
@@ -235,13 +220,168 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(WithAddressPutRequestBodyColorMember1 != null)
+                if(String != null)
                 {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_colorMember1>(null, WithAddressPutRequestBodyColorMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithAddressPutRequestBody_latitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1? WithAddressPutRequestBodyLatitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1 WithAddressPutRequestBodyLatitudeMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_latitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithAddressPutRequestBodyLatitudeMember1 = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithAddressPutRequestBodyLatitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithAddressPutRequestBodyLatitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
                 }
                 else if(String != null)
                 {
                     writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_latitudeMember1>(null, WithAddressPutRequestBodyLatitudeMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithAddressPutRequestBody_longitude : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1? WithAddressPutRequestBodyLongitudeMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1 WithAddressPutRequestBodyLongitudeMember1 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody.WithAddressPutRequestBody_longitude();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.WithAddressPutRequestBodyLongitudeMember1 = new global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithAddressPutRequestBodyLongitudeMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithAddressPutRequestBodyLongitudeMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.Item.WithAddressPutRequestBody_longitudeMember1>(null, WithAddressPutRequestBodyLongitudeMember1);
                 }
             }
         }

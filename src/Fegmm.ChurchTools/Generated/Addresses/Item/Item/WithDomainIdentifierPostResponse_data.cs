@@ -14,87 +14,24 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Use `latitude` instead</summary>
-        [Obsolete("")]
+        /// <summary>The Deprecated property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GeoLat { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_Deprecated? Deprecated { get; set; }
 #nullable restore
 #else
-        public string GeoLat { get; set; }
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_Deprecated Deprecated { get; set; }
 #endif
-        /// <summary>Use `longitude` instead</summary>
-        [Obsolete("")]
+        /// <summary>The identifier of the domain object. This field is set automatically from the path parameter and should not be included in the request body.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GeoLng { get; set; }
+        public string? DomainIdentifier { get; set; }
 #nullable restore
 #else
-        public string GeoLng { get; set; }
+        public string DomainIdentifier { get; set; }
 #endif
-        /// <summary>Use `latitude` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LatitudeLoose { get; set; }
-#nullable restore
-#else
-        public string LatitudeLoose { get; set; }
-#endif
-        /// <summary>Use `longitude` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LongitudeLoose { get; set; }
-#nullable restore
-#else
-        public string LongitudeLoose { get; set; }
-#endif
-        /// <summary>The markerColor property</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor? MarkerColor { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor MarkerColor { get; set; }
-#endif
-        /// <summary>Use `icon` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MarkerIcon { get; set; }
-#nullable restore
-#else
-        public string MarkerIcon { get; set; }
-#endif
-        /// <summary>The markerUrl property</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MarkerUrl { get; set; }
-#nullable restore
-#else
-        public string MarkerUrl { get; set; }
-#endif
-        /// <summary>Use `name` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MeetingAt { get; set; }
-#nullable restore
-#else
-        public string MeetingAt { get; set; }
-#endif
-        /// <summary>Use `zip` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Postalcode { get; set; }
-#nullable restore
-#else
-        public string Postalcode { get; set; }
-#endif
+        /// <summary>The domain type of the address. This field is set automatically from the path parameter and should not be included in the request body.</summary>
+        public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_domainType? DomainType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -120,15 +57,9 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "geoLat", n => { GeoLat = n.GetStringValue(); } },
-                { "geoLng", n => { GeoLng = n.GetStringValue(); } },
-                { "latitudeLoose", n => { LatitudeLoose = n.GetStringValue(); } },
-                { "longitudeLoose", n => { LongitudeLoose = n.GetStringValue(); } },
-                { "markerColor", n => { MarkerColor = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor>(global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor.CreateFromDiscriminatorValue); } },
-                { "markerIcon", n => { MarkerIcon = n.GetStringValue(); } },
-                { "markerUrl", n => { MarkerUrl = n.GetStringValue(); } },
-                { "meetingAt", n => { MeetingAt = n.GetStringValue(); } },
-                { "postalcode", n => { Postalcode = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_Deprecated>(global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
+                { "domainIdentifier", n => { DomainIdentifier = n.GetStringValue(); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_domainType>(); } },
             };
         }
         /// <summary>
@@ -138,83 +69,10 @@ namespace Fegmm.ChurchTools.Addresses.Item.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("geoLat", GeoLat);
-            writer.WriteStringValue("geoLng", GeoLng);
-            writer.WriteStringValue("latitudeLoose", LatitudeLoose);
-            writer.WriteStringValue("longitudeLoose", LongitudeLoose);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor>("markerColor", MarkerColor);
-            writer.WriteStringValue("markerIcon", MarkerIcon);
-            writer.WriteStringValue("markerUrl", MarkerUrl);
-            writer.WriteStringValue("meetingAt", MeetingAt);
-            writer.WriteStringValue("postalcode", Postalcode);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_Deprecated>("@deprecated", Deprecated);
+            writer.WriteStringValue("domainIdentifier", DomainIdentifier);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_domainType>("domainType", DomainType);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_markerColorMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithDomainIdentifierPostResponse_data_markerColor : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_markerColorMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_markerColorMember1? WithDomainIdentifierPostResponseDataMarkerColorMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_markerColorMember1 WithDomainIdentifierPostResponseDataMarkerColorMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data.WithDomainIdentifierPostResponse_data_markerColor();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WithDomainIdentifierPostResponseDataMarkerColorMember1 != null)
-                {
-                    return WithDomainIdentifierPostResponseDataMarkerColorMember1.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(WithDomainIdentifierPostResponseDataMarkerColorMember1 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Addresses.Item.Item.WithDomainIdentifierPostResponse_data_markerColorMember1>(null, WithDomainIdentifierPostResponseDataMarkerColorMember1);
-                }
-                else if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-            }
         }
     }
 }

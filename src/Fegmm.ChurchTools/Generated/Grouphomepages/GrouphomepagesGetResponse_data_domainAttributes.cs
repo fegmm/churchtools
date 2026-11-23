@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Grouphomepages
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The childGroupIds property</summary>
+        /// <summary>All reachable active, non-hidden descendants, across every hierarchy depth. This may include internal groups, repeated IDs along multiple hierarchy paths, and groups omitted by the public-page feature filter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? ChildGroupIds { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Grouphomepages
 #else
         public List<int?> ChildGroupIds { get; set; }
 #endif
-        /// <summary>The parentGroupId property</summary>
+        /// <summary>ID of the group that owns this homepage; that group itself is not part of the descendant list.</summary>
         public int? ParentGroupId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Grouphomepages.GrouphomepagesGetResponse_data_domainAttributes"/> and sets the default values.

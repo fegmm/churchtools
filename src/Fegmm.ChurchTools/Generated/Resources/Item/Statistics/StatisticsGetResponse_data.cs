@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Resources.Item.Statistics
 {
+    /// <summary>
+    /// Pending booking workload for one resource.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatisticsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The numRequestedBookingsInFuture property</summary>
+        /// <summary>Number of pending booking occurrences from now onward, rather than distinct booking IDs. Candidate series are selected in a ten-year lookahead window; their remaining occurrences are then expanded without an upper date limit.</summary>
         public int? NumRequestedBookingsInFuture { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Resources.Item.Statistics.StatisticsGetResponse_data"/> and sets the default values.

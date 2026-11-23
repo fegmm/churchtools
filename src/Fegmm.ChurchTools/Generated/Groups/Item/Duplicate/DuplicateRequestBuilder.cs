@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DuplicateRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/duplicate?newName={newName}{&copyMembers*,copyPermissions*,copyRoutines*}", pathParameters)
+        public DuplicateRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/duplicate{?copyMembers*,copyPermissions*,copyRoutines*,newName*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,63 +29,88 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DuplicateRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/duplicate?newName={newName}{&copyMembers*,copyPermissions*,copyRoutines*}", rawUrl)
+        public DuplicateRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/duplicate{?copyMembers*,copyPermissions*,copyRoutines*,newName*}", rawUrl)
         {
         }
         /// <summary>
-        /// Duplicate a group
+        /// Creates a pending group with a new ID, GUID and name. Requires permission to create a group with the source group’s type, campus and parent groups. The copy includes both parent and child hierarchy links, tags, membership field definitions, role settings, addresses and the group image. Memberships, role permissions and membership routines are copied only when their flags are enabled. Meetings and the appointment link are cleared. An existing group homepage is cloned with a new URL hash. Supply newName and optional flags in the query or JSON body; query values take precedence. The returned group is not enriched with all copied related data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse"/></returns>
+        /// <param name="body">Options for copying a group. newName must be supplied in the JSON body or query; query values take precedence. The copy flags default to false.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse?> PostAsDuplicatePostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse?> PostAsDuplicatePostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse> PostAsDuplicatePostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse> PostAsDuplicatePostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Duplicate a group
+        /// Creates a pending group with a new ID, GUID and name. Requires permission to create a group with the source group’s type, campus and parent groups. The copy includes both parent and child hierarchy links, tags, membership field definitions, role settings, addresses and the group image. Memberships, role permissions and membership routines are copied only when their flags are enabled. Meetings and the appointment link are cleared. An existing group homepage is cloned with a new URL hash. Supply newName and optional flags in the query or JSON body; query values take precedence. The returned group is not enriched with all copied related data.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse"/></returns>
+        /// <param name="body">Options for copying a group. newName must be supplied in the JSON body or query; query values take precedence. The copy flags default to false.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDuplicatePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse?> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse?> PostAsync(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse> PostAsync(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Duplicate.Duplicate404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Duplicate a group
+        /// Creates a pending group with a new ID, GUID and name. Requires permission to create a group with the source group’s type, campus and parent groups. The copy includes both parent and child hierarchy links, tags, membership field definitions, role settings, addresses and the group image. Memberships, role permissions and membership routines are copied only when their flags are enabled. Meetings and the appointment link are cleared. An existing group homepage is cloned with a new URL hash. Supply newName and optional flags in the query or JSON body; query values take precedence. The returned group is not enriched with all copied related data.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Options for copying a group. newName must be supplied in the JSON body or query; query values take precedence. The copy flags default to false.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicatePostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder.DuplicateRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
@@ -98,35 +123,29 @@ namespace Fegmm.ChurchTools.Groups.Item.Duplicate
             return new global::Fegmm.ChurchTools.Groups.Item.Duplicate.DuplicateRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Duplicate a group
+        /// Creates a pending group with a new ID, GUID and name. Requires permission to create a group with the source group’s type, campus and parent groups. The copy includes both parent and child hierarchy links, tags, membership field definitions, role settings, addresses and the group image. Memberships, role permissions and membership routines are copied only when their flags are enabled. Meetings and the appointment link are cleared. An existing group homepage is cloned with a new URL hash. Supply newName and optional flags in the query or JSON body; query values take precedence. The returned group is not enriched with all copied related data.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DuplicateRequestBuilderPostQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Copy memberships, including statuses, roles, comments and member field values. Archived persons are excluded; group capacity is ignored and leaders are not informed.</summary>
             [QueryParameter("copyMembers")]
             public bool? CopyMembers { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Copy group-role permissions and permission inheritance settings. Locked permissions are omitted unless the current user is an authorized person.</summary>
             [QueryParameter("copyPermissions")]
             public bool? CopyPermissions { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Copy membership routines and prepare their potential runs for the new group.</summary>
             [QueryParameter("copyRoutines")]
             public bool? CopyRoutines { get; set; }
-            #pragma warning restore CS1591
+            /// <summary>Name of the copy, trimmed before validation. Required in either the query or JSON body. The validator accepts up to 255 characters, but the stored group name column is limited to 100.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("newName")]
             public string? NewName { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("newName")]
             public string NewName { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
         /// <summary>

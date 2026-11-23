@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Posts
 {
+    /// <summary>The visibility of a group.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum PostsPostResponse_data_group_domainAttributes_visibility
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "hidden")]
         #pragma warning disable CS1591

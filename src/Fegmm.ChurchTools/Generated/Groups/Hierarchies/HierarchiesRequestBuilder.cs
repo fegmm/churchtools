@@ -38,6 +38,8 @@ namespace Fegmm.ChurchTools.Groups.Hierarchies
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse?> GetAsHierarchiesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesRequestBuilder.HierarchiesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,7 +50,12 @@ namespace Fegmm.ChurchTools.Groups.Hierarchies
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns all group hierarchies. The groups not visible for the user only show ids. Note: You have to pass at least 2 group IDs for the filter to work. If you only want to see the children of a specific group use `GET /groups/{groupId}/children`.
@@ -56,6 +63,8 @@ namespace Fegmm.ChurchTools.Groups.Hierarchies
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsHierarchiesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +76,12 @@ namespace Fegmm.ChurchTools.Groups.Hierarchies
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Hierarchies.Hierarchies403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Hierarchies.HierarchiesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns all group hierarchies. The groups not visible for the user only show ids. Note: You have to pass at least 2 group IDs for the filter to work. If you only want to see the children of a specific group use `GET /groups/{groupId}/children`.

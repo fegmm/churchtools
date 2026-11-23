@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Resource.Masterdata
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MasterdataRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resource/masterdata", pathParameters)
+        public MasterdataRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resource/masterdata{?include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,58 +29,68 @@ namespace Fegmm.ChurchTools.Resource.Masterdata
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MasterdataRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resource/masterdata", rawUrl)
+        public MasterdataRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/resource/masterdata{?include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Returns all resource types ordered by `sortKey` and all resources visible to the current user. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Resource types are not filtered, so some may have no visible resources. Use `include[]` to resolve resource administrators.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resource.Masterdata.Masterdata400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse?> GetAsMasterdataGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse?> GetAsMasterdataGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse> GetAsMasterdataGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse> GetAsMasterdataGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resource.Masterdata.Masterdata400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Returns all resource types ordered by `sortKey` and all resources visible to the current user. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Resource types are not filtered, so some may have no visible resources. Use `include[]` to resolve resource administrators.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Resource.Masterdata.Masterdata400Error">When receiving a 400 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMasterdataGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse>(requestInfo, global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Resource.Masterdata.Masterdata400Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse>(requestInfo, global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Returns all resource types ordered by `sortKey` and all resources visible to the current user. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Resource types are not filtered, so some may have no visible resources. Use `include[]` to resolve resource administrators.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -98,11 +108,39 @@ namespace Fegmm.ChurchTools.Resource.Masterdata
             return new global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Returns all resource types ordered by `sortKey` and all resources visible to the current user. A resource is visible when the user has permission to view it or administer its bookings, or is listed in its `adminIds`. Resource types are not filtered, so some may have no visible resources. Use `include[]` to resolve resource administrators.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class MasterdataRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Optional enrichment with person references for resource administrators.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public string[]? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public string[] Include { get; set; }
+#endif
+            /// <summary>Optional enrichment with person references for resource administrators.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Resource.Masterdata.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Resource.Masterdata.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class MasterdataRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class MasterdataRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Resource.Masterdata.MasterdataRequestBuilder.MasterdataRequestBuilderGetQueryParameters>
         {
         }
     }

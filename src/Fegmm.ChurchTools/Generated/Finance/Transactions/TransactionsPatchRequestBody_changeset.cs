@@ -8,14 +8,16 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Transactions
 {
     /// <summary>
-    /// Fields to change.
+    /// Use isImmutable=true to finalize or delete=true to delete. If both are true, finalization takes precedence. No recognized true trigger results in a no-op.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransactionsPatchRequestBody_changeset : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Make All Provided Transactions (explicit or via filters) Immutable.</summary>
+        /// <summary>Delete matched bookings, including immutable ones. This is the period-cleanup operation, not ordinary per-booking deletion.</summary>
+        public bool? Delete { get; set; }
+        /// <summary>Finalize the matched bookings and related tax/base bookings.</summary>
         public bool? IsImmutable { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactions.TransactionsPatchRequestBody_changeset"/> and sets the default values.
@@ -23,6 +25,8 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         public TransactionsPatchRequestBody_changeset()
         {
             AdditionalData = new Dictionary<string, object>();
+            Delete = false;
+            IsImmutable = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -42,6 +46,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "delete", n => { Delete = n.GetBoolValue(); } },
                 { "isImmutable", n => { IsImmutable = n.GetBoolValue(); } },
             };
         }
@@ -52,6 +57,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("delete", Delete);
             writer.WriteBoolValue("isImmutable", IsImmutable);
             writer.WriteAdditionalData(AdditionalData);
         }

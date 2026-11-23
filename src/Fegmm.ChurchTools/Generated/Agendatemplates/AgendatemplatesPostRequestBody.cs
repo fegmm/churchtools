@@ -8,26 +8,26 @@ using System;
 namespace Fegmm.ChurchTools.Agendatemplates
 {
     /// <summary>
-    /// Input schema for creating or updating an agenda template
+    /// Reusable running-plan template. Items use the same header, text and song types as event agendas. Templates have no event date; copying one into an event creates independent agenda items.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AgendatemplatesPostRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The calendar ID for the template</summary>
+        /// <summary>Calendar that determines template visibility and editing permissions.</summary>
         public int? CalendarId { get; set; }
-        /// <summary>Position in the agenda where the event starts (0-based)</summary>
+        /// <summary>Zero-based index in the complete item list where the event begins when this template is copied.</summary>
         public int? EventStartPosition { get; set; }
-        /// <summary>Array of agenda items to include in the template</summary>
+        /// <summary>Initial template items in their intended order. Items are not linked to any event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody_items>? Items { get; set; }
+        public UntypedNode? Items { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody_items> Items { get; set; }
+        public UntypedNode Items { get; set; }
 #endif
-        /// <summary>The name of the agenda template</summary>
+        /// <summary>Template name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -35,7 +35,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The series name for this template</summary>
+        /// <summary>Optional free-text series name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Series { get; set; }
@@ -49,6 +49,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
         public AgendatemplatesPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            EventStartPosition = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -70,7 +71,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
             {
                 { "calendarId", n => { CalendarId = n.GetIntValue(); } },
                 { "eventStartPosition", n => { EventStartPosition = n.GetIntValue(); } },
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody_items>(global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody_items.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "items", n => { Items = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "series", n => { Series = n.GetStringValue(); } },
             };
@@ -84,7 +85,7 @@ namespace Fegmm.ChurchTools.Agendatemplates
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("calendarId", CalendarId);
             writer.WriteIntValue("eventStartPosition", EventStartPosition);
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody_items>("items", Items);
+            writer.WriteObjectValue<UntypedNode>("items", Items);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("series", Series);
             writer.WriteAdditionalData(AdditionalData);

@@ -7,13 +7,38 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Groups
 {
+    /// <summary>
+    /// Current user’s group-internal values for a target group, grouped by active module. Grants come from direct role assignments and inherited superior-group assignments. Flags default to false, maximum levels to 0, and selectable permissions can be 0 when absent or integer arrays when granted. Maximum unrestricted access uses 99999. Global grants and object policies are not included.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GroupsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Group-internal permission values from the churchdb module.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchdb? Churchdb { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchdb Churchdb { get; set; }
+#endif
+        /// <summary>Group-internal permission values from the churchservice module.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchservice? Churchservice { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchservice Churchservice { get; set; }
+#endif
+        /// <summary>Group-internal permission values from the finance module.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_finance? Finance { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_finance Finance { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -39,6 +64,9 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "churchdb", n => { Churchdb = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchdb>(global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchdb.CreateFromDiscriminatorValue); } },
+                { "churchservice", n => { Churchservice = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchservice>(global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchservice.CreateFromDiscriminatorValue); } },
+                { "finance", n => { Finance = n.GetObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_finance>(global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_finance.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -48,6 +76,9 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchdb>("churchdb", Churchdb);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_churchservice>("churchservice", Churchservice);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Permissions.Internal.Groups.GroupsGetResponse_data_finance>("finance", Finance);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

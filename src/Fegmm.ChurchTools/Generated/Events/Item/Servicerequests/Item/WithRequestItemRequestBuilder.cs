@@ -51,12 +51,15 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item
         {
         }
         /// <summary>
-        /// Update the specified service request.
+        /// Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions. `isAccepted`=`true` confirms it; `false` leaves it awaiting confirmation and does not decline it. Notifications follow the assignment workflow.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse?> PutAsWithRequestPutResponseAsync(global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -68,15 +71,24 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified service request.
+        /// Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions. `isAccepted`=`true` confirms it; `false` leaves it awaiting confirmation and does not decline it. Notifications follow the assignment workflow.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithRequestPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,13 +101,19 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.WithRequestResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified service request.
+        /// Creates a replacement assignment and invalidates the previous active record for the same event, service and slot index. Always use the returned ID for subsequent actions. `isAccepted`=`true` confirms it; `false` leaves it awaiting confirmation and does not decline it. Notifications follow the assignment workflow.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

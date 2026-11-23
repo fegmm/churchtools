@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems
 {
+    /// <summary>
+    /// Connection to a specific external system through a registered adapter.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExternalsystemsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>Key Value Pairs that define the access to the external system</summary>
+        /// <summary>Adapter-specific HTTP header values used to access the external system.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.ExternalsystemsPostRequestBody_accessHeaderValues? AccessHeaderValues { get; set; }
+        public UntypedNode? AccessHeaderValues { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.ExternalsystemsPostRequestBody_accessHeaderValues AccessHeaderValues { get; set; }
+        public UntypedNode AccessHeaderValues { get; set; }
 #endif
-        /// <summary>The adapter property</summary>
+        /// <summary>Name of a registered adapter from `/sync/adapters`. Custom adapter names are supported.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Adapter { get; set; }
@@ -30,9 +31,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Not necessary when creating a new external system</summary>
-        public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Display name of the external connection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -65,9 +64,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "accessHeaderValues", n => { AccessHeaderValues = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.ExternalsystemsPostRequestBody_accessHeaderValues>(global::Fegmm.ChurchTools.Sync.Externalsystems.ExternalsystemsPostRequestBody_accessHeaderValues.CreateFromDiscriminatorValue); } },
+                { "accessHeaderValues", n => { AccessHeaderValues = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "adapter", n => { Adapter = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
             };
         }
@@ -78,9 +76,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.ExternalsystemsPostRequestBody_accessHeaderValues>("accessHeaderValues", AccessHeaderValues);
+            writer.WriteObjectValue<UntypedNode>("accessHeaderValues", AccessHeaderValues);
             writer.WriteStringValue("adapter", Adapter);
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteAdditionalData(AdditionalData);
         }

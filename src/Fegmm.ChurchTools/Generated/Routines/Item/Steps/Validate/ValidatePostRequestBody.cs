@@ -12,7 +12,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
     public partial class ValidatePostRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The actionData property</summary>
+        /// <summary>Action-specific data. Omission defaults to an empty PHP array.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData? ActionData { get; set; }
@@ -20,20 +20,16 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
 #else
         public global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData ActionData { get; set; }
 #endif
-        /// <summary>The actionKey property</summary>
-        public global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionKey? ActionKey { get; set; }
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The children property</summary>
+        /// <summary>Registered action key, or special:wait / special:repeat.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Children { get; set; }
+        public string? ActionKey { get; set; }
 #nullable restore
 #else
-        public UntypedNode Children { get; set; }
+        public string ActionKey { get; set; }
 #endif
-        /// <summary>The isEnabled property</summary>
-        public bool? IsEnabled { get; set; }
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody"/> and sets the default values.
         /// </summary>
@@ -60,9 +56,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "actionData", n => { ActionData = n.GetObjectValue<global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData>(global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData.CreateFromDiscriminatorValue); } },
-                { "actionKey", n => { ActionKey = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionKey>(); } },
-                { "children", n => { Children = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "isEnabled", n => { IsEnabled = n.GetBoolValue(); } },
+                { "actionKey", n => { ActionKey = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -73,9 +67,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Steps.Validate
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionData>("actionData", ActionData);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.Item.Steps.Validate.ValidatePostRequestBody_actionKey>("actionKey", ActionKey);
-            writer.WriteObjectValue<UntypedNode>("children", Children);
-            writer.WriteBoolValue("isEnabled", IsEnabled);
+            writer.WriteStringValue("actionKey", ActionKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

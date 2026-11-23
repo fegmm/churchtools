@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Statuses
 {
+    /// <summary>
+    /// Person status definition, such as member or guest.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class StatusesPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The isMember property</summary>
+        /// <summary>Whether this status marks a person as a church member.</summary>
         public bool? IsMember { get; set; }
-        /// <summary>The isSearchable property</summary>
+        /// <summary>Whether persons with this status are eligible for the corresponding free-text person selection. This flag does not replace person visibility permissions.</summary>
         public bool? IsSearchable { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Status name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -26,9 +27,9 @@ namespace Fegmm.ChurchTools.Statuses
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The securityLevelId property</summary>
+        /// <summary>Existing security-level definition associated with this status. Retrieve available IDs from `GET /securitylevels`.</summary>
         public int? SecurityLevelId { get; set; }
-        /// <summary>The shorty property</summary>
+        /// <summary>Abbreviation of the status name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Statuses
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Statuses.StatusesPostRequestBody"/> and sets the default values.
@@ -44,9 +45,9 @@ namespace Fegmm.ChurchTools.Statuses
         public StatusesPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            IsSearchable = true;
-            SecurityLevelId = 1;
-            SortKey = 10;
+            IsMember = false;
+            IsSearchable = false;
+            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

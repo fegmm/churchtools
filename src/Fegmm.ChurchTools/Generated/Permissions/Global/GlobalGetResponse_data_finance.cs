@@ -17,10 +17,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The editAccountingPeriod property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditAccountingPeriod { get; set; }
+        public List<int?>? EditAccountingPeriod { get; set; }
 #nullable restore
 #else
-        public List<double?> EditAccountingPeriod { get; set; }
+        public List<int?> EditAccountingPeriod { get; set; }
 #endif
         /// <summary>The editMasterdata property</summary>
         public bool? EditMasterdata { get; set; }
@@ -29,10 +29,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewAccountingPeriod property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewAccountingPeriod { get; set; }
+        public List<int?>? ViewAccountingPeriod { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewAccountingPeriod { get; set; }
+        public List<int?> ViewAccountingPeriod { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data_finance"/> and sets the default values.
@@ -59,10 +59,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "edit accounting period", n => { EditAccountingPeriod = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit accounting period", n => { EditAccountingPeriod = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view accounting period", n => { ViewAccountingPeriod = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view accounting period", n => { ViewAccountingPeriod = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -72,10 +72,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit accounting period", EditAccountingPeriod);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit accounting period", EditAccountingPeriod);
             writer.WriteBoolValue("edit masterdata", EditMasterdata);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view accounting period", ViewAccountingPeriod);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view accounting period", ViewAccountingPeriod);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

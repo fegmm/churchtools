@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Item
     public partial class WithAppointmentItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.calendars.appointments.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Local start date (YYYY-MM-DD) of the occurrence, not its UTC timestamp or the base date of the series.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Item.Item.WithStartDateItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Calendars.Appointments.Item.Item.WithStartDateItemRequestBuilder this[Date position]
         {
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Item
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.calendars.appointments.item.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Local start date (YYYY-MM-DD) of the occurrence, not its UTC timestamp or the base date of the series.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Item.Item.WithStartDateItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Calendars.Appointments.Item.Item.WithStartDateItemRequestBuilder this[string position]

@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Group.Memberstatus
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>State of a person&apos;s membership in a group, independent of their role. active is an active membership; requested awaits confirmation; waiting is on the waiting list; to_delete is pending removal. Use GET /group/memberstatus for localized display names. A pending-removal membership still exists.</summary>
         public global::Fegmm.ChurchTools.Group.Memberstatus.Memberstatus_id? Id { get; set; }
         /// <summary>Translated name of the member status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

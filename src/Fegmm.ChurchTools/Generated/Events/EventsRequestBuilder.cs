@@ -77,11 +77,12 @@ namespace Fegmm.ChurchTools.Events
         {
         }
         /// <summary>
-        /// Get all events that meet the given search criteria. It is important to note that the some of the search parameters are mutually exclusive. Most importantly, pagination only works when `from` is used in combination with `direction` (The `to` parameter is ignored in this case). Conversely, when a range is used with `from` and `to`,  `page` and `limit` are ignored. Furthermore, when neither `to` nor `direction` are supplied, a `to` value with the current date plus two months is used. (NB: The `to` parameter is here still *inclusive*, but will be *exclusive* at a future point in time.)
+        /// Returns events visible through calendar permissions or the current user’s valid service assignments. Date comparisons use midnight in the application time zone: to includes exactly midnight, not later events that day. Results from calendar access are merged with events where the user is assigned and deduplicated; this merged range list is not guaranteed to be globally sorted. With direction, selects one page relative to from and ignores to.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.EventsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Events403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.EventsGetResponse?> GetAsEventsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -92,14 +93,19 @@ namespace Fegmm.ChurchTools.Events
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.EventsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.EventsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Events.Events403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.EventsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Events.EventsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all events that meet the given search criteria. It is important to note that the some of the search parameters are mutually exclusive. Most importantly, pagination only works when `from` is used in combination with `direction` (The `to` parameter is ignored in this case). Conversely, when a range is used with `from` and `to`,  `page` and `limit` are ignored. Furthermore, when neither `to` nor `direction` are supplied, a `to` value with the current date plus two months is used. (NB: The `to` parameter is here still *inclusive*, but will be *exclusive* at a future point in time.)
+        /// Returns events visible through calendar permissions or the current user’s valid service assignments. Date comparisons use midnight in the application time zone: to includes exactly midnight, not later events that day. Results from calendar access are merged with events where the user is assigned and deduplicated; this merged range list is not guaranteed to be globally sorted. With direction, selects one page relative to from and ignores to.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.EventsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Events403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsEventsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,10 +117,14 @@ namespace Fegmm.ChurchTools.Events
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.EventsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.EventsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Events.Events403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.EventsResponse>(requestInfo, global::Fegmm.ChurchTools.Events.EventsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all events that meet the given search criteria. It is important to note that the some of the search parameters are mutually exclusive. Most importantly, pagination only works when `from` is used in combination with `direction` (The `to` parameter is ignored in this case). Conversely, when a range is used with `from` and `to`,  `page` and `limit` are ignored. Furthermore, when neither `to` nor `direction` are supplied, a `to` value with the current date plus two months is used. (NB: The `to` parameter is here still *inclusive*, but will be *exclusive* at a future point in time.)
+        /// Returns events visible through calendar permissions or the current user’s valid service assignments. Date comparisons use midnight in the application time zone: to includes exactly midnight, not later events that day. Results from calendar access are merged with events where the user is assigned and deduplicated; this merged range list is not guaranteed to be globally sorted. With direction, selects one page relative to from and ignores to.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -142,15 +152,15 @@ namespace Fegmm.ChurchTools.Events
             return new global::Fegmm.ChurchTools.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all events that meet the given search criteria. It is important to note that the some of the search parameters are mutually exclusive. Most importantly, pagination only works when `from` is used in combination with `direction` (The `to` parameter is ignored in this case). Conversely, when a range is used with `from` and `to`,  `page` and `limit` are ignored. Furthermore, when neither `to` nor `direction` are supplied, a `to` value with the current date plus two months is used. (NB: The `to` parameter is here still *inclusive*, but will be *exclusive* at a future point in time.)
+        /// Returns events visible through calendar permissions or the current user’s valid service assignments. Date comparisons use midnight in the application time zone: to includes exactly midnight, not later events that day. Results from calendar access are merged with events where the user is assigned and deduplicated; this merged range list is not guaranteed to be globally sorted. With direction, selects one page relative to from and ignores to.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 
         {
-            /// <summary>If true, include also canceled events</summary>
+            /// <summary>Include cancelled events in addition to active events.</summary>
             [QueryParameter("canceled")]
             public bool? Canceled { get; set; }
-            /// <summary>The direction of the result set</summary>
+            /// <summary>Enable directional pagination; omit for an unpaginated date range.</summary>
             [Obsolete("This property is deprecated, use DirectionAsGetDirectionQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,13 +171,13 @@ namespace Fegmm.ChurchTools.Events
             [QueryParameter("direction")]
             public string Direction { get; set; }
 #endif
-            /// <summary>The direction of the result set</summary>
+            /// <summary>Enable directional pagination; omit for an unpaginated date range.</summary>
             [QueryParameter("direction")]
             public global::Fegmm.ChurchTools.Events.GetDirectionQueryParameterType? DirectionAsGetDirectionQueryParameterType { get; set; }
-            /// <summary>Return entities starting from this date.</summary>
+            /// <summary>Midnight anchor or beginning of the range.</summary>
             [QueryParameter("from")]
             public Date? From { get; set; }
-            /// <summary>to include the eventServices</summary>
+            /// <summary>Comma-separated Fractal includes. event_services includes visible assignments; eventServices is its legacy spelling. The response key follows the selected spelling. Other Fractal syntax is accepted, so this is not a closed enum.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include")]
@@ -177,13 +187,13 @@ namespace Fegmm.ChurchTools.Events
             [QueryParameter("include")]
             public string Include { get; set; }
 #endif
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Results per page in directional mode; ignored in range mode.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>Page number in directional mode; ignored in range mode.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Return entities up to (but not including) this date.</summary>
+            /// <summary>Range upper bound at midnight, inclusive.</summary>
             [QueryParameter("to")]
             public Date? To { get; set; }
         }

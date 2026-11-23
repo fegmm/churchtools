@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Groups.Item.Parents
     public partial class ParentsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.parents.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the direct parent group. groupId identifies the child.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("parentGroupId", position);
+                return new global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.parents.item collection</summary>
+        /// <param name="position">ID of the direct parent group. groupId identifies the child.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("parentGroupId", position);
                 return new global::Fegmm.ChurchTools.Groups.Item.Parents.Item.WithParentGroupItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -51,6 +64,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Parents
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Parents403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Parents404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse?> GetAsParentsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsRequestBuilder.ParentsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,7 +76,12 @@ namespace Fegmm.ChurchTools.Groups.Item.Parents
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Parents.Parents403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Parents.Parents404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get child groups
@@ -69,6 +89,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Parents
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Parents403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Parents.Parents404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsParentsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,7 +102,12 @@ namespace Fegmm.ChurchTools.Groups.Item.Parents
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Parents.Parents403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Parents.Parents404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get child groups

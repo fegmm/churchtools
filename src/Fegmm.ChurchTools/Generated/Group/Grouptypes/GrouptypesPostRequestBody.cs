@@ -14,11 +14,11 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The availableForNewPerson property</summary>
+        /// <summary>Whether eligible groups of this type are offered for membership selection when creating a person in the ChurchTools UI. This does not automatically add the person to a group or grant membership permissions.</summary>
         public bool? AvailableForNewPerson { get; set; }
-        /// <summary>A color in ChurchTools</summary>
+        /// <summary>ChurchTools color token used to display this group type; not a hexadecimal color code.</summary>
         public global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostRequestBody_color? Color { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Optional explanatory text for this group type. Returned as null when no description is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -26,9 +26,9 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The isLeaderNecessary property</summary>
+        /// <summary>Whether groups of this type are expected to retain a leader. The ChurchTools UI uses this setting when removing leaders or deactivating leader roles.</summary>
         public bool? IsLeaderNecessary { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Stored singular name of the group type. Use nameTranslated from the response for a localized display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The namePlural property</summary>
+        /// <summary>Stored plural name of the group type. Use namePluralTranslated from the response for a localized display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NamePlural { get; set; }
@@ -44,11 +44,11 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #else
         public string NamePlural { get; set; }
 #endif
-        /// <summary>The permissionDepth property</summary>
+        /// <summary>Number of child-group levels to which permissions configured for this group type are inherited. 0 disables inheritance to child groups; 1 includes direct children. This setting does not itself grant permissions.</summary>
         public int? PermissionDepth { get; set; }
-        /// <summary>The postsEnabled property</summary>
+        /// <summary>Whether posts are enabled for groups of this type. Access to individual groups and posts still depends on permissions.</summary>
         public bool? PostsEnabled { get; set; }
-        /// <summary>The shorty property</summary>
+        /// <summary>Short label used to identify this group type in compact displays.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -56,7 +56,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order of the group type. Lower values come first; this endpoint sorts equal values by the stored name.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostRequestBody"/> and sets the default values.

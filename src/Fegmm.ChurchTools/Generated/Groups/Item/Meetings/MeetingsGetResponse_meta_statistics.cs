@@ -7,29 +7,30 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Meetings
 {
+    /// <summary>
+    /// Counts across all meetings of the group, unaffected by the date range, attendance visibility or canceled/completed filters of the meeting list.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MeetingsGetResponse_meta_statistics : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The canceled property</summary>
-        public double? Canceled { get; set; }
-        /// <summary>The completed property</summary>
-        public double? Completed { get; set; }
-        /// <summary>The completedAndNotCanceled property</summary>
-        public double? CompletedAndNotCanceled { get; set; }
-        /// <summary>The notCanceled property</summary>
-        public double? NotCanceled { get; set; }
-        /// <summary>The notCompleted property</summary>
-        public double? NotCompleted { get; set; }
-        /// <summary>The notCompletedAndNotCanceledAndInFuture property</summary>
-        public double? NotCompletedAndNotCanceledAndInFuture { get; set; }
-        /// <summary>The notCompletedAndNotCanceledAndInPast property</summary>
-        public double? NotCompletedAndNotCanceledAndInPast { get; set; }
-        /// <summary>The total property</summary>
-        public double? Total { get; set; }
+        /// <summary>Meetings marked canceled.</summary>
+        public int? Canceled { get; set; }
+        /// <summary>Meetings marked completed, including canceled meetings.</summary>
+        public int? Completed { get; set; }
+        /// <summary>Completed meetings that are not canceled.</summary>
+        public int? CompletedAndNotCanceled { get; set; }
+        /// <summary>Meetings not marked canceled.</summary>
+        public int? NotCanceled { get; set; }
+        /// <summary>Meetings not marked completed, including canceled meetings.</summary>
+        public int? NotCompleted { get; set; }
+        /// <summary>Future meetings that are neither completed nor canceled.</summary>
+        public int? NotCompletedAndNotCanceledAndInFuture { get; set; }
+        /// <summary>Past meetings that are neither completed nor canceled.</summary>
+        public int? NotCompletedAndNotCanceledAndInPast { get; set; }
+        /// <summary>Total number of meetings for the group.</summary>
+        public int? Total { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_statistics"/> and sets the default values.
         /// </summary>
@@ -55,14 +56,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "canceled", n => { Canceled = n.GetDoubleValue(); } },
-                { "completed", n => { Completed = n.GetDoubleValue(); } },
-                { "completedAndNotCanceled", n => { CompletedAndNotCanceled = n.GetDoubleValue(); } },
-                { "notCanceled", n => { NotCanceled = n.GetDoubleValue(); } },
-                { "notCompleted", n => { NotCompleted = n.GetDoubleValue(); } },
-                { "notCompletedAndNotCanceledAndInFuture", n => { NotCompletedAndNotCanceledAndInFuture = n.GetDoubleValue(); } },
-                { "notCompletedAndNotCanceledAndInPast", n => { NotCompletedAndNotCanceledAndInPast = n.GetDoubleValue(); } },
-                { "total", n => { Total = n.GetDoubleValue(); } },
+                { "canceled", n => { Canceled = n.GetIntValue(); } },
+                { "completed", n => { Completed = n.GetIntValue(); } },
+                { "completedAndNotCanceled", n => { CompletedAndNotCanceled = n.GetIntValue(); } },
+                { "notCanceled", n => { NotCanceled = n.GetIntValue(); } },
+                { "notCompleted", n => { NotCompleted = n.GetIntValue(); } },
+                { "notCompletedAndNotCanceledAndInFuture", n => { NotCompletedAndNotCanceledAndInFuture = n.GetIntValue(); } },
+                { "notCompletedAndNotCanceledAndInPast", n => { NotCompletedAndNotCanceledAndInPast = n.GetIntValue(); } },
+                { "total", n => { Total = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -72,14 +73,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("canceled", Canceled);
-            writer.WriteDoubleValue("completed", Completed);
-            writer.WriteDoubleValue("completedAndNotCanceled", CompletedAndNotCanceled);
-            writer.WriteDoubleValue("notCanceled", NotCanceled);
-            writer.WriteDoubleValue("notCompleted", NotCompleted);
-            writer.WriteDoubleValue("notCompletedAndNotCanceledAndInFuture", NotCompletedAndNotCanceledAndInFuture);
-            writer.WriteDoubleValue("notCompletedAndNotCanceledAndInPast", NotCompletedAndNotCanceledAndInPast);
-            writer.WriteDoubleValue("total", Total);
+            writer.WriteIntValue("canceled", Canceled);
+            writer.WriteIntValue("completed", Completed);
+            writer.WriteIntValue("completedAndNotCanceled", CompletedAndNotCanceled);
+            writer.WriteIntValue("notCanceled", NotCanceled);
+            writer.WriteIntValue("notCompleted", NotCompleted);
+            writer.WriteIntValue("notCompletedAndNotCanceledAndInFuture", NotCompletedAndNotCanceledAndInFuture);
+            writer.WriteIntValue("notCompletedAndNotCanceledAndInPast", NotCompletedAndNotCanceledAndInPast);
+            writer.WriteIntValue("total", Total);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

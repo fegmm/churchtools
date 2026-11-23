@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blocksDeletion property</summary>
+        /// <summary>Indicator if those references are blocking the deletion.</summary>
         public bool? BlocksDeletion { get; set; }
-        /// <summary>The columnName property</summary>
+        /// <summary>Column name of the reference / foreign key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ColumnName { get; set; }
@@ -24,9 +24,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
 #else
         public string ColumnName { get; set; }
 #endif
-        /// <summary>The count property</summary>
+        /// <summary>Number of references in that table.</summary>
         public int? Count { get; set; }
-        /// <summary>The tableName property</summary>
+        /// <summary>Table name, with reference / foreign key constraint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TableName { get; set; }
@@ -34,14 +34,8 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
 #else
         public string TableName { get; set; }
 #endif
-        /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
+        /// <summary>Reference classification: ENTRY or REFERENCE. The HTML-template deletion handler currently emits the legacy value html_template_ids for group document references.</summary>
+        public global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error_references_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error_references"/> and sets the default values.
         /// </summary>
@@ -71,7 +65,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
                 { "columnName", n => { ColumnName = n.GetStringValue(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "tableName", n => { TableName = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error_references_type>(); } },
             };
         }
         /// <summary>
@@ -85,7 +79,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Item
             writer.WriteStringValue("columnName", ColumnName);
             writer.WriteIntValue("count", Count);
             writer.WriteStringValue("tableName", TableName);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.Options.Item.WithOption409Error_references_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

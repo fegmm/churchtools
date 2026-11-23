@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical
         {
         }
         /// <summary>
-        /// Returns the appointment as an iCal file (.ics) for import into calendar applications.
+        /// Downloads appointment.ics as text/calendar. The export includes recurrence rules, excluded dates and additional dates; it may contain multiple VEVENT entries for additional recurring or standalone dates. This exports the stored appointment/series, not a selected occurrence.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +51,16 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical.Ical404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the appointment as an iCal file (.ics) for import into calendar applications.
+        /// Downloads appointment.ics as text/calendar. The export includes recurrence rules, excluded dates and additional dates; it may contain multiple VEVENT entries for additional recurring or standalone dates. This exports the stored appointment/series, not a selected occurrence.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,7 +75,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Ical
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/calendar, text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "text/calendar, application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>

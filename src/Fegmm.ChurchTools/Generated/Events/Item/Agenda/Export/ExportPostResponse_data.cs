@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Agenda.Export
 {
+    /// <summary>
+    /// Generated presenter archive and information about ambiguous song-file choices. The response is JSON, not the archive itself.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExportPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The songsWithMultipleFiles property</summary>
+        /// <summary>Labels in the form &quot;song title - arrangement name&quot; for agenda items whose selected arrangement has multiple files matching the target format. The exporter still selects the first file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? SongsWithMultipleFiles { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda.Export
 #else
         public List<string> SongsWithMultipleFiles { get; set; }
 #endif
-        /// <summary>The url property</summary>
+        /// <summary>Relative URL of the stored export file. Resolve it against the ChurchTools installation URL and fetch it separately. Download access is checked against the template or a linked event&apos;s agenda permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

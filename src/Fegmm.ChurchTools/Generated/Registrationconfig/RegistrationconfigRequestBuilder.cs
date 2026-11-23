@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Registrationconfig
     public partial class RegistrationconfigRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.registrationconfig.item collection</summary>
-        /// <param name="position">ID of Entity</param>
+        /// <param name="position">Numeric configuration ID or its GUID. Non-administrators can use a numeric ID only when `showButton` is true; the GUID also permits reading a hidden configuration.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigItemRequestBuilder this[int position]
         {
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Registrationconfig
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.registrationconfig.item collection</summary>
-        /// <param name="position">ID of Entity</param>
+        /// <param name="position">Numeric configuration ID or its GUID. Non-administrators can use a numeric ID only when `showButton` is true; the GUID also permits reading a hidden configuration.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigItemRequestBuilder this[string position]

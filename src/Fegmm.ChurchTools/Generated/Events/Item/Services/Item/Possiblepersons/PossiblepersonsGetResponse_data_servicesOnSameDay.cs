@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #else
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay_event Event { get; set; }
 #endif
-        /// <summary>The eventService property</summary>
+        /// <summary>Concrete assignment record. Serialized directly here, so comment is always `null` even when a comment is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay_eventService? EventService { get; set; }

@@ -18,9 +18,9 @@ namespace Fegmm.ChurchTools.Group.Roles
     public partial class RolesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.roles.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the group-type role definition returned by GET /group/roles.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder this[int position]
         {
             get
             {
@@ -29,12 +29,25 @@ namespace Fegmm.ChurchTools.Group.Roles
                 return new global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.roles.item collection</summary>
+        /// <param name="position">ID of the group-type role definition returned by GET /group/roles.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("roleId", position);
+                return new global::Fegmm.ChurchTools.Group.Roles.Item.WithRoleItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RolesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/roles{?responseFormat*}", pathParameters)
+        public RolesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/roles{?group_type_id*,responseFormat*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,15 +55,17 @@ namespace Fegmm.ChurchTools.Group.Roles
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RolesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/roles{?responseFormat*}", rawUrl)
+        public RolesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/group/roles{?group_type_id*,responseFormat*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get roles
+        /// Returns membership-role definitions shared by groups of a given group type. For example, a small-group type may define leader, co-leader and participant roles. Use group_type_id to select one type; omitting it returns roles for all types. A type with no matching roles returns an empty data array.The default standard format returns full Role objects. domainObject returns compact display references with a string domainIdentifier instead of the full role fields. Use GET /groups/{groupId}/roles for the settings of these roles in a specific group.Requires authentication, but no master-data editing permission. The list is not paginated; meta.count is the number of returned roles. Without a filter, results are sorted by sortKey and name ascending. With group_type_id, they are sorted by type and sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse?> GetAsRolesGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Group.Roles.RolesRequestBuilder.RolesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +76,21 @@ namespace Fegmm.ChurchTools.Group.Roles
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Roles400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Roles403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get roles
+        /// Returns membership-role definitions shared by groups of a given group type. For example, a small-group type may define leader, co-leader and participant roles. Use group_type_id to select one type; omitting it returns roles for all types. A type with no matching roles returns an empty data array.The default standard format returns full Role objects. domainObject returns compact display references with a string domainIdentifier instead of the full role fields. Use GET /groups/{groupId}/roles for the settings of these roles in a specific group.Requires authentication, but no master-data editing permission. The list is not paginated; meta.count is the number of returned roles. Without a filter, results are sorted by sortKey and name ascending. With group_type_id, they are sorted by type and sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsRolesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +102,23 @@ namespace Fegmm.ChurchTools.Group.Roles
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Roles400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Roles403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Role
+        /// Creates a membership-role definition for the group type identified by groupTypeId. Groups of that type receive their own role settings records, which can be retrieved with GET /groups/{groupId}/roles. This does not add any people to a group.Requires the churchgroup permission &quot;edit masterdata&quot;. All listed required fields must be supplied, including growPathId (use null for no growth-path association). Setting isDefault to true removes the default flag from other roles of this type. Returns the created definition, including its generated ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse?> PostAsRolesPostResponseAsync(global::Fegmm.ChurchTools.Group.Roles.RolesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +130,24 @@ namespace Fegmm.ChurchTools.Group.Roles
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Roles400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Roles403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Roles404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Role
+        /// Creates a membership-role definition for the group type identified by groupTypeId. Groups of that type receive their own role settings records, which can be retrieved with GET /groups/{groupId}/roles. This does not add any people to a group.Requires the churchgroup permission &quot;edit masterdata&quot;. All listed required fields must be supplied, including growPathId (use null for no growth-path association). Setting isDefault to true removes the default flag from other roles of this type. Returns the created definition, including its generated ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Roles.Roles404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRolesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +160,16 @@ namespace Fegmm.ChurchTools.Group.Roles
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Roles.Roles400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Roles.Roles403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Roles.Roles404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Roles.RolesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Roles.RolesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get roles
+        /// Returns membership-role definitions shared by groups of a given group type. For example, a small-group type may define leader, co-leader and participant roles. Use group_type_id to select one type; omitting it returns roles for all types. A type with no matching roles returns an empty data array.The default standard format returns full Role objects. domainObject returns compact display references with a string domainIdentifier instead of the full role fields. Use GET /groups/{groupId}/roles for the settings of these roles in a specific group.Requires authentication, but no master-data editing permission. The list is not paginated; meta.count is the number of returned roles. Without a filter, results are sorted by sortKey and name ascending. With group_type_id, they are sorted by type and sortKey ascending.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +188,7 @@ namespace Fegmm.ChurchTools.Group.Roles
             return requestInfo;
         }
         /// <summary>
-        /// Create Role
+        /// Creates a membership-role definition for the group type identified by groupTypeId. Groups of that type receive their own role settings records, which can be retrieved with GET /groups/{groupId}/roles. This does not add any people to a group.Requires the churchgroup permission &quot;edit masterdata&quot;. All listed required fields must be supplied, including growPathId (use null for no growth-path association). Setting isDefault to true removes the default flag from other roles of this type. Returns the created definition, including its generated ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -174,12 +219,15 @@ namespace Fegmm.ChurchTools.Group.Roles
             return new global::Fegmm.ChurchTools.Group.Roles.RolesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get roles
+        /// Returns membership-role definitions shared by groups of a given group type. For example, a small-group type may define leader, co-leader and participant roles. Use group_type_id to select one type; omitting it returns roles for all types. A type with no matching roles returns an empty data array.The default standard format returns full Role objects. domainObject returns compact display references with a string domainIdentifier instead of the full role fields. Use GET /groups/{groupId}/roles for the settings of these roles in a specific group.Requires authentication, but no master-data editing permission. The list is not paginated; meta.count is the number of returned roles. Without a filter, results are sorted by sortKey and name ascending. With group_type_id, they are sorted by type and sortKey ascending.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RolesRequestBuilderGetQueryParameters 
         {
-            /// <summary>The format of the response. Default is `standard`.</summary>
+            /// <summary>ID of the group type whose role definitions to return.</summary>
+            [QueryParameter("group_type_id")]
+            public int? GroupTypeId { get; set; }
+            /// <summary>Choose full role definitions (standard) or compact display references (domainObject).</summary>
             [Obsolete("This property is deprecated, use ResponseFormatAsGetResponseFormatQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -190,7 +238,7 @@ namespace Fegmm.ChurchTools.Group.Roles
             [QueryParameter("responseFormat")]
             public string ResponseFormat { get; set; }
 #endif
-            /// <summary>The format of the response. Default is `standard`.</summary>
+            /// <summary>Choose full role definitions (standard) or compact display references (domainObject).</summary>
             [QueryParameter("responseFormat")]
             public global::Fegmm.ChurchTools.Group.Roles.GetResponseFormatQueryParameterType? ResponseFormatAsGetResponseFormatQueryParameterType { get; set; }
         }

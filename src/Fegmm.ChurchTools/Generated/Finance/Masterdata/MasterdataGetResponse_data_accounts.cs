@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data_accounts : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accountGroupId property</summary>
         public int? AccountGroupId { get; set; }
@@ -26,15 +27,15 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Annotation { get; set; }
 #endif
-        /// <summary>Current balance of account in cent.</summary>
+        /// <summary>Calculated account balance in minor currency units. When calculation is disabled, the current in-memory value is returned, initially 0.</summary>
         public int? Balance { get; set; }
         /// <summary>Budget of account in cent.</summary>
         public int? Budget { get; set; }
-        /// <summary>Current budget balance of account in cent.</summary>
+        /// <summary>Budget (or 0 without a budget) minus debit plus credit, in minor currency units. A value is returned even without a budget.</summary>
         public int? BudgetBalance { get; set; }
-        /// <summary>Budget balance of matching account from last period in euro cent.</summary>
+        /// <summary>Budget balance of the matching account in the preceding period, in minor currency units. Defaults to 0 when unavailable or not calculated.</summary>
         public int? BudgetBalanceLastPeriod { get; set; }
-        /// <summary>Budget of matching account from last period in euro cent.</summary>
+        /// <summary>Budget of the account with the same number in the preceding period of this client, in minor currency units. Null when unavailable or not calculated.</summary>
         public int? BudgetLastPeriod { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
@@ -78,7 +79,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>The permissions property</summary>
+        /// <summary>Posting permission for the current caller, separate from permission to view or edit account definitions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_accounts_permissions? Permissions { get; set; }

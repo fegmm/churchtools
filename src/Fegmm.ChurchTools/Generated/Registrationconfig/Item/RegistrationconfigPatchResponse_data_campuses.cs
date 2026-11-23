@@ -14,9 +14,17 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Profiles are representing campuses and the church itself.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus? Campus { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus Campus { get; set; }
+#endif
         /// <summary>The campusId property</summary>
         public int? CampusId { get; set; }
-        /// <summary>The groupIds property</summary>
+        /// <summary>Automatic membership groups for new persons; administrators only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? GroupIds { get; set; }
@@ -49,6 +57,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "campus", n => { Campus = n.GetObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus.CreateFromDiscriminatorValue); } },
                 { "campusId", n => { CampusId = n.GetIntValue(); } },
                 { "groupIds", n => { GroupIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
@@ -60,6 +69,7 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus>("campus", Campus);
             writer.WriteIntValue("campusId", CampusId);
             writer.WriteCollectionOfPrimitiveValues<int?>("groupIds", GroupIds);
             writer.WriteAdditionalData(AdditionalData);

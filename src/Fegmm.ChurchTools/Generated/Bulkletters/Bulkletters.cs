@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters
 {
+    /// <summary>
+    /// A mail-merge rendering job. Generates one PDF per selected recipient (or address group) and makes those PDFs available together in a ZIP archive. It does not send email or postal mail. The legacy response uses mixed snake_case and camelCase fields.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class Bulkletters : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string Content { get; set; }
 #endif
-        /// <summary>Date the bulkletter was created (`Y-m-d H:i:s`).</summary>
+        /// <summary>Legacy database timestamp in Y-m-d H:i:s format, without timezone; nullable in storage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Created { get; set; }
@@ -38,7 +39,7 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string CreatedPid { get; set; }
 #endif
-        /// <summary>ID of the generated PDF file. `0` until the worker has finished building the bulkletter.</summary>
+        /// <summary>Generated ZIP archive file ID, or 0 before a file has been stored.</summary>
         public int? FileId { get; set; }
         /// <summary>Optional group the bulkletter is associated with. `0` if no group is set.</summary>
         public int? GroupId { get; set; }
@@ -54,9 +55,9 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Processing status of the bulkletter. `TODO` is the initial status, `DONE` when the PDF is generated.</summary>
+        /// <summary>Rendering lifecycle: TODO, IN_PROGRESS, DONE or ERROR. Completion and storing the archive are separate steps; check fileId/url as well as status.</summary>
         public global::Fegmm.ChurchTools.Bulkletters.Bulkletters_status? Status { get; set; }
-        /// <summary>Date the bulkletter was last updated (`Y-m-d H:i:s`).</summary>
+        /// <summary>Legacy database timestamp in Y-m-d H:i:s format, without timezone; nullable in storage.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Updated { get; set; }
@@ -64,7 +65,7 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string Updated { get; set; }
 #endif
-        /// <summary>Public download URL of the generated PDF file (relative to the ChurchTools base URL). `null` until the worker has finished.</summary>
+        /// <summary>Relative download URL of the ZIP archive containing individual PDFs. May be empty or null before the archive is available; resolve relative to the CT base URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

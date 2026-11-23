@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 {
+    /// <summary>
+    /// One visible candidate for assigning a service role at an event. Scores are advisory: even unavailable persons remain in the list. Higher scores indicate fewer penalties or stronger preferences. The endpoint does not sort by score.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PossiblepersonsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The absences property</summary>
+        /// <summary>Absences overlapping the event interval. Candidates with an absence are retained and receive a score penalty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_absences>? Absences { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The connectedGroups property</summary>
+        /// <summary>Connected groups through whose active, visible-role memberships this person was found. A group can occur more than once.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_connectedGroups>? ConnectedGroups { get; set; }
@@ -30,15 +31,15 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #else
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_connectedGroups> ConnectedGroups { get; set; }
 #endif
-        /// <summary>The lastService property</summary>
+        /// <summary>Latest valid assignment in the same service group starting strictly before this event, within the loaded history window. Null if none was found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastService? LastService { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService? LastService { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastService LastService { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService LastService { get; set; }
 #endif
-        /// <summary>The monthlyUtilization property</summary>
+        /// <summary>Counts of valid assignments in the same service group, including outstanding and confirmed assignments. Keys are YYYY-MM, initialized from four months before the event and advanced six times by calendar months; values include zero. Counts are per assignment, not per distinct event.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_monthlyUtilization? MonthlyUtilization { get; set; }
@@ -46,15 +47,15 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #else
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_monthlyUtilization MonthlyUtilization { get; set; }
 #endif
-        /// <summary>The nextService property</summary>
+        /// <summary>Next valid assignment in the same service group starting strictly after this event, within the loaded history window. Null if none was found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextService? NextService { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService? NextService { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextService NextService { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService NextService { get; set; }
 #endif
-        /// <summary>The partnerServices property</summary>
+        /// <summary>Whether a person linked as a partner (relationship type 2) has an assignment in this event. The lookup includes historical and unconfirmed records.</summary>
         public bool? PartnerServices { get; set; }
         /// <summary>Person as Domain Object</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,9 +65,9 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #else
         public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_person Person { get; set; }
 #endif
-        /// <summary>The score property</summary>
-        public double? Score { get; set; }
-        /// <summary>The scoreHints property</summary>
+        /// <summary>Advisory suitability score. Zero when there are no hints. This is not a probability or a guarantee that assignment will succeed.</summary>
+        public int? Score { get; set; }
+        /// <summary>Reasons contributing to the score. An empty array is allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_scoreHints>? ScoreHints { get; set; }
@@ -77,14 +78,14 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
         /// <summary>The serviceGroupPreferences property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferences? ServiceGroupPreferences { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences? ServiceGroupPreferences { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferences ServiceGroupPreferences { get; set; }
+        public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences ServiceGroupPreferences { get; set; }
 #endif
-        /// <summary>The serviceOnSameDay property</summary>
+        /// <summary>Whether servicesOnSameDay is nonempty.</summary>
         public bool? ServiceOnSameDay { get; set; }
-        /// <summary>The servicesOnSameDay property</summary>
+        /// <summary>Selected valid assignment on the same day for another service role. The repository retains at most one other-service assignment per person; this is not an exhaustive conflict list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay>? ServicesOnSameDay { get; set; }
@@ -92,7 +93,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
 #else
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay> ServicesOnSameDay { get; set; }
 #endif
-        /// <summary>The servicesPreviouslyDeclined property</summary>
+        /// <summary>Declined records for this event and service, plus the selected invalid assignment for another service on the same day, if any. The latter can be a superseded record rather than a decline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesPreviouslyDeclined>? ServicesPreviouslyDeclined { get; set; }
@@ -127,14 +128,14 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
             {
                 { "absences", n => { Absences = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_absences>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_absences.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "connectedGroups", n => { ConnectedGroups = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_connectedGroups>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_connectedGroups.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "lastService", n => { LastService = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastService>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastService.CreateFromDiscriminatorValue); } },
+                { "lastService", n => { LastService = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService.CreateFromDiscriminatorValue); } },
                 { "monthlyUtilization", n => { MonthlyUtilization = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_monthlyUtilization>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_monthlyUtilization.CreateFromDiscriminatorValue); } },
-                { "nextService", n => { NextService = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextService>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextService.CreateFromDiscriminatorValue); } },
+                { "nextService", n => { NextService = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService.CreateFromDiscriminatorValue); } },
                 { "partnerServices", n => { PartnerServices = n.GetBoolValue(); } },
                 { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_person>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_person.CreateFromDiscriminatorValue); } },
-                { "score", n => { Score = n.GetDoubleValue(); } },
+                { "score", n => { Score = n.GetIntValue(); } },
                 { "scoreHints", n => { ScoreHints = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_scoreHints>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_scoreHints.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "serviceGroupPreferences", n => { ServiceGroupPreferences = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferences>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferences.CreateFromDiscriminatorValue); } },
+                { "serviceGroupPreferences", n => { ServiceGroupPreferences = n.GetObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences.CreateFromDiscriminatorValue); } },
                 { "serviceOnSameDay", n => { ServiceOnSameDay = n.GetBoolValue(); } },
                 { "servicesOnSameDay", n => { ServicesOnSameDay = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "servicesPreviouslyDeclined", n => { ServicesPreviouslyDeclined = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesPreviouslyDeclined>(global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesPreviouslyDeclined.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -149,18 +150,189 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_absences>("absences", Absences);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_connectedGroups>("connectedGroups", ConnectedGroups);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastService>("lastService", LastService);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService>("lastService", LastService);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_monthlyUtilization>("monthlyUtilization", MonthlyUtilization);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextService>("nextService", NextService);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService>("nextService", NextService);
             writer.WriteBoolValue("partnerServices", PartnerServices);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_person>("person", Person);
-            writer.WriteDoubleValue("score", Score);
+            writer.WriteIntValue("score", Score);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_scoreHints>("scoreHints", ScoreHints);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferences>("serviceGroupPreferences", ServiceGroupPreferences);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences>("serviceGroupPreferences", ServiceGroupPreferences);
             writer.WriteBoolValue("serviceOnSameDay", ServiceOnSameDay);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay>("servicesOnSameDay", ServicesOnSameDay);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesPreviouslyDeclined>("servicesPreviouslyDeclined", ServicesPreviouslyDeclined);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1"/>, <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PossiblepersonsGetResponse_data_lastService : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1? PossiblepersonsGetResponseDataLastServiceMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1 PossiblepersonsGetResponseDataLastServiceMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember2? PossiblepersonsGetResponseDataLastServiceMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember2 PossiblepersonsGetResponseDataLastServiceMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_lastService();
+                result.PossiblepersonsGetResponseDataLastServiceMember1 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1();
+                result.PossiblepersonsGetResponseDataLastServiceMember2 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PossiblepersonsGetResponseDataLastServiceMember1 != null || PossiblepersonsGetResponseDataLastServiceMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PossiblepersonsGetResponseDataLastServiceMember1, PossiblepersonsGetResponseDataLastServiceMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_lastServiceMember1>(null, PossiblepersonsGetResponseDataLastServiceMember1, PossiblepersonsGetResponseDataLastServiceMember2);
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1"/>, <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PossiblepersonsGetResponse_data_nextService : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1? PossiblepersonsGetResponseDataNextServiceMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1 PossiblepersonsGetResponseDataNextServiceMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember2? PossiblepersonsGetResponseDataNextServiceMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember2 PossiblepersonsGetResponseDataNextServiceMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_nextService();
+                result.PossiblepersonsGetResponseDataNextServiceMember1 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1();
+                result.PossiblepersonsGetResponseDataNextServiceMember2 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PossiblepersonsGetResponseDataNextServiceMember1 != null || PossiblepersonsGetResponseDataNextServiceMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PossiblepersonsGetResponseDataNextServiceMember1, PossiblepersonsGetResponseDataNextServiceMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_nextServiceMember1>(null, PossiblepersonsGetResponseDataNextServiceMember1, PossiblepersonsGetResponseDataNextServiceMember2);
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1"/>, <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PossiblepersonsGetResponse_data_serviceGroupPreferences : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1? PossiblepersonsGetResponseDataServiceGroupPreferencesMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1 PossiblepersonsGetResponseDataServiceGroupPreferencesMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember2? PossiblepersonsGetResponseDataServiceGroupPreferencesMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember2 PossiblepersonsGetResponseDataServiceGroupPreferencesMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data.PossiblepersonsGetResponse_data_serviceGroupPreferences();
+                result.PossiblepersonsGetResponseDataServiceGroupPreferencesMember1 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1();
+                result.PossiblepersonsGetResponseDataServiceGroupPreferencesMember2 = new global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(PossiblepersonsGetResponseDataServiceGroupPreferencesMember1 != null || PossiblepersonsGetResponseDataServiceGroupPreferencesMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(PossiblepersonsGetResponseDataServiceGroupPreferencesMember1, PossiblepersonsGetResponseDataServiceGroupPreferencesMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_serviceGroupPreferencesMember1>(null, PossiblepersonsGetResponseDataServiceGroupPreferencesMember1, PossiblepersonsGetResponseDataServiceGroupPreferencesMember2);
+            }
         }
     }
 }

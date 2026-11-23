@@ -59,11 +59,14 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
         {
         }
         /// <summary>
-        /// Get all notes for a domain object. The domain object can be a group or a arrangement
+        /// Lists notes linked to the requested object, newest creation date first, without pagination. Group notes require group visibility and a sufficient security level, person notes require comment-viewer permission, arrangement notes require parent-song visibility, and follow-up notes require access to the follow-up. Authors bypass the group security-level or person comment-category filter after the initial domain check. Person notes do not check the requested person’s visibility or existence. Each note includes all links and uses its first stored link for top-level domain fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse?> GetAsWithDomainGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +77,23 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all notes for a domain object. The domain object can be a group or a arrangement
+        /// Lists notes linked to the requested object, newest creation date first, without pagination. Group notes require group visibility and a sufficient security level, person notes require comment-viewer permission, arrangement notes require parent-song visibility, and follow-up notes require access to the follow-up. Authors bypass the group security-level or person comment-category filter after the initial domain check. Person notes do not check the requested person’s visibility or existence. Each note includes all links and uses its first stored link for top-level domain fields.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithDomainGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +105,24 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a note
+        /// Creates a note linked to the object in the URL. Group notes require an existing group and group-note editing rights. Arrangement notes require &quot;edit songcategory&quot; permission for the parent song’s category. Person notes require person visibility, permission for the selected comment-viewer category, and person write or applicable group-member field-edit permission. Direct creation for `follow_up` is rejected; use the follow-up note API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Content and link visibility for a new note. The target domain and object ID come from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse?> PostAsWithDomainPostResponseAsync(global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +134,24 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a note
+        /// Creates a note linked to the object in the URL. Group notes require an existing group and group-note editing rights. Arrangement notes require &quot;edit songcategory&quot; permission for the parent song’s category. Person notes require person visibility, permission for the selected comment-viewer category, and person write or applicable group-member field-edit permission. Direct creation for `follow_up` is rejected; use the follow-up note API.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Content and link visibility for a new note. The target domain and object ID come from the URL.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsWithDomainPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +164,16 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.WithDomain404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.WithDomainResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all notes for a domain object. The domain object can be a group or a arrangement
+        /// Lists notes linked to the requested object, newest creation date first, without pagination. Group notes require group visibility and a sufficient security level, person notes require comment-viewer permission, arrangement notes require parent-song visibility, and follow-up notes require access to the follow-up. Authors bypass the group security-level or person comment-category filter after the initial domain check. Person notes do not check the requested person’s visibility or existence. Each note includes all links and uses its first stored link for top-level domain fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +192,10 @@ namespace Fegmm.ChurchTools.Notes.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// Create a note
+        /// Creates a note linked to the object in the URL. Group notes require an existing group and group-note editing rights. Arrangement notes require &quot;edit songcategory&quot; permission for the parent song’s category. Person notes require person visibility, permission for the selected comment-viewer category, and person write or applicable group-member field-edit permission. Direct creation for `follow_up` is rejected; use the follow-up note API.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Content and link visibility for a new note. The target domain and object ID come from the URL.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

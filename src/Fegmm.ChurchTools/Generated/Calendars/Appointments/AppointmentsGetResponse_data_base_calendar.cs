@@ -14,26 +14,20 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The campusId property</summary>
-        public int? CampusId { get; set; }
-        /// <summary>The eventTemplateId property</summary>
-        public int? EventTemplateId { get; set; }
-        /// <summary>The evTermineEventTypeId property</summary>
-        public int? EvTermineEventTypeId { get; set; }
-        /// <summary>The iCalSourceUrl property</summary>
+        /// <summary>Legacy response metadata mapping isPublic and isPrivate to type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ICalSourceUrl { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_Deprecated? Deprecated { get; private set; }
 #nullable restore
 #else
-        public string ICalSourceUrl { get; set; }
+        public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_Deprecated Deprecated { get; private set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Calendar ID used in /calendars/{calendarId} and appointment URLs.</summary>
         public int? Id { get; set; }
-        /// <summary>Use &apos;type&apos; instead.</summary>
+        /// <summary>Legacy category flag: true for personal calendars. Use type instead.</summary>
         [Obsolete("")]
         public bool? IsPrivate { get; set; }
-        /// <summary>Use &apos;type&apos; instead.</summary>
+        /// <summary>Legacy category flag: true for church calendars. Use type; this flag does not replace access-permission checks.</summary>
         [Obsolete("")]
         public bool? IsPublic { get; set; }
         /// <summary>The meta property</summary>
@@ -44,7 +38,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_meta Meta { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Localized display name, falling back to the stored name for ordinary calendar names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -52,7 +46,7 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The randomUrl property</summary>
+        /// <summary>Generated token used by calendar subscription/export links. This is not a complete URL and is not the external import source address.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RandomUrl { get; set; }
@@ -60,8 +54,6 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
 #else
         public string RandomUrl { get; set; }
 #endif
-        /// <summary>The syncToEvTermine property</summary>
-        public bool? SyncToEvTermine { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar"/> and sets the default values.
         /// </summary>
@@ -87,17 +79,13 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "campusId", n => { CampusId = n.GetIntValue(); } },
-                { "evTermineEventTypeId", n => { EvTermineEventTypeId = n.GetIntValue(); } },
-                { "eventTemplateId", n => { EventTemplateId = n.GetIntValue(); } },
-                { "iCalSourceUrl", n => { ICalSourceUrl = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_Deprecated>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_Deprecated.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isPrivate", n => { IsPrivate = n.GetBoolValue(); } },
                 { "isPublic", n => { IsPublic = n.GetBoolValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_meta>(global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_meta.CreateFromDiscriminatorValue); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "randomUrl", n => { RandomUrl = n.GetStringValue(); } },
-                { "syncToEvTermine", n => { SyncToEvTermine = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -107,17 +95,12 @@ namespace Fegmm.ChurchTools.Calendars.Appointments
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("campusId", CampusId);
-            writer.WriteIntValue("eventTemplateId", EventTemplateId);
-            writer.WriteIntValue("evTermineEventTypeId", EvTermineEventTypeId);
-            writer.WriteStringValue("iCalSourceUrl", ICalSourceUrl);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isPrivate", IsPrivate);
             writer.WriteBoolValue("isPublic", IsPublic);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Appointments.AppointmentsGetResponse_data_base_calendar_meta>("meta", Meta);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteStringValue("randomUrl", RandomUrl);
-            writer.WriteBoolValue("syncToEvTermine", SyncToEvTermine);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

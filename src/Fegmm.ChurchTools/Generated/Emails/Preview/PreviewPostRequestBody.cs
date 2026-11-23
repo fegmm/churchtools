@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Emails.Preview
 {
+    /// <summary>
+    /// Render one visible person’s email content for preview. This does not create a draft or send an email.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PreviewPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Email content fragments to render as HTML preview</summary>
+        /// <summary>HTML/text fragments concatenated in order without inserting whitespace. Empty array produces an empty body before optional template wrapping.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Content { get; set; }
@@ -22,9 +23,9 @@ namespace Fegmm.ChurchTools.Emails.Preview
 #else
         public List<string> Content { get; set; }
 #endif
-        /// <summary>Optional HTML template ID. When provided, the rendered content is inserted into the template body.</summary>
+        /// <summary>Optional HTML template. All literal {{body}} tokens are replaced with the concatenated content before placeholders are resolved. If the template has no HTML file, content is used directly.</summary>
         public int? EmailTemplateId { get; set; }
-        /// <summary>Optional group context ID for group placeholders</summary>
+        /// <summary>Optional visible group providing group and membership placeholders. Template access can also be granted through permission to view this group’s automatic emails.</summary>
         public int? GroupId { get; set; }
         /// <summary>ID of the person used to render person placeholders</summary>
         public int? PersonId { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Emails.Preview
 #else
         public string Subject { get; set; }
 #endif
-        /// <summary>Optional user context ID used for placeholder rendering</summary>
+        /// <summary>Optional acting-user context used by placeholder decorators; omit to use the current context. This is distinct from the recipient personId. Context handling currently differs between placeholder types.</summary>
         public int? UserId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody"/> and sets the default values.

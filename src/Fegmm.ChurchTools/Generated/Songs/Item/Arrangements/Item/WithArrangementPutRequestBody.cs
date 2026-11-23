@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 {
     /// <summary>
-    /// Details about a song&apos;s arrangement.
+    /// Musical details of one song version. Files, links and the default flag are managed separately.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithArrangementPutRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The beat property</summary>
+        /// <summary>Free-text time signature, such as `4/4` or `6/8`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Beat { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Beat { get; set; }
 #endif
-        /// <summary>The description property</summary>
+        /// <summary>Notes about performing this arrangement.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -31,9 +31,9 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Duration in seconds</summary>
+        /// <summary>Expected duration in seconds.</summary>
         public int? Duration { get; set; }
-        /// <summary>The key property</summary>
+        /// <summary>Musical key using the API spelling.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementPutRequestBody.WithArrangementPutRequestBody_key? Key { get; set; }
@@ -41,7 +41,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementPutRequestBody.WithArrangementPutRequestBody_key Key { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Name distinguishing this version from other arrangements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -49,9 +49,9 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sourceId property</summary>
+        /// <summary>ID of a song source, such as a hymnal or songbook, from GET /song/sources.</summary>
         public int? SourceId { get; set; }
-        /// <summary>The sourceReference property</summary>
+        /// <summary>Location within the selected source, such as a song number or page. Only used with sourceId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceReference { get; set; }
@@ -59,7 +59,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item
 #else
         public string SourceReference { get; set; }
 #endif
-        /// <summary>The tempo property</summary>
+        /// <summary>Tempo in beats per minute.</summary>
         public int? Tempo { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.WithArrangementPutRequestBody"/> and sets the default values.

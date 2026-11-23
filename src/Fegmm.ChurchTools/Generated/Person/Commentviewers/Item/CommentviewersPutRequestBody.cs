@@ -7,16 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Commentviewers.Item
 {
+    /// <summary>
+    /// Updates a visibility category. The category ID comes from the URL. name is required; sortKey is optional and preserves its value when omitted.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CommentviewersPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of the comment viewer</summary>
-        public int? Id { get; set; }
-        /// <summary>Name of the comment viewer</summary>
+        /// <summary>Trimmed display name or translation key, 1–50 characters. No uniqueness constraint is applied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +23,7 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Sort order of the comment viewer</summary>
+        /// <summary>Optional nonnegative sort key. Omission preserves the existing value. Explicit null passes the validator but fails the integer setter; use omission to retain the value.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Commentviewers.Item.CommentviewersPutRequestBody"/> and sets the default values.
@@ -32,7 +31,6 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         public CommentviewersPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
-            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -52,7 +50,6 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
@@ -64,7 +61,6 @@ namespace Fegmm.ChurchTools.Person.Commentviewers.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);

@@ -8,14 +8,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 {
+    /// <summary>
+    /// A person’s membership in one group. The membership has its own record ID, a role defined by the group type, and an independent membership status. Use person.domainIdentifier as personId in membership endpoint URLs; id identifies the membership record. Field visibility depends on the current user’s permissions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MemberpreviewGetResponse_data_members : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Comment about this membership. Only included when the current user can view basic group member fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -23,7 +24,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The group property</summary>
+        /// <summary>Legacy response-field mapping emitted by the membership transformer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>Visible additional fields stored on this membership. Each entry identifies the group member field and its value. This is an array in responses; write requests use an object keyed by field ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_fields>? Fields { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_fields> Fields { get; set; }
+#endif
+        /// <summary>Group to which this membership belongs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_group? Group { get; set; }
@@ -31,13 +48,25 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_group Group { get; set; }
 #endif
-        /// <summary>The groupMemberStatus property</summary>
+        /// <summary>State of a person&apos;s membership in a group, independent of their role. active is an active membership; requested awaits confirmation; waiting is on the waiting list; to_delete is pending removal. Use GET /group/memberstatus for localized display names. A pending-removal membership still exists.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_groupMemberStatus? GroupMemberStatus { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>ID of the role definition for the group type, matching Role.id from GET /roles. This identifies the member’s role (for example, participant or leader); GroupRole.id identifies a group-specific role configuration.</summary>
+        public int? GroupTypeRoleId { get; set; }
+        /// <summary>ID of the membership record linking the person and group.</summary>
+        public int? Id { get; set; }
+        /// <summary>Membership end date, or null if none is set. Only included when the current user can view basic group member fields.</summary>
         public Date? MemberEndDate { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Date on which the membership began (YYYY-MM-DD), or null if no start date is set.</summary>
         public Date? MemberStartDate { get; set; }
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>Newsletter subscription information, included when the member list is requested with include=newsletter.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_newsletter? Newsletter { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_newsletter Newsletter { get; set; }
+#endif
+        /// <summary>Person who belongs to the group. domainIdentifier is the person ID as a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_person? Person { get; set; }
@@ -45,14 +74,33 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_person Person { get; set; }
 #endif
-        /// <summary>The role property</summary>
+        /// <summary>Requested additional person fields, keyed by field name. Values are subject to person-field permissions. Returned as an empty array when no fields were requested. These values belong to the person, whereas fields contains values belonging to this membership.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_role? Role { get; set; }
+        public UntypedNode? PersonFields { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_role Role { get; set; }
+        public UntypedNode PersonFields { get; set; }
 #endif
+        /// <summary>use person.domainIdentifier (type: string) instead.</summary>
+        [Obsolete("")]
+        public int? PersonId { get; set; }
+        /// <summary>Person ID recorded as having registered this member, or null if none is recorded.</summary>
+        public int? RegisteredBy { get; set; }
+        /// <summary>Timestamp of the most recent role change.</summary>
+        public DateTimeOffset? RoleChangedDate { get; set; }
+        /// <summary>Timestamp of the most recent membership status change.</summary>
+        public DateTimeOffset? StatusChangedDate { get; set; }
+        /// <summary>Person tags, included when the member list is requested with include=tags.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_tags>? Tags { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_tags> Tags { get; set; }
+#endif
+        /// <summary>Position on the group’s waiting list, or null when no position is assigned.</summary>
+        public int? WaitinglistPosition { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members"/> and sets the default values.
         /// </summary>
@@ -79,12 +127,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "comment", n => { Comment = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_Deprecated>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_Deprecated.CreateFromDiscriminatorValue); } },
+                { "fields", n => { Fields = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_fields>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_fields.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "group", n => { Group = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_group>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_group.CreateFromDiscriminatorValue); } },
                 { "groupMemberStatus", n => { GroupMemberStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_groupMemberStatus>(); } },
+                { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetIntValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "memberEndDate", n => { MemberEndDate = n.GetDateValue(); } },
                 { "memberStartDate", n => { MemberStartDate = n.GetDateValue(); } },
+                { "newsletter", n => { Newsletter = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_newsletter>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_newsletter.CreateFromDiscriminatorValue); } },
                 { "person", n => { Person = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_person>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_person.CreateFromDiscriminatorValue); } },
-                { "role", n => { Role = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_role>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_role.CreateFromDiscriminatorValue); } },
+                { "personFields", n => { PersonFields = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "personId", n => { PersonId = n.GetIntValue(); } },
+                { "registeredBy", n => { RegisteredBy = n.GetIntValue(); } },
+                { "roleChangedDate", n => { RoleChangedDate = n.GetDateTimeOffsetValue(); } },
+                { "statusChangedDate", n => { StatusChangedDate = n.GetDateTimeOffsetValue(); } },
+                { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_tags>(global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_tags.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "waitinglistPosition", n => { WaitinglistPosition = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -95,12 +154,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("comment", Comment);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_Deprecated>("@deprecated", Deprecated);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_fields>("fields", Fields);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_group>("group", Group);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
+            writer.WriteIntValue("groupTypeRoleId", GroupTypeRoleId);
+            writer.WriteIntValue("id", Id);
             writer.WriteDateValue("memberEndDate", MemberEndDate);
             writer.WriteDateValue("memberStartDate", MemberStartDate);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_newsletter>("newsletter", Newsletter);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_person>("person", Person);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_role>("role", Role);
+            writer.WriteObjectValue<UntypedNode>("personFields", PersonFields);
+            writer.WriteIntValue("personId", PersonId);
+            writer.WriteIntValue("registeredBy", RegisteredBy);
+            writer.WriteDateTimeOffsetValue("roleChangedDate", RoleChangedDate);
+            writer.WriteDateTimeOffsetValue("statusChangedDate", StatusChangedDate);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members_tags>("tags", Tags);
+            writer.WriteIntValue("waitinglistPosition", WaitinglistPosition);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

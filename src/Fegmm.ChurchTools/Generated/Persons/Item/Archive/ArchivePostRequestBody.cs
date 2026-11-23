@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Archive
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>if true the person is archived, if false the archive operation is undone</summary>
+        /// <summary>The archived property</summary>
         public bool? Archived { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Archive.ArchivePostRequestBody"/> and sets the default values.

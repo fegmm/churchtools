@@ -7,13 +7,30 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 {
+    /// <summary>
+    /// One occurrence: base describes the stored series, calculated contains the dates of this occurrence.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithStartDateGetResponse_data_bookings : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Stored resource booking, which may represent a recurring series. A booking reserves one resource. `appointment` links it to a calendar appointment; `null` identifies an independent booking. Use calculated occurrence dates when displaying a series in a date range.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_base? Base { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_base Base { get; set; }
+#endif
+        /// <summary>The calculated property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_calculated? Calculated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_calculated Calculated { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings"/> and sets the default values.
         /// </summary>
@@ -39,6 +56,8 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "base", n => { Base = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_base>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_base.CreateFromDiscriminatorValue); } },
+                { "calculated", n => { Calculated = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_calculated>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_calculated.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -48,6 +67,8 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_base>("base", Base);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item.WithStartDateGetResponse_data_bookings_calculated>("calculated", Calculated);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

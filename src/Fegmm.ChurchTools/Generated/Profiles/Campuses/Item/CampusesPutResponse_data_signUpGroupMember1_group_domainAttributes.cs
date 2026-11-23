@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The visibility property</summary>
+        /// <summary>The visibility of a group.</summary>
         public global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse_data_signUpGroupMember1_group_domainAttributes_visibility? Visibility { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse_data_signUpGroupMember1_group_domainAttributes"/> and sets the default values.

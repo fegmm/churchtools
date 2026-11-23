@@ -61,6 +61,8 @@ namespace Fegmm.ChurchTools.Posts.Item
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Posts.Item.WithPostItemRequestBuilder.WithPostItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,7 +73,12 @@ namespace Fegmm.ChurchTools.Posts.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.WithPost403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.WithPost404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a post.
@@ -79,6 +86,8 @@ namespace Fegmm.ChurchTools.Posts.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse?> GetAsWithPostGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Posts.Item.WithPostItemRequestBuilder.WithPostItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -89,7 +98,12 @@ namespace Fegmm.ChurchTools.Posts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.WithPost403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.WithPost404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a post.
@@ -97,6 +111,8 @@ namespace Fegmm.ChurchTools.Posts.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Posts.Item.WithPostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithPostGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,7 +124,12 @@ namespace Fegmm.ChurchTools.Posts.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.WithPost403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.WithPost404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update a post.
@@ -117,6 +138,8 @@ namespace Fegmm.ChurchTools.Posts.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Posts.Item.WithPostPatchResponse?> PatchAsWithPostPatchResponseAsync(global::Fegmm.ChurchTools.Posts.Item.WithPostPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -128,7 +151,12 @@ namespace Fegmm.ChurchTools.Posts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.WithPost403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.WithPost404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update a post.
@@ -137,6 +165,8 @@ namespace Fegmm.ChurchTools.Posts.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Posts.Item.WithPost404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithPostPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,7 +179,12 @@ namespace Fegmm.ChurchTools.Posts.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Posts.Item.WithPost403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Posts.Item.WithPost404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Posts.Item.WithPostResponse>(requestInfo, global::Fegmm.ChurchTools.Posts.Item.WithPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete a post.
@@ -167,7 +202,7 @@ namespace Fegmm.ChurchTools.Posts.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/posts/{postId}?dryRun={dryRun}", PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>

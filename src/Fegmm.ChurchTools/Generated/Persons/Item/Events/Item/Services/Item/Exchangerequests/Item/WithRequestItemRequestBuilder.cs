@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
         }
         /// <summary>
-        /// Delete a service exchange request
+        /// Cancels the exchange by setting status to `CANCELLED` and sending a cancellation notification. Requires the current user to be assigned to the source `serviceId`. With hardDelete=`true`, removes the request matching both `requestId` and the source assignment instead, without a cancellation notification. Neither action swaps the assigned persons. Cancellation leaves the archive flag unchanged.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequestItemRequestBuilder.WithRequestItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,10 +50,16 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequest404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a service exchange request
+        /// Cancels the exchange by setting status to `CANCELLED` and sending a cancellation notification. Requires the current user to be assigned to the source `serviceId`. With hardDelete=`true`, removes the request matching both `requestId` and the source assignment instead, without a cancellation notification. Neither action swaps the assigned persons. Cancellation leaves the archive flag unchanged.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -65,6 +74,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
@@ -77,12 +87,12 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
             return new global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Item.WithRequestItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete a service exchange request
+        /// Cancels the exchange by setting status to `CANCELLED` and sending a cancellation notification. Requires the current user to be assigned to the source `serviceId`. With hardDelete=`true`, removes the request matching both `requestId` and the source assignment instead, without a cancellation notification. Neither action swaps the assigned persons. Cancellation leaves the archive flag unchanged.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithRequestItemRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>If set to true, the service exchange request gets deleted from database, otherwise (the default) it just gets a status of CANCELLED.</summary>
+            /// <summary>Permanently remove the request instead of changing its status to `CANCELLED`.</summary>
             [QueryParameter("hardDelete")]
             public bool? HardDelete { get; set; }
         }

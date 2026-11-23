@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
     public partial class GrouptypesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.grouptypes.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the group type returned by GET /group/grouptypes.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("groupTypeId", position);
+                return new global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.grouptypes.item collection</summary>
+        /// <param name="position">ID of the group type returned by GET /group/grouptypes.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("groupTypeId", position);
                 return new global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,12 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
         {
         }
         /// <summary>
-        /// Get all group types
+        /// Returns all group types configured in this ChurchTools installation. Group types are shared configuration records (master data), for example &quot;Small group&quot; or &quot;Ministry team&quot;. A group is a concrete collection of people, such as &quot;Tuesday evening small group&quot;, and references one type through `information.groupTypeId`.Each type defines common settings and has its own membership roles, such as leader or participant. Use `GET /group/roles` to retrieve role definitions and match their `groupTypeId` to the type&apos;s `id`. Use `GET /groups` to retrieve actual groups; this endpoint does not return groups or their members.Requires authentication. No master-data editing permission is required. The response is not paginated and accepts no filters. Results are ordered by `sortKey` ascending, then by the stored `name` ascending. `meta.count` is the number of group types returned. IDs and names are installation-specific; integrations should discover them instead of assuming fixed values.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse?> GetAsGrouptypesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +75,19 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group types
+        /// Returns all group types configured in this ChurchTools installation. Group types are shared configuration records (master data), for example &quot;Small group&quot; or &quot;Ministry team&quot;. A group is a concrete collection of people, such as &quot;Tuesday evening small group&quot;, and references one type through `information.groupTypeId`.Each type defines common settings and has its own membership roles, such as leader or participant. Use `GET /group/roles` to retrieve role definitions and match their `groupTypeId` to the type&apos;s `id`. Use `GET /groups` to retrieve actual groups; this endpoint does not return groups or their members.Requires authentication. No master-data editing permission is required. The response is not paginated and accepts no filters. Results are ordered by `sortKey` ascending, then by the stored `name` ascending. `meta.count` is the number of group types returned. IDs and names are installation-specific; integrations should discover them instead of assuming fixed values.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGrouptypesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +99,21 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create group type
+        /// Creates a group type: shared configuration for groups such as small groups or ministry teams. This creates no groups or memberships. A participant role (the default) and a leader role are created automatically for the new type. Retrieve them with GET /group/roles?group_type_id={id} using the ID returned in data.id.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required settings; the boolean fields do not have implicit request defaults. description is optional; omitted, null or blank descriptions are stored as null. Text fields are trimmed. Returns the created type with its generated ID, translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse?> PostAsGrouptypesPostResponseAsync(global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +125,22 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create group type
+        /// Creates a group type: shared configuration for groups such as small groups or ministry teams. This creates no groups or memberships. A participant role (the default) and a leader role are created automatically for the new type. Retrieve them with GET /group/roles?group_type_id={id} using the ID returned in data.id.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required settings; the boolean fields do not have implicit request defaults. description is optional; omitted, null or blank descriptions are stored as null. Text fields are trimmed. Returns the created type with its generated ID, translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsGrouptypesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +153,15 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Grouptypes403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.GrouptypesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group types
+        /// Returns all group types configured in this ChurchTools installation. Group types are shared configuration records (master data), for example &quot;Small group&quot; or &quot;Ministry team&quot;. A group is a concrete collection of people, such as &quot;Tuesday evening small group&quot;, and references one type through `information.groupTypeId`.Each type defines common settings and has its own membership roles, such as leader or participant. Use `GET /group/roles` to retrieve role definitions and match their `groupTypeId` to the type&apos;s `id`. Use `GET /groups` to retrieve actual groups; this endpoint does not return groups or their members.Requires authentication. No master-data editing permission is required. The response is not paginated and accepts no filters. Results are ordered by `sortKey` ascending, then by the stored `name` ascending. `meta.count` is the number of group types returned. IDs and names are installation-specific; integrations should discover them instead of assuming fixed values.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +180,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
             return requestInfo;
         }
         /// <summary>
-        /// Create group type
+        /// Creates a group type: shared configuration for groups such as small groups or ministry teams. This creates no groups or memberships. A participant role (the default) and a leader role are created automatically for the new type. Retrieve them with GET /group/roles?group_type_id={id} using the ID returned in data.id.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required settings; the boolean fields do not have implicit request defaults. description is optional; omitted, null or blank descriptions are stored as null. Text fields are trimmed. Returns the created type with its generated ID, translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

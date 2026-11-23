@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Followups.Item.Notes
         {
         }
         /// <summary>
-        /// Add note to follow up
+        /// Creates a note linked to this follow-up. With `also_apply_to_person=true`, the same note is also linked to the subject person. `commentViewerId` applies only to the person link. The subject person must be visible; group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Notes.Notes403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Notes.Notes404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PostAsync(global::Fegmm.ChurchTools.Followups.Item.Notes.NotesPostRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Followups.Item.Notes.NotesRequestBuilder.NotesRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -49,10 +51,15 @@ namespace Fegmm.ChurchTools.Followups.Item.Notes
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.Notes.Notes403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.Notes.Notes404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add note to follow up
+        /// Creates a note linked to this follow-up. With `also_apply_to_person=true`, the same note is also linked to the subject person. `commentViewerId` applies only to the person link. The subject person must be visible; group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +76,7 @@ namespace Fegmm.ChurchTools.Followups.Item.Notes
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
@@ -83,15 +90,14 @@ namespace Fegmm.ChurchTools.Followups.Item.Notes
             return new global::Fegmm.ChurchTools.Followups.Item.Notes.NotesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Add note to follow up
+        /// Creates a note linked to this follow-up. With `also_apply_to_person=true`, the same note is also linked to the subject person. `commentViewerId` applies only to the person link. The subject person must be visible; group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class NotesRequestBuilderPostQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Additionally link the same note to the subject person.</summary>
             [QueryParameter("also_apply_to_person")]
             public bool? AlsoApplyToPerson { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

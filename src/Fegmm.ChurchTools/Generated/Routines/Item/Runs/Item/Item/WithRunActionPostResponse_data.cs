@@ -17,32 +17,20 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Current iteration while in a loop, otherwise this attribute is undefined</summary>
         public int? CurrentIteration { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>Group membership ID, not a person or group ID.</summary>
         public int? DomainId { get; set; }
-        /// <summary>Person as Domain Object</summary>
+        /// <summary>Only present with include[]=domainObject; null when resolution fails.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainObject? DomainObject { get; set; }
+        public UntypedNode? DomainObject { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainObject DomainObject { get; set; }
+        public UntypedNode DomainObject { get; set; }
 #endif
         /// <summary>The domainType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainType { get; set; }
-#nullable restore
-#else
-        public string DomainType { get; set; }
-#endif
+        public global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainType? DomainType { get; set; }
         /// <summary>The errorCode property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ErrorCode { get; set; }
-#nullable restore
-#else
-        public string ErrorCode { get; set; }
-#endif
+        public global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_errorCode? ErrorCode { get; set; }
         /// <summary>Can be either an error message or an translatable messageKey</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,7 +39,7 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
 #else
         public string ErrorMessage { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Persisted run ID, or null for an unpersisted potential run.</summary>
         public int? Id { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -96,9 +84,9 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
             {
                 { "currentIteration", n => { CurrentIteration = n.GetIntValue(); } },
                 { "domainId", n => { DomainId = n.GetIntValue(); } },
-                { "domainObject", n => { DomainObject = n.GetObjectValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainObject>(global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainObject.CreateFromDiscriminatorValue); } },
-                { "domainType", n => { DomainType = n.GetStringValue(); } },
-                { "errorCode", n => { ErrorCode = n.GetStringValue(); } },
+                { "domainObject", n => { DomainObject = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainType>(); } },
+                { "errorCode", n => { ErrorCode = n.GetEnumValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_errorCode>(); } },
                 { "errorMessage", n => { ErrorMessage = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data.WithRunActionPostResponse_data_meta>(global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data.WithRunActionPostResponse_data_meta.CreateFromDiscriminatorValue); } },
@@ -117,9 +105,9 @@ namespace Fegmm.ChurchTools.Routines.Item.Runs.Item.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("currentIteration", CurrentIteration);
             writer.WriteIntValue("domainId", DomainId);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainObject>("domainObject", DomainObject);
-            writer.WriteStringValue("domainType", DomainType);
-            writer.WriteStringValue("errorCode", ErrorCode);
+            writer.WriteObjectValue<UntypedNode>("domainObject", DomainObject);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_domainType>("domainType", DomainType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data_errorCode>("errorCode", ErrorCode);
             writer.WriteStringValue("errorMessage", ErrorMessage);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Routines.Item.Runs.Item.Item.WithRunActionPostResponse_data.WithRunActionPostResponse_data_meta>("meta", Meta);

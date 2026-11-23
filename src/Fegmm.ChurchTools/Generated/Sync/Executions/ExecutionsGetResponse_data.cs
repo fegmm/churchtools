@@ -22,14 +22,10 @@ namespace Fegmm.ChurchTools.Sync.Executions
 #else
         public global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_both Both { get; set; }
 #endif
-        /// <summary>The endDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? EndDate { get; set; }
-#nullable restore
-#else
-        public string EndDate { get; set; }
-#endif
+        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        public DateTimeOffset? CreatedDate { get; set; }
+        /// <summary>Latest log timestamp; this is not necessarily a completion timestamp.</summary>
+        public DateTimeOffset? EndDate { get; set; }
         /// <summary>The errorCount property</summary>
         public int? ErrorCount { get; set; }
         /// <summary>The es property</summary>
@@ -40,7 +36,7 @@ namespace Fegmm.ChurchTools.Sync.Executions
 #else
         public global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_es Es { get; set; }
 #endif
-        /// <summary>The executionId property</summary>
+        /// <summary>Background execution ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExecutionId { get; set; }
@@ -50,7 +46,7 @@ namespace Fegmm.ChurchTools.Sync.Executions
 #endif
         /// <summary>The isDryRun property</summary>
         public bool? IsDryRun { get; set; }
-        /// <summary>The jobId property</summary>
+        /// <summary>Numeric sync job configuration ID.</summary>
         public int? JobId { get; set; }
         /// <summary>The master property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,22 +56,10 @@ namespace Fegmm.ChurchTools.Sync.Executions
 #else
         public global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_master Master { get; set; }
 #endif
-        /// <summary>The startDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? StartDate { get; set; }
-#nullable restore
-#else
-        public string StartDate { get; set; }
-#endif
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        /// <summary>Earliest log timestamp.</summary>
+        public DateTimeOffset? StartDate { get; set; }
+        /// <summary>Background execution status, distinct from entity mapping status.</summary>
+        public global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -102,15 +86,16 @@ namespace Fegmm.ChurchTools.Sync.Executions
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "both", n => { Both = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_both>(global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_both.CreateFromDiscriminatorValue); } },
-                { "endDate", n => { EndDate = n.GetStringValue(); } },
+                { "createdDate", n => { CreatedDate = n.GetDateTimeOffsetValue(); } },
+                { "endDate", n => { EndDate = n.GetDateTimeOffsetValue(); } },
                 { "errorCount", n => { ErrorCount = n.GetIntValue(); } },
                 { "es", n => { Es = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_es>(global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_es.CreateFromDiscriminatorValue); } },
                 { "executionId", n => { ExecutionId = n.GetStringValue(); } },
                 { "isDryRun", n => { IsDryRun = n.GetBoolValue(); } },
                 { "jobId", n => { JobId = n.GetIntValue(); } },
                 { "master", n => { Master = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_master>(global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_master.CreateFromDiscriminatorValue); } },
-                { "startDate", n => { StartDate = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_status>(); } },
             };
         }
         /// <summary>
@@ -121,15 +106,16 @@ namespace Fegmm.ChurchTools.Sync.Executions
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_both>("both", Both);
-            writer.WriteStringValue("endDate", EndDate);
+            writer.WriteDateTimeOffsetValue("createdDate", CreatedDate);
+            writer.WriteDateTimeOffsetValue("endDate", EndDate);
             writer.WriteIntValue("errorCount", ErrorCount);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_es>("es", Es);
             writer.WriteStringValue("executionId", ExecutionId);
             writer.WriteBoolValue("isDryRun", IsDryRun);
             writer.WriteIntValue("jobId", JobId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_master>("master", Master);
-            writer.WriteStringValue("startDate", StartDate);
-            writer.WriteStringValue("status", Status);
+            writer.WriteDateTimeOffsetValue("startDate", StartDate);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

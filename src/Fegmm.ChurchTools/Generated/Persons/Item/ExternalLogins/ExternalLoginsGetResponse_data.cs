@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.ExternalLogins
 {
+    /// <summary>
+    /// Public summary of one external identity-provider link for a person. Provider configuration, secrets and the external identity identifier are not included.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ExternalLoginsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The externalLoginId property</summary>
+        /// <summary>ID of the linked external-login provider; used to unlink this mapping.</summary>
         public int? ExternalLoginId { get; set; }
-        /// <summary>The externalLoginName property</summary>
+        /// <summary>Configured provider display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExternalLoginName { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Persons.Item.ExternalLogins
 #else
         public string ExternalLoginName { get; set; }
 #endif
-        /// <summary>The externalLoginType property</summary>
+        /// <summary>Authentication protocol used by the provider.</summary>
         public global::Fegmm.ChurchTools.Persons.Item.ExternalLogins.ExternalLoginsGetResponse_data_externalLoginType? ExternalLoginType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.ExternalLogins.ExternalLoginsGetResponse_data"/> and sets the default values.

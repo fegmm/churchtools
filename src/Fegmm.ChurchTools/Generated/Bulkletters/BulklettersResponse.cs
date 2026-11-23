@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters
 {
+    /// <summary>
+    /// Acknowledges the newly scheduled job. Read its Location URL for status and the eventual ZIP download.
+    /// </summary>
     [Obsolete("This class is obsolete. Use BulklettersPostResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BulklettersResponse : global::Fegmm.ChurchTools.Bulkletters.BulklettersPostResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

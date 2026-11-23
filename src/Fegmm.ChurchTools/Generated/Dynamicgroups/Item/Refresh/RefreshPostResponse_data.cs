@@ -7,22 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
 {
+    /// <summary>
+    /// Statistics for one synchronous group refresh. At most 500 actual membership changes are applied per execution; repeat refreshes may be needed.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RefreshPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The created property</summary>
+        /// <summary>Memberships created in this run.</summary>
         public int? Created { get; set; }
-        /// <summary>The deleted property</summary>
+        /// <summary>Memberships removed in this run.</summary>
         public int? Deleted { get; set; }
-        /// <summary>The groupId property</summary>
+        /// <summary>Group whose rules were evaluated.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The unprocessed property</summary>
+        /// <summary>Estimated additional runs based on the remaining-action counter; not an automatically queued job count.</summary>
+        public int? RunsNeeded { get; set; }
+        /// <summary>Reported remaining actions at the change limit. This can overcount when earlier actions did not require a write.</summary>
         public int? Unprocessed { get; set; }
-        /// <summary>The updated property</summary>
+        /// <summary>Existing memberships changed in this run.</summary>
         public int? Updated { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse_data"/> and sets the default values.
@@ -52,6 +55,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
                 { "created", n => { Created = n.GetIntValue(); } },
                 { "deleted", n => { Deleted = n.GetIntValue(); } },
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
+                { "runsNeeded", n => { RunsNeeded = n.GetIntValue(); } },
                 { "unprocessed", n => { Unprocessed = n.GetIntValue(); } },
                 { "updated", n => { Updated = n.GetIntValue(); } },
             };
@@ -66,6 +70,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
             writer.WriteIntValue("created", Created);
             writer.WriteIntValue("deleted", Deleted);
             writer.WriteIntValue("groupId", GroupId);
+            writer.WriteIntValue("runsNeeded", RunsNeeded);
             writer.WriteIntValue("unprocessed", Unprocessed);
             writer.WriteIntValue("updated", Updated);
             writer.WriteAdditionalData(AdditionalData);

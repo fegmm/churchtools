@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Taxrates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A tax rate combines a tax type, a percentage and the ledger account receiving the tax amount. Its accounting period is determined by that account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Taxrates.Item.TaxratesGetResponse_data? Data { get; set; }

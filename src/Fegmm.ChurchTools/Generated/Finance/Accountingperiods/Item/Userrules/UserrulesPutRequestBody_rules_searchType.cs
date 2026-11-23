@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Userrules
 {
+    /// <summary>Movement field to search. Only purpose is implemented.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum UserrulesPutRequestBody_rules_searchType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "purpose")]
         #pragma warning disable CS1591

@@ -14,19 +14,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The all property</summary>
-        public int? All { get; set; }
-        /// <summary>The count property</summary>
+        /// <summary>Number of returned meetings.</summary>
         public int? Count { get; set; }
-        /// <summary>The pagination property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_pagination? Pagination { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_pagination Pagination { get; set; }
-#endif
-        /// <summary>The statistics property</summary>
+        /// <summary>Timestamp of a matching meeting after to; null if none exists. Only present in date-range mode.</summary>
+        public DateTimeOffset? Next { get; set; }
+        /// <summary>Timestamp of a matching meeting before from; null if none exists. Only present in date-range mode.</summary>
+        public DateTimeOffset? Previous { get; set; }
+        /// <summary>Counts across all meetings of the group, unaffected by the date range, attendance visibility or canceled/completed filters of the meeting list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_statistics? Statistics { get; set; }
@@ -59,9 +53,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "all", n => { All = n.GetIntValue(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
-                { "pagination", n => { Pagination = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_pagination>(global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_pagination.CreateFromDiscriminatorValue); } },
+                { "next", n => { Next = n.GetDateTimeOffsetValue(); } },
+                { "previous", n => { Previous = n.GetDateTimeOffsetValue(); } },
                 { "statistics", n => { Statistics = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_statistics>(global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_statistics.CreateFromDiscriminatorValue); } },
             };
         }
@@ -72,9 +66,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("all", All);
             writer.WriteIntValue("count", Count);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_pagination>("pagination", Pagination);
+            writer.WriteDateTimeOffsetValue("next", Next);
+            writer.WriteDateTimeOffsetValue("previous", Previous);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.MeetingsGetResponse_meta_statistics>("statistics", Statistics);
             writer.WriteAdditionalData(AdditionalData);
         }

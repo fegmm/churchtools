@@ -7,14 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item
 {
+    /// <summary>
+    /// One automatic-membership rule. Queries and processing modes are evaluated against the membership snapshot at the start of a refresh. Rules are ordered by increasing importance; any requested deletion takes precedence over updates, regardless of importance.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class WithGroupPatchResponse_data_settings_dynamicGroupRuleSet : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class WithGroupPatchResponse_data_settings_dynamicGroupRuleSet : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Human-readable explanation of what this rule does.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -22,9 +21,9 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The importance property</summary>
+        /// <summary>Determines the order of the rule sets. The higher the number, the later the rule set is processed. As it may override previous results, a higher number implies higher priority.</summary>
         public int? Importance { get; set; }
-        /// <summary>The personIdFieldName property</summary>
+        /// <summary>The name of the field that contains the person id. This is used to identify the person to be placed in the dynamic group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PersonIdFieldName { get; set; }
@@ -32,7 +31,7 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public string PersonIdFieldName { get; set; }
 #endif
-        /// <summary>The process property</summary>
+        /// <summary>Defines how a person is placed in the dynamic group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process? Process { get; set; }
@@ -40,7 +39,7 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process Process { get; set; }
 #endif
-        /// <summary>The query property</summary>
+        /// <summary>ChurchQuery definition evaluated by the dynamic-group engine. params.responseFields must include the field named by personIdFieldName.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query? Query { get; set; }
@@ -48,7 +47,7 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query Query { get; set; }
 #endif
-        /// <summary>The shorty property</summary>
+        /// <summary>Short rule identifier used in diagnostics.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -56,13 +55,6 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet"/> and sets the default values.
-        /// </summary>
-        public WithGroupPatchResponse_data_settings_dynamicGroupRuleSet()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -102,7 +94,6 @@ namespace Fegmm.ChurchTools.Groups.Item
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process>("process", Process);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_query>("query", Query);
             writer.WriteStringValue("shorty", Shorty);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

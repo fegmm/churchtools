@@ -16,8 +16,10 @@ using Fegmm.ChurchTools.Groups.Item.Memberids;
 using Fegmm.ChurchTools.Groups.Item.Memberpreview;
 using Fegmm.ChurchTools.Groups.Item.Members;
 using Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations;
+using Fegmm.ChurchTools.Groups.Item.Notification;
 using Fegmm.ChurchTools.Groups.Item.Optins;
 using Fegmm.ChurchTools.Groups.Item.Parents;
+using Fegmm.ChurchTools.Groups.Item.Posts;
 using Fegmm.ChurchTools.Groups.Item.Poststatistics;
 using Fegmm.ChurchTools.Groups.Item.Qrcodecheckin;
 using Fegmm.ChurchTools.Groups.Item.Roles;
@@ -119,6 +121,11 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
             get => new global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The notification property</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Notification.NotificationRequestBuilder Notification
+        {
+            get => new global::Fegmm.ChurchTools.Groups.Item.Notification.NotificationRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The optins property</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsRequestBuilder Optins
         {
@@ -128,6 +135,11 @@ namespace Fegmm.ChurchTools.Groups.Item
         public global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsRequestBuilder Parents
         {
             get => new global::Fegmm.ChurchTools.Groups.Item.Parents.ParentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The posts property</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Posts.PostsRequestBuilder Posts
+        {
+            get => new global::Fegmm.ChurchTools.Groups.Item.Posts.PostsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The poststatistics property</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Poststatistics.PoststatisticsRequestBuilder Poststatistics
@@ -175,6 +187,8 @@ namespace Fegmm.ChurchTools.Groups.Item
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -188,6 +202,8 @@ namespace Fegmm.ChurchTools.Groups.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Groups.Item.WithGroup409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
@@ -198,6 +214,8 @@ namespace Fegmm.ChurchTools.Groups.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse?> GetAsWithGroupGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.WithGroupItemRequestBuilder.WithGroupItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -208,7 +226,12 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a group
@@ -216,6 +239,8 @@ namespace Fegmm.ChurchTools.Groups.Item
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithGroupGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -227,15 +252,22 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here.
+        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here. To link an existing group to an existing appointment (e.g. a sign-up group), set `appointmentId`. For a single appointment without additional dates, its start date is used automatically when `startDate` is omitted or `null`. For repeating appointments or appointments with additional dates, provide `startDate` to select a specific occurrence. When linking, an existing start date is retained only when the appointment ID is unchanged and `startDate` is omitted. The date must match the actual occurrence start, including the time; excluded occurrences cannot be linked. Invalid combinations return 422. Set `appointmentId` to `null` to remove the link without changing the stored start date. The current user must have permission to edit both the group and the referenced appointment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse?> PatchAsWithGroupPatchResponseAsync(global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody body, Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.WithGroupItemRequestBuilder.WithGroupItemRequestBuilderPatchQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -247,15 +279,22 @@ namespace Fegmm.ChurchTools.Groups.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here.
+        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here. To link an existing group to an existing appointment (e.g. a sign-up group), set `appointmentId`. For a single appointment without additional dates, its start date is used automatically when `startDate` is omitted or `null`. For repeating appointments or appointments with additional dates, provide `startDate` to select a specific occurrence. When linking, an existing start date is retained only when the appointment ID is unchanged and `startDate` is omitted. The date must match the actual occurrence start, including the time; excluded occurrences cannot be linked. Invalid combinations return 422. Set `appointmentId` to `null` to remove the link without changing the stored start date. The current user must have permission to edit both the group and the referenced appointment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithGroupPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -268,7 +307,12 @@ namespace Fegmm.ChurchTools.Groups.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Groups.Item.WithGroup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.WithGroup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.WithGroupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete a group. This will remove all people from this group.
@@ -309,7 +353,7 @@ namespace Fegmm.ChurchTools.Groups.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here.
+        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here. To link an existing group to an existing appointment (e.g. a sign-up group), set `appointmentId`. For a single appointment without additional dates, its start date is used automatically when `startDate` is omitted or `null`. For repeating appointments or appointments with additional dates, provide `startDate` to select a specific occurrence. When linking, an existing start date is retained only when the appointment ID is unchanged and `startDate` is omitted. The date must match the actual occurrence start, including the time; excluded occurrences cannot be linked. Invalid combinations return 422. Set `appointmentId` to `null` to remove the link without changing the stored start date. The current user must have permission to edit both the group and the referenced appointment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -394,7 +438,7 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
         }
         /// <summary>
-        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here.
+        /// Update a group by id. All group fields can be updated here. Use the fields api to get all fields that can be updated here. To link an existing group to an existing appointment (e.g. a sign-up group), set `appointmentId`. For a single appointment without additional dates, its start date is used automatically when `startDate` is omitted or `null`. For repeating appointments or appointments with additional dates, provide `startDate` to select a specific occurrence. When linking, an existing start date is retained only when the appointment ID is unchanged and `startDate` is omitted. The date must match the actual occurrence start, including the time; excluded occurrences cannot be linked. Invalid combinations return 422. Set `appointmentId` to `null` to remove the link without changing the stored start date. The current user must have permission to edit both the group and the referenced appointment.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithGroupItemRequestBuilderPatchQueryParameters 

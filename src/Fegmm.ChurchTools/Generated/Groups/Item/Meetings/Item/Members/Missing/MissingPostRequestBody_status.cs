@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Missing
 {
+    /// <summary>Attendance state to assign to currently unsure records.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum MissingPostRequestBody_status
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "absent")]
         #pragma warning disable CS1591

@@ -27,7 +27,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Followups
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FollowupsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/followups{?filter*,limit*,page*}", pathParameters)
+        public FollowupsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/followups{?filter%5B%5D*,limit*,page*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,15 +35,18 @@ namespace Fegmm.ChurchTools.Groups.Item.Followups
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FollowupsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/followups{?filter*,limit*,page*}", rawUrl)
+        public FollowupsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/followups{?filter%5B%5D*,limit*,page*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get all follow-ups for the specified group
+        /// Returns follow-ups associated with this group, restricted to items assigned to the current user and unassigned items in groups where that user has follow-up rights. Items assigned to other people are omitted even if the current user can view them individually. Requires permission to administer or perform follow-ups in this group. Follow-ups whose subject person is archived are excluded. State filters are combined with OR; omission includes all states. Results are ordered by completion date descending, effective due date ascending, then ID. Pagination returns only meta.count for this page, without a total or last-page value.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse?> GetAsFollowupsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsRequestBuilder.FollowupsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,14 +57,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Followups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all follow-ups for the specified group
+        /// Returns follow-ups associated with this group, restricted to items assigned to the current user and unassigned items in groups where that user has follow-up rights. Items assigned to other people are omitted even if the current user can view them individually. Requires permission to administer or perform follow-ups in this group. Follow-ups whose subject person is archived are excluded. State filters are combined with OR; omission includes all states. Results are ordered by completion date descending, effective due date ascending, then ID. Pagination returns only meta.count for this page, without a total or last-page value.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Followups.Followups404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsFollowupsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,10 +85,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Followups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Followups.Followups404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all follow-ups for the specified group
+        /// Returns follow-ups associated with this group, restricted to items assigned to the current user and unassigned items in groups where that user has follow-up rights. Items assigned to other people are omitted even if the current user can view them individually. Requires permission to administer or perform follow-ups in this group. Follow-ups whose subject person is archived are excluded. State filters are combined with OR; omission includes all states. Results are ordered by completion date descending, effective due date ascending, then ID. Pagination returns only meta.count for this page, without a total or last-page value.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,36 +122,36 @@ namespace Fegmm.ChurchTools.Groups.Item.Followups
             return new global::Fegmm.ChurchTools.Groups.Item.Followups.FollowupsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all follow-ups for the specified group
+        /// Returns follow-ups associated with this group, restricted to items assigned to the current user and unassigned items in groups where that user has follow-up rights. Items assigned to other people are omitted even if the current user can view them individually. Requires permission to administer or perform follow-ups in this group. Follow-ups whose subject person is archived are excluded. State filters are combined with OR; omission includes all states. Results are ordered by completion date descending, effective due date ascending, then ID. Pagination returns only meta.count for this page, without a total or last-page value.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FollowupsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter for follow-ups.</summary>
+            /// <summary>Repeat to select any of the listed states; omitted/empty includes all states.</summary>
             [Obsolete("This property is deprecated, use FilterAsGetFilterQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("filter")]
+            [QueryParameter("filter%5B%5D")]
             public string[]? Filter { get; set; }
 #nullable restore
 #else
-            [QueryParameter("filter")]
+            [QueryParameter("filter%5B%5D")]
             public string[] Filter { get; set; }
 #endif
-            /// <summary>Filter for follow-ups.</summary>
+            /// <summary>Repeat to select any of the listed states; omitted/empty includes all states.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("filter")]
+            [QueryParameter("filter%5B%5D")]
             public global::Fegmm.ChurchTools.Groups.Item.Followups.GetFilterQueryParameterType[]? FilterAsGetFilterQueryParameterType { get; set; }
 #nullable restore
 #else
-            [QueryParameter("filter")]
+            [QueryParameter("filter%5B%5D")]
             public global::Fegmm.ChurchTools.Groups.Item.Followups.GetFilterQueryParameterType[] FilterAsGetFilterQueryParameterType { get; set; }
 #endif
-            /// <summary>Number of results per page.</summary>
+            /// <summary>Maximum results in this page.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
+            /// <summary>One-based result page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
         }

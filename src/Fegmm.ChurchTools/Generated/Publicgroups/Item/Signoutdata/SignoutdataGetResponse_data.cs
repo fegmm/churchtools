@@ -32,7 +32,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signoutdata
 #else
         public List<global::Fegmm.ChurchTools.Publicgroups.Item.Signoutdata.SignoutdataGetResponse_data_leaderSignOutPersons> LeaderSignOutPersons { get; set; }
 #endif
-        /// <summary>The noUserCreated property</summary>
+        /// <summary>Only present for the special no-person-created requester.</summary>
         public bool? NoUserCreated { get; set; }
         /// <summary>The requester property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

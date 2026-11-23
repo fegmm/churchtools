@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Files.Item.Item
 {
+    /// <summary>
+    /// Display-metadata update for every attachment of a domain object.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainIdentifierPatchRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>New display name for all files of this domain object</summary>
+        /// <summary>Display name assigned to every matching file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Files.Item.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>New sort key for all files of this domain object</summary>
+        /// <summary>Sort key assigned to every matching file.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Files.Item.Item.WithDomainIdentifierPatchRequestBody"/> and sets the default values.

@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default
         {
         }
         /// <summary>
-        /// Make the specified arrangement the default for the specified song.
+        /// Makes this arrangement the only default for the song by clearing the default flag on all of the song&apos;s other arrangements. Requires edit songcategory permission for the song&apos;s category. The arrangement must belong to this song. No request body is needed. Selecting an arrangement that is already the default also returns 204.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PatchAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,10 +50,16 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default
         {
 #endif
             var requestInfo = ToPatchRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default.Default404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Make the specified arrangement the default for the specified song.
+        /// Makes this arrangement the only default for the song by clearing the default flag on all of the song&apos;s other arrangements. Requires edit songcategory permission for the song&apos;s category. The arrangement must belong to this song. No request body is needed. Selecting an arrangement that is already the default also returns 204.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -65,7 +74,7 @@ namespace Fegmm.ChurchTools.Songs.Item.Arrangements.Item.Default
 #endif
             var requestInfo = new RequestInformation(Method.PATCH, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>

@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Group.Agegroups
     public partial class AgegroupsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.agegroups.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the age range returned by GET /group/agegroups.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("ageGroupId", position);
+                return new global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.agegroups.item collection</summary>
+        /// <param name="position">ID of the age range returned by GET /group/agegroups.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("ageGroupId", position);
                 return new global::Fegmm.ChurchTools.Group.Agegroups.Item.WithAgeGroupItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,12 @@ namespace Fegmm.ChurchTools.Group.Agegroups
         {
         }
         /// <summary>
-        /// Get agegroups
+        /// Returns all age ranges configured in this ChurchTools installation. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse?> GetAsAgegroupsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +75,19 @@ namespace Fegmm.ChurchTools.Group.Agegroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get agegroups
+        /// Returns all age ranges configured in this ChurchTools installation. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAgegroupsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +99,21 @@ namespace Fegmm.ChurchTools.Group.Agegroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create agegroup
+        /// Creates a age range as shared master data. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, sortKey, start and end. Age boundaries are expressed in years. The name is trimmed. The endpoint validates integer boundaries but does not check that start is less than or equal to end; send a meaningful range. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse?> PostAsAgegroupsPostResponseAsync(global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +125,22 @@ namespace Fegmm.ChurchTools.Group.Agegroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create agegroup
+        /// Creates a age range as shared master data. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, sortKey, start and end. Age boundaries are expressed in years. The name is trimmed. The endpoint validates integer boundaries but does not check that start is less than or equal to end; send a meaningful range. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAgegroupsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +153,15 @@ namespace Fegmm.ChurchTools.Group.Agegroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Agegroups.Agegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get agegroups
+        /// Returns all age ranges configured in this ChurchTools installation. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +180,7 @@ namespace Fegmm.ChurchTools.Group.Agegroups
             return requestInfo;
         }
         /// <summary>
-        /// Create agegroup
+        /// Creates a age range as shared master data. An age range describes intended participant ages, such as ages 3 to 5. Groups can reference several ranges through information.ageGroupIds. These configured ranges are independent of the calculated ages of current members.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, sortKey, start and end. Age boundaries are expressed in years. The name is trimmed. The endpoint validates integer boundaries but does not check that start is less than or equal to end; send a meaningful range. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

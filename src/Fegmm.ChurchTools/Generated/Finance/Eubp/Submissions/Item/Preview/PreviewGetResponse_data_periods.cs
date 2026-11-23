@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
 #else
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_periods_dateRange DateRange { get; set; }
 #endif
-        /// <summary>The hasData property</summary>
+        /// <summary>Whether an accounting period is linked. Without one, dateRange covers the complete calendar year.</summary>
         public bool? HasData { get; set; }
         /// <summary>The isLast property</summary>
         public bool? IsLast { get; set; }

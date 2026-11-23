@@ -39,10 +39,12 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         {
         }
         /// <summary>
-        /// Deletes the wiki page identified by its GUID, including all of its versions. System pages and pages the user is not allowed to delete return 403.
+        /// Deletes the page identified by GUID and every stored revision. Requires churchwiki edit category. Protected system pages in category 0 cannot be deleted through this endpoint, including by super administrators. Missing pages succeed with 204. Latest redirect pages targeting the deleted title have redirectTo cleared; older redirect revisions are retained. This deletion has no dry-run or version precondition.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -53,14 +55,22 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the latest version of the wiki page with the given identifier. The identifier may be the page GUID (recommended) or the page title (legacy, for backwards compatibility only).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns one page revision with text: Markdown is returned as stored, legacy HTML is sanitized, and null content becomes an empty string. Prefer the stable page GUID; legacy titles are accepted and Unicode ellipsis characters in titles are normalized to three periods. A version value of 0 behaves like omission and selects the latest revision; other nonzero values select that exact revision. Redirect pages are returned as data with redirectTo rather than followed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse?> GetAsWithIdentifierGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierItemRequestBuilder.WithIdentifierItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,14 +81,23 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the latest version of the wiki page with the given identifier. The identifier may be the page GUID (recommended) or the page title (legacy, for backwards compatibility only).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns one page revision with text: Markdown is returned as stored, legacy HTML is sanitized, and null content becomes an empty string. Prefer the stable page GUID; legacy titles are accepted and Unicode ellipsis characters in titles are normalized to three periods. A version value of 0 behaves like omission and selects the latest revision; other nonzero values select that exact revision. Redirect pages are returned as data with redirectTo rather than followed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithIdentifierGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,15 +109,24 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the provided properties of the wiki page with the given GUID. Only fields that are present in the request body are changed. Changing the `text` creates a new version of the page; changing only other fields modifies the latest version in place.
+        /// Updates only supplied text, isMarkdown and onStartpage fields on the latest revision identified by GUID. Titles cannot be changed through this endpoint. Requires category edit permission; protected system pages in category 0 require a super administrator. Changed text creates the next revision with the same GUID; unchanged text or changes only to the flags modify the existing latest revision. Trimmed blank/null text clears the stored content. No expected-version or ETag precondition is accepted, so this endpoint does not provide optimistic edit-conflict protection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial page update; an empty object is accepted. The page title, GUID and category are not editable here.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse?> PatchAsWithIdentifierPatchResponseAsync(global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -110,15 +138,24 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierPatchResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the provided properties of the wiki page with the given GUID. Only fields that are present in the request body are changed. Changing the `text` creates a new version of the page; changing only other fields modifies the latest version in place.
+        /// Updates only supplied text, isMarkdown and onStartpage fields on the latest revision identified by GUID. Titles cannot be changed through this endpoint. Requires category edit permission; protected system pages in category 0 require a super administrator. Changed text creates the next revision with the same GUID; unchanged text or changes only to the flags modify the existing latest revision. Trimmed blank/null text clears the stored content. No expected-version or ETag precondition is accepted, so this endpoint does not provide optimistic edit-conflict protection.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial page update; an empty object is accepted. The page title, GUID and category are not editable here.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PatchAsWithIdentifierPatchResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,10 +168,16 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifier404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item.WithIdentifierResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the wiki page identified by its GUID, including all of its versions. System pages and pages the user is not allowed to delete return 403.
+        /// Deletes the page identified by GUID and every stored revision. Requires churchwiki edit category. Protected system pages in category 0 cannot be deleted through this endpoint, including by super administrators. Missing pages succeed with 204. Latest redirect pages targeting the deleted title have redirectTo cleared; older redirect revisions are retained. This deletion has no dry-run or version precondition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,11 +192,11 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Returns the latest version of the wiki page with the given identifier. The identifier may be the page GUID (recommended) or the page title (legacy, for backwards compatibility only).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns one page revision with text: Markdown is returned as stored, legacy HTML is sanitized, and null content becomes an empty string. Prefer the stable page GUID; legacy titles are accepted and Unicode ellipsis characters in titles are normalized to three periods. A version value of 0 behaves like omission and selects the latest revision; other nonzero values select that exact revision. Redirect pages are returned as data with redirectTo rather than followed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -172,10 +215,10 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the provided properties of the wiki page with the given GUID. Only fields that are present in the request body are changed. Changing the `text` creates a new version of the page; changing only other fields modifies the latest version in place.
+        /// Updates only supplied text, isMarkdown and onStartpage fields on the latest revision identified by GUID. Titles cannot be changed through this endpoint. Requires category edit permission; protected system pages in category 0 require a super administrator. Changed text creates the next revision with the same GUID; unchanged text or changes only to the flags modify the existing latest revision. Trimmed blank/null text clears the stored content. No expected-version or ETag precondition is accepted, so this endpoint does not provide optimistic edit-conflict protection.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Partial page update; an empty object is accepted. The page title, GUID and category are not editable here.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -211,12 +254,12 @@ namespace Fegmm.ChurchTools.Wiki.Categories.Item.Pages.Item
         {
         }
         /// <summary>
-        /// Returns the latest version of the wiki page with the given identifier. The identifier may be the page GUID (recommended) or the page title (legacy, for backwards compatibility only).
+        /// Requires churchwiki view category permission, including any permissions assigned to guests. For a protected system page in category 0, super-administrator access also permits the individual read. Returns one page revision with text: Markdown is returned as stored, legacy HTML is sanitized, and null content becomes an empty string. Prefer the stable page GUID; legacy titles are accepted and Unicode ellipsis characters in titles are normalized to three periods. A version value of 0 behaves like omission and selects the latest revision; other nonzero values select that exact revision. Redirect pages are returned as data with redirectTo rather than followed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithIdentifierItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Optional version number. If omitted, the latest version is returned.</summary>
+            /// <summary>Revision number; omission or 0 selects the latest revision. A nonexistent nonzero revision returns 404.</summary>
             [QueryParameter("version")]
             public int? Version { get; set; }
         }

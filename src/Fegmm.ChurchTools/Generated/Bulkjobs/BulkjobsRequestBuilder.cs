@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Bulkjobs
     public partial class BulkjobsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.bulkjobs.item collection</summary>
-        /// <param name="position">type of job</param>
+        /// <param name="position">Domain of the target identifiers.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.WithDomainTypeItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Bulkjobs.Item.WithDomainTypeItemRequestBuilder this[string position]
         {

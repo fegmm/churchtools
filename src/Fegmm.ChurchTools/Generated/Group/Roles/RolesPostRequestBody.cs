@@ -14,18 +14,18 @@ namespace Fegmm.ChurchTools.Group.Roles
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The groupTypeId property</summary>
+        /// <summary>ID of the group type this role belongs to. Discover group types with GET /group/grouptypes.</summary>
         public int? GroupTypeId { get; set; }
-        /// <summary>The growPathId property</summary>
+        /// <summary>ID of the growth path associated with this role, or null for no association. Growth paths track steps in a person&apos;s development in ChurchTools.</summary>
         public int? GrowPathId { get; set; }
-        /// <summary>The isDefault property</summary>
+        /// <summary>Whether this is the default role for its group type. Setting this to true clears the default flag on the other roles of that type.</summary>
         public bool? IsDefault { get; set; }
-        /// <summary>The isHidden property</summary>
+        /// <summary>Whether this role is marked as hidden for displays that exclude hidden roles, such as leader listings. Hidden roles are still returned by this endpoint; this flag is not an access permission.</summary>
         public bool? IsHidden { get; set; }
-        /// <summary>The isLeader property</summary>
+        /// <summary>Legacy response field indicating whether type is leader. Use type instead; this field is not used to create or update a role.</summary>
         [Obsolete("")]
-        public bool? IsLeader { get; set; }
-        /// <summary>The name property</summary>
+        public bool? IsLeader { get; private set; }
+        /// <summary>Stored name of the role. Use nameTranslated from the response for a localized display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Group.Roles
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The shorty property</summary>
+        /// <summary>Abbreviated label for the role, used in compact displays.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -41,9 +41,9 @@ namespace Fegmm.ChurchTools.Group.Roles
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order among roles. Lower values come first.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Functional classification of the role. Multiple roles with different names can share the same classification.</summary>
         public global::Fegmm.ChurchTools.Group.Roles.RolesPostRequestBody_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Roles.RolesPostRequestBody"/> and sets the default values.
@@ -92,7 +92,6 @@ namespace Fegmm.ChurchTools.Group.Roles
             writer.WriteIntValue("growPathId", GrowPathId);
             writer.WriteBoolValue("isDefault", IsDefault);
             writer.WriteBoolValue("isHidden", IsHidden);
-            writer.WriteBoolValue("isLeader", IsLeader);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("shorty", Shorty);
             writer.WriteIntValue("sortKey", SortKey);

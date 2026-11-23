@@ -14,15 +14,15 @@ namespace Fegmm.ChurchTools.Bookings.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The additionalInfos property</summary>
+        /// <summary>With `include[]=conflicts`, contains conflicts across the complete series. Otherwise serialized as []. Person includes are attached to booking itself.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? AdditionalInfos { get; set; }
+        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos? AdditionalInfos { get; set; }
 #nullable restore
 #else
-        public List<string> AdditionalInfos { get; set; }
+        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos AdditionalInfos { get; set; }
 #endif
-        /// <summary>The booking property</summary>
+        /// <summary>Stored resource booking, which may represent a recurring series. A booking reserves one resource. `appointment` links it to a calendar appointment; `null` identifies an independent booking. Use calculated occurrence dates when displaying a series in a date range.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_booking? Booking { get; set; }
@@ -30,13 +30,13 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #else
         public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_booking Booking { get; set; }
 #endif
-        /// <summary>Object keys are the date in YYYY-MM-DD</summary>
+        /// <summary>Occurrences indexed by their local start date (YYYY-MM-DD). Values are UTC timestamps, including for all-day bookings. An empty result is serialized as [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_calculatedDates? CalculatedDates { get; set; }
+        public UntypedNode? CalculatedDates { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_calculatedDates CalculatedDates { get; set; }
+        public UntypedNode CalculatedDates { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data"/> and sets the default values.
@@ -63,9 +63,9 @@ namespace Fegmm.ChurchTools.Bookings.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "additionalInfos", n => { AdditionalInfos = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "additionalInfos", n => { AdditionalInfos = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos.CreateFromDiscriminatorValue); } },
                 { "booking", n => { Booking = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_booking>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_booking.CreateFromDiscriminatorValue); } },
-                { "calculatedDates", n => { CalculatedDates = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_calculatedDates>(global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_calculatedDates.CreateFromDiscriminatorValue); } },
+                { "calculatedDates", n => { CalculatedDates = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -75,10 +75,67 @@ namespace Fegmm.ChurchTools.Bookings.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("additionalInfos", AdditionalInfos);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos>("additionalInfos", AdditionalInfos);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_booking>("booking", Booking);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_calculatedDates>("calculatedDates", CalculatedDates);
+            writer.WriteObjectValue<UntypedNode>("calculatedDates", CalculatedDates);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1"/>, <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithBookingGetResponse_data_additionalInfos : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1? WithBookingGetResponseDataAdditionalInfosMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1 WithBookingGetResponseDataAdditionalInfosMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember2? WithBookingGetResponseDataAdditionalInfosMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember2 WithBookingGetResponseDataAdditionalInfosMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data.WithBookingGetResponse_data_additionalInfos();
+                result.WithBookingGetResponseDataAdditionalInfosMember1 = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1();
+                result.WithBookingGetResponseDataAdditionalInfosMember2 = new global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember2();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(WithBookingGetResponseDataAdditionalInfosMember1 != null || WithBookingGetResponseDataAdditionalInfosMember2 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WithBookingGetResponseDataAdditionalInfosMember1, WithBookingGetResponseDataAdditionalInfosMember2);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse_data_additionalInfosMember1>(null, WithBookingGetResponseDataAdditionalInfosMember1, WithBookingGetResponseDataAdditionalInfosMember2);
+            }
         }
     }
 }

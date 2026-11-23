@@ -7,18 +7,27 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accounts.Item
 {
+    /// <summary>
+    /// Replacement values for an account in an open accounting period. The period cannot be changed here. Omitted optional fields reset to false or null. A donation account with existing donation transactions cannot have isDonationAccount disabled through this single-update endpoint.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AccountsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountGroupId property</summary>
+        /// <summary>Existing parent account group from /finance/accountgroups.</summary>
         public int? AccountGroupId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The budget property</summary>
+        /// <summary>Optional trimmed note. Omitted, null or blank clears it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Annotation { get; set; }
+#nullable restore
+#else
+        public string Annotation { get; set; }
+#endif
+        /// <summary>Budget in minor currency units. Omitted or null clears it.</summary>
         public int? Budget { get; set; }
-        /// <summary>The identifier property</summary>
+        /// <summary>Optional account identifier, for example an IBAN. All spaces are removed before storage; no IBAN-format validation is performed. Omitted or null clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get; set; }
@@ -26,13 +35,13 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The isDonationAccount property</summary>
+        /// <summary>Whether transactions on this account can be recorded as donations. Omission resets the flag to false.</summary>
         public bool? IsDonationAccount { get; set; }
-        /// <summary>The isMandatoryEubp property</summary>
+        /// <summary>Whether the account is included in electronically supported employer audits (euBP). On update, an existing lock forces this flag to true.</summary>
         public bool? IsMandatoryEubp { get; set; }
-        /// <summary>The isOpeningBalanceAccount property</summary>
+        /// <summary>Whether this account is used for opening-balance postings. Omission resets the flag to false.</summary>
         public bool? IsOpeningBalanceAccount { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed, nonblank account name. Creation checks uniqueness within the accounting period.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -40,7 +49,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The number property</summary>
+        /// <summary>Trimmed account number. The value 9999 is reserved for the profit-and-loss total in reports. On creation, number must be unique within the accounting period.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Number { get; set; }
@@ -48,12 +57,17 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
 #else
         public string Number { get; set; }
 #endif
+        /// <summary>Optional default tax rate from /finance/taxrates. Omitted or null clears it.</summary>
+        public int? TaxRateId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accounts.Item.AccountsPutRequestBody"/> and sets the default values.
         /// </summary>
         public AccountsPutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsDonationAccount = false;
+            IsMandatoryEubp = false;
+            IsOpeningBalanceAccount = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -74,6 +88,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accountGroupId", n => { AccountGroupId = n.GetIntValue(); } },
+                { "annotation", n => { Annotation = n.GetStringValue(); } },
                 { "budget", n => { Budget = n.GetIntValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "isDonationAccount", n => { IsDonationAccount = n.GetBoolValue(); } },
@@ -81,6 +96,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
                 { "isOpeningBalanceAccount", n => { IsOpeningBalanceAccount = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
+                { "taxRateId", n => { TaxRateId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -91,6 +107,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accountGroupId", AccountGroupId);
+            writer.WriteStringValue("annotation", Annotation);
             writer.WriteIntValue("budget", Budget);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteBoolValue("isDonationAccount", IsDonationAccount);
@@ -98,6 +115,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts.Item
             writer.WriteBoolValue("isOpeningBalanceAccount", IsOpeningBalanceAccount);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
+            writer.WriteIntValue("taxRateId", TaxRateId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

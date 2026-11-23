@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Mjml
         {
         }
         /// <summary>
-        /// Returns the stored MJML content of the HTML template, or `null` if no MJML file is attached.
+        /// Returns the MJML editor source as a string inside the JSON data property. Requires template ownership or permission to view the global template. The source is returned unchanged, without compilation, placeholder rendering or validation; no MJML is inferred from an HTML file. data=null means no MJML file is attached. A referenced but missing content file results in 404. The response has no meta envelope.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse?> GetAsMjmlGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Mjml
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the stored MJML content of the HTML template, or `null` if no MJML file is attached.
+        /// Returns the MJML editor source as a string inside the JSON data property. Requires template ownership or permission to view the global template. The source is returned unchanged, without compilation, placeholder rendering or validation; no MJML is inferred from an HTML file. data=null means no MJML file is attached. A referenced but missing content file results in 404. The response has no meta envelope.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMjmlGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item.Mjml
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.Mjml404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlResponse>(requestInfo, global::Fegmm.ChurchTools.Htmltemplates.Item.Mjml.MjmlResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the stored MJML content of the HTML template, or `null` if no MJML file is attached.
+        /// Returns the MJML editor source as a string inside the JSON data property. Requires template ownership or permission to view the global template. The source is returned unchanged, without compilation, placeholder rendering or validation; no MJML is inferred from an HTML file. data=null means no MJML file is attached. A referenced but missing content file results in 404. The response has no meta envelope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

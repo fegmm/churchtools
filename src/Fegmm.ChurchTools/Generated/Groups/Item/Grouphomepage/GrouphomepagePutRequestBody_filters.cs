@@ -7,24 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
+    /// <summary>
+    /// Display setting for one of the five supported homepage filters. Only entries with show=true are stored.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GrouphomepagePutRequestBody_filters : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Available options for this filter type.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_options>? Options { get; set; }
-#nullable restore
-#else
-        public List<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_options> Options { get; set; }
-#endif
         /// <summary>If true, this filter is enabled on the group homepage.</summary>
         public bool? Show { get; set; }
-        /// <summary>The type property</summary>
+        /// <summary>Catalog used by this filter.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters"/> and sets the default values.
@@ -51,7 +44,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_options>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_options.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "show", n => { Show = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_type>(); } },
             };
@@ -63,7 +55,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_options>("options", Options);
             writer.WriteBoolValue("show", Show);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutRequestBody_filters_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);

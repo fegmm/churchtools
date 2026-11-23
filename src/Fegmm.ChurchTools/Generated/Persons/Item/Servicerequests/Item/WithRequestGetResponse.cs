@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>A concrete event-service assignment, also called a service request. This is separate from the reusable service role. A valid record may be unassigned, awaiting confirmation or confirmed. The comment is only exposed to authorized viewers; otherwise it is null. Historical records can still be fetched individually.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.WithRequestGetResponse_data? Data { get; set; }

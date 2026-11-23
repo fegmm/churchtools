@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
+    /// <summary>Ascending or descending sort order.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GrouphomepagePutRequestBody_orderDirection
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "ASC")]
         #pragma warning disable CS1591

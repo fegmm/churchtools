@@ -7,18 +7,25 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Adapters.Item
 {
+    /// <summary>
+    /// Registered adapter service with a masked `token`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AdapterNameGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Adapter ID</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
-        public global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse_data_name? Name { get; set; }
-        /// <summary>The token property</summary>
+        /// <summary>Unique adapter lookup name used by external systems and the proxy.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>Authentication token sent to the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Token { get; set; }
@@ -26,7 +33,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
 #else
         public string Token { get; set; }
 #endif
-        /// <summary>The url property</summary>
+        /// <summary>Base URL of the adapter service.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -60,7 +67,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "name", n => { Name = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse_data_name>(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -73,7 +80,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("id", Id);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse_data_name>("name", Name);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("token", Token);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

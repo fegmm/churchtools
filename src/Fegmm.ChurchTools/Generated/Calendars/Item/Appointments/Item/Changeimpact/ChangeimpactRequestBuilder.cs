@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangeimpactRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}/changeimpact{?additionals*,appointmentId*,endDate*,exceptions*,repeatFrequency*,repeatId*,repeatOption*,repeatUntil*,startDate*}", pathParameters)
+        public ChangeimpactRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}/changeimpact", pathParameters)
         {
         }
         /// <summary>
@@ -29,63 +29,84 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangeimpactRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}/changeimpact{?additionals*,appointmentId*,endDate*,exceptions*,repeatFrequency*,repeatId*,repeatOption*,repeatUntil*,startDate*}", rawUrl)
+        public ChangeimpactRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendars/{calendarId}/appointments/{appointmentId}/changeimpact", rawUrl)
         {
         }
         /// <summary>
-        /// Get the change of impact of an appointment
+        /// Calculates supported event, service-assignment and resource-booking impacts of the proposed schedule without saving the appointment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse"/></returns>
+        /// <param name="body">Proposed schedule to inspect without saving the appointment. This endpoint reports supported impacts, not a complete validation of an update.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse?> PostAsChangeimpactPostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse?> PostAsChangeimpactPostResponseAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse> PostAsChangeimpactPostResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse> PostAsChangeimpactPostResponseAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the change of impact of an appointment
+        /// Calculates supported event, service-assignment and resource-booking impacts of the proposed schedule without saving the appointment.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse"/></returns>
+        /// <param name="body">Proposed schedule to inspect without saving the appointment. This endpoint reports supported impacts, not a complete validation of an update.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsChangeimpactPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse?> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse?> PostAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse> PostAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse> PostAsync(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.Changeimpact404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the change of impact of an appointment
+        /// Calculates supported event, service-assignment and resource-booking impacts of the proposed schedule without saving the appointment.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Proposed schedule to inspect without saving the appointment. This endpoint reports supported impacts, not a complete validation of an update.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
@@ -98,72 +119,11 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact
             return new global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get the change of impact of an appointment
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ChangeimpactRequestBuilderPostQueryParameters 
-        {
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("additionals")]
-            public string[]? Additionals { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("additionals")]
-            public string[] Additionals { get; set; }
-            #pragma warning restore CS1591
-#endif
-            #pragma warning disable CS1591
-            [QueryParameter("appointmentId")]
-            public int? AppointmentId { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
-            [QueryParameter("endDate")]
-            public DateTimeOffset? EndDate { get; set; }
-            #pragma warning restore CS1591
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("exceptions")]
-            public string[]? Exceptions { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("exceptions")]
-            public string[] Exceptions { get; set; }
-            #pragma warning restore CS1591
-#endif
-            #pragma warning disable CS1591
-            [QueryParameter("repeatFrequency")]
-            public int? RepeatFrequency { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
-            [QueryParameter("repeatId")]
-            public int? RepeatId { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
-            [QueryParameter("repeatOption")]
-            public int? RepeatOption { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
-            [QueryParameter("repeatUntil")]
-            public Date? RepeatUntil { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
-            [QueryParameter("startDate")]
-            public DateTimeOffset? StartDate { get; set; }
-            #pragma warning restore CS1591
-        }
-        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ChangeimpactRequestBuilderPostRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Changeimpact.ChangeimpactRequestBuilder.ChangeimpactRequestBuilderPostQueryParameters>
+        public partial class ChangeimpactRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

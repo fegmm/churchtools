@@ -17,20 +17,20 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The administerBookings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? AdministerBookings { get; set; }
+        public List<int?>? AdministerBookings { get; set; }
 #nullable restore
 #else
-        public List<double?> AdministerBookings { get; set; }
+        public List<int?> AdministerBookings { get; set; }
 #endif
         /// <summary>The assistanceMode property</summary>
         public bool? AssistanceMode { get; set; }
         /// <summary>The createBookings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? CreateBookings { get; set; }
+        public List<int?>? CreateBookings { get; set; }
 #nullable restore
 #else
-        public List<double?> CreateBookings { get; set; }
+        public List<int?> CreateBookings { get; set; }
 #endif
         /// <summary>The createVirtualBookings property</summary>
         public bool? CreateVirtualBookings { get; set; }
@@ -41,10 +41,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewResource property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewResource { get; set; }
+        public List<int?>? ViewResource { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewResource { get; set; }
+        public List<int?> ViewResource { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data_churchresource"/> and sets the default values.
@@ -71,13 +71,13 @@ namespace Fegmm.ChurchTools.Permissions.Global
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "administer bookings", n => { AdministerBookings = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "administer bookings", n => { AdministerBookings = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "assistance mode", n => { AssistanceMode = n.GetBoolValue(); } },
-                { "create bookings", n => { CreateBookings = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "create bookings", n => { CreateBookings = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "create virtual bookings", n => { CreateVirtualBookings = n.GetBoolValue(); } },
                 { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view resource", n => { ViewResource = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view resource", n => { ViewResource = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -87,13 +87,13 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<double?>("administer bookings", AdministerBookings);
+            writer.WriteCollectionOfPrimitiveValues<int?>("administer bookings", AdministerBookings);
             writer.WriteBoolValue("assistance mode", AssistanceMode);
-            writer.WriteCollectionOfPrimitiveValues<double?>("create bookings", CreateBookings);
+            writer.WriteCollectionOfPrimitiveValues<int?>("create bookings", CreateBookings);
             writer.WriteBoolValue("create virtual bookings", CreateVirtualBookings);
             writer.WriteBoolValue("edit masterdata", EditMasterdata);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view resource", ViewResource);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view resource", ViewResource);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

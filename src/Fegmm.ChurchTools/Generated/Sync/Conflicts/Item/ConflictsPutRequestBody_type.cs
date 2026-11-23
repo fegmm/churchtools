@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Sync.Conflicts.Item
 {
-    /// <summary>Type of Conflict</summary>
+    /// <summary>Conflict category. Values use underscores and are case-sensitive; CT denotes ChurchTools.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ConflictsPutRequestBody_type
     {
@@ -11,21 +11,21 @@ namespace Fegmm.ChurchTools.Sync.Conflicts.Item
         #pragma warning disable CS1591
         Create,
         #pragma warning restore CS1591
-        [EnumMember(Value = "delete or create")]
+        [EnumMember(Value = "delete_or_create")]
         #pragma warning disable CS1591
-        DeleteOrCreate,
+        Delete_or_create,
         #pragma warning restore CS1591
-        [EnumMember(Value = "duplicate in CT")]
+        [EnumMember(Value = "duplicate_in_CT")]
         #pragma warning disable CS1591
-        DuplicateInCT,
+        Duplicate_in_CT,
         #pragma warning restore CS1591
-        [EnumMember(Value = "duplicate in source")]
+        [EnumMember(Value = "duplicate_in_source")]
         #pragma warning disable CS1591
-        DuplicateInSource,
+        Duplicate_in_source,
         #pragma warning restore CS1591
-        [EnumMember(Value = "link an dupdate")]
+        [EnumMember(Value = "link_and_update")]
         #pragma warning disable CS1591
-        LinkAnDupdate,
+        Link_and_update,
         #pragma warning restore CS1591
         [EnumMember(Value = "update")]
         #pragma warning disable CS1591

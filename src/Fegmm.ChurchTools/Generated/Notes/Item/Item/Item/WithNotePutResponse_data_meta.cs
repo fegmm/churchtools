@@ -16,23 +16,23 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? CreatedDate { get; set; }
-        /// <summary>The createdPerson property</summary>
+        /// <summary>Resolved author/editor domain object, or an ID-only fallback when the person cannot be loaded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? CreatedPerson { get; set; }
+        public global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_createdPerson? CreatedPerson { get; set; }
 #nullable restore
 #else
-        public UntypedNode CreatedPerson { get; set; }
+        public global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_createdPerson CreatedPerson { get; set; }
 #endif
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? ModifiedDate { get; set; }
-        /// <summary>The modifiedPerson property</summary>
+        /// <summary>Resolved author/editor domain object, or an ID-only fallback when the person cannot be loaded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ModifiedPerson { get; set; }
+        public global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_modifiedPerson? ModifiedPerson { get; set; }
 #nullable restore
 #else
-        public UntypedNode ModifiedPerson { get; set; }
+        public global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_modifiedPerson ModifiedPerson { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta"/> and sets the default values.
@@ -60,9 +60,9 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "createdDate", n => { CreatedDate = n.GetDateTimeOffsetValue(); } },
-                { "createdPerson", n => { CreatedPerson = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "createdPerson", n => { CreatedPerson = n.GetObjectValue<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_createdPerson>(global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_createdPerson.CreateFromDiscriminatorValue); } },
                 { "modifiedDate", n => { ModifiedDate = n.GetDateTimeOffsetValue(); } },
-                { "modifiedPerson", n => { ModifiedPerson = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "modifiedPerson", n => { ModifiedPerson = n.GetObjectValue<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_modifiedPerson>(global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_modifiedPerson.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -73,9 +73,9 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("createdDate", CreatedDate);
-            writer.WriteObjectValue<UntypedNode>("createdPerson", CreatedPerson);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_createdPerson>("createdPerson", CreatedPerson);
             writer.WriteDateTimeOffsetValue("modifiedDate", ModifiedDate);
-            writer.WriteObjectValue<UntypedNode>("modifiedPerson", ModifiedPerson);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse_data_meta_modifiedPerson>("modifiedPerson", ModifiedPerson);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

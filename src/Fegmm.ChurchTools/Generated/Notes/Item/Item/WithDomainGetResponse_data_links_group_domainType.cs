@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Notes.Item.Item
 {
-    /// <summary>Domain types that notes can be used with</summary>
+    /// <summary>Kinds of objects with attached notes. Notes for `follow_up` can be read here but must be created through the follow-up API.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithDomainGetResponse_data_links_group_domainType
     {

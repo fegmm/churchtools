@@ -7,16 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Sexes.Item
 {
+    /// <summary>
+    /// Writable catalog values for a person’s sex and associated salutations. Text is trimmed; translation keys and literal display text are accepted.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SexesPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>ID of sex</summary>
-        public int? Id { get; set; }
-        /// <summary>Name of the sex (translation key)</summary>
+        /// <summary>Stored name or translation key. Use nameTranslated for display in the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,7 +23,7 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Formal salutation for this sex entry (translation key)</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationFormal { get; set; }
@@ -32,7 +31,7 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string SalutationFormal { get; set; }
 #endif
-        /// <summary>Informal salutation for this sex entry (translation key)</summary>
+        /// <summary>Stored salutation text or translation key. Omission, null, empty string and whitespace-only input all become null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SalutationInformal { get; set; }
@@ -40,7 +39,7 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
 #else
         public string SalutationInformal { get; set; }
 #endif
-        /// <summary>Sort order of the sex</summary>
+        /// <summary>Sort order. Omission or null becomes 0.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Sexes.Item.SexesPutRequestBody"/> and sets the default values.
@@ -68,7 +67,6 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "salutationFormal", n => { SalutationFormal = n.GetStringValue(); } },
                 { "salutationInformal", n => { SalutationInformal = n.GetStringValue(); } },
@@ -82,7 +80,6 @@ namespace Fegmm.ChurchTools.Person.Sexes.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("salutationFormal", SalutationFormal);
             writer.WriteStringValue("salutationInformal", SalutationInformal);

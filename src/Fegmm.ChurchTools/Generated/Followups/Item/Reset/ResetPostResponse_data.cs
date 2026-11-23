@@ -8,16 +8,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Followups.Item.Reset
 {
+    /// <summary>
+    /// A planned follow-up for a person, optionally associated with a group membership. dueDate is the original plan; effectiveDueDate is the currently scheduled date. doneDate marks both completed and dismissed follow-ups, which are distinguished in history rather than a separate response status. FollowUp is the older master-data type; this resource is FollowUp2 for compatibility.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ResetPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A color in ChurchTools</summary>
-        public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_color? Color { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Optional color. Missing/null uses the yellow display fallback.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color? Color { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color Color { get; set; }
+#endif
+        /// <summary>Trimmed description; missing, null or blank becomes null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -27,21 +34,13 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
 #endif
         /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
         public DateTimeOffset? DoneDate { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Original planned date. May be absent/null; direct creation/update allows past dates. Omission on update clears it.</summary>
         public Date? DueDate { get; set; }
-        /// <summary>At least one of `dueDate` or `duration` MUST be specified. Within `duration`, at least one of `numDays`, `numMonths`, or `numYears` MUST be specified.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_duration? Duration { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_duration Duration { get; set; }
-#endif
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Current working due date. Defaults to dueDate when omitted/null; postponement changes this independently of the original dueDate.</summary>
         public Date? EffectiveDueDate { get; set; }
-        /// <summary>The groupId property</summary>
+        /// <summary>Group context for a membership follow-up; null for a personal follow-up.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The icon property</summary>
+        /// <summary>Optional icon name. Missing/null/blank is stored as null; responses display the handshake fallback.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Icon { get; set; }
@@ -51,7 +50,7 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The membershipId property</summary>
+        /// <summary>Group-membership row ID, distinct from personId; null for personal follow-ups.</summary>
         public int? MembershipId { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,13 +62,13 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
 #endif
         /// <summary>The origin property</summary>
         public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_origin? Origin { get; set; }
-        /// <summary>The ownerId property</summary>
+        /// <summary>Responsible person ID. Personal creation defaults to the current user; group-member creation can remain unassigned. Omitted/null on update preserves the current owner.</summary>
         public int? OwnerId { get; set; }
-        /// <summary>The personId property</summary>
+        /// <summary>Person the follow-up concerns.</summary>
         public int? PersonId { get; set; }
-        /// <summary>The successGroupId property</summary>
+        /// <summary>Optional fixed destination group for completion. Completion still requires the client to submit its selected successGroupId; it is not added automatically.</summary>
         public int? SuccessGroupId { get; set; }
-        /// <summary>The successGroupMemberStatus property</summary>
+        /// <summary>Membership status assigned in the selected success group; null uses the default active status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_successGroupMemberStatus? SuccessGroupMemberStatus { get; set; }
@@ -77,9 +76,9 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
 #else
         public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_successGroupMemberStatus SuccessGroupMemberStatus { get; set; }
 #endif
-        /// <summary>The successGroupOfGroupTypeId property</summary>
+        /// <summary>Optional group-type restriction for selecting a destination group on completion.</summary>
         public int? SuccessGroupOfGroupTypeId { get; set; }
-        /// <summary>The successRoleId property</summary>
+        /// <summary>Role assigned in the selected success group; null uses the membership service default.</summary>
         public int? SuccessRoleId { get; set; }
         /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -114,11 +113,10 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "color", n => { Color = n.GetEnumValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_color>(); } },
+                { "color", n => { Color = n.GetObjectValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color>(global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "doneDate", n => { DoneDate = n.GetDateTimeOffsetValue(); } },
                 { "dueDate", n => { DueDate = n.GetDateValue(); } },
-                { "duration", n => { Duration = n.GetObjectValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_duration>(global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_duration.CreateFromDiscriminatorValue); } },
                 { "effectiveDueDate", n => { EffectiveDueDate = n.GetDateValue(); } },
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
                 { "icon", n => { Icon = n.GetStringValue(); } },
@@ -142,11 +140,10 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_color>("color", Color);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color>("color", Color);
             writer.WriteStringValue("description", Description);
             writer.WriteDateTimeOffsetValue("doneDate", DoneDate);
             writer.WriteDateValue("dueDate", DueDate);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_duration>("duration", Duration);
             writer.WriteDateValue("effectiveDueDate", EffectiveDueDate);
             writer.WriteIntValue("groupId", GroupId);
             writer.WriteStringValue("icon", Icon);
@@ -162,6 +159,74 @@ namespace Fegmm.ChurchTools.Followups.Item.Reset
             writer.WriteIntValue("successRoleId", SuccessRoleId);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ResetPostResponse_data_color : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1? ResetPostResponseDataColorMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1 ResetPostResponseDataColorMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data.ResetPostResponse_data_color();
+                if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.ResetPostResponseDataColorMember1 = new global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(ResetPostResponseDataColorMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ResetPostResponseDataColorMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_colorMember1>(null, ResetPostResponseDataColorMember1);
+                }
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Followups.Item.Reset.ResetPostResponse_data_successGroupMemberStatusMember1"/>, <see cref="string"/>

@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Agendatemplates
         {
         }
         /// <summary>
-        /// Get all available agenda templates.
+        /// Returns every agenda template visible to the caller, including its items. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse?> GetAsAgendatemplatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Agendatemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available agenda templates.
+        /// Returns every agenda template visible to the caller, including its items. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAgendatemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,21 @@ namespace Fegmm.ChurchTools.Agendatemplates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new agenda template.
+        /// Creates a reusable agenda template and returns HTTP `200` with its complete representation. The caller must be a super administrator or have &quot;edit agenda templates&quot; for the supplied calendar. Items are optional and new templates start unlocked. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Reusable running-plan template. Items use the same header, text and song types as event agendas. Templates have no event date; copying one into an event creates independent agenda items.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse?> PostAsAgendatemplatesPostResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +125,22 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new agenda template.
+        /// Creates a reusable agenda template and returns HTTP `200` with its complete representation. The caller must be a super administrator or have &quot;edit agenda templates&quot; for the supplied calendar. Items are optional and new templates start unlocked. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Reusable running-plan template. Items use the same header, text and song types as event agendas. Templates have no event date; copying one into an event creates independent agenda items.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsAgendatemplatesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +153,15 @@ namespace Fegmm.ChurchTools.Agendatemplates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Agendatemplates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.AgendatemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all available agenda templates.
+        /// Returns every agenda template visible to the caller, including its items. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +180,10 @@ namespace Fegmm.ChurchTools.Agendatemplates
             return requestInfo;
         }
         /// <summary>
-        /// Create a new agenda template.
+        /// Creates a reusable agenda template and returns HTTP `200` with its complete representation. The caller must be a super administrator or have &quot;edit agenda templates&quot; for the supplied calendar. Items are optional and new templates start unlocked. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Reusable running-plan template. Items use the same header, text and song types as event agendas. Templates have no event date; copying one into an event creates independent agenda items.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

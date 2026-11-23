@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
         {
         }
         /// <summary>
-        /// Endpoint for getting all relevant masterdata for persons and groups.
+        /// Returns complete reference catalogs for People &amp; Groups, including membership roles, group and person classifications, campuses, relationship types and meeting feedback templates. These are reference definitions, not person records or group memberships. Roles are ordered by type and `sortKey`; campuses by `sortKey`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Endpoint for getting all relevant masterdata for persons and groups.
+        /// Returns complete reference catalogs for People &amp; Groups, including membership roles, group and person classifications, campuses, relationship types and meeting feedback templates. These are reference definitions, not person records or group memberships. Roles are ordered by type and `sortKey`; campuses by `sortKey`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Person.Masterdata.MasterdataResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataResponse>(requestInfo, global::Fegmm.ChurchTools.Person.Masterdata.MasterdataResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Endpoint for getting all relevant masterdata for persons and groups.
+        /// Returns complete reference catalogs for People &amp; Groups, including membership roles, group and person classifications, campuses, relationship types and meeting feedback templates. These are reference definitions, not person records or group memberships. Roles are ordered by type and `sortKey`; campuses by `sortKey`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

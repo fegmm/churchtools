@@ -14,7 +14,16 @@ namespace Fegmm.ChurchTools.Bookings
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The booking property</summary>
+        /// <summary>Use booking.base.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_base? Base { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_base Base { get; set; }
+#endif
+        /// <summary>One occurrence: base describes the stored series, calculated contains the dates of this occurrence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_booking? Booking { get; set; }
@@ -22,7 +31,16 @@ namespace Fegmm.ChurchTools.Bookings
 #else
         public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_booking Booking { get; set; }
 #endif
-        /// <summary>The conflicts property</summary>
+        /// <summary>Use booking.calculated.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_calculated? Calculated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_calculated Calculated { get; set; }
+#endif
+        /// <summary>Included with `include[]=conflicts`. Conflicts are collected for the booking ID across the requested range, so multiple occurrences of the same series can carry the same list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_conflicts>? Conflicts { get; set; }
@@ -55,7 +73,9 @@ namespace Fegmm.ChurchTools.Bookings
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "base", n => { Base = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_base>(global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_base.CreateFromDiscriminatorValue); } },
                 { "booking", n => { Booking = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_booking>(global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_booking.CreateFromDiscriminatorValue); } },
+                { "calculated", n => { Calculated = n.GetObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_calculated>(global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_calculated.CreateFromDiscriminatorValue); } },
                 { "conflicts", n => { Conflicts = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_conflicts>(global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_conflicts.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -66,7 +86,9 @@ namespace Fegmm.ChurchTools.Bookings
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_base>("base", Base);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_booking>("booking", Booking);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_calculated>("calculated", Calculated);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Bookings.BookingsGetResponse_data_conflicts>("conflicts", Conflicts);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Entitymappings
 {
+    /// <summary>
+    /// Persists a record relationship. Provided ChurchTools or external IDs must not be linked for the same domain and source.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EntitymappingsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Identifier of ChurchTools Entity</summary>
+        /// <summary>ChurchTools entity ID as text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainId { get; set; }
@@ -22,17 +23,11 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
 #else
         public string DomainId { get; set; }
 #endif
-        /// <summary>ChurchTools Domain Type</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainType { get; set; }
-#nullable restore
-#else
-        public string DomainType { get; set; }
-#endif
-        /// <summary>DateTime of Last Synchronisation in Zulu Format</summary>
+        /// <summary>ChurchTools domain types accepted by entity and field mapping validation. Adapter support can be a smaller subset.</summary>
+        public global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody_domainType? DomainType { get; set; }
+        /// <summary>Last synchronization timestamp. Prefer an explicit timezone.</summary>
         public DateTimeOffset? LastSyncedDate { get; set; }
-        /// <summary>scope key identifying the context of the entity mapping</summary>
+        /// <summary>Adapter-specific context key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Scope { get; set; }
@@ -40,7 +35,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
 #else
         public string Scope { get; set; }
 #endif
-        /// <summary>Identifier of Entity in Source System</summary>
+        /// <summary>ID in the external system.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceEntityId { get; set; }
@@ -48,9 +43,9 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
 #else
         public string SourceEntityId { get; set; }
 #endif
-        /// <summary>Identifier of Synchronisation Source</summary>
+        /// <summary>External connection ID (the source system).</summary>
         public int? SourceId { get; set; }
-        /// <summary>Status of Entity Mapping</summary>
+        /// <summary>State of the relationship: synchronized, unresolved conflict, or deleted in ChurchTools.</summary>
         public global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody"/> and sets the default values.
@@ -78,7 +73,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "domainId", n => { DomainId = n.GetStringValue(); } },
-                { "domainType", n => { DomainType = n.GetStringValue(); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody_domainType>(); } },
                 { "lastSyncedDate", n => { LastSyncedDate = n.GetDateTimeOffsetValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
                 { "sourceEntityId", n => { SourceEntityId = n.GetStringValue(); } },
@@ -94,7 +89,7 @@ namespace Fegmm.ChurchTools.Sync.Entitymappings
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domainId", DomainId);
-            writer.WriteStringValue("domainType", DomainType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Entitymappings.EntitymappingsPostRequestBody_domainType>("domainType", DomainType);
             writer.WriteDateTimeOffsetValue("lastSyncedDate", LastSyncedDate);
             writer.WriteStringValue("scope", Scope);
             writer.WriteStringValue("sourceEntityId", SourceEntityId);

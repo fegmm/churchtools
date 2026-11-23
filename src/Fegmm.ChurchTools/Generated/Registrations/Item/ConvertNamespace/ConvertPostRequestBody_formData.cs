@@ -7,13 +7,20 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
 {
+    /// <summary>
+    /// Consent fields plus configured person fields by numeric field ID or modern field name.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ConvertPostRequestBody_formData : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
+        /// <summary>Explicit acceptance of the data privacy policy.</summary>
+        public bool? AcceptDataPrivacy { get; set; }
+        /// <summary>Required when `accept_datasecurity` is enabled.</summary>
+        public bool? AcceptDataSecurity { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Configured campus for a new person. Required with multiple campus choices.</summary>
+        public int? CampusId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData"/> and sets the default values.
         /// </summary>
@@ -39,6 +46,9 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "acceptDataPrivacy", n => { AcceptDataPrivacy = n.GetBoolValue(); } },
+                { "acceptDataSecurity", n => { AcceptDataSecurity = n.GetBoolValue(); } },
+                { "campusId", n => { CampusId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -48,6 +58,9 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("acceptDataPrivacy", AcceptDataPrivacy);
+            writer.WriteBoolValue("acceptDataSecurity", AcceptDataSecurity);
+            writer.WriteIntValue("campusId", CampusId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

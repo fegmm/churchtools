@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Images.Item.Options
         {
         }
         /// <summary>
-        /// Sets options as JSON like cropping and focus point
+        /// Updates image metadata through the same handler as `PATCH /images/{id}`. Requires update permission for the owning object.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Image metadata update used by both image update routes.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse?> PutAsOptionsPutResponseAsync(global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Images.Item.Options
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Images.Item.Options.Options400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Images.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Images.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse>(requestInfo, global::Fegmm.ChurchTools.Images.Item.Options.OptionsPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets options as JSON like cropping and focus point
+        /// Updates image metadata through the same handler as `PATCH /images/{id}`. Requires update permission for the owning object.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Images.Item.Options.OptionsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Image metadata update used by both image update routes.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Images.Item.Options.Options404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsOptionsPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Images.Item.Options
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Images.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Images.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Images.Item.Options.Options400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Images.Item.Options.Options403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Images.Item.Options.Options404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Images.Item.Options.OptionsResponse>(requestInfo, global::Fegmm.ChurchTools.Images.Item.Options.OptionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets options as JSON like cropping and focus point
+        /// Updates image metadata through the same handler as `PATCH /images/{id}`. Requires update permission for the owning object.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Image metadata update used by both image update routes.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

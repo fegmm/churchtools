@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Tags.Item
 {
+    /// <summary>
+    /// Tag with contextual count. The domain-wide list computes its total links; creation returns `0`. Other operations normally return the serializer’s fallback `1`, not a freshly calculated total.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DomainTypeGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A color in ChurchTools</summary>
+        /// <summary>Stored semantic color, or `basic` when no color is stored.</summary>
         public global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse_data_color? Color { get; set; }
-        /// <summary>The count property</summary>
+        /// <summary>Link count only for the domain-wide catalog; other endpoint contexts use `0` on creation or normally `1`.</summary>
         public int? Count { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

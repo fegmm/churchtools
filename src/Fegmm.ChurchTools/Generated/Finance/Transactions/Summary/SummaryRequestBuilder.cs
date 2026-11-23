@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SummaryRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/summary?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,include_ids*,is_donation*,is_immutable*,is_income*,start_date*}", pathParameters)
+        public SummaryRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/summary?accounting_period_id={accounting_period_id}{&account_ids*,calculation_type*,cost_center_ids*,created_pid*,donator_ids*,end_date*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,18 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SummaryRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/summary?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,include_ids*,is_donation*,is_immutable*,is_income*,start_date*}", rawUrl)
+        public SummaryRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/summary?accounting_period_id={accounting_period_id}{&account_ids*,calculation_type*,cost_center_ids*,created_pid*,donator_ids*,end_date*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", rawUrl)
         {
         }
         /// <summary>
-        /// TODO 200
+        /// Calculates a journal summary for one accounting period. calculation_type selects account debit/credit balances, cost-center income/expense, or net donations. Supplying it also saves the current user’s preference for the combination of account, cost-center and donor filters. If omitted, the saved preference is used; without a preference the first non-empty filter selects accounts, then cost centers, then donors. Without a usable filter/type the request fails. Date limits default to the accounting period boundaries. Previous-year comparison shifts both dates back one year and uses the previous accounting period of the same client. Monetary values are minor currency units. The donor filter is removed unless the caller has view permission for the entire period, even if group donor visibility is available. include_ids, exclude_ids, pagination and exclusion flags are not evaluated by this endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse?> GetAsSummaryGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryRequestBuilder.SummaryRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Calculates a journal summary for one accounting period. calculation_type selects account debit/credit balances, cost-center income/expense, or net donations. Supplying it also saves the current user’s preference for the combination of account, cost-center and donor filters. If omitted, the saved preference is used; without a preference the first non-empty filter selects accounts, then cost centers, then donors. Without a usable filter/type the request fails. Date limits default to the accounting period boundaries. Previous-year comparison shifts both dates back one year and uses the previous accounting period of the same client. Monetary values are minor currency units. The donor filter is removed unless the caller has view permission for the entire period, even if group donor visibility is available. include_ids, exclude_ids, pagination and exclusion flags are not evaluated by this endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsSummaryGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Transactions.Summary.Summary404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// TODO 200
+        /// Calculates a journal summary for one accounting period. calculation_type selects account debit/credit balances, cost-center income/expense, or net donations. Supplying it also saves the current user’s preference for the combination of account, cost-center and donor filters. If omitted, the saved preference is used; without a preference the first non-empty filter selects accounts, then cost centers, then donors. Without a usable filter/type the request fails. Date limits default to the accounting period boundaries. Previous-year comparison shifts both dates back one year and uses the previous accounting period of the same client. Monetary values are minor currency units. The donor filter is removed unless the caller has view permission for the entire period, even if group donor visibility is available. include_ids, exclude_ids, pagination and exclusion flags are not evaluated by this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +116,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
             return new global::Fegmm.ChurchTools.Finance.Transactions.Summary.SummaryRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// TODO 200
+        /// Calculates a journal summary for one accounting period. calculation_type selects account debit/credit balances, cost-center income/expense, or net donations. Supplying it also saves the current user’s preference for the combination of account, cost-center and donor filters. If omitted, the saved preference is used; without a preference the first non-empty filter selects accounts, then cost centers, then donors. Without a usable filter/type the request fails. Date limits default to the accounting period boundaries. Previous-year comparison shifts both dates back one year and uses the previous accounting period of the same client. Monetary values are minor currency units. The donor filter is removed unless the caller has view permission for the entire period, even if group donor visibility is available. include_ids, exclude_ids, pagination and exclusion flags are not evaluated by this endpoint.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SummaryRequestBuilderGetQueryParameters 
@@ -116,6 +134,20 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
             /// <summary>ID of accounting period to get master data for</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
+            /// <summary>Explicit calculation mode, also saved as the current user’s preference. credit-debit uses selected account_ids; costcenter-sum uses cost-center selection; donation-sum uses donor selection.</summary>
+            [Obsolete("This property is deprecated, use CalculationTypeAsGetCalculationTypeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("calculation_type")]
+            public string? CalculationType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("calculation_type")]
+            public string CalculationType { get; set; }
+#endif
+            /// <summary>Explicit calculation mode, also saved as the current user’s preference. credit-debit uses selected account_ids; costcenter-sum uses cost-center selection; donation-sum uses donor selection.</summary>
+            [QueryParameter("calculation_type")]
+            public global::Fegmm.ChurchTools.Finance.Transactions.Summary.GetCalculation_typeQueryParameterType? CalculationTypeAsGetCalculationTypeQueryParameterType { get; set; }
             /// <summary>Filter by cost centers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,7 +161,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
             /// <summary>Filter by person ID. Get all transactions the person has created. But only show those the user can see.</summary>
             [QueryParameter("created_pid")]
             public int? CreatedPid { get; set; }
-            /// <summary>Filter by donator or donator spouse. Provide an array of person ids.</summary>
+            /// <summary>Person IDs matching either donor or spouse, including donors of the original booking when matching cancellations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("donator_ids")]
@@ -139,39 +171,60 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Summary
             [QueryParameter("donator_ids")]
             public int?[] DonatorIds { get; set; }
 #endif
-            /// <summary>Show transactions before this date.</summary>
+            /// <summary>Inclusive upper bound for documentDate.</summary>
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
-            /// <summary>Filter by ids to exclude.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            [QueryParameter("exclude_ids")]
-            public int?[]? ExcludeIds { get; set; }
-#nullable restore
-#else
-            [QueryParameter("exclude_ids")]
-            public int?[] ExcludeIds { get; set; }
-#endif
-            /// <summary>Filter by ids to include.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            [QueryParameter("include_ids")]
-            public int?[]? IncludeIds { get; set; }
-#nullable restore
-#else
-            [QueryParameter("include_ids")]
-            public int?[] IncludeIds { get; set; }
-#endif
-            /// <summary>Filter by donations. `true` = Only donations, `false` = Other than donation.</summary>
+            /// <summary>Currently, either true or false selects bookings with a positive donor ID. Omit this parameter to include both donations and other bookings.</summary>
             [QueryParameter("is_donation")]
             public bool? IsDonation { get; set; }
             /// <summary>Filter transactions, whether transaction is immutable.</summary>
             [QueryParameter("is_immutable")]
             public bool? IsImmutable { get; set; }
-            /// <summary>Filter transactions by income or outcome transactions. An account group has a flag `cash asset account` to indicate accounts for income/outcome.</summary>
+            /// <summary>True selects a cash-asset debit account and a non-cash-asset credit account (income); false selects the reverse (expense). Transfers between two cash-asset accounts or two non-cash-asset accounts match neither value.</summary>
             [QueryParameter("is_income")]
             public bool? IsIncome { get; set; }
-            /// <summary>Show transactions after this date.</summary>
+            /// <summary>Filter by whether reimbursement of expenses was waived as a donation.</summary>
+            [QueryParameter("is_waiver_of_reimbursement_of_expenses")]
+            public bool? IsWaiverOfReimbursementOfExpenses { get; set; }
+            /// <summary>Sort by document date, amount, modification time, document number, note, account number, contra-account number, cost-center number, donor name or receipt count. Date and modification time plus ID break ties where applicable. Document numbers use their stored text, numeric and split suffix parts.</summary>
+            [Obsolete("This property is deprecated, use OrderByAsGetOrderByQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("order_by")]
+            public string? OrderBy { get; set; }
+#nullable restore
+#else
+            [QueryParameter("order_by")]
+            public string OrderBy { get; set; }
+#endif
+            /// <summary>Sort by document date, amount, modification time, document number, note, account number, contra-account number, cost-center number, donor name or receipt count. Date and modification time plus ID break ties where applicable. Document numbers use their stored text, numeric and split suffix parts.</summary>
+            [QueryParameter("order_by")]
+            public global::Fegmm.ChurchTools.Finance.Transactions.Summary.GetOrder_byQueryParameterType? OrderByAsGetOrderByQueryParameterType { get; set; }
+            /// <summary>Primary sort direction. Prefer uppercase values for consistent secondary sorting.</summary>
+            [Obsolete("This property is deprecated, use OrderDirectionAsGetOrderDirectionQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("order_direction")]
+            public string? OrderDirection { get; set; }
+#nullable restore
+#else
+            [QueryParameter("order_direction")]
+            public string OrderDirection { get; set; }
+#endif
+            /// <summary>Primary sort direction. Prefer uppercase values for consistent secondary sorting.</summary>
+            [QueryParameter("order_direction")]
+            public global::Fegmm.ChurchTools.Finance.Transactions.Summary.GetOrder_directionQueryParameterType? OrderDirectionAsGetOrderDirectionQueryParameterType { get; set; }
+            /// <summary>Search note, document number or amount. For amount matching, leading zeros and decimal separators are removed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("query")]
+            public string? Query { get; set; }
+#nullable restore
+#else
+            [QueryParameter("query")]
+            public string Query { get; set; }
+#endif
+            /// <summary>Inclusive lower bound for documentDate.</summary>
             [QueryParameter("start_date")]
             public Date? StartDate { get; set; }
         }

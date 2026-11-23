@@ -59,10 +59,13 @@ namespace Fegmm.ChurchTools.Tags.Item
         {
         }
         /// <summary>
-        /// Delete the specific tag.
+        /// Deletes the tag and all its object assignments through the database cascade. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. No dry-run or delete-conflict workflow is available.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -73,14 +76,22 @@ namespace Fegmm.ChurchTools.Tags.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get available tags for the specified domain type.
+        /// Lists all tags in the domain, including currently unused tags, sorted by name and without per-object visibility checks. Each tag’s `count` includes links to objects the caller may not be able to view, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse?> GetAsDomainTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -91,14 +102,21 @@ namespace Fegmm.ChurchTools.Tags.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get available tags for the specified domain type.
+        /// Lists all tags in the domain, including currently unused tags, sorted by name and without per-object visibility checks. Each tag’s `count` includes links to objects the caller may not be able to view, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsDomainTypeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,15 +128,22 @@ namespace Fegmm.ChurchTools.Tags.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new tag for the specified domain type. Please note that this tag may disappear later if it is not immediately added to any particular domain object (does not apply to group tags).
+        /// Creates an unused tag with `count` set to `0`. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The scheduled purge may remove unused song tags and, when person settings are disabled, unused person tags not referenced by services. It retains group and appointment tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse?> PostAsDomainTypePostResponseAsync(global::Fegmm.ChurchTools.Tags.Item.DomainTypePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -130,15 +155,22 @@ namespace Fegmm.ChurchTools.Tags.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new tag for the specified domain type. Please note that this tag may disappear later if it is not immediately added to any particular domain object (does not apply to group tags).
+        /// Creates an unused tag with `count` set to `0`. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The scheduled purge may remove unused song tags and, when person settings are disabled, unused person tags not referenced by services. It retains group and appointment tags.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDomainTypePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -151,15 +183,23 @@ namespace Fegmm.ChurchTools.Tags.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified tag.
+        /// Replaces name, description and color while keeping the domain unchanged. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The uniqueness check reads `id` instead of the route’s `tagId`, so retaining the same name may be rejected as a duplicate.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement tag properties. The tag’s domain cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse?> PutAsDomainTypePutResponseAsync(global::Fegmm.ChurchTools.Tags.Item.DomainTypePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -171,15 +211,24 @@ namespace Fegmm.ChurchTools.Tags.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified tag.
+        /// Replaces name, description and color while keeping the domain unchanged. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The uniqueness check reads `id` instead of the route’s `tagId`, so retaining the same name may be rejected as a duplicate.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement tag properties. The tag’s domain cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Tags.Item.DomainType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsDomainTypePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -192,10 +241,16 @@ namespace Fegmm.ChurchTools.Tags.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Tags.Item.DomainType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Tags.Item.DomainType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Tags.Item.DomainType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Tags.Item.DomainTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specific tag.
+        /// Deletes the tag and all its object assignments through the database cascade. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. No dry-run or delete-conflict workflow is available.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -210,11 +265,11 @@ namespace Fegmm.ChurchTools.Tags.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get available tags for the specified domain type.
+        /// Lists all tags in the domain, including currently unused tags, sorted by name and without per-object visibility checks. Each tag’s `count` includes links to objects the caller may not be able to view, while `meta.count` is the number of returned tags.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -233,7 +288,7 @@ namespace Fegmm.ChurchTools.Tags.Item
             return requestInfo;
         }
         /// <summary>
-        /// Create new tag for the specified domain type. Please note that this tag may disappear later if it is not immediately added to any particular domain object (does not apply to group tags).
+        /// Creates an unused tag with `count` set to `0`. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The scheduled purge may remove unused song tags and, when person settings are disabled, unused person tags not referenced by services. It retains group and appointment tags.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -255,10 +310,10 @@ namespace Fegmm.ChurchTools.Tags.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified tag.
+        /// Replaces name, description and color while keeping the domain unchanged. Requires &quot;edit masterdata&quot; permission in `churchdb`, `churchgroup`, or `churchservice`, or &quot;admin appointment tags&quot; permission in `churchcal`, depending on the domain. The uniqueness check reads `id` instead of the route’s `tagId`, so retaining the same name may be rejected as a duplicate.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement tag properties. The tag’s domain cannot be changed.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

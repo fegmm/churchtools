@@ -7,18 +7,35 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Servicegroups.Item
 {
+    /// <summary>
+    /// A category of service roles, such as Music or Technical team, optionally associated with a campus. It is not a group of persons.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithServiceGroupGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The campusId property</summary>
+        /// <summary>ID of an existing campus, or `null` for no campus association.</summary>
         public int? CampusId { get; set; }
+        /// <summary>Description of the service group.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data_meta Meta { get; set; }
+#endif
+        /// <summary>Name of a category of service roles, for example Technical team. This is separate from person groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -26,11 +43,19 @@ namespace Fegmm.ChurchTools.Servicegroups.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The onlyVisibleInCampusFilter property</summary>
+        /// <summary>Name translated for the current language; falls back to the stored name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NameTranslated { get; set; }
+#nullable restore
+#else
+        public string NameTranslated { get; set; }
+#endif
+        /// <summary>Show this service group only when filtering by its campus.</summary>
         public bool? OnlyVisibleInCampusFilter { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order. Lists are sorted by `sortKey` and then name, both ascending.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The viewAll property</summary>
+        /// <summary>Make this service group visible through the general service-group viewing permissions.</summary>
         public bool? ViewAll { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data"/> and sets the default values.
@@ -58,8 +83,11 @@ namespace Fegmm.ChurchTools.Servicegroups.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "campusId", n => { CampusId = n.GetIntValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data_meta>(global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "onlyVisibleInCampusFilter", n => { OnlyVisibleInCampusFilter = n.GetBoolValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
                 { "viewAll", n => { ViewAll = n.GetBoolValue(); } },
@@ -73,8 +101,11 @@ namespace Fegmm.ChurchTools.Servicegroups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("campusId", CampusId);
+            writer.WriteStringValue("description", Description);
             writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupGetResponse_data_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteBoolValue("onlyVisibleInCampusFilter", OnlyVisibleInCampusFilter);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteBoolValue("viewAll", ViewAll);

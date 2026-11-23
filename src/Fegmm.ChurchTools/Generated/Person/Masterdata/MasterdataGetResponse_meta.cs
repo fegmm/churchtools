@@ -7,42 +7,41 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Masterdata
 {
+    /// <summary>
+    /// Number of entries in each returned catalog. relationshipTypes currently has no corresponding count; no followUps count is emitted.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_meta : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ageGroups property</summary>
+        /// <summary>Number of returned ageGroups entries.</summary>
         public int? AgeGroups { get; set; }
-        /// <summary>The campuses property</summary>
+        /// <summary>Number of returned campuses entries.</summary>
         public int? Campuses { get; set; }
-        /// <summary>The commentViewers property</summary>
+        /// <summary>Number of returned commentViewers entries.</summary>
         public int? CommentViewers { get; set; }
-        /// <summary>The contactLabels property</summary>
+        /// <summary>Number of returned contactLabels entries.</summary>
         public int? ContactLabels { get; set; }
-        /// <summary>The departments property</summary>
+        /// <summary>Number of returned departments entries.</summary>
         public int? Departments { get; set; }
-        /// <summary>The followUps property</summary>
-        public int? FollowUps { get; set; }
-        /// <summary>The groupCategories property</summary>
+        /// <summary>Number of returned groupCategories entries.</summary>
         public int? GroupCategories { get; set; }
-        /// <summary>The groupMeetingTemplates property</summary>
+        /// <summary>Number of returned groupMeetingTemplates entries.</summary>
         public int? GroupMeetingTemplates { get; set; }
-        /// <summary>The groupStatuses property</summary>
+        /// <summary>Number of returned groupStatuses entries.</summary>
         public int? GroupStatuses { get; set; }
-        /// <summary>The groupTypes property</summary>
+        /// <summary>Number of returned groupTypes entries.</summary>
         public int? GroupTypes { get; set; }
-        /// <summary>The growPaths property</summary>
+        /// <summary>Number of returned growPaths entries.</summary>
         public int? GrowPaths { get; set; }
-        /// <summary>The roles property</summary>
+        /// <summary>Number of returned roles entries.</summary>
         public int? Roles { get; set; }
-        /// <summary>The sexes property</summary>
+        /// <summary>Number of returned sexes entries.</summary>
         public int? Sexes { get; set; }
-        /// <summary>The statuses property</summary>
+        /// <summary>Number of returned statuses entries.</summary>
         public int? Statuses { get; set; }
-        /// <summary>The targetGroups property</summary>
+        /// <summary>Number of returned targetGroups entries.</summary>
         public int? TargetGroups { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_meta"/> and sets the default values.
@@ -74,7 +73,6 @@ namespace Fegmm.ChurchTools.Person.Masterdata
                 { "commentViewers", n => { CommentViewers = n.GetIntValue(); } },
                 { "contactLabels", n => { ContactLabels = n.GetIntValue(); } },
                 { "departments", n => { Departments = n.GetIntValue(); } },
-                { "followUps", n => { FollowUps = n.GetIntValue(); } },
                 { "groupCategories", n => { GroupCategories = n.GetIntValue(); } },
                 { "groupMeetingTemplates", n => { GroupMeetingTemplates = n.GetIntValue(); } },
                 { "groupStatuses", n => { GroupStatuses = n.GetIntValue(); } },
@@ -98,7 +96,6 @@ namespace Fegmm.ChurchTools.Person.Masterdata
             writer.WriteIntValue("commentViewers", CommentViewers);
             writer.WriteIntValue("contactLabels", ContactLabels);
             writer.WriteIntValue("departments", Departments);
-            writer.WriteIntValue("followUps", FollowUps);
             writer.WriteIntValue("groupCategories", GroupCategories);
             writer.WriteIntValue("groupMeetingTemplates", GroupMeetingTemplates);
             writer.WriteIntValue("groupStatuses", GroupStatuses);

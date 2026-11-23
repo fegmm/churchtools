@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The from property</summary>
+        /// <summary>Source field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? From { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string From { get; set; }
 #endif
-        /// <summary>The fromFilter property</summary>
+        /// <summary>Adapter-specific source-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FromFilter { get; set; }
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string FromFilter { get; set; }
 #endif
-        /// <summary>The others property</summary>
+        /// <summary>Adapter-specific JSON object or list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Others { get; set; }
@@ -38,7 +38,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public UntypedNode Others { get; set; }
 #endif
-        /// <summary>The to property</summary>
+        /// <summary>Target field name supported by the adapter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? To { get; set; }
@@ -46,7 +46,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string To { get; set; }
 #endif
-        /// <summary>The toFilter property</summary>
+        /// <summary>Adapter-specific target-field qualifier.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ToFilter { get; set; }
@@ -54,13 +54,13 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 #else
         public string ToFilter { get; set; }
 #endif
-        /// <summary>The valueMapping property</summary>
+        /// <summary>Adapter-specific JSON object or list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster_valueMapping? ValueMapping { get; set; }
+        public UntypedNode? ValueMapping { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster_valueMapping ValueMapping { get; set; }
+        public UntypedNode ValueMapping { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster"/> and sets the default values.
@@ -92,7 +92,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
                 { "others", n => { Others = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "to", n => { To = n.GetStringValue(); } },
                 { "toFilter", n => { ToFilter = n.GetStringValue(); } },
-                { "valueMapping", n => { ValueMapping = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster_valueMapping>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster_valueMapping.CreateFromDiscriminatorValue); } },
+                { "valueMapping", n => { ValueMapping = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -107,7 +107,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
             writer.WriteObjectValue<UntypedNode>("others", Others);
             writer.WriteStringValue("to", To);
             writer.WriteStringValue("toFilter", ToFilter);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item.WithDomainTypePutRequestBody_propertyMappingsESToMaster_valueMapping>("valueMapping", ValueMapping);
+            writer.WriteObjectValue<UntypedNode>("valueMapping", ValueMapping);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

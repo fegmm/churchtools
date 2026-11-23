@@ -7,15 +7,14 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Placeholders.Email
 {
-    /// <summary>
-    /// Entry in a recursive placeholder menu. Items with `items` are menu groups; items with `placeholder` and `label` are selectable placeholders.
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class EmailGetResponse_data : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Nested placeholder menu entries. Entries have the same shape as PlaceholderItem, but are documented without a recursive $ref because some OpenAPI tooling cannot resolve recursive schemas.</summary>
+        /// <summary>Selectable placeholders and further menu groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items>? Items { get; set; }
@@ -23,37 +22,13 @@ namespace Fegmm.ChurchTools.Placeholders.Email
 #else
         public List<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items> Items { get; set; }
 #endif
-        /// <summary>Translated label shown for a selectable placeholder</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Label { get; set; }
-#nullable restore
-#else
-        public string Label { get; set; }
-#endif
-        /// <summary>Optional shorter label shown in nested placeholder menus</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MenuLabel { get; set; }
-#nullable restore
-#else
-        public string MenuLabel { get; set; }
-#endif
-        /// <summary>Translated name of a placeholder menu group</summary>
+        /// <summary>Translated menu-section label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
 #nullable restore
 #else
         public string Name { get; set; }
-#endif
-        /// <summary>Placeholder expression to insert into a template</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Placeholder { get; set; }
-#nullable restore
-#else
-        public string Placeholder { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data"/> and sets the default values.
@@ -81,10 +56,7 @@ namespace Fegmm.ChurchTools.Placeholders.Email
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items>(global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "label", n => { Label = n.GetStringValue(); } },
-                { "menuLabel", n => { MenuLabel = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "placeholder", n => { Placeholder = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -95,10 +67,7 @@ namespace Fegmm.ChurchTools.Placeholders.Email
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items>("items", Items);
-            writer.WriteStringValue("label", Label);
-            writer.WriteStringValue("menuLabel", MenuLabel);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("placeholder", Placeholder);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

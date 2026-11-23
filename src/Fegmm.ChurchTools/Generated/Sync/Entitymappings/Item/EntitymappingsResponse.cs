@@ -7,12 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Entitymappings.Item
 {
-    /// <summary>
-    /// Mapping information between a ChurchTools entity and its corresponding entity in a third party system.
-    /// </summary>
     [Obsolete("This class is obsolete. Use EntitymappingsGetResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class EntitymappingsResponse : global::Fegmm.ChurchTools.Sync.Entitymappings.Item.EntitymappingsGetResponse, IParsable
+    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

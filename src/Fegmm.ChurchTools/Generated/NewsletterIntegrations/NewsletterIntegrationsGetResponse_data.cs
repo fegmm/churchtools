@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.NewsletterIntegrations
 {
+    /// <summary>
+    /// An active configured newsletter provider and the remote lists available for group mappings.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class NewsletterIntegrationsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The canCreateLists property</summary>
+        /// <summary>Whether this provider implementation supports creating a remote list from the group-mapping API.</summary>
         public bool? CanCreateLists { get; set; }
-        /// <summary>The doesDoubleOptIn property</summary>
+        /// <summary>Whether the provider integration itself uses double opt-in, distinct from the mapping’s ChurchTools optInRequired flag.</summary>
         public bool? DoesDoubleOptIn { get; set; }
-        /// <summary>The lists property</summary>
+        /// <summary>Remote lists in provider-returned order. Empty can mean no lists or a caught provider error; assigned lists remain included.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_lists>? Lists { get; set; }
@@ -26,14 +27,8 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
 #else
         public List<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_lists> Lists { get; set; }
 #endif
-        /// <summary>The provider property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Provider { get; set; }
-#nullable restore
-#else
-        public string Provider { get; set; }
-#endif
+        /// <summary>Canonical newsletter provider name. Availability depends on the installation configuration; discover active providers using GET /newsletter-integrations. The backend also accepts case variations but stores the supplied spelling.</summary>
+        public global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_provider? Provider { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -62,7 +57,7 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
                 { "canCreateLists", n => { CanCreateLists = n.GetBoolValue(); } },
                 { "doesDoubleOptIn", n => { DoesDoubleOptIn = n.GetBoolValue(); } },
                 { "lists", n => { Lists = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_lists>(global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_lists.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "provider", n => { Provider = n.GetStringValue(); } },
+                { "provider", n => { Provider = n.GetEnumValue<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_provider>(); } },
             };
         }
         /// <summary>
@@ -75,7 +70,7 @@ namespace Fegmm.ChurchTools.NewsletterIntegrations
             writer.WriteBoolValue("canCreateLists", CanCreateLists);
             writer.WriteBoolValue("doesDoubleOptIn", DoesDoubleOptIn);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_lists>("lists", Lists);
-            writer.WriteStringValue("provider", Provider);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.NewsletterIntegrations.NewsletterIntegrationsGetResponse_data_provider>("provider", Provider);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

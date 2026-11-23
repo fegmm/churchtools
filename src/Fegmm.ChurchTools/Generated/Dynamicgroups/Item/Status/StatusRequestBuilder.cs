@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
         {
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.gets the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Returns the stored refresh mode of an ordinary group. A missing/null stored status is returned as none. This is configuration, not the progress of an in-flight job or proof that the rules are valid. Requires churchcore administer persons. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse?> GetAsStatusGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.gets the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Returns the stored refresh mode of an ordinary group. A missing/null stored status is returned as none. This is configuration, not the progress of an in-flight job or proof that the rules are valid. Requires churchcore administer persons. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsStatusGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,15 +76,22 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.set the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Sets active, manual, inactive or none for an existing group. Requires churchcore administer persons. This does not run a refresh, delete stored rules or alter existing memberships. The mode is not checked against the presence or validity of a rule set, so an active group can subsequently fail to refresh. To remove rules as well, use DELETE /ruleset. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse?> PutAsStatusPutResponseAsync(global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -87,15 +103,22 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.set the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Sets active, manual, inactive or none for an existing group. Requires churchcore administer persons. This does not run a refresh, delete stored rules or alter existing memberships. The mode is not checked against the presence or validity of a rule set, so an active group can subsequently fail to refresh. To remove rules as well, use DELETE /ruleset. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsStatusPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -108,10 +131,15 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.Status404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Status.StatusResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.gets the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Returns the stored refresh mode of an ordinary group. A missing/null stored status is returned as none. This is configuration, not the progress of an in-flight job or proof that the rules are valid. Requires churchcore administer persons. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,10 +158,10 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Status
             return requestInfo;
         }
         /// <summary>
-        /// &gt; **Caution**: This is an preliminary API, and is subject to be changed.set the refresh status of a dynamic group* `active` the group is atomatically refreshed on a regular baseis* `inactive` the group is not refrehes automatically - note that inactive groups cannot even be refreshed manually* `manual` the group is refreshed only manally* `none` the group is not a dynamic group
+        /// Sets active, manual, inactive or none for an existing group. Requires churchcore administer persons. This does not run a refresh, delete stored rules or alter existing memberships. The mode is not checked against the presence or validity of a rule set, so an active group can subsequently fail to refresh. To remove rules as well, use DELETE /ruleset. The response is a flat object without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Set the refresh mode independently of the stored rule set. This does not evaluate or execute rules.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

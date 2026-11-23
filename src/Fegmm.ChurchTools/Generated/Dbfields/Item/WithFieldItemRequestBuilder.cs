@@ -39,10 +39,13 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
         }
         /// <summary>
-        /// Delete db field
+        /// Deletes a field definition, its physical database column and all values stored in that column; also removes its group-person-field mappings and custom selection table if present. Protected built-in fields cause a conflict.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error">When receiving a 404 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -53,14 +56,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error.CreateFromDiscriminatorValue },
+                { "409", global::Fegmm.ChurchTools.Dbfields.Item.WithField409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET DB Field
+        /// Returns one database-field definition, including its type, category and API key.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse?> GetAsWithFieldGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -71,14 +82,21 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET DB Field
+        /// Returns one database-field definition, including its type, category and API key.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithFieldGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,15 +108,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update db field
+        /// Updates a database-field definition. The existing field determines its type. Installation-created person fields can move between `f_address`, `f_church`, `f_category` and `f_datasecurity`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates an existing field. Only installation-created fields can change their name, active state, line ending and configured length. Type, nullability and column/key cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse?> PutAsWithFieldPutResponseAsync(global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -110,15 +135,22 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update db field
+        /// Updates a database-field definition. The existing field determines its type. Installation-created person fields can move between `f_address`, `f_church`, `f_category` and `f_datasecurity`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates an existing field. Only installation-created fields can change their name, active state, line ending and configured length. Type, nullability and column/key cannot be changed.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithFieldPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -131,10 +163,15 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Dbfields.Item.WithField403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dbfields.Item.WithField404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.WithFieldResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete db field
+        /// Deletes a field definition, its physical database column and all values stored in that column; also removes its group-person-field mappings and custom selection table if present. Protected built-in fields cause a conflict.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -149,11 +186,11 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// GET DB Field
+        /// Returns one database-field definition, including its type, category and API key.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -172,10 +209,10 @@ namespace Fegmm.ChurchTools.Dbfields.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update db field
+        /// Updates a database-field definition. The existing field determines its type. Installation-created person fields can move between `f_address`, `f_church`, `f_category` and `f_datasecurity`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Updates an existing field. Only installation-created fields can change their name, active state, line ending and configured length. Type, nullability and column/key cannot be changed.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

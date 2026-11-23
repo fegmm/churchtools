@@ -8,16 +8,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Item
 {
+    /// <summary>
+    /// Stored additional date for a series.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithStartDateGetResponse_data_meetingRequests_appointment_additions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
         public Date? Date { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of the stored recurrence entry.</summary>
         public int? Id { get; set; }
         /// <summary>The isRepeated property</summary>
         public bool? IsRepeated { get; set; }

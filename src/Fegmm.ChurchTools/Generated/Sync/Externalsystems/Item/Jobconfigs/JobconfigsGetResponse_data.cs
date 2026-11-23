@@ -7,64 +7,41 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 {
+    /// <summary>
+    /// Stored sync job configuration. master means ChurchTools; ES means the configured external system.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class JobconfigsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The autoScheduleEnabled property</summary>
+        /// <summary>Whether the periodic scheduler can start this job.</summary>
         public bool? AutoScheduleEnabled { get; set; }
-        /// <summary>The createBehaviorES property</summary>
+        /// <summary>Whether records may be created or updated.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorES? CreateBehaviorES { get; set; }
+        /// <summary>Whether records may be created or updated.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorMaster? CreateBehaviorMaster { get; set; }
+        /// <summary>Adapter-specific defaults for newly created records on this side.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? CreateBehaviorES { get; set; }
+        public UntypedNode? CreateDefaultsES { get; set; }
 #nullable restore
 #else
-        public string CreateBehaviorES { get; set; }
+        public UntypedNode CreateDefaultsES { get; set; }
 #endif
-        /// <summary>The createBehaviorMaster property</summary>
+        /// <summary>Adapter-specific defaults for newly created records on this side.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? CreateBehaviorMaster { get; set; }
+        public UntypedNode? CreateDefaultsMaster { get; set; }
 #nullable restore
 #else
-        public string CreateBehaviorMaster { get; set; }
+        public UntypedNode CreateDefaultsMaster { get; set; }
 #endif
-        /// <summary>The createDefaultsES property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? CreateDefaultsES { get; set; }
-#nullable restore
-#else
-        public List<string> CreateDefaultsES { get; set; }
-#endif
-        /// <summary>The createDefaultsMaster property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? CreateDefaultsMaster { get; set; }
-#nullable restore
-#else
-        public List<string> CreateDefaultsMaster { get; set; }
-#endif
-        /// <summary>The deleteBehaviorES property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DeleteBehaviorES { get; set; }
-#nullable restore
-#else
-        public string DeleteBehaviorES { get; set; }
-#endif
-        /// <summary>The deleteBehaviorMaster property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DeleteBehaviorMaster { get; set; }
-#nullable restore
-#else
-        public string DeleteBehaviorMaster { get; set; }
-#endif
-        /// <summary>The domainType property</summary>
+        /// <summary>How deletions are handled on the specified side: retain, archive or delete.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorES? DeleteBehaviorES { get; set; }
+        /// <summary>How deletions are handled on the specified side: retain, archive or delete.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorMaster? DeleteBehaviorMaster { get; set; }
+        /// <summary>Domain supported by the adapter, such as person. Job configuration accepts adapter-specific domain names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainType { get; set; }
@@ -72,7 +49,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 #else
         public string DomainType { get; set; }
 #endif
-        /// <summary>The externalSystem property</summary>
+        /// <summary>Configured external connection with masked access credentials.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_externalSystem? ExternalSystem { get; set; }
@@ -80,25 +57,13 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 #else
         public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_externalSystem ExternalSystem { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Job configuration ID</summary>
         public int? Id { get; set; }
-        /// <summary>The linkBehavior property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LinkBehavior { get; set; }
-#nullable restore
-#else
-        public string LinkBehavior { get; set; }
-#endif
-        /// <summary>The linkData property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LinkData { get; set; }
-#nullable restore
-#else
-        public string LinkData { get; set; }
-#endif
-        /// <summary>The name property</summary>
+        /// <summary>Whether matching records are linked: never, use an existing record, or merge when linking.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkBehavior? LinkBehavior { get; set; }
+        /// <summary>Which side supplies data: the most recently updated record, ChurchTools, or the external system.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkData? LinkData { get; set; }
+        /// <summary>Job display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -106,22 +71,10 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The updateBehavior property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UpdateBehavior { get; set; }
-#nullable restore
-#else
-        public string UpdateBehavior { get; set; }
-#endif
-        /// <summary>The updateData property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UpdateData { get; set; }
-#nullable restore
-#else
-        public string UpdateData { get; set; }
-#endif
+        /// <summary>Whether records may be created or updated.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateBehavior? UpdateBehavior { get; set; }
+        /// <summary>Which side supplies data: the most recently updated record, ChurchTools, or the external system.</summary>
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateData? UpdateData { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -148,20 +101,20 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "autoScheduleEnabled", n => { AutoScheduleEnabled = n.GetBoolValue(); } },
-                { "createBehaviorES", n => { CreateBehaviorES = n.GetStringValue(); } },
-                { "createBehaviorMaster", n => { CreateBehaviorMaster = n.GetStringValue(); } },
-                { "createDefaultsES", n => { CreateDefaultsES = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "createDefaultsMaster", n => { CreateDefaultsMaster = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "deleteBehaviorES", n => { DeleteBehaviorES = n.GetStringValue(); } },
-                { "deleteBehaviorMaster", n => { DeleteBehaviorMaster = n.GetStringValue(); } },
+                { "createBehaviorES", n => { CreateBehaviorES = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorES>(); } },
+                { "createBehaviorMaster", n => { CreateBehaviorMaster = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorMaster>(); } },
+                { "createDefaultsES", n => { CreateDefaultsES = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "createDefaultsMaster", n => { CreateDefaultsMaster = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "deleteBehaviorES", n => { DeleteBehaviorES = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorES>(); } },
+                { "deleteBehaviorMaster", n => { DeleteBehaviorMaster = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorMaster>(); } },
                 { "domainType", n => { DomainType = n.GetStringValue(); } },
                 { "externalSystem", n => { ExternalSystem = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_externalSystem>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_externalSystem.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "linkBehavior", n => { LinkBehavior = n.GetStringValue(); } },
-                { "linkData", n => { LinkData = n.GetStringValue(); } },
+                { "linkBehavior", n => { LinkBehavior = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkBehavior>(); } },
+                { "linkData", n => { LinkData = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkData>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "updateBehavior", n => { UpdateBehavior = n.GetStringValue(); } },
-                { "updateData", n => { UpdateData = n.GetStringValue(); } },
+                { "updateBehavior", n => { UpdateBehavior = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateBehavior>(); } },
+                { "updateData", n => { UpdateData = n.GetEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateData>(); } },
             };
         }
         /// <summary>
@@ -172,20 +125,20 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("autoScheduleEnabled", AutoScheduleEnabled);
-            writer.WriteStringValue("createBehaviorES", CreateBehaviorES);
-            writer.WriteStringValue("createBehaviorMaster", CreateBehaviorMaster);
-            writer.WriteCollectionOfPrimitiveValues<string>("createDefaultsES", CreateDefaultsES);
-            writer.WriteCollectionOfPrimitiveValues<string>("createDefaultsMaster", CreateDefaultsMaster);
-            writer.WriteStringValue("deleteBehaviorES", DeleteBehaviorES);
-            writer.WriteStringValue("deleteBehaviorMaster", DeleteBehaviorMaster);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorES>("createBehaviorES", CreateBehaviorES);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_createBehaviorMaster>("createBehaviorMaster", CreateBehaviorMaster);
+            writer.WriteObjectValue<UntypedNode>("createDefaultsES", CreateDefaultsES);
+            writer.WriteObjectValue<UntypedNode>("createDefaultsMaster", CreateDefaultsMaster);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorES>("deleteBehaviorES", DeleteBehaviorES);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_deleteBehaviorMaster>("deleteBehaviorMaster", DeleteBehaviorMaster);
             writer.WriteStringValue("domainType", DomainType);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_externalSystem>("externalSystem", ExternalSystem);
             writer.WriteIntValue("id", Id);
-            writer.WriteStringValue("linkBehavior", LinkBehavior);
-            writer.WriteStringValue("linkData", LinkData);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkBehavior>("linkBehavior", LinkBehavior);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_linkData>("linkData", LinkData);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("updateBehavior", UpdateBehavior);
-            writer.WriteStringValue("updateData", UpdateData);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateBehavior>("updateBehavior", UpdateBehavior);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.JobconfigsGetResponse_data_updateData>("updateData", UpdateData);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

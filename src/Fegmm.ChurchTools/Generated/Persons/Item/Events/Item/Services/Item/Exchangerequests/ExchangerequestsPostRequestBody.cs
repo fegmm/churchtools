@@ -14,62 +14,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The isArchived property</summary>
-        public bool? IsArchived { get; set; }
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_meta? Meta { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_meta Meta { get; set; }
-#endif
-        /// <summary>The requestedEvent property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedEvent? RequestedEvent { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedEvent RequestedEvent { get; set; }
-#endif
-        /// <summary>A person object includes all fields the logged in user may see depending on the security level. Additional DB fields, created by the admin, are also part of the response. Those fields have the same name as the column name.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedPerson? RequestedPerson { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedPerson RequestedPerson { get; set; }
-#endif
-        /// <summary>The requestedServiceId property</summary>
+        /// <summary>Target assignment to exchange with. Use eventServiceId from the candidates endpoint. ID of a concrete event-service assignment (service request), not the reusable service master-data ID from /services.</summary>
         public int? RequestedServiceId { get; set; }
-        /// <summary>The requestingEvent property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingEvent? RequestingEvent { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingEvent RequestingEvent { get; set; }
-#endif
-        /// <summary>A person object includes all fields the logged in user may see depending on the security level. Additional DB fields, created by the admin, are also part of the response. Those fields have the same name as the column name.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingPerson? RequestingPerson { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingPerson RequestingPerson { get; set; }
-#endif
-        /// <summary>The requestingServiceId property</summary>
-        public int? RequestingServiceId { get; set; }
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -95,16 +41,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_meta>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_meta.CreateFromDiscriminatorValue); } },
-                { "requestedEvent", n => { RequestedEvent = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedEvent>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedEvent.CreateFromDiscriminatorValue); } },
-                { "requestedPerson", n => { RequestedPerson = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedPerson>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedPerson.CreateFromDiscriminatorValue); } },
                 { "requestedServiceId", n => { RequestedServiceId = n.GetIntValue(); } },
-                { "requestingEvent", n => { RequestingEvent = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingEvent>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingEvent.CreateFromDiscriminatorValue); } },
-                { "requestingPerson", n => { RequestingPerson = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingPerson>(global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingPerson.CreateFromDiscriminatorValue); } },
-                { "requestingServiceId", n => { RequestingServiceId = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -114,16 +51,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("id", Id);
-            writer.WriteBoolValue("isArchived", IsArchived);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_meta>("meta", Meta);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedEvent>("requestedEvent", RequestedEvent);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestedPerson>("requestedPerson", RequestedPerson);
             writer.WriteIntValue("requestedServiceId", RequestedServiceId);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingEvent>("requestingEvent", RequestingEvent);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.ExchangerequestsPostRequestBody_requestingPerson>("requestingPerson", RequestingPerson);
-            writer.WriteIntValue("requestingServiceId", RequestingServiceId);
-            writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

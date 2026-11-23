@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Emails.Preview
         {
         }
         /// <summary>
-        /// Renders an email preview for one person by replacing placeholders in the given content and optional subject. A group and HTML template can be supplied to render group placeholders or template-based content.
+        /// Renders content and an optional subject for one person visible to the caller. No email is sent and no draft is saved. Content fragments are concatenated without separators; an optional template replaces its {{body}} tokens before placeholder expansion. groupId adds group and membership context and requires access to that group. The HTML template requires template-view permission, or permission to view automatic emails for the supplied group. Missing or inaccessible recipients return 404. The flat response always contains html and contains subject only when supplied. userId selects a placeholder acting context rather than a recipient and is handled differently by individual decorators; it is not an authenticated-user switch for the whole request.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Render one visible person’s email content for preview. This does not create a draft or send an email.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse?> PostAsPreviewPostResponseAsync(global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Emails.Preview
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Emails.Preview.Preview400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Emails.Preview.Preview403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Emails.Preview.Preview404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Renders an email preview for one person by replacing placeholders in the given content and optional subject. A group and HTML template can be supplied to render group placeholders or template-based content.
+        /// Renders content and an optional subject for one person visible to the caller. No email is sent and no draft is saved. Content fragments are concatenated without separators; an optional template replaces its {{body}} tokens before placeholder expansion. groupId adds group and membership context and requires access to that group. The HTML template requires template-view permission, or permission to view automatic emails for the supplied group. Missing or inaccessible recipients return 404. The flat response always contains html and contains subject only when supplied. userId selects a placeholder acting context rather than a recipient and is handled differently by individual decorators; it is not an authenticated-user switch for the whole request.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Emails.Preview.PreviewResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Render one visible person’s email content for preview. This does not create a draft or send an email.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Preview.Preview404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsPreviewPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Emails.Preview
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Preview.PreviewResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Preview.PreviewResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Emails.Preview.Preview400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Emails.Preview.Preview403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Emails.Preview.Preview404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Preview.PreviewResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Preview.PreviewResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Renders an email preview for one person by replacing placeholders in the given content and optional subject. A group and HTML template can be supplied to render group placeholders or template-based content.
+        /// Renders content and an optional subject for one person visible to the caller. No email is sent and no draft is saved. Content fragments are concatenated without separators; an optional template replaces its {{body}} tokens before placeholder expansion. groupId adds group and membership context and requires access to that group. The HTML template requires template-view permission, or permission to view automatic emails for the supplied group. Missing or inaccessible recipients return 404. The flat response always contains html and contains subject only when supplied. userId selects a placeholder acting context rather than a recipient and is handled differently by individual decorators; it is not an authenticated-user switch for the whole request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Render one visible person’s email content for preview. This does not create a draft or send an email.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

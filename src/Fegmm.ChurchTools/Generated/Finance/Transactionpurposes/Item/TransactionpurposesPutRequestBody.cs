@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Transactionpurposes.Item
 {
+    /// <summary>
+    /// Replacement preset, including the complete accountIds selection. Omitted costCenterId clears the linked cost center.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TransactionpurposesPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountIds property</summary>
+        /// <summary>Accounts offered for the other side of the posting. Duplicate IDs are collapsed; unknown IDs are currently omitted by the lookup. Supply existing accounts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountIds { get; set; }
@@ -22,11 +23,11 @@ namespace Fegmm.ChurchTools.Finance.Transactionpurposes.Item
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The costCenterId property</summary>
+        /// <summary>Optional cost center. Omitted or null removes it, including on update. If supplied, its period must match the fixed account and all resolved accountIds.</summary>
         public int? CostCenterId { get; set; }
-        /// <summary>The isIncome property</summary>
+        /// <summary>True for income presets, false for expense presets. Determines which side of a transaction uses purposeAccountId.</summary>
         public bool? IsIncome { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed display name. Names are not required to be unique.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -34,9 +35,9 @@ namespace Fegmm.ChurchTools.Finance.Transactionpurposes.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The purposeAccountId property</summary>
+        /// <summary>Fixed ledger account: the contra account for income, or the account for expenses. Its period must be open.</summary>
         public int? PurposeAccountId { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Required in creation and update.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactionpurposes.Item.TransactionpurposesPutRequestBody"/> and sets the default values.

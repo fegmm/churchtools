@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Group.Grouptypes
 {
-    /// <summary>A color in ChurchTools</summary>
+    /// <summary>ChurchTools color token used to display this group type; not a hexadecimal color code.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GrouptypesPostRequestBody_color
     {
@@ -50,6 +50,10 @@ namespace Fegmm.ChurchTools.Group.Grouptypes
         [EnumMember(Value = "fuchsia")]
         #pragma warning disable CS1591
         Fuchsia,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "gray")]
+        #pragma warning disable CS1591
+        Gray,
         #pragma warning restore CS1591
         [EnumMember(Value = "green")]
         #pragma warning disable CS1591

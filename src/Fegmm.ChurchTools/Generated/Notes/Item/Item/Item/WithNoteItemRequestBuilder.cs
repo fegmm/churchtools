@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
         {
         }
         /// <summary>
-        /// Delete a note.
+        /// Deletes the note and all its links, not only the link named in the URL. The handler ignores `domainType` and `domainId`. Authors can delete their notes without a fresh domain-access check. Non-authors need global `churchdb` write access, and the first stored link must be a person link; person and comment visibility are not checked. Other domains do not allow non-author deletion. `DELETE /notes/{noteId}` calls the same handler.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,15 +50,24 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a note
+        /// Updates a note owned by the current author. Only `noteId` selects the note; `domainId` does not verify its association. The shared text changes for every linked context, while visibility changes only on the first link matching `domainType`. No fresh domain or comment-category permission check is performed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces note text and visibility values for the first link matching the path `domainType`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse?> PutAsWithNotePutResponseAsync(global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,15 +79,24 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNotePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update a note
+        /// Updates a note owned by the current author. Only `noteId` selects the note; `domainId` does not verify its association. The shared text changes for every linked context, while visibility changes only on the first link matching `domainType`. No fresh domain or comment-category permission check is performed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNoteResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces note text and visibility values for the first link matching the path `domainType`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithNotePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,10 +109,16 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNoteResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNoteResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNote404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNoteResponse>(requestInfo, global::Fegmm.ChurchTools.Notes.Item.Item.Item.WithNoteResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a note.
+        /// Deletes the note and all its links, not only the link named in the URL. The handler ignores `domainType` and `domainId`. Authors can delete their notes without a fresh domain-access check. Non-authors need global `churchdb` write access, and the first stored link must be a person link; person and comment visibility are not checked. Other domains do not allow non-author deletion. `DELETE /notes/{noteId}` calls the same handler.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -106,14 +133,14 @@ namespace Fegmm.ChurchTools.Notes.Item.Item.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Update a note
+        /// Updates a note owned by the current author. Only `noteId` selects the note; `domainId` does not verify its association. The shared text changes for every linked context, while visibility changes only on the first link matching `domainType`. No fresh domain or comment-category permission check is performed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces note text and visibility values for the first link matching the path `domainType`.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

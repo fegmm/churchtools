@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline
         {
         }
         /// <summary>
-        /// Decline the specified service request.
+        /// Declines the current assignment, invalidates its `requestId` and returns a new unassigned record. Related exchange requests are deleted and notifications are sent. Assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse?> PostAsDeclinePostResponseAsync(global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclinePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Decline the specified service request.
+        /// Declines the current assignment, invalidates its `requestId` and returns a new unassigned record. Related exchange requests are deleted and notifications are sent. Assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclineResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsDeclinePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclineResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclineResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.Decline404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclineResponse>(requestInfo, global::Fegmm.ChurchTools.Events.Item.Servicerequests.Item.Decline.DeclineResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Decline the specified service request.
+        /// Declines the current assignment, invalidates its `requestId` and returns a new unassigned record. Related exchange requests are deleted and notifications are sent. Assigned persons need `allowDecline` unless another permission grants access.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -39,6 +39,8 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse?> PutAsCampusesPutResponseAsync(global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,7 +52,12 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update campus profile information
@@ -59,6 +66,8 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsCampusesPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,7 +80,12 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Profiles.Campuses.Item.Campuses404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesResponse>(requestInfo, global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update campus profile information

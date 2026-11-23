@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Assignment returned after undoing an acceptance or decline.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Servicerequests.Item.Undo.UndoPostResponse_data? Data { get; set; }

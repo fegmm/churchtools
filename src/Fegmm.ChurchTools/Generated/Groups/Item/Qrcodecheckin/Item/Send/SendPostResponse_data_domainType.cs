@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.Send
 {
+    /// <summary>Ticket domain for these routes.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum SendPostResponse_data_domainType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "group")]
         #pragma warning disable CS1591

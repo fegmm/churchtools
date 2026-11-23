@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Chat
 {
+    /// <summary>
+    /// Change chat activation for an event, optionally sending invitation emails.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ChatPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The enabled property</summary>
+        /// <summary>`true` starts or reactivates the event chat; `false` stops an existing chat.</summary>
         public bool? Enabled { get; set; }
-        /// <summary>The triggerChatInviteMail property</summary>
+        /// <summary>Send invitations to eligible event participants who cannot chat yet. This is independent of enabled: `true` can also send invitations when stopping the chat. Repeated requests can send invitations again.</summary>
         public bool? TriggerChatInviteMail { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Chat.ChatPostRequestBody"/> and sets the default values.
@@ -24,6 +25,7 @@ namespace Fegmm.ChurchTools.Events.Item.Chat
         public ChatPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            TriggerChatInviteMail = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

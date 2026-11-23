@@ -14,16 +14,24 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The formData property</summary>
+        /// <summary>Consent fields plus configured person fields by numeric field ID or modern field name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData>? FormData { get; set; }
+        public global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData? FormData { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData> FormData { get; set; }
+        public global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData FormData { get; set; }
 #endif
-        /// <summary>If specified, this indicates with existing person the new account should be linked to.</summary>
+        /// <summary>Eligible existing person to link; without it, a new person is created.</summary>
         public int? PersonId { get; set; }
+        /// <summary>Same token used for email confirmation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Token { get; set; }
+#nullable restore
+#else
+        public string Token { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -49,8 +57,9 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "formData", n => { FormData = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData>(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "formData", n => { FormData = n.GetObjectValue<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData>(global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData.CreateFromDiscriminatorValue); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
+                { "token", n => { Token = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -60,8 +69,9 @@ namespace Fegmm.ChurchTools.Registrations.Item.ConvertNamespace
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData>("formData", FormData);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrations.Item.ConvertNamespace.ConvertPostRequestBody_formData>("formData", FormData);
             writer.WriteIntValue("personId", PersonId);
+            writer.WriteStringValue("token", Token);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

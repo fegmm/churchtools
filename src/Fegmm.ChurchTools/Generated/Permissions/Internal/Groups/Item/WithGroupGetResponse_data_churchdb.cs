@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
 {
     /// <summary>
-    /// Group Internal Permission, which Affect a Person
+    /// Group-internal permission values from the churchdb module.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithGroupGetResponse_data_churchdb : IAdditionalDataHolder, IParsable
@@ -48,7 +48,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
         public bool? PlusCreatePostGroupIntern { get; set; }
         /// <summary>The plus_createPostGroupVisible property</summary>
         public bool? PlusCreatePostGroupVisible { get; set; }
-        /// <summary>The plus_createPosts property</summary>
+        /// <summary>Legacy derived flag, returned by the single-group endpoint as the conjunction of +create post group intern and +create post group visible. Not added by the all-groups endpoint.</summary>
         public bool? PlusCreatePosts { get; set; }
         /// <summary>The plus_doFollowup property</summary>
         public bool? PlusDoFollowup { get; set; }
@@ -60,22 +60,22 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
         public bool? PlusEditGroupBasicSettings { get; set; }
         /// <summary>Use &quot;edit group member fields&quot; instead.</summary>
         [Obsolete("")]
-        public double? PlusEditGroupFields { get; set; }
+        public int? PlusEditGroupFields { get; set; }
         /// <summary>The plus_editGroupHierarchy property</summary>
         public bool? PlusEditGroupHierarchy { get; set; }
         /// <summary>The plus_editGroupInfos property</summary>
         public bool? PlusEditGroupInfos { get; set; }
         /// <summary>The plus_editGroupMemberFields property</summary>
-        public double? PlusEditGroupMemberFields { get; set; }
-        /// <summary>Use &quot;+edit basic group memberships&quot; instead.</summary>
+        public int? PlusEditGroupMemberFields { get; set; }
+        /// <summary>Compatibility flag derived from +edit basic group memberships OR +edit group member fields.</summary>
         [Obsolete("")]
         public bool? PlusEditGroupMemberships { get; set; }
         /// <summary>The plus_editGroupmemberstatus property</summary>
         public bool? PlusEditGroupmemberstatus { get; set; }
         /// <summary>The plus_editOwnGroupMemberFields property</summary>
-        public double? PlusEditOwnGroupMemberFields { get; set; }
+        public int? PlusEditOwnGroupMemberFields { get; set; }
         /// <summary>The plus_editPersonFieldsOfGroupMembers property</summary>
-        public double? PlusEditPersonFieldsOfGroupMembers { get; set; }
+        public int? PlusEditPersonFieldsOfGroupMembers { get; set; }
         /// <summary>Use &quot;+edit person fields of group members&quot; instead.</summary>
         [Obsolete("")]
         public bool? PlusEditPersons { get; set; }
@@ -92,27 +92,27 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
         /// <summary>The plus_removeFromGroup property</summary>
         public bool? PlusRemoveFromGroup { get; set; }
         /// <summary>The plus_seeGroup property</summary>
-        public double? PlusSeeGroup { get; set; }
+        public int? PlusSeeGroup { get; set; }
         /// <summary>The plus_seeGroupMemberFields property</summary>
-        public double? PlusSeeGroupMemberFields { get; set; }
+        public int? PlusSeeGroupMemberFields { get; set; }
         /// <summary>The plus_seeGroupTags property</summary>
         public bool? PlusSeeGroupTags { get; set; }
         /// <summary>The plus_seeHiddenGroup property</summary>
         public bool? PlusSeeHiddenGroup { get; set; }
         /// <summary>The plus_seeOwnGroupMemberFields property</summary>
-        public double? PlusSeeOwnGroupMemberFields { get; set; }
+        public int? PlusSeeOwnGroupMemberFields { get; set; }
         /// <summary>The plus_seePersons property</summary>
-        public double? PlusSeePersons { get; set; }
+        public int? PlusSeePersons { get; set; }
         /// <summary>The plus_seeTags property</summary>
         public bool? PlusSeeTags { get; set; }
         /// <summary>The plus_viewHistory property</summary>
         public bool? PlusViewHistory { get; set; }
         /// <summary>Use &quot;+edit own group member fields&quot; instead.</summary>
         [Obsolete("")]
-        public double? WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields { get; set; }
+        public int? WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields { get; set; }
         /// <summary>Use &quot;+see group member fields&quot; instead.</summary>
         [Obsolete("")]
-        public double? WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields { get; set; }
+        public int? WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Groups.Item.WithGroupGetResponse_data_churchdb"/> and sets the default values.
         /// </summary>
@@ -156,14 +156,14 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
                 { "+do group meeting", n => { PlusDoGroupMeeting = n.GetBoolValue(); } },
                 { "+edit basic group memberships", n => { PlusEditBasicGroupMemberships = n.GetBoolValue(); } },
                 { "+edit group basic settings", n => { PlusEditGroupBasicSettings = n.GetBoolValue(); } },
-                { "+edit group fields", n => { PlusEditGroupFields = n.GetDoubleValue(); } },
+                { "+edit group fields", n => { PlusEditGroupFields = n.GetIntValue(); } },
                 { "+edit group hierarchy", n => { PlusEditGroupHierarchy = n.GetBoolValue(); } },
                 { "+edit group infos", n => { PlusEditGroupInfos = n.GetBoolValue(); } },
-                { "+edit group member fields", n => { PlusEditGroupMemberFields = n.GetDoubleValue(); } },
+                { "+edit group member fields", n => { PlusEditGroupMemberFields = n.GetIntValue(); } },
                 { "+edit group memberships", n => { PlusEditGroupMemberships = n.GetBoolValue(); } },
                 { "+edit groupmemberstatus", n => { PlusEditGroupmemberstatus = n.GetBoolValue(); } },
-                { "+edit own group member fields", n => { PlusEditOwnGroupMemberFields = n.GetDoubleValue(); } },
-                { "+edit person fields of group members", n => { PlusEditPersonFieldsOfGroupMembers = n.GetDoubleValue(); } },
+                { "+edit own group member fields", n => { PlusEditOwnGroupMemberFields = n.GetIntValue(); } },
+                { "+edit person fields of group members", n => { PlusEditPersonFieldsOfGroupMembers = n.GetIntValue(); } },
                 { "+edit persons", n => { PlusEditPersons = n.GetBoolValue(); } },
                 { "+exit group", n => { PlusExitGroup = n.GetBoolValue(); } },
                 { "+export group members", n => { PlusExportGroupMembers = n.GetBoolValue(); } },
@@ -171,16 +171,16 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
                 { "+invite person", n => { PlusInvitePerson = n.GetBoolValue(); } },
                 { "+mail group members", n => { PlusMailGroupMembers = n.GetBoolValue(); } },
                 { "+remove from group", n => { PlusRemoveFromGroup = n.GetBoolValue(); } },
-                { "+see group", n => { PlusSeeGroup = n.GetDoubleValue(); } },
-                { "+see group member fields", n => { PlusSeeGroupMemberFields = n.GetDoubleValue(); } },
+                { "+see group", n => { PlusSeeGroup = n.GetIntValue(); } },
+                { "+see group member fields", n => { PlusSeeGroupMemberFields = n.GetIntValue(); } },
                 { "+see group tags", n => { PlusSeeGroupTags = n.GetBoolValue(); } },
                 { "+see hidden group", n => { PlusSeeHiddenGroup = n.GetBoolValue(); } },
-                { "+see own group member fields", n => { PlusSeeOwnGroupMemberFields = n.GetDoubleValue(); } },
-                { "+see persons", n => { PlusSeePersons = n.GetDoubleValue(); } },
+                { "+see own group member fields", n => { PlusSeeOwnGroupMemberFields = n.GetIntValue(); } },
+                { "+see persons", n => { PlusSeePersons = n.GetIntValue(); } },
                 { "+see tags", n => { PlusSeeTags = n.GetBoolValue(); } },
                 { "+view history", n => { PlusViewHistory = n.GetBoolValue(); } },
-                { "+edit own groupmemberfields", n => { WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields = n.GetDoubleValue(); } },
-                { "+see groupmemberfields", n => { WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields = n.GetDoubleValue(); } },
+                { "+edit own groupmemberfields", n => { WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields = n.GetIntValue(); } },
+                { "+see groupmemberfields", n => { WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -208,14 +208,14 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
             writer.WriteBoolValue("+do group meeting", PlusDoGroupMeeting);
             writer.WriteBoolValue("+edit basic group memberships", PlusEditBasicGroupMemberships);
             writer.WriteBoolValue("+edit group basic settings", PlusEditGroupBasicSettings);
-            writer.WriteDoubleValue("+edit group fields", PlusEditGroupFields);
+            writer.WriteIntValue("+edit group fields", PlusEditGroupFields);
             writer.WriteBoolValue("+edit group hierarchy", PlusEditGroupHierarchy);
             writer.WriteBoolValue("+edit group infos", PlusEditGroupInfos);
-            writer.WriteDoubleValue("+edit group member fields", PlusEditGroupMemberFields);
+            writer.WriteIntValue("+edit group member fields", PlusEditGroupMemberFields);
             writer.WriteBoolValue("+edit group memberships", PlusEditGroupMemberships);
             writer.WriteBoolValue("+edit groupmemberstatus", PlusEditGroupmemberstatus);
-            writer.WriteDoubleValue("+edit own group member fields", PlusEditOwnGroupMemberFields);
-            writer.WriteDoubleValue("+edit person fields of group members", PlusEditPersonFieldsOfGroupMembers);
+            writer.WriteIntValue("+edit own group member fields", PlusEditOwnGroupMemberFields);
+            writer.WriteIntValue("+edit person fields of group members", PlusEditPersonFieldsOfGroupMembers);
             writer.WriteBoolValue("+edit persons", PlusEditPersons);
             writer.WriteBoolValue("+exit group", PlusExitGroup);
             writer.WriteBoolValue("+export group members", PlusExportGroupMembers);
@@ -223,16 +223,16 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Groups.Item
             writer.WriteBoolValue("+invite person", PlusInvitePerson);
             writer.WriteBoolValue("+mail group members", PlusMailGroupMembers);
             writer.WriteBoolValue("+remove from group", PlusRemoveFromGroup);
-            writer.WriteDoubleValue("+see group", PlusSeeGroup);
-            writer.WriteDoubleValue("+see group member fields", PlusSeeGroupMemberFields);
+            writer.WriteIntValue("+see group", PlusSeeGroup);
+            writer.WriteIntValue("+see group member fields", PlusSeeGroupMemberFields);
             writer.WriteBoolValue("+see group tags", PlusSeeGroupTags);
             writer.WriteBoolValue("+see hidden group", PlusSeeHiddenGroup);
-            writer.WriteDoubleValue("+see own group member fields", PlusSeeOwnGroupMemberFields);
-            writer.WriteDoubleValue("+see persons", PlusSeePersons);
+            writer.WriteIntValue("+see own group member fields", PlusSeeOwnGroupMemberFields);
+            writer.WriteIntValue("+see persons", PlusSeePersons);
             writer.WriteBoolValue("+see tags", PlusSeeTags);
             writer.WriteBoolValue("+view history", PlusViewHistory);
-            writer.WriteDoubleValue("+edit own groupmemberfields", WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields);
-            writer.WriteDoubleValue("+see groupmemberfields", WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields);
+            writer.WriteIntValue("+edit own groupmemberfields", WithGroupGetResponseDataChurchdbPlusEditOwnGroupmemberfields);
+            writer.WriteIntValue("+see groupmemberfields", WithGroupGetResponseDataChurchdbPlusSeeGroupmemberfields);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

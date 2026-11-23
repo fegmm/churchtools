@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Event.Masterdata
         {
         }
         /// <summary>
-        /// The master data are the backbone of ChurchTools. This endpoint returns all data for that module to work with. Different endpoints don&apos;t include the master data directly but only state the ID for this data and this endpoint provides the data with all its details.
+        /// Returns six complete reference-data lists for the Event module together with their individual counts in `meta`. All lists are present and unpaginated; receiving a record does not grant permission to use or edit it. Song categories and sources have no guaranteed list order.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Event.Masterdata.Masterdata403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse?> GetAsMasterdataGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +49,19 @@ namespace Fegmm.ChurchTools.Event.Masterdata
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Event.Masterdata.Masterdata403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The master data are the backbone of ChurchTools. This endpoint returns all data for that module to work with. Different endpoints don&apos;t include the master data directly but only state the ID for this data and this endpoint provides the data with all its details.
+        /// Returns six complete reference-data lists for the Event module together with their individual counts in `meta`. All lists are present and unpaginated; receiving a record does not grant permission to use or edit it. Song categories and sources have no guaranteed list order.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Event.Masterdata.MasterdataResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Event.Masterdata.Masterdata403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMasterdataGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +73,14 @@ namespace Fegmm.ChurchTools.Event.Masterdata
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataResponse>(requestInfo, global::Fegmm.ChurchTools.Event.Masterdata.MasterdataResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Event.Masterdata.Masterdata403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataResponse>(requestInfo, global::Fegmm.ChurchTools.Event.Masterdata.MasterdataResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The master data are the backbone of ChurchTools. This endpoint returns all data for that module to work with. Different endpoints don&apos;t include the master data directly but only state the ID for this data and this endpoint provides the data with all its details.
+        /// Returns six complete reference-data lists for the Event module together with their individual counts in `meta`. All lists are present and unpaginated; receiving a record does not grant permission to use or edit it. Song categories and sources have no guaranteed list order.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

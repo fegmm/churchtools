@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The status property</summary>
+        /// <summary>Attendance state after revoking the check-in.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberDeleteRequestBody_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberDeleteRequestBody"/> and sets the default values.
@@ -22,6 +22,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item
         public WithMemberDeleteRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Status = global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberDeleteRequestBody_status.Absent;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

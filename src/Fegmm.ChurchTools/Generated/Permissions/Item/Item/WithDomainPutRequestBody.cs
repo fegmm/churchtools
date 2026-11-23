@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Item.Item
 {
+    /// <summary>
+    /// Add or update stored assignment rows. This is not full replacement of the owner’s permissions. Path parameters identify the source owner.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithDomainPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Numeric permission key to grant or revoke. For status, person and group_type_role domains this must be lower than 10000. Auth ID 10127 is no longer supported.</summary>
+        /// <summary>Permission ID. status and person require values below 10000. Role domains also accept internal permission IDs. 10127 is obsolete and returns 410.</summary>
         public int? AuthId { get; set; }
-        /// <summary>Optional permission data IDs. Omit for unrestricted data access.</summary>
+        /// <summary>Selections to add/update. Omission, null or [] writes a null-data row, normally used for boolean permissions. Use [-1] for unrestricted selection access. Existing other selections remain. If a -1 row already exists for this key/inheritance mode, any nonempty request currently returns without changing rows, type or reason.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? DataId { get; set; }
@@ -24,9 +25,9 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
 #else
         public List<int?> DataId { get; set; }
 #endif
-        /// <summary>Whether the permission is inherited. Only group_role and group_type_role permissions may be inherited.</summary>
+        /// <summary>Select inherited-source rows when true, otherwise direct rows. Only role domains allow true.</summary>
         public bool? IsInherited { get; set; }
-        /// <summary>Optional reason why this permission is assigned</summary>
+        /// <summary>Trimmed optional explanation. Empty/whitespace input becomes null. No maximum length is validated by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get; set; }
@@ -34,7 +35,7 @@ namespace Fegmm.ChurchTools.Permissions.Item.Item
 #else
         public string Reason { get; set; }
 #endif
-        /// <summary>Whether to grant or revoke this permission. Revoked permissions are only supported for group_role permissions.</summary>
+        /// <summary>Grant a permission, or revoke a contribution for a concrete group_role. revoke is rejected for all other source domains.</summary>
         public global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainPutRequestBody_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Item.Item.WithDomainPutRequestBody"/> and sets the default values.

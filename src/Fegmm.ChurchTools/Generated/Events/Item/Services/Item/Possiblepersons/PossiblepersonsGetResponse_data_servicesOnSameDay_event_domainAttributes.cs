@@ -14,14 +14,8 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The startDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? StartDate { get; set; }
-#nullable restore
-#else
-        public string StartDate { get; set; }
-#endif
+        /// <summary>Start of this service-planning event.</summary>
+        public DateTimeOffset? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons.PossiblepersonsGetResponse_data_servicesOnSameDay_event_domainAttributes"/> and sets the default values.
         /// </summary>
@@ -47,7 +41,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "startDate", n => { StartDate = n.GetStringValue(); } },
+                { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +51,7 @@ namespace Fegmm.ChurchTools.Events.Item.Services.Item.Possiblepersons
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("startDate", StartDate);
+            writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

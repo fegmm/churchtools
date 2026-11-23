@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A color in ChurchTools</summary>
+        /// <summary>Stored semantic color, or `basic` when no color is stored.</summary>
         public global::Fegmm.ChurchTools.Groups.GroupsGetResponse_data_tags_color? Color { get; set; }
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

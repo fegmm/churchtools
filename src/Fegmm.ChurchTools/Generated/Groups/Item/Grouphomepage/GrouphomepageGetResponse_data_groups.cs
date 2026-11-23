@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public bool? AutoAccept { get; set; }
         /// <summary>Indicates if the current user (either logged in or not) can sign up. This summarizes the information in signUpConditions.</summary>
         public bool? CanSignUp { get; set; }
-        /// <summary>Lists all (direct) child group IDs for the current group.</summary>
+        /// <summary>Direct active, non-hidden hierarchy child IDs. These are not re-filtered against displayed groups and can reference a group excluded by page depth/public eligibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Children { get; set; }
@@ -29,8 +29,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #else
         public List<int?> Children { get; set; }
 #endif
-        /// <summary>Current number of members in the group.</summary>
+        /// <summary>Occupied seats, accounting for membership status and role seat-counting rules; not necessarily the number of membership rows.</summary>
         public int? CurrentMemberCount { get; set; }
+        /// <summary>Compatibility aliases emitted by the transformer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_Deprecated Deprecated { get; set; }
+#endif
         /// <summary>The public group ID.</summary>
         public int? Id { get; set; }
         /// <summary>General information about the group.</summary>
@@ -79,6 +87,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpConditions SignUpConditions { get; set; }
 #endif
+        /// <summary>Whether a normal signup occupies a seat, based on its assigned role and membership status.</summary>
+        public bool? SignUpCountsTowardsSeats { get; set; }
         /// <summary>Text which can be displayed as a headline for the sign up section</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,7 +97,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #else
         public string SignUpHeadline { get; set; }
 #endif
-        /// <summary>Lists all persons the current user is allowed to sign up for. This includes spouses, children below the age of 16 and all persons with the same email address.</summary>
+        /// <summary>Only returned by the single-public-group detail endpoint, not by a homepage list. Eligible persons depend on the signed-in user and signup settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons>? SignUpPersons { get; set; }
@@ -127,6 +137,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
                 { "canSignUp", n => { CanSignUp = n.GetBoolValue(); } },
                 { "children", n => { Children = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "currentMemberCount", n => { CurrentMemberCount = n.GetIntValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_Deprecated>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_Deprecated.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "information", n => { Information = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_information>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_information.CreateFromDiscriminatorValue); } },
                 { "maxMemberCount", n => { MaxMemberCount = n.GetIntValue(); } },
@@ -138,6 +149,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
                 { "settings", n => { Settings = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings.CreateFromDiscriminatorValue); } },
                 { "showPublicCannotViewGroup", n => { ShowPublicCannotViewGroup = n.GetBoolValue(); } },
                 { "signUpConditions", n => { SignUpConditions = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpConditions>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpConditions.CreateFromDiscriminatorValue); } },
+                { "signUpCountsTowardsSeats", n => { SignUpCountsTowardsSeats = n.GetBoolValue(); } },
                 { "signUpHeadline", n => { SignUpHeadline = n.GetStringValue(); } },
                 { "signUpPersons", n => { SignUpPersons = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "waitinglistMaxPersons", n => { WaitinglistMaxPersons = n.GetIntValue(); } },
@@ -155,6 +167,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             writer.WriteBoolValue("canSignUp", CanSignUp);
             writer.WriteCollectionOfPrimitiveValues<int?>("children", Children);
             writer.WriteIntValue("currentMemberCount", CurrentMemberCount);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_Deprecated>("@deprecated", Deprecated);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_information>("information", Information);
             writer.WriteIntValue("maxMemberCount", MaxMemberCount);
@@ -166,6 +179,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings>("settings", Settings);
             writer.WriteBoolValue("showPublicCannotViewGroup", ShowPublicCannotViewGroup);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpConditions>("signUpConditions", SignUpConditions);
+            writer.WriteBoolValue("signUpCountsTowardsSeats", SignUpCountsTowardsSeats);
             writer.WriteStringValue("signUpHeadline", SignUpHeadline);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons>("signUpPersons", SignUpPersons);
             writer.WriteIntValue("waitinglistMaxPersons", WaitinglistMaxPersons);

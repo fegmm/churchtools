@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\jobconfigs\{jobId}\start
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\jobconfigs\{jobId}\start
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StartRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public StartRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs/{jobId}/start", pathParameters)
+        public StartRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs/{jobId}/start", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,18 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public StartRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs/{jobId}/start", rawUrl)
+        public StartRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs/{jobId}/start", rawUrl)
         {
         }
         /// <summary>
-        /// Start Execution of specific Job Configuration.
+        /// Schedules the configuration as a background job. A `204` response confirms scheduling, not successful synchronization. Inspect `/sync/executions` and `/sync/logs` for progress. Requires an enabled license or active trial.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task PostAsync(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.StartPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -49,10 +52,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.Start404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Start Execution of specific Job Configuration.
+        /// Schedules the configuration as a background job. A `204` response confirms scheduling, not successful synchronization. Inspect `/sync/executions` and `/sync/logs` for progress. Requires an enabled license or active trial.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -69,6 +78,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }

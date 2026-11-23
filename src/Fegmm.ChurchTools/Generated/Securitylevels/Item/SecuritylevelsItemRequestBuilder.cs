@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SecuritylevelsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/securitylevels/{id}{?forcereorder*}", pathParameters)
+        public SecuritylevelsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/securitylevels/{id}{?dry_run*,expectedName*,forcereorder*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SecuritylevelsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/securitylevels/{id}{?forcereorder*}", rawUrl)
+        public SecuritylevelsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/securitylevels/{id}{?dry_run*,expectedName*,forcereorder*}", rawUrl)
         {
         }
         /// <summary>
@@ -37,38 +37,62 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Securitylevels.Item.Securitylevels409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder.SecuritylevelsItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder.SecuritylevelsItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "409", global::Fegmm.ChurchTools.Securitylevels.Item.Securitylevels409Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a particular Security Level
+        /// Returns the security level in `data`. The same entity fields are also returned at the top level for backward compatibility. New consumers should use `data`.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse?> GetAsSecuritylevelsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse> GetAsSecuritylevelsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Change the Security Level
+        /// Returns the security level in `data`. The same entity fields are also returned at the top level for backward compatibility. New consumers should use `data`.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This method is obsolete. Use GetAsSecuritylevelsGetResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse>(requestInfo, global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Changes the security level. Returns the updated security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. ID changes must preserve the relative order of all existing security levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPatchResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -88,7 +112,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPatchResponse>(requestInfo, global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Change the Security Level
+        /// Changes the security level. Returns the updated security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. ID changes must preserve the relative order of all existing security levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -109,7 +133,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse>(requestInfo, global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new Security level
+        /// Creates a security level. Returns the created security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. Choose a free ID between `1` and `99997` to insert a level without renumbering existing levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -129,7 +153,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new Security level
+        /// Creates a security level. Returns the created security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. Choose a free ID between `1` and `99997` to insert a level without renumbering existing levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -156,19 +180,20 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder.SecuritylevelsItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder.SecuritylevelsItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Get a particular Security Level
+        /// Returns the security level in `data`. The same entity fields are also returned at the top level for backward compatibility. New consumers should use `data`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -183,10 +208,11 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
-        /// Change the Security Level
+        /// Changes the security level. Returns the updated security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. ID changes must preserve the relative order of all existing security levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -208,7 +234,7 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
             return requestInfo;
         }
         /// <summary>
-        /// Create a new Security level
+        /// Creates a security level. Returns the created security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. Choose a free ID between `1` and `99997` to insert a level without renumbering existing levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -239,11 +265,31 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
             return new global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Delete a security level
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SecuritylevelsItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>If set to true, the deletion is simulated but nothing will be deleted.</summary>
+            [QueryParameter("dry_run")]
+            public bool? DryRun { get; set; }
+            /// <summary>Original name from the loaded level; a mismatch rejects the request with 409.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("expectedName")]
+            public string? ExpectedName { get; set; }
+#nullable restore
+#else
+            [QueryParameter("expectedName")]
+            public string ExpectedName { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class SecuritylevelsItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class SecuritylevelsItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Securitylevels.Item.SecuritylevelsItemRequestBuilder.SecuritylevelsItemRequestBuilderDeleteQueryParameters>
         {
         }
         /// <summary>
@@ -255,12 +301,13 @@ namespace Fegmm.ChurchTools.Securitylevels.Item
         {
         }
         /// <summary>
-        /// Change the Security Level
+        /// Changes the security level. Returns the updated security level in `data`, with the same entity fields also returned at the top level for backward compatibility. New consumers should use `data`. ID changes must preserve the relative order of all existing security levels. Requires &quot;edit masterdata&quot; in &quot;churchdb&quot;.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SecuritylevelsItemRequestBuilderPatchQueryParameters 
         {
-            /// <summary>Need to be true, if securitylevel shall be reordered</summary>
+            /// <summary>Ignored; changes to the hierarchy are always rejected.</summary>
+            [Obsolete("")]
             [QueryParameter("forcereorder")]
             public bool? Forcereorder { get; set; }
         }

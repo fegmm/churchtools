@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>If `true` no records will be changed, deleted, linked, created. Default: `false`</summary>
+        /// <summary>Schedule a dry run; the worker is instructed not to change synchronized records.</summary>
         public bool? IsDryRun { get; set; }
-        /// <summary>If `true` configuration is validated. Default: `false`</summary>
+        /// <summary>Schedule configuration validation only.</summary>
         public bool? IsValidationOnly { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start.StartPostRequestBody"/> and sets the default values.
@@ -24,6 +24,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Start
         public StartPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsDryRun = false;
+            IsValidationOnly = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

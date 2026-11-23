@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 {
+    /// <summary>
+    /// A role definition and a limited preview of its active, visible group members. Roles without matching members have an empty members array.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MemberpreviewGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The members property</summary>
+        /// <summary>Members selected for this role, limited by members_per_role. Entries omit fields, personFields and optional newsletter/tag enrichments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members>? Members { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberpreview
 #else
         public List<global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_members> Members { get; set; }
 #endif
-        /// <summary>The role property</summary>
+        /// <summary>Role definition for the group type. Its id matches groupTypeRoleId on each member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberpreview.MemberpreviewGetResponse_data_role? Role { get; set; }

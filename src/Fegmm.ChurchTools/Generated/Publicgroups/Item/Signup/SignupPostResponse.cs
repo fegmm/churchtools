@@ -22,6 +22,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
 #else
         public string GroupHomepageHash { get; set; }
 #endif
+        /// <summary>Neutral notice that the anonymous requester should check their email. It does not disclose whether a person matched.</summary>
+        public bool? VerificationNotice { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse"/> and sets the default values.
         /// </summary>
@@ -48,6 +50,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "groupHomepageHash", n => { GroupHomepageHash = n.GetStringValue(); } },
+                { "verificationNotice", n => { VerificationNotice = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -58,6 +61,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("groupHomepageHash", GroupHomepageHash);
+            writer.WriteBoolValue("verificationNotice", VerificationNotice);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

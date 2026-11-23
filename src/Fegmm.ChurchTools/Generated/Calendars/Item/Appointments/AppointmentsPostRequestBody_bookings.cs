@@ -7,20 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 {
+    /// <summary>
+    /// Book one resource for the appointment and its recurrence pattern. leadTimeMinutes and afterwardMinutes extend the resource reservation around each occurrence.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsPostRequestBody_bookings : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Minutes after the appointment, the resource is blocked. Max is one day, 1440 minutes</summary>
+        /// <summary>Minutes after the appointment during which the resource is blocked.</summary>
         public int? AfterwardMinutes { get; set; }
-        /// <summary>Minutes before the appointment, the resource is blocked. Max is two weeks, 20160 minutes</summary>
+        /// <summary>Minutes before the appointment during which the resource is blocked.</summary>
         public int? LeadTimeMinutes { get; set; }
-        /// <summary>The resourceId property</summary>
+        /// <summary>The quantity property</summary>
+        public int? Quantity { get; set; }
+        /// <summary>ID of the resource to reserve; use each resource only once.</summary>
         public int? ResourceId { get; set; }
-        /// <summary>1 = PENDING, 2 = CONFIRMED, 3 = CANCELED</summary>
+        /// <summary>Resource booking state: 1 = pending, 2 = approved, 3 = rejected. The requested state is subject to booking permissions.</summary>
         public int? StatusId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_bookings"/> and sets the default values.
@@ -28,6 +31,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
         public AppointmentsPostRequestBody_bookings()
         {
             AdditionalData = new Dictionary<string, object>();
+            Quantity = 1;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,6 +53,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             {
                 { "afterwardMinutes", n => { AfterwardMinutes = n.GetIntValue(); } },
                 { "leadTimeMinutes", n => { LeadTimeMinutes = n.GetIntValue(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "resourceId", n => { ResourceId = n.GetIntValue(); } },
                 { "statusId", n => { StatusId = n.GetIntValue(); } },
             };
@@ -62,6 +67,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("afterwardMinutes", AfterwardMinutes);
             writer.WriteIntValue("leadTimeMinutes", LeadTimeMinutes);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteIntValue("resourceId", ResourceId);
             writer.WriteIntValue("statusId", StatusId);
             writer.WriteAdditionalData(AdditionalData);

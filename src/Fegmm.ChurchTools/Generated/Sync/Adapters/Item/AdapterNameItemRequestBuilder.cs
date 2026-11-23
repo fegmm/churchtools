@@ -27,7 +27,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AdapterNameItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/adapters/{adapterName%2Did}", pathParameters)
+        public AdapterNameItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/adapters/{adapterName%2Did}{?dry_run*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,37 +35,46 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AdapterNameItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/adapters/{adapterName%2Did}", rawUrl)
+        public AdapterNameItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/adapters/{adapterName%2Did}{?dry_run*}", rawUrl)
         {
         }
         /// <summary>
-        /// Delete sync adapter
+        /// Deletes the adapter registration. External connections referencing it block deletion.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder.AdapterNameItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder.AdapterNameItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a sync adapter
+        /// Returns adapter settings with a masked token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse?> GetAsAdapterNameGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -76,14 +85,23 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a sync adapter
+        /// Returns adapter settings with a masked token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsAdapterNameGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,15 +113,24 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update sync adapter
+        /// Replaces the adapter name, URL and authentication token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the adapter name, URL and authentication token.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse?> PutAsAdapterNamePutResponseAsync(global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -115,15 +142,24 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNamePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update sync adapter
+        /// Replaces the adapter name, URL and authentication token.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the adapter name, URL and authentication token.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsAdapterNamePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -136,20 +172,26 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterName404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete sync adapter
+        /// Deletes the adapter registration. External connections referencing it block deletion.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder.AdapterNameItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder.AdapterNameItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -158,7 +200,7 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a sync adapter
+        /// Returns adapter settings with a masked token.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -177,10 +219,10 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update sync adapter
+        /// Replaces the adapter name, URL and authentication token.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces the adapter name, URL and authentication token.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -208,11 +250,21 @@ namespace Fegmm.ChurchTools.Sync.Adapters.Item
             return new global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Deletes the adapter registration. External connections referencing it block deletion.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class AdapterNameItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Return a deletion report without deleting.</summary>
+            [QueryParameter("dry_run")]
+            public bool? DryRun { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class AdapterNameItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class AdapterNameItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Sync.Adapters.Item.AdapterNameItemRequestBuilder.AdapterNameItemRequestBuilderDeleteQueryParameters>
         {
         }
         /// <summary>

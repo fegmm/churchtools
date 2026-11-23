@@ -64,6 +64,8 @@ namespace Fegmm.ChurchTools.History
 #else
         public string KeyTranslated { get; set; }
 #endif
+        /// <summary>Type and serialization format of the historical value</summary>
+        public global::Fegmm.ChurchTools.History.HistoryGetResponse_data_beforeAfterValues_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.History.HistoryGetResponse_data_beforeAfterValues"/> and sets the default values.
         /// </summary>
@@ -96,6 +98,7 @@ namespace Fegmm.ChurchTools.History
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "keyTranslated", n => { KeyTranslated = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.History.HistoryGetResponse_data_beforeAfterValues_type>(); } },
             };
         }
         /// <summary>
@@ -112,6 +115,7 @@ namespace Fegmm.ChurchTools.History
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("keyTranslated", KeyTranslated);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.History.HistoryGetResponse_data_beforeAfterValues_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

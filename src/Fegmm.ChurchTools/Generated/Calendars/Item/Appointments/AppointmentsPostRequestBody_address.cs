@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 {
+    /// <summary>
+    /// Location entered with an appointment.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsPostRequestBody_address : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The addition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public string City { get; set; }
 #endif
-        /// <summary>The country property</summary>
+        /// <summary>A country&apos;s ISO-code</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Country { get; set; }
@@ -46,17 +47,26 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public string District { get; set; }
 #endif
-        /// <summary>The latitude property</summary>
+        /// <summary>Latitude of the appointment location.</summary>
         public double? Latitude { get; set; }
-        /// <summary>The longitude property</summary>
+        /// <summary>Longitude of the appointment location.</summary>
         public double? Longitude { get; set; }
-        /// <summary>The meetingAt property</summary>
+        /// <summary>Legacy alias for name.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MeetingAt { get; set; }
 #nullable restore
 #else
         public string MeetingAt { get; set; }
+#endif
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
 #endif
         /// <summary>The street property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,6 +116,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
                 { "latitude", n => { Latitude = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "meetingAt", n => { MeetingAt = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "street", n => { Street = n.GetStringValue(); } },
                 { "zip", n => { Zip = n.GetStringValue(); } },
             };
@@ -124,6 +135,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             writer.WriteDoubleValue("latitude", Latitude);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("meetingAt", MeetingAt);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("street", Street);
             writer.WriteStringValue("zip", Zip);
             writer.WriteAdditionalData(AdditionalData);

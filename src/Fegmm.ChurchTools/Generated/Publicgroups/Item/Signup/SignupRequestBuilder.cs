@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
         {
         }
         /// <summary>
-        /// To sign a user up into a group, the form data has to be send to this endpoint.
+        /// Submits one form per person using a signup token for this group. Copy field type/id from the dynamic form and use its mandatory/options rules. Existing person IDs must be eligible for this requester; new spouse/child/other forms are available only when allowed by group settings. Adding related/other persons requires hasAcceptedPrivacyForOther=true. A child must be younger than 16. Membership may be accepted immediately, requested from leaders or placed on a waiting list; capacity is checked for the entire submitted set. Depending on group configuration, a new applicant may produce a request email instead of a new person. The operation is transactional for database changes. Success returns a top-level nullable groupHomepageHash, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse?> PostAsSignupPostResponseAsync(global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// To sign a user up into a group, the form data has to be send to this endpoint.
+        /// Submits one form per person using a signup token for this group. Copy field type/id from the dynamic form and use its mandatory/options rules. Existing person IDs must be eligible for this requester; new spouse/child/other forms are available only when allowed by group settings. Adding related/other persons requires hasAcceptedPrivacyForOther=true. A child must be younger than 16. Membership may be accepted immediately, requested from leaders or placed on a waiting list; capacity is checked for the entire submitted set. Depending on group configuration, a new applicant may produce a request email instead of a new person. The operation is transactional for database changes. Success returns a top-level nullable groupHomepageHash, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSignupPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,16 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Signup
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Signup.Signup404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Signup.SignupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// To sign a user up into a group, the form data has to be send to this endpoint.
+        /// Submits one form per person using a signup token for this group. Copy field type/id from the dynamic form and use its mandatory/options rules. Existing person IDs must be eligible for this requester; new spouse/child/other forms are available only when allowed by group settings. Adding related/other persons requires hasAcceptedPrivacyForOther=true. A child must be younger than 16. Membership may be accepted immediately, requested from leaders or placed on a waiting list; capacity is checked for the entire submitted set. Depending on group configuration, a new applicant may produce a request email instead of a new person. The operation is transactional for database changes. Success returns a top-level nullable groupHomepageHash, without a data wrapper.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin
     public partial class QrcodecheckinRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.qrcodecheckin.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of person</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("personId", position);
+                return new global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.qrcodecheckin.item collection</summary>
+        /// <param name="position">ID of person</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("personId", position);
                 return new global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Item.WithPersonItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -45,9 +58,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin
         public QrcodecheckinRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/groups/{groupId}/qrcodecheckin", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns existing stored tickets; it does not generate missing tickets or record attendance. Users with one of the group/group-type membership editing permissions or internal edit basic group memberships can retrieve all group tickets. Other authenticated users receive only their own ticket, wrapped in an array, or data=null when they have none. The privileged empty result is [] instead. Results are unpaginated and have no defined order or meta envelope. This lookup does not filter ticket expiry/use or recheck current QR-check-in enablement, role eligibility or active membership.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse?> GetAsQrcodecheckinGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -58,11 +77,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns existing stored tickets; it does not generate missing tickets or record attendance. Users with one of the group/group-type membership editing permissions or internal edit basic group memberships can retrieve all group tickets. Other authenticated users receive only their own ticket, wrapped in an array, or data=null when they have none. The privileged empty result is [] instead. Results are unpaginated and have no defined order or meta envelope. This lookup does not filter ticket expiry/use or recheck current QR-check-in enablement, role eligibility or active membership.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsQrcodecheckinGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,8 +105,17 @@ namespace Fegmm.ChurchTools.Groups.Item.Qrcodecheckin
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.Qrcodecheckin404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Qrcodecheckin.QrcodecheckinResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns existing stored tickets; it does not generate missing tickets or record attendance. Users with one of the group/group-type membership editing permissions or internal edit basic group memberships can retrieve all group tickets. Other authenticated users receive only their own ticket, wrapped in an array, or data=null when they have none. The privileged empty result is [] instead. Results are unpaginated and have no defined order or meta envelope. This lookup does not filter ticket expiry/use or recheck current QR-check-in enablement, role eligibility or active membership.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

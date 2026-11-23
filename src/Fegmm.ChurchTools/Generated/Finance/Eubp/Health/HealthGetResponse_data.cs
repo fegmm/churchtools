@@ -15,7 +15,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Health
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Current environment (test or production)</summary>
+        /// <summary>Configured service environment, normally test, production or mock. The configuration is returned verbatim.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Environment { get; set; }
@@ -25,7 +25,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Health
 #endif
         /// <summary>Whether the eXTra service is available</summary>
         public bool? ExtraServiceAvailable { get; set; }
-        /// <summary>URL of the eXTra service</summary>
+        /// <summary>Configured eXTra integration-service URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExtraServiceUrl { get; set; }

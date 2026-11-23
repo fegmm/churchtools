@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 {
+    /// <summary>
+    /// Definition of a relationship between two persons, such as Parent / Child or Friend / Friend. This is catalog metadata, not an actual relationship between named persons. The two role labels describe its sides; identical stored labels make it undirected in the backend. Security and export settings concern use of relationships of this type.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RelationshiptypesGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of degree A (e.g. Parent)</summary>
+        /// <summary>Role label for side A. Identical labels on both sides make the type undirected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DegreeNameA { get; set; }
@@ -22,7 +23,15 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public string DegreeNameA { get; set; }
 #endif
-        /// <summary>Name of degree B (e.g. Child)</summary>
+        /// <summary>Side A role label translated for the current language.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DegreeNameATranslated { get; set; }
+#nullable restore
+#else
+        public string DegreeNameATranslated { get; set; }
+#endif
+        /// <summary>Role label for side B and counterpart of `degreeNameA`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DegreeNameB { get; set; }
@@ -30,7 +39,15 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public string DegreeNameB { get; set; }
 #endif
-        /// <summary>Title for export</summary>
+        /// <summary>Side B role label translated for the current language.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DegreeNameBTranslated { get; set; }
+#nullable restore
+#else
+        public string DegreeNameBTranslated { get; set; }
+#endif
+        /// <summary>Heading for the combined export column. The export otherwise uses the type name or synthesized role labels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExportTitle { get; set; }
@@ -38,7 +55,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public string ExportTitle { get; set; }
 #endif
-        /// <summary>The functionKeys property</summary>
+        /// <summary>Built-in behavior flags; always an array, empty for ordinary custom types. `nodelete` protects the type from deletion; `noduplicate` and `openduplicate` identify types used by duplicate-person handling.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesGetResponse_data_functionKeys?>? FunctionKeys { get; set; }
@@ -46,11 +63,11 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public List<global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesGetResponse_data_functionKeys?> FunctionKeys { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Relationship-type ID used when creating or reading a relationship between persons.</summary>
         public int? Id { get; set; }
-        /// <summary>Include in export</summary>
+        /// <summary>Controls column aggregation when this relationship is selected for person export. `true` combines both directions into one column; `false` uses separate columns. It does not disable export.</summary>
         public bool? IncludeInExport { get; set; }
-        /// <summary>Name of relationship type</summary>
+        /// <summary>Stored name or translation key. The response derives `nameTranslated` from the side labels when necessary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -58,7 +75,7 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Translated display name, using the translated side labels as a fallback.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -66,9 +83,9 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>Security level ID</summary>
+        /// <summary>ID of an existing, installation-specific security level for relationships of this type.</summary>
         public int? SecurityLevelId { get; set; }
-        /// <summary>Sort key for ordering</summary>
+        /// <summary>Ascending catalog sort key.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesGetResponse_data"/> and sets the default values.
@@ -76,6 +93,8 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
         public RelationshiptypesGetResponse_data()
         {
             AdditionalData = new Dictionary<string, object>();
+            IncludeInExport = false;
+            SortKey = 0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -96,7 +115,9 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "degreeNameA", n => { DegreeNameA = n.GetStringValue(); } },
+                { "degreeNameATranslated", n => { DegreeNameATranslated = n.GetStringValue(); } },
                 { "degreeNameB", n => { DegreeNameB = n.GetStringValue(); } },
+                { "degreeNameBTranslated", n => { DegreeNameBTranslated = n.GetStringValue(); } },
                 { "exportTitle", n => { ExportTitle = n.GetStringValue(); } },
                 { "functionKeys", n => { FunctionKeys = n.GetCollectionOfEnumValues<global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesGetResponse_data_functionKeys>()?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -115,7 +136,9 @@ namespace Fegmm.ChurchTools.Person.Relationshiptypes.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("degreeNameA", DegreeNameA);
+            writer.WriteStringValue("degreeNameATranslated", DegreeNameATranslated);
             writer.WriteStringValue("degreeNameB", DegreeNameB);
+            writer.WriteStringValue("degreeNameBTranslated", DegreeNameBTranslated);
             writer.WriteStringValue("exportTitle", ExportTitle);
             writer.WriteCollectionOfEnumValues<global::Fegmm.ChurchTools.Person.Relationshiptypes.Item.RelationshiptypesGetResponse_data_functionKeys>("functionKeys", FunctionKeys);
             writer.WriteIntValue("id", Id);

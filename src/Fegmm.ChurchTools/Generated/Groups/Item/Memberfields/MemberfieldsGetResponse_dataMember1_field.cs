@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields
 {
+    /// <summary>
+    /// A global person field configured for this group’s membership/signup UI. id identifies the configuration row; dbField.id identifies the underlying person field used in the /memberfields/person/{fieldId} path.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MemberfieldsGetResponse_dataMember1_field : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The dbField property</summary>
+        /// <summary>Underlying global field definition. Its id, rather than this resource’s id, identifies the person-field link in the API path.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_dataMember1_field_dbField? DbField { get; set; }
@@ -22,13 +23,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_dataMember1_field_dbField DbField { get; set; }
 #endif
-        /// <summary>The groupId property</summary>
+        /// <summary>Group using the person field.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of the group/person-field configuration row.</summary>
         public int? Id { get; set; }
-        /// <summary>The requiredInRegistrationForm property</summary>
+        /// <summary>Whether the person field is required in this group’s signup form.</summary>
         public bool? RequiredInRegistrationForm { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order among this group’s person and membership fields. Required on both create and update.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_dataMember1_field"/> and sets the default values.

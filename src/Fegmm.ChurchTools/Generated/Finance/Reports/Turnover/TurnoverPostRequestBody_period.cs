@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Reports.Turnover
 {
-    /// <summary>Select monthly oder quarterly report</summary>
+    /// <summary>Use twelve calendar-month columns or four calendar-quarter columns for the year of the accounting period’s start date.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum TurnoverPostRequestBody_period
     {

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements
 {
+    /// <summary>
+    /// Proposed booking field. Values are serialized as strings even for IDs, amounts, dates and booleans.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MovementsGetResponse_data_suggestions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bills property</summary>
+        /// <summary>Included only with include[]=bills. Suggestions other than the bills marker receive an empty array.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_suggestions_bills>? Bills { get; set; }
@@ -22,11 +23,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public List<global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.Item.Movements.MovementsGetResponse_data_suggestions_bills> Bills { get; set; }
 #endif
-        /// <summary>The confidence property</summary>
+        /// <summary>Generator confidence used to choose between suggestions. Manual changes and user rules use 100.</summary>
         public int? Confidence { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Booking field name, such as accountId, contraAccountId, amount, documentDate, documentNumber, costCenterId or bills.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -34,7 +35,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The reason property</summary>
+        /// <summary>Generator origin, such as import, user, transaction_details or user_rule-&lt;ruleId&gt;. User-rule IDs are appended to the reason; it is not a closed enum.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get; set; }
@@ -42,9 +43,11 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
 #else
         public string Reason { get; set; }
 #endif
-        /// <summary>The userOverwrite property</summary>
+        /// <summary>Groups fields belonging to one split child. Null identifies global fields.</summary>
+        public int? SplitKey { get; set; }
+        /// <summary>Whether the value was manually created or changed.</summary>
         public bool? UserOverwrite { get; set; }
-        /// <summary>The value property</summary>
+        /// <summary>String representation of the suggested value. The bills field acts as a marker for attached documents.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }
@@ -82,6 +85,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "splitKey", n => { SplitKey = n.GetIntValue(); } },
                 { "userOverwrite", n => { UserOverwrite = n.GetBoolValue(); } },
                 { "value", n => { Value = n.GetStringValue(); } },
             };
@@ -98,6 +102,7 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("reason", Reason);
+            writer.WriteIntValue("splitKey", SplitKey);
             writer.WriteBoolValue("userOverwrite", UserOverwrite);
             writer.WriteStringValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);

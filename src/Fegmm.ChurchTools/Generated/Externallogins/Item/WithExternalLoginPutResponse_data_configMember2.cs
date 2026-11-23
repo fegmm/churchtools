@@ -7,117 +7,77 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Externallogins.Item
 {
+    /// <summary>
+    /// OpenID Connect provider configuration.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class WithExternalLoginPutResponse_data_configMember2 : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class WithExternalLoginPutResponse_data_configMember2 : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The emailAttribute property</summary>
+        /// <summary>Optional allowlist for the `ct_connection` claim. When configured, an ID token without an allowed connection is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? EmailAttribute { get; set; }
+        public List<string>? AllowedConnections { get; set; }
 #nullable restore
 #else
-        public string EmailAttribute { get; set; }
+        public List<string> AllowedConnections { get; set; }
 #endif
-        /// <summary>The firstNameAttribute property</summary>
+        /// <summary>Retained for stored-data and API compatibility. Callback routing no longer depends on this value.</summary>
+        [Obsolete("")]
+        public int? CallbackUrlVersion { get; set; }
+        /// <summary>The clientId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? FirstNameAttribute { get; set; }
+        public string? ClientId { get; set; }
 #nullable restore
 #else
-        public string FirstNameAttribute { get; set; }
+        public string ClientId { get; set; }
 #endif
-        /// <summary>The idAttribute property</summary>
+        /// <summary>OpenID Connect client secret.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? IdAttribute { get; set; }
+        public string? ClientSecret { get; set; }
 #nullable restore
 #else
-        public string IdAttribute { get; set; }
+        public string ClientSecret { get; set; }
 #endif
-        /// <summary>The idpCertFingerprint property</summary>
+        /// <summary>Optional installation identifier that must be present in the `ct_entitlements` claim.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? IdpCertFingerprint { get; set; }
+        public string? InstallationId { get; set; }
 #nullable restore
 #else
-        public string IdpCertFingerprint { get; set; }
+        public string InstallationId { get; set; }
 #endif
-        /// <summary>The idpEntityId property</summary>
+        /// <summary>Exact HTTPS issuer used for discovery and token validation. User info, query strings and fragments are rejected; a path and explicit port are allowed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? IdpEntityId { get; set; }
+        public string? Issuer { get; set; }
 #nullable restore
 #else
-        public string IdpEntityId { get; set; }
+        public string Issuer { get; set; }
 #endif
-        /// <summary>The idpSingleLogoutService property</summary>
+        /// <summary>Optional minimum `acr`. Numeric values are ordered numerically; non-numeric values require an exact match.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? IdpSingleLogoutService { get; set; }
+        public string? MinAcr { get; set; }
 #nullable restore
 #else
-        public string IdpSingleLogoutService { get; set; }
+        public string MinAcr { get; set; }
 #endif
-        /// <summary>The idpSingleSignOnService property</summary>
+        /// <summary>Space-separated scopes. Missing, null or empty values use `openid profile email`. The `openid` scope is always included. Claim policies do not automatically add scopes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? IdpSingleSignOnService { get; set; }
+        public string? Scope { get; set; }
 #nullable restore
 #else
-        public string IdpSingleSignOnService { get; set; }
-#endif
-        /// <summary>The idpX509cert property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IdpX509cert { get; set; }
-#nullable restore
-#else
-        public string IdpX509cert { get; set; }
-#endif
-        /// <summary>The lastNameAttribute property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastNameAttribute { get; set; }
-#nullable restore
-#else
-        public string LastNameAttribute { get; set; }
-#endif
-        /// <summary>The signatureAlgorithm property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SignatureAlgorithm { get; set; }
-#nullable restore
-#else
-        public string SignatureAlgorithm { get; set; }
-#endif
-        /// <summary>The signRequests property</summary>
-        public bool? SignRequests { get; set; }
-        /// <summary>The spX509cert property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SpX509cert { get; private set; }
-#nullable restore
-#else
-        public string SpX509cert { get; private set; }
-#endif
-        /// <summary>The usernameAttribute property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsernameAttribute { get; set; }
-#nullable restore
-#else
-        public string UsernameAttribute { get; set; }
+        public string Scope { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Externallogins.Item.WithExternalLoginPutResponse_data_configMember2"/> and sets the default values.
         /// </summary>
         public WithExternalLoginPutResponse_data_configMember2()
         {
-            AdditionalData = new Dictionary<string, object>();
+            Scope = "openid profile email";
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -137,19 +97,14 @@ namespace Fegmm.ChurchTools.Externallogins.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "emailAttribute", n => { EmailAttribute = n.GetStringValue(); } },
-                { "firstNameAttribute", n => { FirstNameAttribute = n.GetStringValue(); } },
-                { "idAttribute", n => { IdAttribute = n.GetStringValue(); } },
-                { "idpCertFingerprint", n => { IdpCertFingerprint = n.GetStringValue(); } },
-                { "idpEntityId", n => { IdpEntityId = n.GetStringValue(); } },
-                { "idpSingleLogoutService", n => { IdpSingleLogoutService = n.GetStringValue(); } },
-                { "idpSingleSignOnService", n => { IdpSingleSignOnService = n.GetStringValue(); } },
-                { "idpX509cert", n => { IdpX509cert = n.GetStringValue(); } },
-                { "lastNameAttribute", n => { LastNameAttribute = n.GetStringValue(); } },
-                { "signRequests", n => { SignRequests = n.GetBoolValue(); } },
-                { "signatureAlgorithm", n => { SignatureAlgorithm = n.GetStringValue(); } },
-                { "spX509cert", n => { SpX509cert = n.GetStringValue(); } },
-                { "usernameAttribute", n => { UsernameAttribute = n.GetStringValue(); } },
+                { "allowedConnections", n => { AllowedConnections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "callbackUrlVersion", n => { CallbackUrlVersion = n.GetIntValue(); } },
+                { "clientId", n => { ClientId = n.GetStringValue(); } },
+                { "clientSecret", n => { ClientSecret = n.GetStringValue(); } },
+                { "installationId", n => { InstallationId = n.GetStringValue(); } },
+                { "issuer", n => { Issuer = n.GetStringValue(); } },
+                { "minAcr", n => { MinAcr = n.GetStringValue(); } },
+                { "scope", n => { Scope = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -159,19 +114,14 @@ namespace Fegmm.ChurchTools.Externallogins.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("emailAttribute", EmailAttribute);
-            writer.WriteStringValue("firstNameAttribute", FirstNameAttribute);
-            writer.WriteStringValue("idAttribute", IdAttribute);
-            writer.WriteStringValue("idpCertFingerprint", IdpCertFingerprint);
-            writer.WriteStringValue("idpEntityId", IdpEntityId);
-            writer.WriteStringValue("idpSingleLogoutService", IdpSingleLogoutService);
-            writer.WriteStringValue("idpSingleSignOnService", IdpSingleSignOnService);
-            writer.WriteStringValue("idpX509cert", IdpX509cert);
-            writer.WriteStringValue("lastNameAttribute", LastNameAttribute);
-            writer.WriteStringValue("signatureAlgorithm", SignatureAlgorithm);
-            writer.WriteBoolValue("signRequests", SignRequests);
-            writer.WriteStringValue("usernameAttribute", UsernameAttribute);
-            writer.WriteAdditionalData(AdditionalData);
+            writer.WriteCollectionOfPrimitiveValues<string>("allowedConnections", AllowedConnections);
+            writer.WriteIntValue("callbackUrlVersion", CallbackUrlVersion);
+            writer.WriteStringValue("clientId", ClientId);
+            writer.WriteStringValue("clientSecret", ClientSecret);
+            writer.WriteStringValue("installationId", InstallationId);
+            writer.WriteStringValue("issuer", Issuer);
+            writer.WriteStringValue("minAcr", MinAcr);
+            writer.WriteStringValue("scope", Scope);
         }
     }
 }

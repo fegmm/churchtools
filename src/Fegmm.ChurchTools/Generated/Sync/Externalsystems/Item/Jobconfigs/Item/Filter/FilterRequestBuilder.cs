@@ -11,7 +11,7 @@ using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 {
     /// <summary>
-    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystem-id}\jobconfigs\{jobId}\filter
+    /// Builds and executes requests for operations under \sync\externalsystems\{externalSystemId}\jobconfigs\{jobId}\filter
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FilterRequestBuilder : BaseRequestBuilder
@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FilterRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs/{jobId}/filter", pathParameters)
+        public FilterRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs/{jobId}/filter", pathParameters)
         {
         }
         /// <summary>
@@ -29,14 +29,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FilterRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystem%2Did}/jobconfigs/{jobId}/filter", rawUrl)
+        public FilterRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/externalsystems/{externalSystemId}/jobconfigs/{jobId}/filter", rawUrl)
         {
         }
         /// <summary>
-        /// Delete all saved filters for this job configuration.
+        /// Deletes all record filters; the job configuration remains.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -47,14 +49,21 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all entity filters for this job.
+        /// Returns record filters grouped by direction.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse?> GetAsFilterGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,14 +74,21 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch all entity filters for this job.
+        /// Returns record filters grouped by direction.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsFilterGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,15 +100,23 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save entity filter for this job.
+        /// Filter operators and values are interpreted by the adapter.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all job filters, grouped by each entry&apos;s `system`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse?> PutAsFilterPutResponseAsync(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,15 +128,24 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Save entity filter for this job.
+        /// Filter operators and values are interpreted by the adapter.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all job filters, grouped by each entry&apos;s `system`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsFilterPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -125,10 +158,16 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.Filter404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter.FilterResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete all saved filters for this job configuration.
+        /// Deletes all record filters; the job configuration remains.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,10 +182,11 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Fetch all entity filters for this job.
+        /// Returns record filters grouped by direction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,10 +205,10 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.Filter
             return requestInfo;
         }
         /// <summary>
-        /// Save entity filter for this job.
+        /// Filter operators and values are interpreted by the adapter.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replaces all job filters, grouped by each entry&apos;s `system`.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -3,18 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Externallogins.Item
 {
+    /// <summary>Configured login protocol.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum WithExternalLoginGetResponse_data_type
-    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "ldap")]
-        #pragma warning disable CS1591
-        Ldap,
-        #pragma warning restore CS1591
         [EnumMember(Value = "oauth")]
         #pragma warning disable CS1591
         Oauth,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "oidc")]
+        #pragma warning disable CS1591
+        Oidc,
         #pragma warning restore CS1591
         [EnumMember(Value = "saml")]
         #pragma warning disable CS1591

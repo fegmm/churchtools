@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Queue acknowledgment, not execution results. No allowed targets still produces a GUID/group and zero queued jobs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostResponse_data? Data { get; set; }

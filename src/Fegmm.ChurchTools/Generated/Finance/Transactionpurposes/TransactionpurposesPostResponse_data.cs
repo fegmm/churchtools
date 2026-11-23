@@ -7,12 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Transactionpurposes
 {
+    /// <summary>
+    /// A transaction purpose is a reusable preset for simplified bookkeeping. It fixes one ledger account, offers a list of accounts for the other side, and can assign a cost center. isIncome selects an income or expense preset; it is not the free-text note of a bank statement.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TransactionpurposesPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountIds property</summary>
+        /// <summary>Resolved, distinct ledger account IDs. Can be empty when input IDs could not be resolved. No order is guaranteed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountIds { get; set; }
@@ -22,11 +23,11 @@ namespace Fegmm.ChurchTools.Finance.Transactionpurposes
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The costCenterId property</summary>
+        /// <summary>Optional cost center. Omitted or null removes it, including on update. If supplied, its period must match the fixed account and all resolved accountIds.</summary>
         public int? CostCenterId { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The isIncome property</summary>
+        /// <summary>True for income presets, false for expense presets. Determines which side of a transaction uses purposeAccountId.</summary>
         public bool? IsIncome { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Finance.Transactionpurposes
 #else
         public global::Fegmm.ChurchTools.Finance.Transactionpurposes.TransactionpurposesPostResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed display name. Names are not required to be unique.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -44,9 +45,9 @@ namespace Fegmm.ChurchTools.Finance.Transactionpurposes
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>This will always be a single account. But it depends on the `isIncome` flag if this is the debit or the credit account.</summary>
+        /// <summary>Fixed ledger account: the contra account for income, or the account for expenses. Its period must be open.</summary>
         public int? PurposeAccountId { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Required in creation and update.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Transactionpurposes.TransactionpurposesPostResponse_data"/> and sets the default values.

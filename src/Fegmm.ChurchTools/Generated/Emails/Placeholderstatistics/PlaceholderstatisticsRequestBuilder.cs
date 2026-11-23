@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
         {
         }
         /// <summary>
-        /// Calculates placeholder usage statistics for the given email content and recipients. The response contains one entry per recipient when the content contains placeholders. Placeholder status values are `0` for an available value, `1` for an empty value, and `2` for a value that is not accessible.
+        /// Renders placeholder statistics for the visible subset of personIds without sending emails. Content fragments are concatenated, optionally inserted into an accessible HTML template, then evaluated for each person. Missing/inaccessible recipients are omitted; if none are visible, the request returns 404. Without placeholder-like syntax in the resulting text, data is empty even when recipients were supplied. Results follow the loaded recipient order, not necessarily the input order; correlate by personId. Stats report availability of evaluated placeholders, not their values or occurrence counts. A subject is not part of this request. The automaticEmailId parameter currently has no effect.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Read-only request for per-person placeholder availability. Only persons visible to the current user are considered.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse?> PostAsPlaceholderstatisticsPostResponseAsync(global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +53,24 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculates placeholder usage statistics for the given email content and recipients. The response contains one entry per recipient when the content contains placeholders. Placeholder status values are `0` for an available value, `1` for an empty value, and `2` for a value that is not accessible.
+        /// Renders placeholder statistics for the visible subset of personIds without sending emails. Content fragments are concatenated, optionally inserted into an accessible HTML template, then evaluated for each person. Missing/inaccessible recipients are omitted; if none are visible, the request returns 404. Without placeholder-like syntax in the resulting text, data is empty even when recipients were supplied. Results follow the loaded recipient order, not necessarily the input order; correlate by personId. Stats report availability of evaluated placeholders, not their values or occurrence counts. A subject is not part of this request. The automaticEmailId parameter currently has no effect.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Read-only request for per-person placeholder availability. Only persons visible to the current user are considered.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsPlaceholderstatisticsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,13 +83,19 @@ namespace Fegmm.ChurchTools.Emails.Placeholderstatistics
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Emails.Placeholderstatistics.Placeholderstatistics404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsResponse>(requestInfo, global::Fegmm.ChurchTools.Emails.Placeholderstatistics.PlaceholderstatisticsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculates placeholder usage statistics for the given email content and recipients. The response contains one entry per recipient when the content contains placeholders. Placeholder status values are `0` for an available value, `1` for an empty value, and `2` for a value that is not accessible.
+        /// Renders placeholder statistics for the visible subset of personIds without sending emails. Content fragments are concatenated, optionally inserted into an accessible HTML template, then evaluated for each person. Missing/inaccessible recipients are omitted; if none are visible, the request returns 404. Without placeholder-like syntax in the resulting text, data is empty even when recipients were supplied. Results follow the loaded recipient order, not necessarily the input order; correlate by personId. Stats report availability of evaluated placeholders, not their values or occurrence counts. A subject is not part of this request. The automaticEmailId parameter currently has no effect.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Read-only request for per-person placeholder availability. Only persons visible to the current user are considered.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

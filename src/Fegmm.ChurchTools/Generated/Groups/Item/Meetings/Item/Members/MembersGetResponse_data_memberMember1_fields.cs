@@ -14,6 +14,26 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>ID of the group member field definition.</summary>
+        public int? Id { get; set; }
+        /// <summary>Display name of the field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>Field display order.</summary>
+        public int? SortKey { get; set; }
+        /// <summary>Value formatted according to the field type. Checkbox values are strings &quot;1&quot; or &quot;0&quot;; select and radioselect values are option IDs as strings or null; multiselect values are arrays of option ID strings. Date and datetime fields use YYYY-MM-DD and UTC timestamps, respectively.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value? Value { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value Value { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields"/> and sets the default values.
         /// </summary>
@@ -39,6 +59,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "id", n => { Id = n.GetIntValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "sortKey", n => { SortKey = n.GetIntValue(); } },
+                { "value", n => { Value = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value>(global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -48,7 +72,78 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("id", Id);
+            writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("sortKey", SortKey);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value>("value", Value);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="string"/>, List&lt;string&gt;
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class MembersGetResponse_data_memberMember1_fields_value : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? MembersGetResponseDataMemberMember1FieldsValueString { get; set; }
+#nullable restore
+#else
+            public string MembersGetResponseDataMemberMember1FieldsValueString { get; set; }
+#endif
+            /// <summary>Composed type representation for type List&lt;string&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public List<string>? String { get; set; }
+#nullable restore
+#else
+            public List<string> String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_data_memberMember1_fields.MembersGetResponse_data_memberMember1_fields_value();
+                if(parseNode.GetStringValue() is string membersGetResponseDataMemberMember1FieldsValueStringValue)
+                {
+                    result.MembersGetResponseDataMemberMember1FieldsValueString = membersGetResponseDataMemberMember1FieldsValueStringValue;
+                }
+                else if(parseNode.GetCollectionOfPrimitiveValues<string>()?.AsList() is List<string> stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(MembersGetResponseDataMemberMember1FieldsValueString != null)
+                {
+                    writer.WriteStringValue(null, MembersGetResponseDataMemberMember1FieldsValueString);
+                }
+                else if(String != null)
+                {
+                    writer.WriteCollectionOfPrimitiveValues<string>(null, String);
+                }
+            }
         }
     }
 }

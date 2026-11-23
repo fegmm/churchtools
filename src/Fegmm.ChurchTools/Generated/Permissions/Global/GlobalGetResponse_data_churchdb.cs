@@ -16,124 +16,126 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The administerGlobalFilters property</summary>
         public bool? AdministerGlobalFilters { get; set; }
-        /// <summary>The administerGroups property</summary>
+        /// <summary>Compatibility alias of churchgroup administer groups. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
         public bool? AdministerGroups { get; set; }
         /// <summary>The complexFilter property</summary>
         public bool? ComplexFilter { get; set; }
-        /// <summary>The createGroupsOfGrouptype property</summary>
+        /// <summary>Compatibility alias of churchgroup create groups of grouptype. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? CreateGroupsOfGrouptype { get; set; }
+        public List<int?>? CreateGroupsOfGrouptype { get; set; }
 #nullable restore
 #else
-        public List<double?> CreateGroupsOfGrouptype { get; set; }
+        public List<int?> CreateGroupsOfGrouptype { get; set; }
 #endif
         /// <summary>The createPerson property</summary>
         public bool? CreatePerson { get; set; }
         /// <summary>The createPrintLabels property</summary>
         public bool? CreatePrintLabels { get; set; }
-        /// <summary>The deleteGroup property</summary>
+        /// <summary>Compatibility alias of churchgroup delete group. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? DeleteGroup { get; set; }
+        public List<int?>? DeleteGroup { get; set; }
 #nullable restore
 #else
-        public List<double?> DeleteGroup { get; set; }
+        public List<int?> DeleteGroup { get; set; }
 #endif
-        /// <summary>The deleteGroupsOfGrouptype property</summary>
+        /// <summary>Compatibility alias of churchgroup delete groups of grouptype. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? DeleteGroupsOfGrouptype { get; set; }
+        public List<int?>? DeleteGroupsOfGrouptype { get; set; }
 #nullable restore
 #else
-        public List<double?> DeleteGroupsOfGrouptype { get; set; }
+        public List<int?> DeleteGroupsOfGrouptype { get; set; }
 #endif
         /// <summary>The deletePersons property</summary>
         public bool? DeletePersons { get; set; }
         /// <summary>The editBulkletter property</summary>
         public bool? EditBulkletter { get; set; }
-        /// <summary>The editGroup property</summary>
+        /// <summary>Compatibility alias of churchgroup edit group. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditGroup { get; set; }
+        public List<int?>? EditGroup { get; set; }
 #nullable restore
 #else
-        public List<double?> EditGroup { get; set; }
+        public List<int?> EditGroup { get; set; }
 #endif
         /// <summary>The editGroupMemberships property</summary>
         public bool? EditGroupMemberships { get; set; }
-        /// <summary>The editGroupMembershipsOfGroup property</summary>
+        /// <summary>Compatibility alias of churchgroup edit group memberships of group. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditGroupMembershipsOfGroup { get; set; }
+        public List<int?>? EditGroupMembershipsOfGroup { get; set; }
 #nullable restore
 #else
-        public List<double?> EditGroupMembershipsOfGroup { get; set; }
+        public List<int?> EditGroupMembershipsOfGroup { get; set; }
 #endif
-        /// <summary>The editGroupMembershipsOfGrouptype property</summary>
+        /// <summary>Compatibility alias of churchgroup edit group memberships of grouptype. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditGroupMembershipsOfGrouptype { get; set; }
+        public List<int?>? EditGroupMembershipsOfGrouptype { get; set; }
 #nullable restore
 #else
-        public List<double?> EditGroupMembershipsOfGrouptype { get; set; }
+        public List<int?> EditGroupMembershipsOfGrouptype { get; set; }
 #endif
-        /// <summary>The editGroupsOfGrouptype property</summary>
+        /// <summary>Compatibility alias of churchgroup edit groups of grouptype. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditGroupsOfGrouptype { get; set; }
+        public List<int?>? EditGroupsOfGrouptype { get; set; }
 #nullable restore
 #else
-        public List<double?> EditGroupsOfGrouptype { get; set; }
+        public List<int?> EditGroupsOfGrouptype { get; set; }
 #endif
         /// <summary>The editMasterdata property</summary>
         public bool? EditMasterdata { get; set; }
+        /// <summary>The editPersonVisibility property</summary>
+        public bool? EditPersonVisibility { get; set; }
         /// <summary>The editRelations property</summary>
         public bool? EditRelations { get; set; }
-        /// <summary>The exportData property</summary>
+        /// <summary>Omitted when export prevention is configured; otherwise a grant flag.</summary>
         public bool? ExportData { get; set; }
         /// <summary>The pushPullArchive property</summary>
         public bool? PushPullArchive { get; set; }
         /// <summary>The securityLevelEditOwnData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? SecurityLevelEditOwnData { get; set; }
+        public List<int?>? SecurityLevelEditOwnData { get; set; }
 #nullable restore
 #else
-        public List<double?> SecurityLevelEditOwnData { get; set; }
+        public List<int?> SecurityLevelEditOwnData { get; set; }
 #endif
-        /// <summary>The securityLevelGroup property</summary>
+        /// <summary>Compatibility alias of churchgroup security level group. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? SecurityLevelGroup { get; set; }
+        public List<int?>? SecurityLevelGroup { get; set; }
 #nullable restore
 #else
-        public List<double?> SecurityLevelGroup { get; set; }
+        public List<int?> SecurityLevelGroup { get; set; }
 #endif
         /// <summary>The securityLevelPerson property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? SecurityLevelPerson { get; set; }
+        public List<int?>? SecurityLevelPerson { get; set; }
 #nullable restore
 #else
-        public List<double?> SecurityLevelPerson { get; set; }
+        public List<int?> SecurityLevelPerson { get; set; }
 #endif
         /// <summary>The securityLevelViewOwnData property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? SecurityLevelViewOwnData { get; set; }
+        public List<int?>? SecurityLevelViewOwnData { get; set; }
 #nullable restore
 #else
-        public List<double?> SecurityLevelViewOwnData { get; set; }
+        public List<int?> SecurityLevelViewOwnData { get; set; }
 #endif
         /// <summary>The sendSms property</summary>
         public bool? SendSms { get; set; }
@@ -142,10 +144,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewAlldata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewAlldata { get; set; }
+        public List<int?>? ViewAlldata { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewAlldata { get; set; }
+        public List<int?> ViewAlldata { get; set; }
 #endif
         /// <summary>The viewArchive property</summary>
         public bool? ViewArchive { get; set; }
@@ -154,44 +156,54 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The viewComments property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewComments { get; set; }
+        public List<int?>? ViewComments { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewComments { get; set; }
+        public List<int?> ViewComments { get; set; }
 #endif
-        /// <summary>The viewGroup property</summary>
+        /// <summary>Compatibility alias of churchgroup view group. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewGroup { get; set; }
+        public List<int?>? ViewGroup { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewGroup { get; set; }
+        public List<int?> ViewGroup { get; set; }
 #endif
-        /// <summary>The viewGroupsOfGrouptype property</summary>
+        /// <summary>Compatibility alias of churchgroup view groups of grouptype. Null when the corresponding module/permission is absent.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewGroupsOfGrouptype { get; set; }
+        public List<int?>? ViewGroupsOfGrouptype { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewGroupsOfGrouptype { get; set; }
+        public List<int?> ViewGroupsOfGrouptype { get; set; }
 #endif
+        /// <summary>The viewHiddenPersons property</summary>
+        public bool? ViewHiddenPersons { get; set; }
         /// <summary>The viewHistory property</summary>
         public bool? ViewHistory { get; set; }
         /// <summary>The viewMemberliste property</summary>
         public bool? ViewMemberliste { get; set; }
         /// <summary>The viewPersonHistory property</summary>
         public bool? ViewPersonHistory { get; set; }
+        /// <summary>Campus IDs whose persons are globally visible through this permission.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? ViewPersonsFromCampus { get; set; }
+#nullable restore
+#else
+        public List<int?> ViewPersonsFromCampus { get; set; }
+#endif
         /// <summary>The viewPersonTags property</summary>
         public bool? ViewPersonTags { get; set; }
         /// <summary>The viewStation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewStation { get; set; }
+        public List<int?>? ViewStation { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewStation { get; set; }
+        public List<int?> ViewStation { get; set; }
 #endif
         /// <summary>The viewStatistics property</summary>
         public bool? ViewStatistics { get; set; }
@@ -228,39 +240,42 @@ namespace Fegmm.ChurchTools.Permissions.Global
                 { "administer global filters", n => { AdministerGlobalFilters = n.GetBoolValue(); } },
                 { "administer groups", n => { AdministerGroups = n.GetBoolValue(); } },
                 { "complex filter", n => { ComplexFilter = n.GetBoolValue(); } },
-                { "create groups of grouptype", n => { CreateGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "create groups of grouptype", n => { CreateGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "create person", n => { CreatePerson = n.GetBoolValue(); } },
                 { "create print labels", n => { CreatePrintLabels = n.GetBoolValue(); } },
-                { "delete group", n => { DeleteGroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "delete groups of grouptype", n => { DeleteGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "delete group", n => { DeleteGroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "delete groups of grouptype", n => { DeleteGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "delete persons", n => { DeletePersons = n.GetBoolValue(); } },
                 { "edit bulkletter", n => { EditBulkletter = n.GetBoolValue(); } },
-                { "edit group", n => { EditGroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit group", n => { EditGroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit group memberships", n => { EditGroupMemberships = n.GetBoolValue(); } },
-                { "edit group memberships of group", n => { EditGroupMembershipsOfGroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit group memberships of grouptype", n => { EditGroupMembershipsOfGrouptype = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "edit groups of grouptype", n => { EditGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit group memberships of group", n => { EditGroupMembershipsOfGroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit group memberships of grouptype", n => { EditGroupMembershipsOfGrouptype = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "edit groups of grouptype", n => { EditGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
+                { "edit person visibility", n => { EditPersonVisibility = n.GetBoolValue(); } },
                 { "edit relations", n => { EditRelations = n.GetBoolValue(); } },
                 { "export data", n => { ExportData = n.GetBoolValue(); } },
                 { "push/pull archive", n => { PushPullArchive = n.GetBoolValue(); } },
-                { "security level edit own data", n => { SecurityLevelEditOwnData = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "security level group", n => { SecurityLevelGroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "security level person", n => { SecurityLevelPerson = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "security level view own data", n => { SecurityLevelViewOwnData = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "security level edit own data", n => { SecurityLevelEditOwnData = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "security level group", n => { SecurityLevelGroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "security level person", n => { SecurityLevelPerson = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "security level view own data", n => { SecurityLevelViewOwnData = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "send sms", n => { SendSms = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view alldata", n => { ViewAlldata = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view alldata", n => { ViewAlldata = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view archive", n => { ViewArchive = n.GetBoolValue(); } },
                 { "view birthdaylist", n => { ViewBirthdaylist = n.GetBoolValue(); } },
-                { "view comments", n => { ViewComments = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "view group", n => { ViewGroup = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "view groups of grouptype", n => { ViewGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view comments", n => { ViewComments = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view group", n => { ViewGroup = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view groups of grouptype", n => { ViewGroupsOfGrouptype = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view hidden persons", n => { ViewHiddenPersons = n.GetBoolValue(); } },
                 { "view history", n => { ViewHistory = n.GetBoolValue(); } },
                 { "view memberliste", n => { ViewMemberliste = n.GetBoolValue(); } },
                 { "view person history", n => { ViewPersonHistory = n.GetBoolValue(); } },
                 { "view person tags", n => { ViewPersonTags = n.GetBoolValue(); } },
-                { "view station", n => { ViewStation = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view persons from campus", n => { ViewPersonsFromCampus = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "view station", n => { ViewStation = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view statistics", n => { ViewStatistics = n.GetBoolValue(); } },
                 { "view tags", n => { ViewTags = n.GetBoolValue(); } },
                 { "write access", n => { WriteAccess = n.GetBoolValue(); } },
@@ -276,39 +291,42 @@ namespace Fegmm.ChurchTools.Permissions.Global
             writer.WriteBoolValue("administer global filters", AdministerGlobalFilters);
             writer.WriteBoolValue("administer groups", AdministerGroups);
             writer.WriteBoolValue("complex filter", ComplexFilter);
-            writer.WriteCollectionOfPrimitiveValues<double?>("create groups of grouptype", CreateGroupsOfGrouptype);
+            writer.WriteCollectionOfPrimitiveValues<int?>("create groups of grouptype", CreateGroupsOfGrouptype);
             writer.WriteBoolValue("create person", CreatePerson);
             writer.WriteBoolValue("create print labels", CreatePrintLabels);
-            writer.WriteCollectionOfPrimitiveValues<double?>("delete group", DeleteGroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("delete groups of grouptype", DeleteGroupsOfGrouptype);
+            writer.WriteCollectionOfPrimitiveValues<int?>("delete group", DeleteGroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("delete groups of grouptype", DeleteGroupsOfGrouptype);
             writer.WriteBoolValue("delete persons", DeletePersons);
             writer.WriteBoolValue("edit bulkletter", EditBulkletter);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit group", EditGroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit group", EditGroup);
             writer.WriteBoolValue("edit group memberships", EditGroupMemberships);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit group memberships of group", EditGroupMembershipsOfGroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit group memberships of grouptype", EditGroupMembershipsOfGrouptype);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit groups of grouptype", EditGroupsOfGrouptype);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit group memberships of group", EditGroupMembershipsOfGroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit group memberships of grouptype", EditGroupMembershipsOfGrouptype);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit groups of grouptype", EditGroupsOfGrouptype);
             writer.WriteBoolValue("edit masterdata", EditMasterdata);
+            writer.WriteBoolValue("edit person visibility", EditPersonVisibility);
             writer.WriteBoolValue("edit relations", EditRelations);
             writer.WriteBoolValue("export data", ExportData);
             writer.WriteBoolValue("push/pull archive", PushPullArchive);
-            writer.WriteCollectionOfPrimitiveValues<double?>("security level edit own data", SecurityLevelEditOwnData);
-            writer.WriteCollectionOfPrimitiveValues<double?>("security level group", SecurityLevelGroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("security level person", SecurityLevelPerson);
-            writer.WriteCollectionOfPrimitiveValues<double?>("security level view own data", SecurityLevelViewOwnData);
+            writer.WriteCollectionOfPrimitiveValues<int?>("security level edit own data", SecurityLevelEditOwnData);
+            writer.WriteCollectionOfPrimitiveValues<int?>("security level group", SecurityLevelGroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("security level person", SecurityLevelPerson);
+            writer.WriteCollectionOfPrimitiveValues<int?>("security level view own data", SecurityLevelViewOwnData);
             writer.WriteBoolValue("send sms", SendSms);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view alldata", ViewAlldata);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view alldata", ViewAlldata);
             writer.WriteBoolValue("view archive", ViewArchive);
             writer.WriteBoolValue("view birthdaylist", ViewBirthdaylist);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view comments", ViewComments);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view group", ViewGroup);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view groups of grouptype", ViewGroupsOfGrouptype);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view comments", ViewComments);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view group", ViewGroup);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view groups of grouptype", ViewGroupsOfGrouptype);
+            writer.WriteBoolValue("view hidden persons", ViewHiddenPersons);
             writer.WriteBoolValue("view history", ViewHistory);
             writer.WriteBoolValue("view memberliste", ViewMemberliste);
             writer.WriteBoolValue("view person history", ViewPersonHistory);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view persons from campus", ViewPersonsFromCampus);
             writer.WriteBoolValue("view person tags", ViewPersonTags);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view station", ViewStation);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view station", ViewStation);
             writer.WriteBoolValue("view statistics", ViewStatistics);
             writer.WriteBoolValue("view tags", ViewTags);
             writer.WriteBoolValue("write access", WriteAccess);

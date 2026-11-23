@@ -7,20 +7,23 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
 {
+    /// <summary>
+    /// An overlapping occurrence of another pending or approved booking for the same resource. Adjacent timed bookings do not conflict. Dates retain their timezone offset.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ConflictsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The bookingId property</summary>
         public int? BookingId { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>The endDate property</summary>
         public DateTimeOffset? EndDate { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>True when title is replaced by the translated unknown-appointment label.</summary>
+        public bool? IsAnonymized { get; set; }
+        /// <summary>The startDate property</summary>
         public DateTimeOffset? StartDate { get; set; }
-        /// <summary>1 = PENDING, 2 = CONFIRMED, 3 = CANCELED</summary>
+        /// <summary>Booking status: 1 = pending approval, 2 = approved, 3 = rejected. Rejected bookings are excluded from conflict checks.</summary>
         public int? StatusId { get; set; }
         /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,6 +60,7 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
             {
                 { "bookingId", n => { BookingId = n.GetIntValue(); } },
                 { "endDate", n => { EndDate = n.GetDateTimeOffsetValue(); } },
+                { "isAnonymized", n => { IsAnonymized = n.GetBoolValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
                 { "statusId", n => { StatusId = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -71,6 +75,7 @@ namespace Fegmm.ChurchTools.Bookings.Item.Conflicts
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("bookingId", BookingId);
             writer.WriteDateTimeOffsetValue("endDate", EndDate);
+            writer.WriteBoolValue("isAnonymized", IsAnonymized);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteIntValue("statusId", StatusId);
             writer.WriteStringValue("title", Title);

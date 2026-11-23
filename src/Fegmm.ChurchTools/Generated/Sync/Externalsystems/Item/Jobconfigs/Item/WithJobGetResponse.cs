@@ -17,10 +17,18 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data> Data { get; set; }
+#endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse"/> and sets the default values.
@@ -47,7 +55,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_meta>(global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +66,8 @@ namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Sync.Externalsystems.Item.Jobconfigs.Item.WithJobGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

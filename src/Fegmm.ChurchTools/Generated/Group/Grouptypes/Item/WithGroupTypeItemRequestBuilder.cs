@@ -33,10 +33,13 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
         {
         }
         /// <summary>
-        /// Delete grouptype
+        /// Deletes a group type, including its role definitions, when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Existing groups block deletion; use a dry run to inspect references before making changes.dryRun=true performs the deletion checks without deleting anything and returns a 409 deletion report even when deletion would be possible. A successful actual deletion returns 204 with no response body.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType409Error">When receiving a 409 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,16 +53,22 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error.CreateFromDiscriminatorValue },
                 { "409", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType409Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get grouptype
+        /// Returns one group type by its installation-specific ID from GET /group/grouptypes. The result describes shared settings, not a concrete group. Use GET /group/roles with group_type_id to retrieve the role definitions belonging to this type. Requires authentication, but no master-data editing permission. Returns 404 when the type does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse?> GetAsWithGroupTypeGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -70,14 +79,23 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get grouptype
+        /// Returns one group type by its installation-specific ID from GET /group/grouptypes. The result describes shared settings, not a concrete group. Use GET /group/roles with group_type_id to retrieve the role definitions belonging to this type. Requires authentication, but no master-data editing permission. Returns 404 when the type does not exist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithGroupTypeGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +107,24 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update GroupType
+        /// Updates the shared settings of a group type. Existing groups reference these settings; this endpoint does not create a group or change which type a group belongs to.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required fields, including unchanged settings; this is not a partial update. The type ID comes from the URL, and no body id is required. Omitting description clears it to null rather than preserving the old text; null or blank text also clears it. Text fields are trimmed. Returns the updated type with translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse?> PutAsWithGroupTypePutResponseAsync(global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,15 +136,24 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypePutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update GroupType
+        /// Updates the shared settings of a group type. Existing groups reference these settings; this endpoint does not create a group or change which type a group belongs to.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required fields, including unchanged settings; this is not a partial update. The type ID comes from the URL, and no body id is required. Omitting description clears it to null rather than preserving the old text; null or blank text also clears it. Text fields are trimmed. Returns the updated type with translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithGroupTypePutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +166,16 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupType404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete grouptype
+        /// Deletes a group type, including its role definitions, when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Existing groups block deletion; use a dry run to inspect references before making changes.dryRun=true performs the deletion checks without deleting anything and returns a 409 deletion report even when deletion would be possible. A successful actual deletion returns 204 with no response body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +194,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get grouptype
+        /// Returns one group type by its installation-specific ID from GET /group/grouptypes. The result describes shared settings, not a concrete group. Use GET /group/roles with group_type_id to retrieve the role definitions belonging to this type. Requires authentication, but no master-data editing permission. Returns 404 when the type does not exist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -171,7 +213,7 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update GroupType
+        /// Updates the shared settings of a group type. Existing groups reference these settings; this endpoint does not create a group or change which type a group belongs to.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply all required fields, including unchanged settings; this is not a partial update. The type ID comes from the URL, and no body id is required. Omitting description clears it to null rather than preserving the old text; null or blank text also clears it. Text fields are trimmed. Returns the updated type with translated names and metadata.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -202,15 +244,14 @@ namespace Fegmm.ChurchTools.Group.Grouptypes.Item
             return new global::Fegmm.ChurchTools.Group.Grouptypes.Item.WithGroupTypeItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete grouptype
+        /// Deletes a group type, including its role definitions, when no groups still reference it. Requires the churchgroup permission &quot;edit masterdata&quot;. Existing groups block deletion; use a dry run to inspect references before making changes.dryRun=true performs the deletion checks without deleting anything and returns a 409 deletion report even when deletion would be possible. A successful actual deletion returns 204 with no response body.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithGroupTypeItemRequestBuilderDeleteQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Inspect deletion dependencies without deleting; returns a 409 deletion report.</summary>
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
-            #pragma warning restore CS1591
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
         {
         }
         /// <summary>
-        /// Get possible persons to request for meeting
+        /// Deprecated alias for /calendars/{calendarId}/meetingrequest/candidates. Returns the same visible candidates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons403Error">When receiving a 403 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse?> GetAsMeetingrequestpersonsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsRequestBuilder.MeetingrequestpersonsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,21 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get possible persons to request for meeting
+        /// Deprecated alias for /calendars/{calendarId}/meetingrequest/candidates. Returns the same visible candidates.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMeetingrequestpersonsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,13 +77,19 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.Meetingrequestpersons403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get possible persons to request for meeting
+        /// Deprecated alias for /calendars/{calendarId}/meetingrequest/candidates. Returns the same visible candidates.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsRequestBuilder.MeetingrequestpersonsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -93,12 +109,13 @@ namespace Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Fegmm.ChurchTools.Calendars.Item.Meetingrequestpersons.MeetingrequestpersonsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get possible persons to request for meeting
+        /// Deprecated alias for /calendars/{calendarId}/meetingrequest/candidates. Returns the same visible candidates.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class MeetingrequestpersonsRequestBuilderGetQueryParameters 

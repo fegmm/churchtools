@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 {
     /// <summary>
-    /// Use &apos;invitee&apos; instead
+    /// Use `invitee` instead
     /// </summary>
     [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The apiUrl property</summary>
+        /// <summary>URL for the full API resource, if available. Some legacy domain implementations produce inconsistent URLs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApiUrl { get; set; }
@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public string ApiUrl { get; set; }
 #endif
-        /// <summary>The color property</summary>
+        /// <summary>Optional display color.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person.MeetingrequestsPostResponse_person_color? Color { get; set; }
@@ -40,7 +40,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person_domainAttributes DomainAttributes { get; set; }
 #endif
-        /// <summary>The domainIdentifier property</summary>
+        /// <summary>Opaque identifier within the domain; do not assume that every domain uses a numeric ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainIdentifier { get; set; }
@@ -58,9 +58,9 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public string FrontendUrl { get; set; }
 #endif
-        /// <summary>The icon property</summary>
+        /// <summary>user for an ordinary person; user-shield for a censored person placeholder.</summary>
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests.MeetingrequestsPostResponse_person_icon? Icon { get; set; }
-        /// <summary>The imageUrl property</summary>
+        /// <summary>Optional image URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageUrl { get; set; }
@@ -68,7 +68,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public string ImageUrl { get; set; }
 #endif
-        /// <summary>The infos property</summary>
+        /// <summary>Additional localized display lines; not structured resource fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Infos { get; set; }
@@ -76,7 +76,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public List<string> Infos { get; set; }
 #endif
-        /// <summary>The initials property</summary>
+        /// <summary>Optional initials for an avatar fallback.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Initials { get; set; }
@@ -84,7 +84,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments.Item.Meetingrequests
 #else
         public string Initials { get; set; }
 #endif
-        /// <summary>The title property</summary>
+        /// <summary>Display title of the referenced object.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

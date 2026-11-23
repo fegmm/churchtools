@@ -12,7 +12,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
     public partial class AccountsPutRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Account keys in format &quot;number|name&quot;</summary>
+        /// <summary>Complete selection by exact keys from the unified account list. [] clears optional selections; mandatory/transmitted accounts remain effectively selected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AccountKeys { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional finance client ID to update accounts only for this client.</summary>
+        /// <summary>Restrict the update to one affected client; omitted/null applies to all clients. A non-participating client results in no changes.</summary>
         public int? ClientId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Accounts.AccountsPutRequestBody"/> and sets the default values.

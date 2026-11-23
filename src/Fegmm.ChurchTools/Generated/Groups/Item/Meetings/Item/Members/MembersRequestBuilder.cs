@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
             get => new global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Reset.ResetRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.meetings.item.members.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Person ID from the attendance list, not a membership or attendance-record ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberItemRequestBuilder this[int position]
         {
@@ -42,7 +42,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.meetings.item.members.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Person ID from the attendance list, not a membership or attendance-record ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Item.WithMemberItemRequestBuilder this[string position]
@@ -71,11 +71,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         {
         }
         /// <summary>
-        /// Get all group members that the current user can see and is able to check in.
+        /// Returns person-level attendance for the meeting. Requires authentication, permission to view the group and permission to manage its meetings.The list combines recorded attendance with visible group members; membership details are included only for current visible active memberships. Former members may appear when group-history permissions allow it, with member=null. A person without an attendance record receives status=not-in-group. personId identifies the person; isCheckedIn is true only for present.Returns an unpaginated data array with meta.count. It does not return meta.totalCheckedIn. A meeting belonging to another group returns 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse?> GetAsMembersGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -86,14 +89,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group members that the current user can see and is able to check in.
+        /// Returns person-level attendance for the meeting. Requires authentication, permission to view the group and permission to manage its meetings.The list combines recorded attendance with visible group members; membership details are included only for current visible active memberships. Former members may appear when group-history permissions allow it, with member=null. A person without an attendance record receives status=not-in-group. personId identifies the person; isCheckedIn is true only for present.Returns an unpaginated data array with meta.count. It does not return meta.totalCheckedIn. A meeting belonging to another group returns 404.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsMembersGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -105,10 +117,16 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.Members404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all group members that the current user can see and is able to check in.
+        /// Returns person-level attendance for the meeting. Requires authentication, permission to view the group and permission to manage its meetings.The list combines recorded attendance with visible group members; membership details are included only for current visible active memberships. Former members may appear when group-history permissions allow it, with member=null. A person without an attendance record receives status=not-in-group. personId identifies the person; isCheckedIn is true only for present.Returns an unpaginated data array with meta.count. It does not return meta.totalCheckedIn. A meeting belonging to another group returns 404.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

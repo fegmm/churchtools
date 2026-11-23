@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A color in ChurchTools</summary>
+        /// <summary>ChurchTools color token used to display the category, such as blue.</summary>
         public global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutRequestBody_color? Color { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>Optional explanation of the category. Omitted, null or blank input is stored as null, including on update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -24,9 +24,7 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Stored label configured in this installation. Use nameTranslated from the response for a localized display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -34,7 +32,7 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order. Lower values come first; list endpoints sort equal values by the stored name.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutRequestBody"/> and sets the default values.
@@ -63,7 +61,6 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
             {
                 { "color", n => { Color = n.GetEnumValue<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutRequestBody_color>(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
@@ -77,7 +74,6 @@ namespace Fegmm.ChurchTools.Group.Groupcategories.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryPutRequestBody_color>("color", Color);
             writer.WriteStringValue("description", Description);
-            writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);

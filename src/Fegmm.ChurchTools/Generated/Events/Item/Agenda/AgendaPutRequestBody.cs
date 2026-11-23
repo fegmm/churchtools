@@ -7,26 +7,27 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Agenda
 {
+    /// <summary>
+    /// Fields accepted when updating an existing event agenda or copying an agenda. The optional items array replaces the complete item list.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AgendaPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The calendar ID for this agenda</summary>
+        /// <summary>Calendar assigned to this agenda. It is not automatically taken from the event.</summary>
         public int? CalendarId { get; set; }
-        /// <summary>Sort key position where the event starts</summary>
+        /// <summary>Zero-based index in the complete items array where the event begins, including headers and hidden items.</summary>
         public int? EventStartPosition { get; set; }
-        /// <summary>Agenda items to create or update. Cannot be used together with &apos;template_id&apos; or &apos;event_id&apos;.</summary>
+        /// <summary>Complete replacement list in the intended order. Existing IDs retain and update those items; entries without IDs create new ones. An empty array deletes all items. Cannot be combined with either copy-source query parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutRequestBody_items>? Items { get; set; }
+        public UntypedNode? Items { get; set; }
 #nullable restore
 #else
-        public List<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutRequestBody_items> Items { get; set; }
+        public UntypedNode Items { get; set; }
 #endif
-        /// <summary>Optional series name for the agenda</summary>
+        /// <summary>Free-text series name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Series { get; set; }
@@ -61,7 +62,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
             {
                 { "calendarId", n => { CalendarId = n.GetIntValue(); } },
                 { "eventStartPosition", n => { EventStartPosition = n.GetIntValue(); } },
-                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutRequestBody_items>(global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutRequestBody_items.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "items", n => { Items = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "series", n => { Series = n.GetStringValue(); } },
             };
         }
@@ -74,7 +75,7 @@ namespace Fegmm.ChurchTools.Events.Item.Agenda
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("calendarId", CalendarId);
             writer.WriteIntValue("eventStartPosition", EventStartPosition);
-            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Events.Item.Agenda.AgendaPutRequestBody_items>("items", Items);
+            writer.WriteObjectValue<UntypedNode>("items", Items);
             writer.WriteStringValue("series", Series);
             writer.WriteAdditionalData(AdditionalData);
         }

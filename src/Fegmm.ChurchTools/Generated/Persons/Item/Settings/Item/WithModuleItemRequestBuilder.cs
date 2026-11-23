@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item
     public partial class WithModuleItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.persons.item.settings.item.item collection</summary>
-        /// <param name="position">Attribute name of setting</param>
+        /// <param name="position">Writable key, paired with the module as listed in PersonSettingUpdate, including named myFilter[name] and exportTemplate[name] attributes for churchdb.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeItemRequestBuilder this[string position]
         {
@@ -46,11 +46,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item
         {
         }
         /// <summary>
-        /// Person settings are grouped per module. This endpoint returns an array of all user settings for a person of this module.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns stored settings in the exact module namespace as a flat list. Unknown or empty namespaces return an empty list. No pagination or guaranteed order is applied; the read endpoint is not restricted to the write allowlist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse?> GetAsWithModuleGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +63,21 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Person settings are grouped per module. This endpoint returns an array of all user settings for a person of this module.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns stored settings in the exact module namespace as a flat list. Unknown or empty namespaces return an empty list. No pagination or guaranteed order is applied; the read endpoint is not restricted to the write allowlist.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithModuleGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,10 +89,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModule403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Settings.Item.WithModuleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Person settings are grouped per module. This endpoint returns an array of all user settings for a person of this module.
+        /// Requires access to the person’s settings: the person themselves, a super administrator, or administer persons permission. The special person ID -1 is also readable by authenticated users. Returns stored settings in the exact module namespace as a flat list. Unknown or empty namespaces return an empty list. No pagination or guaranteed order is applied; the read endpoint is not restricted to the write allowlist.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Meetings
 {
+    /// <summary>Form control: input for a single line, textarea for multiple lines, checkbox for a check box, select for an option list, color for a color selection, or caption for a section heading without an answer field.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum MeetingsGetResponse_data_pollResult_type
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "caption")]
         #pragma warning disable CS1591

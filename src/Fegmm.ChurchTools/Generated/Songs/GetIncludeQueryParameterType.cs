@@ -16,5 +16,9 @@ namespace Fegmm.ChurchTools.Songs
         #pragma warning disable CS1591
         Tags,
         #pragma warning restore CS1591
+        [EnumMember(Value = "usage")]
+        #pragma warning disable CS1591
+        Usage,
+        #pragma warning restore CS1591
     }
 }

@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Sync.Executions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExecutionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/executions{?end_date*,es_ids%5B%5D*,is_dry_run*,job_ids%5B%5D*,limit*,page*,start_date*,statuses*}", pathParameters)
+        public ExecutionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/executions{?end_date*,es_ids%5B%5D*,has_errors*,is_dry_run*,job_ids%5B%5D*,limit*,page*,start_date*,statuses%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,15 +29,17 @@ namespace Fegmm.ChurchTools.Sync.Executions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ExecutionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/executions{?end_date*,es_ids%5B%5D*,is_dry_run*,job_ids%5B%5D*,limit*,page*,start_date*,statuses*}", rawUrl)
+        public ExecutionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/sync/executions{?end_date*,es_ids%5B%5D*,has_errors*,is_dry_run*,job_ids%5B%5D*,limit*,page*,start_date*,statuses%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Fetch statistical information about sync executions, like count of created entities, linked ones, etc.Result is ordered by execution start date.
+        /// Returns background executions ordered by creation date descending and job ID ascending. Counts are derived from operation logs.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Executions.Executions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Executions.Executions403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse?> GetAsExecutionsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsRequestBuilder.ExecutionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Sync.Executions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Executions.Executions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Executions.Executions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Executions.ExecutionsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch statistical information about sync executions, like count of created entities, linked ones, etc.Result is ordered by execution start date.
+        /// Returns background executions ordered by creation date descending and job ID ascending. Counts are derived from operation logs.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Sync.Executions.ExecutionsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Executions.Executions400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Sync.Executions.Executions403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsExecutionsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Sync.Executions
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Executions.ExecutionsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Sync.Executions.Executions400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Sync.Executions.Executions403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Sync.Executions.ExecutionsResponse>(requestInfo, global::Fegmm.ChurchTools.Sync.Executions.ExecutionsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch statistical information about sync executions, like count of created entities, linked ones, etc.Result is ordered by execution start date.
+        /// Returns background executions ordered by creation date descending and job ID ascending. Counts are derived from operation logs.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,15 +112,15 @@ namespace Fegmm.ChurchTools.Sync.Executions
             return new global::Fegmm.ChurchTools.Sync.Executions.ExecutionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Fetch statistical information about sync executions, like count of created entities, linked ones, etc.Result is ordered by execution start date.
+        /// Returns background executions ordered by creation date descending and job ID ascending. Counts are derived from operation logs.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExecutionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Return executions before that date</summary>
+            /// <summary>Last included log day.</summary>
             [QueryParameter("end_date")]
-            public DateTimeOffset? EndDate { get; set; }
-            /// <summary>Filter by external system</summary>
+            public Date? EndDate { get; set; }
+            /// <summary>Filter by external connection IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("es_ids%5B%5D")]
@@ -116,11 +130,13 @@ namespace Fegmm.ChurchTools.Sync.Executions
             [QueryParameter("es_ids%5B%5D")]
             public int?[] EsIds { get; set; }
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Filter by errors. An execution has errors when its status is `ERROR` or it has logs at level `error`, `critical`, `alert` or `emergency`.</summary>
+            [QueryParameter("has_errors")]
+            public bool? HasErrors { get; set; }
+            /// <summary>Filter by dry-run mode.</summary>
             [QueryParameter("is_dry_run")]
             public bool? IsDryRun { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>Filter by sync job configuration</summary>
+            /// <summary>Filter by job configuration IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("job_ids%5B%5D")]
@@ -136,18 +152,29 @@ namespace Fegmm.ChurchTools.Sync.Executions
             /// <summary>Page number to show page in pagination. If empty, start at first page.</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Return executions after that date</summary>
+            /// <summary>First included log day.</summary>
             [QueryParameter("start_date")]
-            public DateTimeOffset? StartDate { get; set; }
-            /// <summary>Filter by status</summary>
+            public Date? StartDate { get; set; }
+            /// <summary>Background execution statuses.</summary>
+            [Obsolete("This property is deprecated, use StatusesAsGetStatusesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("statuses")]
+            [QueryParameter("statuses%5B%5D")]
             public string[]? Statuses { get; set; }
 #nullable restore
 #else
-            [QueryParameter("statuses")]
+            [QueryParameter("statuses%5B%5D")]
             public string[] Statuses { get; set; }
+#endif
+            /// <summary>Background execution statuses.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("statuses%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Executions.GetStatusesQueryParameterType[]? StatusesAsGetStatusesQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("statuses%5B%5D")]
+            public global::Fegmm.ChurchTools.Sync.Executions.GetStatusesQueryParameterType[] StatusesAsGetStatusesQueryParameterType { get; set; }
 #endif
         }
         /// <summary>

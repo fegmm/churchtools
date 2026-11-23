@@ -18,28 +18,15 @@ namespace Fegmm.ChurchTools.Jobs
     public partial class JobsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.jobs.item collection</summary>
-        /// <param name="position">ID of Entity</param>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder this[int position]
+        /// <param name="position">Opaque background-job identifier returned when scheduling; not an integer ID.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Jobs.Item.WithIdentifierItemRequestBuilder"/></returns>
+        public global::Fegmm.ChurchTools.Jobs.Item.WithIdentifierItemRequestBuilder this[string position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("id", position);
-                return new global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder(urlTplParams, RequestAdapter);
-            }
-        }
-        /// <summary>Gets an item from the Fegmm.ChurchTools.jobs.item collection</summary>
-        /// <param name="position">ID of Entity</param>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder"/></returns>
-        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
-        public global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder this[string position]
-        {
-            get
-            {
-                var urlTplParams = new Dictionary<string, object>(PathParameters);
-                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("id", position);
-                return new global::Fegmm.ChurchTools.Jobs.Item.JobsItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("identifier", position);
+                return new global::Fegmm.ChurchTools.Jobs.Item.WithIdentifierItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>
@@ -47,7 +34,7 @@ namespace Fegmm.ChurchTools.Jobs
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public JobsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/jobs{?created_end_date*,created_start_date*,domain_ids%5B%5D*,identifier*,modified_end_date*,modified_start_date*,name*,status*}", pathParameters)
+        public JobsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/jobs{?created_end_date*,created_start_date*,domain_ids%5B%5D*,identifier*,modified_end_date*,modified_start_date*,name*,status%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,15 +42,17 @@ namespace Fegmm.ChurchTools.Jobs
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public JobsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/jobs{?created_end_date*,created_start_date*,domain_ids%5B%5D*,identifier*,modified_end_date*,modified_start_date*,name*,status*}", rawUrl)
+        public JobsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/jobs{?created_end_date*,created_start_date*,domain_ids%5B%5D*,identifier*,modified_end_date*,modified_start_date*,name*,status%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Lists persisted background jobs, newest creation time first. Requires &quot;administer settings&quot; permission in `churchcore`. All supplied filters are combined with AND; status/domain ID lists match any contained value. Empty lists add no restriction. No pagination or result limit is implemented.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Jobs.JobsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Jobs.Jobs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Jobs.Jobs403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Jobs.JobsGetResponse?> GetAsJobsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Jobs.JobsRequestBuilder.JobsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +63,21 @@ namespace Fegmm.ChurchTools.Jobs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Jobs.JobsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Jobs.JobsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Jobs.Jobs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Jobs.Jobs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Jobs.JobsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Jobs.JobsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Lists persisted background jobs, newest creation time first. Requires &quot;administer settings&quot; permission in `churchcore`. All supplied filters are combined with AND; status/domain ID lists match any contained value. Empty lists add no restriction. No pagination or result limit is implemented.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Jobs.JobsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Jobs.Jobs400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Jobs.Jobs403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsJobsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,10 +89,15 @@ namespace Fegmm.ChurchTools.Jobs
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Jobs.JobsResponse>(requestInfo, global::Fegmm.ChurchTools.Jobs.JobsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Jobs.Jobs400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Jobs.Jobs403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Jobs.JobsResponse>(requestInfo, global::Fegmm.ChurchTools.Jobs.JobsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Lists persisted background jobs, newest creation time first. Requires &quot;administer settings&quot; permission in `churchcore`. All supplied filters are combined with AND; status/domain ID lists match any contained value. Empty lists add no restriction. No pagination or result limit is implemented.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,114 +125,73 @@ namespace Fegmm.ChurchTools.Jobs
             return new global::Fegmm.ChurchTools.Jobs.JobsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Your GET endpoint
+        /// Lists persisted background jobs, newest creation time first. Requires &quot;administer settings&quot; permission in `churchcore`. All supplied filters are combined with AND; status/domain ID lists match any contained value. Empty lists add no restriction. No pagination or result limit is implemented.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class JobsRequestBuilderGetQueryParameters 
         {
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
+            /// <summary>Inclusive upper date bound.</summary>
             [QueryParameter("created_end_date")]
-            public string? CreatedEndDate { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("created_end_date")]
-            public string CreatedEndDate { get; set; }
-            #pragma warning restore CS1591
-#endif
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
+            public Date? CreatedEndDate { get; set; }
+            /// <summary>Inclusive lower date bound.</summary>
             [QueryParameter("created_start_date")]
-            public string? CreatedStartDate { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("created_start_date")]
-            public string CreatedStartDate { get; set; }
-            #pragma warning restore CS1591
-#endif
+            public Date? CreatedStartDate { get; set; }
+            /// <summary>Associated business-object IDs, matched across all job domain types. Empty list does not restrict results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("domain_ids%5B%5D")]
-            public int?[]? DomainIds { get; set; }
-            #pragma warning restore CS1591
+            public double?[]? DomainIds { get; set; }
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("domain_ids%5B%5D")]
-            public int?[] DomainIds { get; set; }
-            #pragma warning restore CS1591
+            public double?[] DomainIds { get; set; }
 #endif
+            /// <summary>Exact identifier match, not a substring search.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("identifier")]
             public string? Identifier { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("identifier")]
             public string Identifier { get; set; }
-            #pragma warning restore CS1591
 #endif
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
+            /// <summary>Inclusive upper date bound.</summary>
             [QueryParameter("modified_end_date")]
-            public string? ModifiedEndDate { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("modified_end_date")]
-            public string ModifiedEndDate { get; set; }
-            #pragma warning restore CS1591
-#endif
+            public Date? ModifiedEndDate { get; set; }
+            /// <summary>Inclusive lower date bound.</summary>
+            [QueryParameter("modified_start_date")]
+            public Date? ModifiedStartDate { get; set; }
+            /// <summary>Exact name match, not a substring search.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("modified_start_date")]
-            public string? ModifiedStartDate { get; set; }
-            #pragma warning restore CS1591
-#nullable restore
-#else
-            #pragma warning disable CS1591
-            [QueryParameter("modified_start_date")]
-            public string ModifiedStartDate { get; set; }
-            #pragma warning restore CS1591
-#endif
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("name")]
             public string? Name { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("name")]
             public string Name { get; set; }
-            #pragma warning restore CS1591
 #endif
+            /// <summary>Filter by stored states. Omit this filter to include all states.</summary>
+            [Obsolete("This property is deprecated, use StatusAsGetStatusQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
-            [QueryParameter("status")]
+            [QueryParameter("status%5B%5D")]
             public string[]? Status { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
-            [QueryParameter("status")]
+            [QueryParameter("status%5B%5D")]
             public string[] Status { get; set; }
-            #pragma warning restore CS1591
+#endif
+            /// <summary>Filter by stored states. Omit this filter to include all states.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("status%5B%5D")]
+            public global::Fegmm.ChurchTools.Jobs.GetStatusQueryParameterType[]? StatusAsGetStatusQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("status%5B%5D")]
+            public global::Fegmm.ChurchTools.Jobs.GetStatusQueryParameterType[] StatusAsGetStatusQueryParameterType { get; set; }
 #endif
         }
         /// <summary>

@@ -33,12 +33,14 @@ namespace Fegmm.ChurchTools.Followups.Item.Postpone
         {
         }
         /// <summary>
-        /// Postpones the specified follow-up.
+        /// Changes `effectiveDueDate` to a future calendar date and records postponement history. `dueDate` remains the original plan. The subject person must be visible. Group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group. Today is rejected. The method does not clear `doneDate` or reject already-finished follow-ups, so use reset to reopen one. No completion event or success-group action is performed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse?> PostAsPostponePostResponseAsync(global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -50,15 +52,22 @@ namespace Fegmm.ChurchTools.Followups.Item.Postpone
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Postpones the specified follow-up.
+        /// Changes `effectiveDueDate` to a future calendar date and records postponement history. `dueDate` remains the original plan. The subject person must be visible. Group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group. Today is rejected. The method does not clear `doneDate` or reject already-finished follow-ups, so use reset to reopen one. No completion event or success-group action is performed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponeResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsPostponePostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +80,15 @@ namespace Fegmm.ChurchTools.Followups.Item.Postpone
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponeResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponeResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Followups.Item.Postpone.Postpone404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponeResponse>(requestInfo, global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Postpones the specified follow-up.
+        /// Changes `effectiveDueDate` to a future calendar date and records postponement history. `dueDate` remains the original plan. The subject person must be visible. Group-associated follow-ups require &quot;churchdb +do followup&quot; permission in that group. Today is rejected. The method does not clear `doneDate` or reject already-finished follow-ups, so use reset to reopen one. No completion event or success-group action is performed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

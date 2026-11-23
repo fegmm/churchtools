@@ -17,12 +17,12 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         /// <summary>Array of person ids, which are clicked on group detail page. Those persons, will be also checked on the form site.The `clicked` field will be saved only in combination with `personId`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Clicked { get; set; }
+        public List<int?>? Clicked { get; set; }
 #nullable restore
 #else
-        public UntypedNode Clicked { get; set; }
+        public List<int?> Clicked { get; set; }
 #endif
-        /// <summary>eMail address of not logged in user or new user.</summary>
+        /// <summary>Email address of an anonymous requester. Required in verification mode `all` when `personId` is not supplied. May be omitted in modes `existing` and `none`; in mode `existing`, matching uses the email from the signup form.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Email { get; set; }
@@ -38,9 +38,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
 #else
         public string GroupHomepageHash { get; set; }
 #endif
-        /// <summary>Person Id, which issues the token.</summary>
+        /// <summary>Current logged-in person ID; an arbitrary person cannot be selected here.</summary>
         public int? PersonId { get; set; }
-        /// <summary>Url used in the mail sent to the user.</summary>
+        /// <summary>Email link template. $groupId and $token are replaced; omission uses the ChurchTools public signup page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SignUpUrlTemplate { get; set; }
@@ -73,7 +73,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "clicked", n => { Clicked = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "clicked", n => { Clicked = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "groupHomepageHash", n => { GroupHomepageHash = n.GetStringValue(); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
@@ -87,7 +87,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("clicked", Clicked);
+            writer.WriteCollectionOfPrimitiveValues<int?>("clicked", Clicked);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("groupHomepageHash", GroupHomepageHash);
             writer.WriteIntValue("personId", PersonId);

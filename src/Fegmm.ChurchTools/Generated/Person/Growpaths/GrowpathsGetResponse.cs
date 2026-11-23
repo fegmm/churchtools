@@ -17,10 +17,10 @@ namespace Fegmm.ChurchTools.Person.Growpaths
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_data>? Data { get; set; }
 #nullable restore
 #else
-        public UntypedNode Data { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_data> Data { get; set; }
 #endif
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,7 +55,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_data>(global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_meta>(global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
@@ -66,7 +66,7 @@ namespace Fegmm.ChurchTools.Person.Growpaths
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_data>("data", Data);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.GrowpathsGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }

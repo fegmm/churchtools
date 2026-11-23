@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// A finance client is the organizational entity whose books are kept separately, for example a congregation or a charitable organization. Each client owns accounting periods, and those periods own its accounts and cost centers. It is unrelated to an OAuth application client.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data_clients : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The city property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? City { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string City { get; set; }
 #endif
-        /// <summary>the number of the Client (Mandantennummer) in Datev (https://apps.datev.de/help-center/documents/1071263 chapter 2)</summary>
+        /// <summary>Stored DATEV identifier as a string or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DatevClientNumber { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string DatevClientNumber { get; set; }
 #endif
-        /// <summary>the number of the Consultant (Beraternummer) in Datev (https://apps.datev.de/help-center/documents/1071263 chapter 2)</summary>
+        /// <summary>Stored DATEV identifier as a string or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DatevConsultantNumber { get; set; }
@@ -38,9 +39,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string DatevConsultantNumber { get; set; }
 #endif
-        /// <summary>true if this client supports export of transactions in Datev format. Defaults to true</summary>
-        public bool? DatevSupported { get; set; }
-        /// <summary>The email property</summary>
+        /// <summary>Optional valid email address. Use null or omit to clear it; an empty string is not accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Email { get; set; }
@@ -48,7 +47,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Email { get; set; }
 #endif
-        /// <summary>Business name (Betriebsname) for euBP transmission</summary>
+        /// <summary>Employer name used for electronically supported employer audits (euBP). Omitted or null clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EubpBusinessName { get; set; }
@@ -56,7 +55,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string EubpBusinessName { get; set; }
 #endif
-        /// <summary>Business number (Betriebsnummer) for euBP transmission</summary>
+        /// <summary>German employer business number for euBP: eight digits with a valid checksum. The first three digits must not be 000 or 100–110. Omitted or null clears it; empty string is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EubpBusinessNumber { get; set; }
@@ -74,7 +73,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_clients_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed client name, unique across finance clients.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -82,7 +81,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The phone property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Phone { get; set; }
@@ -90,7 +89,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Phone { get; set; }
 #endif
-        /// <summary>The postalCode property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PostalCode { get; set; }
@@ -98,9 +97,9 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string PostalCode { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Required for creation and update.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The street property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Street { get; set; }
@@ -108,7 +107,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Street { get; set; }
 #endif
-        /// <summary>The treasurer property</summary>
+        /// <summary>Treasurer person as a domain object, or null when none is assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Treasurer { get; set; }
@@ -116,7 +115,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public UntypedNode Treasurer { get; set; }
 #endif
-        /// <summary>Person ID of treasurer</summary>
+        /// <summary>Optional person ID of the treasurer. Omitted or null clears the assignment.</summary>
         public int? TreasurerId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_clients"/> and sets the default values.
@@ -124,7 +123,6 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
         public MasterdataGetResponse_data_clients()
         {
             AdditionalData = new Dictionary<string, object>();
-            DatevSupported = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -147,7 +145,6 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
                 { "city", n => { City = n.GetStringValue(); } },
                 { "datevClientNumber", n => { DatevClientNumber = n.GetStringValue(); } },
                 { "datevConsultantNumber", n => { DatevConsultantNumber = n.GetStringValue(); } },
-                { "datevSupported", n => { DatevSupported = n.GetBoolValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eubpBusinessName", n => { EubpBusinessName = n.GetStringValue(); } },
                 { "eubpBusinessNumber", n => { EubpBusinessNumber = n.GetStringValue(); } },
@@ -172,7 +169,6 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
             writer.WriteStringValue("city", City);
             writer.WriteStringValue("datevClientNumber", DatevClientNumber);
             writer.WriteStringValue("datevConsultantNumber", DatevConsultantNumber);
-            writer.WriteBoolValue("datevSupported", DatevSupported);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("eubpBusinessName", EubpBusinessName);
             writer.WriteStringValue("eubpBusinessNumber", EubpBusinessNumber);

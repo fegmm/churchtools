@@ -7,24 +7,27 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields.Item
 {
+    /// <summary>
+    /// Updates an existing field. Only installation-created fields can change their name, active state, line ending and configured length. Type, nullability and column/key cannot be changed.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithFieldPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The deleteOnArchive property</summary>
+        /// <summary>Whether a person field’s value is cleared on archiving. Cannot be true for a non-nullable field.</summary>
         public bool? DeleteOnArchive { get; set; }
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The isActive property</summary>
+        /// <summary>Installation-created person fields can move between `f_address`, `f_church`, `f_category` and `f_datasecurity`. Built-in fields and fields in other categories can only keep their existing category.</summary>
+        public global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutRequestBody_fieldCategoryInternCode? FieldCategoryInternCode { get; set; }
+        /// <summary>Whether the field is enabled for normal use.</summary>
         public bool? IsActive { get; set; }
-        /// <summary>The isNewPersonField property</summary>
+        /// <summary>Whether routines may use this field.</summary>
+        public bool? IsAvailableInRoutines { get; set; }
+        /// <summary>Whether the field is available on new-person forms; primarily relevant to person categories.</summary>
         public bool? IsNewPersonField { get; set; }
-        /// <summary>The length property</summary>
+        /// <summary>Configured maximum length for text and textarea fields.</summary>
         public int? Length { get; set; }
-        /// <summary>The lineEnding property</summary>
+        /// <summary>Legacy display-layout setting retained for compatibility.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -33,7 +36,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #else
         public string LineEnding { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Stored display name or translation key. nameTranslated is its localized display text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -41,9 +44,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The securityLevel property</summary>
+        /// <summary>Security-level ID governing access to this field, resolved from installation masterdata.</summary>
         public int? SecurityLevel { get; set; }
-        /// <summary>The shorty property</summary>
+        /// <summary>Abbreviated display label.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Shorty { get; set; }
@@ -51,9 +54,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item
 #else
         public string Shorty { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display-order value within its category.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The useAsPlaceholder property</summary>
+        /// <summary>Whether the field may be used as a placeholder.</summary>
         public bool? UseAsPlaceholder { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutRequestBody"/> and sets the default values.
@@ -81,8 +84,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "deleteOnArchive", n => { DeleteOnArchive = n.GetBoolValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
+                { "fieldCategoryInternCode", n => { FieldCategoryInternCode = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutRequestBody_fieldCategoryInternCode>(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isAvailableInRoutines", n => { IsAvailableInRoutines = n.GetBoolValue(); } },
                 { "isNewPersonField", n => { IsNewPersonField = n.GetBoolValue(); } },
                 { "length", n => { Length = n.GetIntValue(); } },
                 { "lineEnding", n => { LineEnding = n.GetStringValue(); } },
@@ -101,8 +105,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("deleteOnArchive", DeleteOnArchive);
-            writer.WriteIntValue("id", Id);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.Item.WithFieldPutRequestBody_fieldCategoryInternCode>("fieldCategoryInternCode", FieldCategoryInternCode);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isAvailableInRoutines", IsAvailableInRoutines);
             writer.WriteBoolValue("isNewPersonField", IsNewPersonField);
             writer.WriteIntValue("length", Length);
             writer.WriteStringValue("lineEnding", LineEnding);

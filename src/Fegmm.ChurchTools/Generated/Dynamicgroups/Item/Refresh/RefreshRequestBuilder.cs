@@ -33,11 +33,14 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
         {
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed.
+        /// Synchronously evaluates and applies the stored rules of one group. Requires churchcore administer persons and dynamicGroupStatus active or manual. inactive and none reject manual refreshes. The request has no body and no dry-run option. Rules run against the initial membership snapshot and changes are applied as the system user, with at most 500 actual changes per run. Inspect unprocessed and runsNeeded before assuming convergence. A caught processing failure returns 400 with a message; it does not return a successful statistics object. Membership updates have their own transaction, but later timestamp/event/logging failures can occur after those changes have committed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse?> PostAsRefreshPostResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +51,23 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed.
+        /// Synchronously evaluates and applies the stored rules of one group. Requires churchcore administer persons and dynamicGroupStatus active or manual. inactive and none reject manual refreshes. The request has no body and no dry-run option. Rules run against the initial membership snapshot and changes are applied as the system user, with at most 500 actual changes per run. Inspect unprocessed and runsNeeded before assuming convergence. A caught processing failure returns 400 with a message; it does not return a successful statistics object. Membership updates have their own transaction, but later timestamp/event/logging failures can occur after those changes have committed.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsRefreshPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +79,16 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Refresh
         {
 #endif
             var requestInfo = ToPostRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.Refresh404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshResponse>(requestInfo, global::Fegmm.ChurchTools.Dynamicgroups.Item.Refresh.RefreshResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Caution**: This is an preliminary API, and is subject to be changed.
+        /// Synchronously evaluates and applies the stored rules of one group. Requires churchcore administer persons and dynamicGroupStatus active or manual. inactive and none reject manual refreshes. The request has no body and no dry-run option. Rules run against the initial membership snapshot and changes are applied as the system user, with at most 500 actual changes per run. Inspect unprocessed and runsNeeded before assuming convergence. A caught processing failure returns 400 with a message; it does not return a successful statistics object. Membership updates have their own transaction, but later timestamp/event/logging failures can occur after those changes have committed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

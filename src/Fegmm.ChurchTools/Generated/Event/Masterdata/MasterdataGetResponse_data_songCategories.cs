@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Event.Masterdata
 {
+    /// <summary>
+    /// Configurable category for organizing songs.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data_songCategories : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -18,7 +19,15 @@ namespace Fegmm.ChurchTools.Event.Masterdata
         public int? CampusId { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories_meta Meta { get; set; }
+#endif
+        /// <summary>Stored, configurable name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -26,7 +35,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Display name after translation, or the original name when no translation is available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -34,7 +43,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
 #else
         public string NameTranslated { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order; lower values come first.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories"/> and sets the default values.
@@ -63,6 +72,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
             {
                 { "campusId", n => { CampusId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories_meta>(global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
@@ -77,6 +87,7 @@ namespace Fegmm.ChurchTools.Event.Masterdata
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("campusId", CampusId);
             writer.WriteIntValue("id", Id);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Event.Masterdata.MasterdataGetResponse_data_songCategories_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteIntValue("sortKey", SortKey);

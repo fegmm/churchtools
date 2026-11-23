@@ -25,10 +25,10 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The editLanguages property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? EditLanguages { get; set; }
+        public List<int?>? EditLanguages { get; set; }
 #nullable restore
 #else
-        public List<double?> EditLanguages { get; set; }
+        public List<int?> EditLanguages { get; set; }
 #endif
         /// <summary>The editPublicProfiles property</summary>
         public bool? EditPublicProfiles { get; set; }
@@ -43,30 +43,30 @@ namespace Fegmm.ChurchTools.Permissions.Global
         /// <summary>The loginToExternalSystem property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? LoginToExternalSystem { get; set; }
+        public List<int?>? LoginToExternalSystem { get; set; }
 #nullable restore
 #else
-        public List<double?> LoginToExternalSystem { get; set; }
+        public List<int?> LoginToExternalSystem { get; set; }
 #endif
         /// <summary>The simulatePersons property</summary>
         public bool? SimulatePersons { get; set; }
         /// <summary>The useChurchHtmlTemplates property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? UseChurchHtmlTemplates { get; set; }
+        public List<int?>? UseChurchHtmlTemplates { get; set; }
 #nullable restore
 #else
-        public List<double?> UseChurchHtmlTemplates { get; set; }
+        public List<int?> UseChurchHtmlTemplates { get; set; }
 #endif
         /// <summary>The useChurchquery property</summary>
         public bool? UseChurchquery { get; set; }
         /// <summary>The viewLinks property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewLinks { get; set; }
+        public List<int?>? ViewLinks { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewLinks { get; set; }
+        public List<int?> ViewLinks { get; set; }
 #endif
         /// <summary>The viewLogfile property</summary>
         public bool? ViewLogfile { get; set; }
@@ -101,17 +101,17 @@ namespace Fegmm.ChurchTools.Permissions.Global
                 { "administer custom modules", n => { AdministerCustomModules = n.GetBoolValue(); } },
                 { "administer persons", n => { AdministerPersons = n.GetBoolValue(); } },
                 { "administer settings", n => { AdministerSettings = n.GetBoolValue(); } },
-                { "edit languages", n => { EditLanguages = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "edit languages", n => { EditLanguages = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "edit public profiles", n => { EditPublicProfiles = n.GetBoolValue(); } },
                 { "edit translations masterdata", n => { EditTranslationsMasterdata = n.GetBoolValue(); } },
                 { "edit website releases", n => { EditWebsiteReleases = n.GetBoolValue(); } },
                 { "edit website staff", n => { EditWebsiteStaff = n.GetBoolValue(); } },
                 { "invite persons", n => { InvitePersons = n.GetBoolValue(); } },
-                { "login to external system", n => { LoginToExternalSystem = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "login to external system", n => { LoginToExternalSystem = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "simulate persons", n => { SimulatePersons = n.GetBoolValue(); } },
-                { "use church html templates", n => { UseChurchHtmlTemplates = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "use church html templates", n => { UseChurchHtmlTemplates = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "use churchquery", n => { UseChurchquery = n.GetBoolValue(); } },
-                { "view links", n => { ViewLinks = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view links", n => { ViewLinks = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "view logfile", n => { ViewLogfile = n.GetBoolValue(); } },
                 { "view website", n => { ViewWebsite = n.GetBoolValue(); } },
             };
@@ -127,17 +127,17 @@ namespace Fegmm.ChurchTools.Permissions.Global
             writer.WriteBoolValue("administer custom modules", AdministerCustomModules);
             writer.WriteBoolValue("administer persons", AdministerPersons);
             writer.WriteBoolValue("administer settings", AdministerSettings);
-            writer.WriteCollectionOfPrimitiveValues<double?>("edit languages", EditLanguages);
+            writer.WriteCollectionOfPrimitiveValues<int?>("edit languages", EditLanguages);
             writer.WriteBoolValue("edit public profiles", EditPublicProfiles);
             writer.WriteBoolValue("edit translations masterdata", EditTranslationsMasterdata);
             writer.WriteBoolValue("edit website releases", EditWebsiteReleases);
             writer.WriteBoolValue("edit website staff", EditWebsiteStaff);
             writer.WriteBoolValue("invite persons", InvitePersons);
-            writer.WriteCollectionOfPrimitiveValues<double?>("login to external system", LoginToExternalSystem);
+            writer.WriteCollectionOfPrimitiveValues<int?>("login to external system", LoginToExternalSystem);
             writer.WriteBoolValue("simulate persons", SimulatePersons);
-            writer.WriteCollectionOfPrimitiveValues<double?>("use church html templates", UseChurchHtmlTemplates);
+            writer.WriteCollectionOfPrimitiveValues<int?>("use church html templates", UseChurchHtmlTemplates);
             writer.WriteBoolValue("use churchquery", UseChurchquery);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view links", ViewLinks);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view links", ViewLinks);
             writer.WriteBoolValue("view logfile", ViewLogfile);
             writer.WriteBoolValue("view website", ViewWebsite);
             writer.WriteAdditionalData(AdditionalData);

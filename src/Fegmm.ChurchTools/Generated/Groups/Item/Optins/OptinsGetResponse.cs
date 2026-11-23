@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Optins
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Stored subscription/consent state for a group. Collections use maps when populated and [] when empty; this response does not refresh live provider state.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Optins.OptinsGetResponse_data? Data { get; set; }

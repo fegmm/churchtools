@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 {
+    /// <summary>
+    /// Child-side person of a parent/child relationship, with consent flags. Relationships can include adults; their flags normally prevent child-consent actions.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PrivacypolicyGetResponse_data_relationships : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>The accepted property</summary>
         public bool? Accepted { get; set; }
-        /// <summary>The acceptedDate property</summary>
+        /// <summary>Stored consent timestamp, or null. Not normalized to a UTC timestamp by this transformer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AcceptedDate { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string AcceptedDate { get; set; }
 #endif
-        /// <summary>The acceptedType property</summary>
+        /// <summary>Stored consent-type label, or an empty string if none is found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AcceptedType { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string AcceptedType { get; set; }
 #endif
-        /// <summary>The acceptedWho property</summary>
+        /// <summary>Consent-giver category ID, or null.</summary>
         public int? AcceptedWho { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -40,6 +41,14 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
         public bool? AllowedToAccept { get; set; }
         /// <summary>The allowedToDecline property</summary>
         public bool? AllowedToDecline { get; set; }
+        /// <summary>Stored date of death, if any.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DateOfDeath { get; set; }
+#nullable restore
+#else
+        public string DateOfDeath { get; set; }
+#endif
         /// <summary>The editBirthday property</summary>
         public bool? EditBirthday { get; set; }
         /// <summary>The firstName property</summary>
@@ -68,6 +77,8 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
 #else
         public string Image { get; set; }
 #endif
+        /// <summary>Archive status of the related person.</summary>
+        public bool? IsArchived { get; set; }
         /// <summary>The lastName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,11 +127,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
                 { "age", n => { Age = n.GetIntValue(); } },
                 { "allowedToAccept", n => { AllowedToAccept = n.GetBoolValue(); } },
                 { "allowedToDecline", n => { AllowedToDecline = n.GetBoolValue(); } },
+                { "dateOfDeath", n => { DateOfDeath = n.GetStringValue(); } },
                 { "editBirthday", n => { EditBirthday = n.GetBoolValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
+                { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
                 { "relationshipType", n => { RelationshipType = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships_relationshipType>(global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships_relationshipType.CreateFromDiscriminatorValue); } },
             };
@@ -139,11 +152,13 @@ namespace Fegmm.ChurchTools.Persons.Item.Privacypolicy
             writer.WriteIntValue("age", Age);
             writer.WriteBoolValue("allowedToAccept", AllowedToAccept);
             writer.WriteBoolValue("allowedToDecline", AllowedToDecline);
+            writer.WriteStringValue("dateOfDeath", DateOfDeath);
             writer.WriteBoolValue("editBirthday", EditBirthday);
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("guid", Guid);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("image", Image);
+            writer.WriteBoolValue("isArchived", IsArchived);
             writer.WriteStringValue("lastName", LastName);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Privacypolicy.PrivacypolicyGetResponse_data_relationships_relationshipType>("relationshipType", RelationshipType);
             writer.WriteAdditionalData(AdditionalData);

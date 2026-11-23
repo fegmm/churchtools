@@ -14,9 +14,9 @@ namespace Fegmm.ChurchTools.Group.Agegroups
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The end property</summary>
+        /// <summary>Upper age boundary in years, inclusive.</summary>
         public int? End { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Stored label configured in this installation. Use nameTranslated from the response for a localized display name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -24,9 +24,9 @@ namespace Fegmm.ChurchTools.Group.Agegroups
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Display order. Lower values come first; list endpoints sort equal values by the stored name.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The start property</summary>
+        /// <summary>Lower age boundary in years, inclusive.</summary>
         public int? Start { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Agegroups.AgegroupsPostRequestBody"/> and sets the default values.

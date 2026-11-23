@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
             get => new global::Fegmm.ChurchTools.Bookings.Item.Conflicts.ConflictsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.bookings.item.item collection</summary>
-        /// <param name="position">Answer given to booking request</param>
+        /// <param name="position">Status action. Prefer reject over the legacy cancel alias.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Bookings.Item.Item.WithAnswerItemRequestBuilder this[string position]
         {
@@ -40,7 +40,7 @@ namespace Fegmm.ChurchTools.Bookings.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithBookingItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/{bookingId}", pathParameters)
+        public WithBookingItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/{bookingId}{?include%5B%5D*}", pathParameters)
         {
         }
         /// <summary>
@@ -48,14 +48,17 @@ namespace Fegmm.ChurchTools.Bookings.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithBookingItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/{bookingId}", rawUrl)
+        public WithBookingItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/bookings/{bookingId}{?include%5B%5D*}", rawUrl)
         {
         }
         /// <summary>
-        /// Deletes the specified booking.
+        /// Deletes the complete booking, including all occurrences. To remove only an occurrence, update the independent booking’s exceptions or the linked appointment. Allowed for the booking creator, users with permission to administer bookings for the resource, or its resource administrators.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -66,72 +69,138 @@ namespace Fegmm.ChurchTools.Bookings.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified booking.
+        /// Returns the stored booking and every calculated occurrence of its series, indexed by local start date. Requires permission to view its resource. Booking details may be anonymized. Use `include[]` to request conflicts or involved persons.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse?> GetAsWithBookingGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse?> GetAsWithBookingGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse> GetAsWithBookingGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse> GetAsWithBookingGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified booking.
+        /// Returns the stored booking and every calculated occurrence of its series, indexed by local start date. Requires permission to view its resource. Booking details may be anonymized. Use `include[]` to request conflicts or involved persons.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithBookingGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Splits a booking into two bookings. The original booking is splitted and a new booking is created with the data from the request.
+        /// Removes one date or the remainder of an independent series and creates a replacement booking. `splitDate` identifies the original occurrence. Appointment-linked bookings cannot be split here. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
-        /// <param name="body">The request body</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostResponse"/></returns>
+        /// <param name="body">Replacement booking and the scope to remove from the original series. The returned booking has a new ID.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> PostAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostResponse?> PostAsWithBookingPostResponseAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> PostAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostResponse> PostAsWithBookingPostResponseAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified booking.
+        /// Removes one date or the remainder of an independent series and creates a replacement booking. `splitDate` identifies the original occurrence. Appointment-linked bookings cannot be split here. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
         /// </summary>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse"/></returns>
+        /// <param name="body">Replacement booking and the scope to remove from the original series. The returned booking has a new ID.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
+        [Obsolete("This method is obsolete. Use PostAsWithBookingPostResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse?> PostAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse> PostAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Replaces an independent booking. For an appointment-linked booking, only `statusId` and `description` are processed; update its resource and schedule through the appointment APIs. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse"/></returns>
+        /// <param name="body">The stored booking determines which input is accepted: a complete standalone update when appointment is null, or the restricted appointment-linked update otherwise. This cannot be selected by a request discriminator.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse?> PutAsWithBookingPutResponseAsync(global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -143,15 +212,24 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified booking.
+        /// Replaces an independent booking. For an appointment-linked booking, only `statusId` and `description` are processed; update its resource and schedule through the appointment APIs. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">The stored booking determines which input is accepted: a complete standalone update when appointment is null, or the restricted appointment-linked update otherwise. This cannot be selected by a request discriminator.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithBookingPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -164,10 +242,16 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Bookings.Item.WithBooking400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Bookings.Item.WithBooking403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Bookings.Item.WithBooking404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse>(requestInfo, global::Fegmm.ChurchTools.Bookings.Item.WithBookingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes the specified booking.
+        /// Deletes the complete booking, including all occurrences. To remove only an occurrence, update the independent booking’s exceptions or the linked appointment. Allowed for the booking creator, users with permission to administer bookings for the resource, or its resource administrators.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -182,21 +266,21 @@ namespace Fegmm.ChurchTools.Bookings.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified booking.
+        /// Returns the stored booking and every calculated occurrence of its series, indexed by local start date. Requires permission to view its resource. Booking details may be anonymized. Use `include[]` to request conflicts or involved persons.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -205,10 +289,10 @@ namespace Fegmm.ChurchTools.Bookings.Item
             return requestInfo;
         }
         /// <summary>
-        /// Splits a booking into two bookings. The original booking is splitted and a new booking is created with the data from the request.
+        /// Removes one date or the remainder of an independent series and creates a replacement booking. `splitDate` identifies the original occurrence. Appointment-linked bookings cannot be split here. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Replacement booking and the scope to remove from the original series. The returned booking has a new ID.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -222,15 +306,15 @@ namespace Fegmm.ChurchTools.Bookings.Item
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified booking.
+        /// Replaces an independent booking. For an appointment-linked booking, only `statusId` and `description` are processed; update its resource and schedule through the appointment APIs. Requires permission to update the booking. Automatic approval and conflicts can change the returned `statusId`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">The stored booking determines which input is accepted: a complete standalone update when appointment is null, or the restricted appointment-linked update otherwise. This cannot be selected by a request discriminator.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -266,11 +350,39 @@ namespace Fegmm.ChurchTools.Bookings.Item
         {
         }
         /// <summary>
+        /// Returns the stored booking and every calculated occurrence of its series, indexed by local start date. Requires permission to view its resource. Booking details may be anonymized. Use `include[]` to request conflicts or involved persons.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithBookingItemRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Optional enrichments. conflicts adds overlapping bookings; involvedPersonsDomainObjects adds person references to the booking base.</summary>
+            [Obsolete("This property is deprecated, use IncludeAsGetIncludeQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public string[]? Include { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public string[] Include { get; set; }
+#endif
+            /// <summary>Optional enrichments. conflicts adds overlapping bookings; involvedPersonsDomainObjects adds person references to the booking base.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Bookings.Item.GetIncludeQueryParameterType[]? IncludeAsGetIncludeQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include%5B%5D")]
+            public global::Fegmm.ChurchTools.Bookings.Item.GetIncludeQueryParameterType[] IncludeAsGetIncludeQueryParameterType { get; set; }
+#endif
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithBookingItemRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithBookingItemRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Bookings.Item.WithBookingItemRequestBuilder.WithBookingItemRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

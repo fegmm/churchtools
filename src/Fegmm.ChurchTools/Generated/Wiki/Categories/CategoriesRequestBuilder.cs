@@ -59,7 +59,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories
         {
         }
         /// <summary>
-        /// Returns all wiki categories the current user has permission to view. Each category includes individual permissions (canEdit, canDelete) and a top-level editMasterData permission.
+        /// Lists wiki categories for which the current user (including a guest) has churchwiki view category permission. Categories organize pages and define their access permissions. Results are sorted by sortKey, then stored name, without pagination. inMenu does not filter this catalog. Each category’s canEdit/canDelete flags describe page operations based on edit category, not permission to rename or delete the category itself. The top-level permissions.editMasterData flag controls category administration. meta.count counts visible categories.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.CategoriesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all wiki categories the current user has permission to view. Each category includes individual permissions (canEdit, canDelete) and a top-level editMasterData permission.
+        /// Lists wiki categories for which the current user (including a guest) has churchwiki view category permission. Categories organize pages and define their access permissions. Results are sorted by sortKey, then stored name, without pagination. inMenu does not filter this catalog. Each category’s canEdit/canDelete flags describe page operations based on edit category, not permission to rename or delete the category itself. The top-level permissions.editMasterData flag controls category administration. meta.count counts visible categories.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -96,12 +96,14 @@ namespace Fegmm.ChurchTools.Wiki.Categories
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. The response `permissions` object is always empty for newly created categories; per-category permissions are only populated by the list endpoint.
+        /// Creates a wiki category and an initial page titled main (version 1, empty text, Markdown enabled). Requires churchwiki edit masterdata. The creator receives view category and edit category permissions for the new category if missing. A nonexistent campusId silently resolves to null. The returned category has an empty permissions object; use the list to obtain page-operation hints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Categories400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Categories403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse?> PostAsCategoriesPostResponseAsync(global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +115,22 @@ namespace Fegmm.ChurchTools.Wiki.Categories
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Categories400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Categories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. The response `permissions` object is always empty for newly created categories; per-category permissions are only populated by the list endpoint.
+        /// Creates a wiki category and an initial page titled main (version 1, empty text, Markdown enabled). Requires churchwiki edit masterdata. The creator receives view category and edit category permissions for the new category if missing. A nonexistent campusId silently resolves to null. The returned category has an empty permissions object; use the list to obtain page-operation hints.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Categories400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Wiki.Categories.Categories403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsCategoriesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +143,15 @@ namespace Fegmm.ChurchTools.Wiki.Categories
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Wiki.Categories.Categories400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Wiki.Categories.Categories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Wiki.Categories.CategoriesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns all wiki categories the current user has permission to view. Each category includes individual permissions (canEdit, canDelete) and a top-level editMasterData permission.
+        /// Lists wiki categories for which the current user (including a guest) has churchwiki view category permission. Categories organize pages and define their access permissions. Results are sorted by sortKey, then stored name, without pagination. inMenu does not filter this catalog. Each category’s canEdit/canDelete flags describe page operations based on edit category, not permission to rename or delete the category itself. The top-level permissions.editMasterData flag controls category administration. meta.count counts visible categories.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,7 +170,7 @@ namespace Fegmm.ChurchTools.Wiki.Categories
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new wiki category. Requires the `churchwiki` &quot;edit masterdata&quot; permission. The response `permissions` object is always empty for newly created categories; per-category permissions are only populated by the list endpoint.
+        /// Creates a wiki category and an initial page titled main (version 1, empty text, Markdown enabled). Requires churchwiki edit masterdata. The creator receives view category and edit category permissions for the new category if missing. A nonexistent campusId silently resolves to null. The returned category has an empty permissions object; use the list to obtain page-operation hints.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

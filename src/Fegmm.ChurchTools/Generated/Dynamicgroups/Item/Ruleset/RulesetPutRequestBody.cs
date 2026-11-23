@@ -7,20 +7,21 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
 {
+    /// <summary>
+    /// Replaces all stored rules. It does not activate the group or run a refresh. An empty array clears the stored rule set and reads back as null, while preserving the refresh status.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RulesetPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The dynamicGroupRuleSet property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet? DynamicGroupRuleSet { get; set; }
+        public List<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet>? DynamicGroupRuleSet { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet DynamicGroupRuleSet { get; set; }
+        public List<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet> DynamicGroupRuleSet { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody"/> and sets the default values.
@@ -47,7 +48,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "dynamicGroupRuleSet", n => { DynamicGroupRuleSet = n.GetObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet>(global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet.CreateFromDiscriminatorValue); } },
+                { "dynamicGroupRuleSet", n => { DynamicGroupRuleSet = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet>(global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +58,7 @@ namespace Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet>("dynamicGroupRuleSet", DynamicGroupRuleSet);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Dynamicgroups.Item.Ruleset.RulesetPutRequestBody_dynamicGroupRuleSet>("dynamicGroupRuleSet", DynamicGroupRuleSet);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

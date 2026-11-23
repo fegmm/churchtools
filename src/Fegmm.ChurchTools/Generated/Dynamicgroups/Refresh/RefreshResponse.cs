@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dynamicgroups.Refresh
 {
+    /// <summary>
+    /// Completed refresh attempts, not queued jobs. Entries are a list, not a map keyed by group ID.
+    /// </summary>
     [Obsolete("This class is obsolete. Use RefreshPostResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RefreshResponse : global::Fegmm.ChurchTools.Dynamicgroups.Refresh.RefreshPostResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

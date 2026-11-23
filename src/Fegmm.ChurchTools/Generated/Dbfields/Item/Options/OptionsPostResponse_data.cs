@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Dbfields.Item.Options
 {
+    /// <summary>
+    /// Option row. Keys and value types depend on the selected masterdata table. Integer SQL columns are returned as JSON integers (including null values coerced to 0); other columns retain their database-returned value. name and sortKey are common aliases, not universal fields.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class OptionsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Option identifier; group-visibility expansions use string IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id? Id { get; set; }
@@ -22,6 +23,16 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
 #else
         public global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id Id { get; set; }
 #endif
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>The sortKey property</summary>
+        public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -48,6 +59,8 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetObjectValue<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id>(global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id.CreateFromDiscriminatorValue); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -58,16 +71,18 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id>("id", Id);
+            writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OptionsPostResponse_data_id : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="double"/></summary>
-            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="int"/></summary>
+            public int? Integer { get; set; }
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,9 +101,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Dbfields.Item.Options.OptionsPostResponse_data.OptionsPostResponse_data_id();
-                if(parseNode.GetDoubleValue() is double doubleValue)
+                if(parseNode.GetIntValue() is int integerValue)
                 {
-                    result.Double = doubleValue;
+                    result.Integer = integerValue;
                 }
                 else if(parseNode.GetStringValue() is string stringValue)
                 {
@@ -111,9 +126,9 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
+                if(Integer != null)
                 {
-                    writer.WriteDoubleValue(null, Double);
+                    writer.WriteIntValue(null, Integer);
                 }
                 else if(String != null)
                 {

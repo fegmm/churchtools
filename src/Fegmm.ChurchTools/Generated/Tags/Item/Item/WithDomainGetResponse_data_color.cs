@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Tags.Item.Item
 {
-    /// <summary>A color in ChurchTools</summary>
+    /// <summary>Stored semantic color, or `basic` when no color is stored.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithDomainGetResponse_data_color
     {
@@ -50,6 +50,10 @@ namespace Fegmm.ChurchTools.Tags.Item.Item
         [EnumMember(Value = "fuchsia")]
         #pragma warning disable CS1591
         Fuchsia,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "gray")]
+        #pragma warning disable CS1591
+        Gray,
         #pragma warning restore CS1591
         [EnumMember(Value = "green")]
         #pragma warning disable CS1591

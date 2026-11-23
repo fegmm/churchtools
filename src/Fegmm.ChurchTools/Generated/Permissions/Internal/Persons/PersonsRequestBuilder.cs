@@ -16,14 +16,27 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons
     public partial class PersonsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.permissions.internal.persons.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of person</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("personId", position);
+                return new global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.permissions.internal.persons.item collection</summary>
+        /// <param name="position">ID of person</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("personId", position);
                 return new global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }

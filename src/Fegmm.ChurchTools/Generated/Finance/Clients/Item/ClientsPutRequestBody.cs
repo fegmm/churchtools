@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Clients.Item
 {
+    /// <summary>
+    /// Replacement finance-client data. name and sortKey are required; omitted optional fields are cleared, including contact, DATEV and euBP fields.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class ClientsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The city property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? City { get; set; }
@@ -22,7 +23,23 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string City { get; set; }
 #endif
-        /// <summary>The email property</summary>
+        /// <summary>Optional numeric DATEV client identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber? DatevClientNumber { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber DatevClientNumber { get; set; }
+#endif
+        /// <summary>Optional numeric DATEV consultant identifier. Numeric strings or numbers are accepted and stored as strings. Empty string is also accepted; omission or null clears it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber? DatevConsultantNumber { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber DatevConsultantNumber { get; set; }
+#endif
+        /// <summary>Optional valid email address. Use null or omit to clear it; an empty string is not accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Email { get; set; }
@@ -30,7 +47,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string Email { get; set; }
 #endif
-        /// <summary>The eubpBusinessName property</summary>
+        /// <summary>Employer name used for electronically supported employer audits (euBP). Omitted or null clears it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EubpBusinessName { get; set; }
@@ -38,7 +55,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string EubpBusinessName { get; set; }
 #endif
-        /// <summary>The eubpBusinessNumber property</summary>
+        /// <summary>German employer business number for euBP: eight digits with a valid checksum. The first three digits must not be 000 or 100–110. Omitted or null clears it; empty string is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EubpBusinessNumber { get; set; }
@@ -46,7 +63,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string EubpBusinessNumber { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Trimmed client name, unique across finance clients.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -54,7 +71,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The phone property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Phone { get; set; }
@@ -62,7 +79,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string Phone { get; set; }
 #endif
-        /// <summary>The postalCode property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PostalCode { get; set; }
@@ -70,9 +87,9 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string PostalCode { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Required for creation and update.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The street property</summary>
+        /// <summary>Optional contact information. Omitted or null clears it, including on update. These values are not trimmed by the controller.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Street { get; set; }
@@ -80,7 +97,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public string Street { get; set; }
 #endif
-        /// <summary>The treasurerId property</summary>
+        /// <summary>Optional person ID of the treasurer. Omitted or null clears the assignment.</summary>
         public int? TreasurerId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody"/> and sets the default values.
@@ -108,6 +125,8 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "city", n => { City = n.GetStringValue(); } },
+                { "datevClientNumber", n => { DatevClientNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber>(global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber.CreateFromDiscriminatorValue); } },
+                { "datevConsultantNumber", n => { DatevConsultantNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber>(global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber.CreateFromDiscriminatorValue); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eubpBusinessName", n => { EubpBusinessName = n.GetStringValue(); } },
                 { "eubpBusinessNumber", n => { EubpBusinessNumber = n.GetStringValue(); } },
@@ -127,6 +146,8 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("city", City);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber>("datevClientNumber", DatevClientNumber);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber>("datevConsultantNumber", DatevConsultantNumber);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("eubpBusinessName", EubpBusinessName);
             writer.WriteStringValue("eubpBusinessNumber", EubpBusinessNumber);
@@ -137,6 +158,128 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
             writer.WriteStringValue("street", Street);
             writer.WriteIntValue("treasurerId", TreasurerId);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ClientsPutRequestBody_datevClientNumber : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ClientsPutRequestBody_datevConsultantNumber : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
         }
     }
 }

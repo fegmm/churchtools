@@ -14,41 +14,49 @@ namespace Fegmm.ChurchTools.Info
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Use `latitude` instead</summary>
-        [Obsolete("")]
+        /// <summary>Legacy field mappings emitted by the address serializer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GeoLat { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_Deprecated? Deprecated { get; set; }
 #nullable restore
 #else
-        public string GeoLat { get; set; }
-#endif
-        /// <summary>Use `longitude` instead</summary>
-        [Obsolete("")]
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? GeoLng { get; set; }
-#nullable restore
-#else
-        public string GeoLng { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_Deprecated Deprecated { get; set; }
 #endif
         /// <summary>Use `latitude` instead</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? LatitudeLoose { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat? GeoLat { get; set; }
 #nullable restore
 #else
-        public string LatitudeLoose { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat GeoLat { get; set; }
 #endif
         /// <summary>Use `longitude` instead</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? LongitudeLoose { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng? GeoLng { get; set; }
 #nullable restore
 #else
-        public string LongitudeLoose { get; set; }
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng GeoLng { get; set; }
+#endif
+        /// <summary>Use `latitude` instead</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose? LatitudeLoose { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose LatitudeLoose { get; set; }
+#endif
+        /// <summary>Use `longitude` instead</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose? LongitudeLoose { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose LongitudeLoose { get; set; }
 #endif
         /// <summary>The markerColor property</summary>
         [Obsolete("")]
@@ -120,10 +128,11 @@ namespace Fegmm.ChurchTools.Info
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "geoLat", n => { GeoLat = n.GetStringValue(); } },
-                { "geoLng", n => { GeoLng = n.GetStringValue(); } },
-                { "latitudeLoose", n => { LatitudeLoose = n.GetStringValue(); } },
-                { "longitudeLoose", n => { LongitudeLoose = n.GetStringValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_Deprecated>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address_Deprecated.CreateFromDiscriminatorValue); } },
+                { "geoLat", n => { GeoLat = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat.CreateFromDiscriminatorValue); } },
+                { "geoLng", n => { GeoLng = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng.CreateFromDiscriminatorValue); } },
+                { "latitudeLoose", n => { LatitudeLoose = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose.CreateFromDiscriminatorValue); } },
+                { "longitudeLoose", n => { LongitudeLoose = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose.CreateFromDiscriminatorValue); } },
                 { "markerColor", n => { MarkerColor = n.GetObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_markerColor>(global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_markerColor.CreateFromDiscriminatorValue); } },
                 { "markerIcon", n => { MarkerIcon = n.GetStringValue(); } },
                 { "markerUrl", n => { MarkerUrl = n.GetStringValue(); } },
@@ -138,16 +147,329 @@ namespace Fegmm.ChurchTools.Info
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("geoLat", GeoLat);
-            writer.WriteStringValue("geoLng", GeoLng);
-            writer.WriteStringValue("latitudeLoose", LatitudeLoose);
-            writer.WriteStringValue("longitudeLoose", LongitudeLoose);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_Deprecated>("@deprecated", Deprecated);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat>("geoLat", GeoLat);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng>("geoLng", GeoLng);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose>("latitudeLoose", LatitudeLoose);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose>("longitudeLoose", LongitudeLoose);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_markerColor>("markerColor", MarkerColor);
             writer.WriteStringValue("markerIcon", MarkerIcon);
             writer.WriteStringValue("markerUrl", MarkerUrl);
             writer.WriteStringValue("meetingAt", MeetingAt);
             writer.WriteStringValue("postalcode", Postalcode);
             writer.WriteAdditionalData(AdditionalData);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class InfoGetResponse_address_geoLat : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1? InfoGetResponseAddressGeoLatMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1 InfoGetResponseAddressGeoLatMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLat();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.InfoGetResponseAddressGeoLatMember1 = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(InfoGetResponseAddressGeoLatMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(InfoGetResponseAddressGeoLatMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLatMember1>(null, InfoGetResponseAddressGeoLatMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class InfoGetResponse_address_geoLng : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1? InfoGetResponseAddressGeoLngMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1 InfoGetResponseAddressGeoLngMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_geoLng();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.InfoGetResponseAddressGeoLngMember1 = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(InfoGetResponseAddressGeoLngMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(InfoGetResponseAddressGeoLngMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_geoLngMember1>(null, InfoGetResponseAddressGeoLngMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class InfoGetResponse_address_latitudeLoose : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1? InfoGetResponseAddressLatitudeLooseMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1 InfoGetResponseAddressLatitudeLooseMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_latitudeLoose();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.InfoGetResponseAddressLatitudeLooseMember1 = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(InfoGetResponseAddressLatitudeLooseMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(InfoGetResponseAddressLatitudeLooseMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_latitudeLooseMember1>(null, InfoGetResponseAddressLatitudeLooseMember1);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class InfoGetResponse_address_longitudeLoose : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1? InfoGetResponseAddressLongitudeLooseMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1 InfoGetResponseAddressLongitudeLooseMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var result = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address.InfoGetResponse_address_longitudeLoose();
+                if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                else {
+                    result.InfoGetResponseAddressLongitudeLooseMember1 = new global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1();
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(InfoGetResponseAddressLongitudeLooseMember1 != null)
+                {
+                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(InfoGetResponseAddressLongitudeLooseMember1);
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+                else {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Info.InfoGetResponse_address_longitudeLooseMember1>(null, InfoGetResponseAddressLongitudeLooseMember1);
+                }
+            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Info.InfoGetResponse_address_markerColorMember1"/>, <see cref="string"/>

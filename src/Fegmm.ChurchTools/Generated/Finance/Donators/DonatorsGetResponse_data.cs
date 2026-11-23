@@ -7,22 +7,31 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Donators
 {
+    /// <summary>
+    /// Donation summary for one person or one donor/spouse pair in an accounting period. A single person and that person’s couple form separate aggregates. Canceled transactions and cancellation entries are excluded.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class DonatorsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Total number of donations in the specified accounting period.</summary>
         public int? Count { get; set; }
-        /// <summary>Date of the last donation receipt creation.</summary>
+        /// <summary>Serialized migration hint for the deprecated field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>Creation timestamp of the selected stored receipt, or null if no receipt exists.</summary>
         public DateTimeOffset? DonationReceiptCreatedDate { get; set; }
         /// <summary>Indicator if all necessary data for a donation receipt is available.</summary>
         public bool? HasAllDonatorData { get; set; }
         /// <summary>Indicator if a donation receipt is available.</summary>
         public bool? HasDonationReceipt { get; set; }
-        /// <summary>The hasDonatorData property</summary>
+        /// <summary>Presence of first name, last name, street, postcode and city for the single donor or, for a pair, the person with the smaller ID. These are presence flags, not validated addresses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData? HasDonatorData { get; set; }
@@ -30,17 +39,20 @@ namespace Fegmm.ChurchTools.Finance.Donators
 #else
         public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData HasDonatorData { get; set; }
 #endif
-        /// <summary>Indicator if the donation receipt is outdated.</summary>
+        /// <summary>True if the stored receipt predates the tracked last modification or has a different net sum. False when no receipt exists.</summary>
         public bool? IsDonationReceiptOutdated { get; set; }
-        /// <summary>Value of the last donation in cent.</summary>
+        /// <summary>Amount for the selected latest donation in minor currency units; a payback fallback is negative. Equal document dates have no transaction-ID tie-breaker.</summary>
         public int? LastDonationAmount { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Latest donation document date, falling back to the latest payback date if no donation exists.</summary>
         public DateTimeOffset? LastDonationDate { get; set; }
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
-        public DateTimeOffset? LastDonationModifiedDate { get; set; }
+        /// <summary>Deprecated alias of lastModifiedDate.</summary>
+        [Obsolete("")]
+        public DateTimeOffset? LastModified { get; set; }
+        /// <summary>Latest modification timestamp considered for the household’s donation records and cancellation tracking.</summary>
+        public DateTimeOffset? LastModifiedDate { get; set; }
         /// <summary>Total number of donation paybacks in the specified accounting period.</summary>
         public int? PaybackCount { get; set; }
-        /// <summary>Contains either one element (a single donator) or two elements (donator and their spouse).</summary>
+        /// <summary>Resolved persons for the donor or donor/spouse pair. Pair grouping normalizes the person IDs regardless of their order in the original transaction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_persons>? Persons { get; set; }
@@ -48,7 +60,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
 #else
         public List<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_persons> Persons { get; set; }
 #endif
-        /// <summary>Value is in cent.</summary>
+        /// <summary>Net donation amount after paybacks, in minor currency units. May be zero or negative.</summary>
         public int? Sum { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data"/> and sets the default values.
@@ -76,6 +88,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "count", n => { Count = n.GetIntValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "donationReceiptCreatedDate", n => { DonationReceiptCreatedDate = n.GetDateTimeOffsetValue(); } },
                 { "hasAllDonatorData", n => { HasAllDonatorData = n.GetBoolValue(); } },
                 { "hasDonationReceipt", n => { HasDonationReceipt = n.GetBoolValue(); } },
@@ -83,7 +96,8 @@ namespace Fegmm.ChurchTools.Finance.Donators
                 { "isDonationReceiptOutdated", n => { IsDonationReceiptOutdated = n.GetBoolValue(); } },
                 { "lastDonationAmount", n => { LastDonationAmount = n.GetIntValue(); } },
                 { "lastDonationDate", n => { LastDonationDate = n.GetDateTimeOffsetValue(); } },
-                { "lastDonationModifiedDate", n => { LastDonationModifiedDate = n.GetDateTimeOffsetValue(); } },
+                { "lastModified", n => { LastModified = n.GetDateTimeOffsetValue(); } },
+                { "lastModifiedDate", n => { LastModifiedDate = n.GetDateTimeOffsetValue(); } },
                 { "paybackCount", n => { PaybackCount = n.GetIntValue(); } },
                 { "persons", n => { Persons = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_persons>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_persons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sum", n => { Sum = n.GetIntValue(); } },
@@ -97,6 +111,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("count", Count);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteDateTimeOffsetValue("donationReceiptCreatedDate", DonationReceiptCreatedDate);
             writer.WriteBoolValue("hasAllDonatorData", HasAllDonatorData);
             writer.WriteBoolValue("hasDonationReceipt", HasDonationReceipt);
@@ -104,7 +119,8 @@ namespace Fegmm.ChurchTools.Finance.Donators
             writer.WriteBoolValue("isDonationReceiptOutdated", IsDonationReceiptOutdated);
             writer.WriteIntValue("lastDonationAmount", LastDonationAmount);
             writer.WriteDateTimeOffsetValue("lastDonationDate", LastDonationDate);
-            writer.WriteDateTimeOffsetValue("lastDonationModifiedDate", LastDonationModifiedDate);
+            writer.WriteDateTimeOffsetValue("lastModified", LastModified);
+            writer.WriteDateTimeOffsetValue("lastModifiedDate", LastModifiedDate);
             writer.WriteIntValue("paybackCount", PaybackCount);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_persons>("persons", Persons);
             writer.WriteIntValue("sum", Sum);

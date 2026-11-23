@@ -8,13 +8,17 @@ using System;
 namespace Fegmm.ChurchTools.Translations
 {
     /// <summary>
-    /// Translation key object
+    /// Translation identifier and its texts by language code. Local keys are marked createdByChurch; supplied product keys cannot be renamed or deleted through these endpoints.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TranslationsGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the key was created locally by this installation.</summary>
+        public bool? CreatedByChurch { get; set; }
+        /// <summary>Whether the key is marked deleted.</summary>
+        public bool? Deleted { get; set; }
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The key property</summary>
@@ -33,13 +37,13 @@ namespace Fegmm.ChurchTools.Translations
 #else
         public string Module { get; set; }
 #endif
-        /// <summary>The translations property</summary>
+        /// <summary>Translations keyed by language code, for example de or en. An empty collection serializes as [].</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations? Translations { get; set; }
+        public List<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations>? Translations { get; set; }
 #nullable restore
 #else
-        public global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations Translations { get; set; }
+        public List<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations> Translations { get; set; }
 #endif
         /// <summary>Last updated</summary>
         public DateTimeOffset? Updated { get; set; }
@@ -68,10 +72,12 @@ namespace Fegmm.ChurchTools.Translations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "createdByChurch", n => { CreatedByChurch = n.GetBoolValue(); } },
+                { "deleted", n => { Deleted = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "module", n => { Module = n.GetStringValue(); } },
-                { "translations", n => { Translations = n.GetObjectValue<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations>(global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations.CreateFromDiscriminatorValue); } },
+                { "translations", n => { Translations = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations>(global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated", n => { Updated = n.GetDateTimeOffsetValue(); } },
             };
         }
@@ -82,10 +88,12 @@ namespace Fegmm.ChurchTools.Translations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("createdByChurch", CreatedByChurch);
+            writer.WriteBoolValue("deleted", Deleted);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("module", Module);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations>("translations", Translations);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse_data_translations>("translations", Translations);
             writer.WriteDateTimeOffsetValue("updated", Updated);
             writer.WriteAdditionalData(AdditionalData);
         }

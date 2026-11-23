@@ -33,13 +33,15 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
         {
         }
         /// <summary>
-        /// The sign up token is needed to sign up to a public or open group using the form. The token can be issued by person id or for an email. If the person id is given, the token and the form url is returned. If an eMail address is given, the system checks if a user exists with that eMail, if s/he is already in the group or if the eMail is new to the system, hence a new user account would be necessary. The mail is sent with detailed information and a link to the sign up form.
+        /// Starts a group-membership signup, distinct from account self-registration. Requires access to this group’s signup and an open signup feature. In verification mode `all`, supply either the current logged-in personId for a token returned directly or an email address for a verification link. Another personId is forbidden, and personId and email are mutually exclusive. In modes `existing` and `none`, both may be omitted and a new-person token is returned directly; in mode `existing`, matching uses the email supplied later in the signup form. Email flow returns only a success message. Tokens can be used to load forms, select a requester and submit memberships; they have no stored expiry in the current implementation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse?> PostAsTokenPostResponseAsync(global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,17 +56,21 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The sign up token is needed to sign up to a public or open group using the form. The token can be issued by person id or for an email. If the person id is given, the token and the form url is returned. If an eMail address is given, the system checks if a user exists with that eMail, if s/he is already in the group or if the eMail is new to the system, hence a new user account would be necessary. The mail is sent with detailed information and a link to the sign up form.
+        /// Starts a group-membership signup, distinct from account self-registration. Requires access to this group’s signup and an open signup feature. In verification mode `all`, supply either the current logged-in personId for a token returned directly or an email address for a verification link. Another personId is forbidden, and personId and email are mutually exclusive. In modes `existing` and `none`, both may be omitted and a new-person token is returned directly; in mode `existing`, matching uses the email supplied later in the signup form. Email flow returns only a success message. Tokens can be used to load forms, select a requester and submit memberships; they have no stored expiry in the current implementation.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTokenPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,11 +86,13 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Publicgroups.Item.Token.Token404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenResponse>(requestInfo, global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The sign up token is needed to sign up to a public or open group using the form. The token can be issued by person id or for an email. If the person id is given, the token and the form url is returned. If an eMail address is given, the system checks if a user exists with that eMail, if s/he is already in the group or if the eMail is new to the system, hence a new user account would be necessary. The mail is sent with detailed information and a link to the sign up form.
+        /// Starts a group-membership signup, distinct from account self-registration. Requires access to this group’s signup and an open signup feature. In verification mode `all`, supply either the current logged-in personId for a token returned directly or an email address for a verification link. Another personId is forbidden, and personId and email are mutually exclusive. In modes `existing` and `none`, both may be omitted and a new-person token is returned directly; in mode `existing`, matching uses the email supplied later in the signup form. Email flow returns only a success message. Tokens can be used to load forms, select a requester and submit memberships; they have no stored expiry in the current implementation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

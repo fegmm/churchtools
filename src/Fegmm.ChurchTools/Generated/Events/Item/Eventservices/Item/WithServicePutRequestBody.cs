@@ -7,16 +7,18 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
 {
+    /// <summary>
+    /// Assign a person or external name to a service slot. The previous active record is invalidated and a new assignment record is returned.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithServicePutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The agreed property</summary>
+        /// <summary>Legacy alias for isAccepted. Prefer isAccepted in new integrations.</summary>
+        [Obsolete("")]
         public bool? Agreed { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>Accepted for compatibility but ignored by this update operation; the replacement record starts without a comment. Use the accept or decline action for a response comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -24,11 +26,11 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The eventId property</summary>
-        public int? EventId { get; set; }
-        /// <summary>The eventServiceId property</summary>
-        public int? EventServiceId { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Accepted for compatibility; this flag does not control notifications in the current implementation. Notifications follow the assignment workflow.</summary>
+        public bool? InformPerson { get; set; }
+        /// <summary>true creates a confirmed assignment; false creates an assignment awaiting confirmation. false does not decline it.</summary>
+        public bool? IsAccepted { get; set; }
+        /// <summary>Name of an external assignee without a person record.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -36,12 +38,15 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Existing person to assign. Supply exactly one non-`null` value: `personId` or name.</summary>
+        public int? PersonId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Events.Item.Eventservices.Item.WithServicePutRequestBody"/> and sets the default values.
         /// </summary>
         public WithServicePutRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            InformPerson = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -63,9 +68,10 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
             {
                 { "agreed", n => { Agreed = n.GetBoolValue(); } },
                 { "comment", n => { Comment = n.GetStringValue(); } },
-                { "eventId", n => { EventId = n.GetIntValue(); } },
-                { "eventServiceId", n => { EventServiceId = n.GetIntValue(); } },
+                { "inform_person", n => { InformPerson = n.GetBoolValue(); } },
+                { "isAccepted", n => { IsAccepted = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "personId", n => { PersonId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -77,9 +83,10 @@ namespace Fegmm.ChurchTools.Events.Item.Eventservices.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("agreed", Agreed);
             writer.WriteStringValue("comment", Comment);
-            writer.WriteIntValue("eventId", EventId);
-            writer.WriteIntValue("eventServiceId", EventServiceId);
+            writer.WriteBoolValue("inform_person", InformPerson);
+            writer.WriteBoolValue("isAccepted", IsAccepted);
             writer.WriteStringValue("name", Name);
+            writer.WriteIntValue("personId", PersonId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

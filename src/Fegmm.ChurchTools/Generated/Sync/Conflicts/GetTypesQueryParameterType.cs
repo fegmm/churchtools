@@ -3,30 +3,29 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Sync.Conflicts
 {
+    /// <summary>Conflict category. Values use underscores and are case-sensitive; CT denotes ChurchTools.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GetTypesQueryParameterType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "create")]
         #pragma warning disable CS1591
         Create,
         #pragma warning restore CS1591
-        [EnumMember(Value = "delete or create")]
+        [EnumMember(Value = "delete_or_create")]
         #pragma warning disable CS1591
-        DeleteOrCreate,
+        Delete_or_create,
         #pragma warning restore CS1591
-        [EnumMember(Value = "duplicate in CT")]
+        [EnumMember(Value = "duplicate_in_CT")]
         #pragma warning disable CS1591
-        DuplicateInCT,
+        Duplicate_in_CT,
         #pragma warning restore CS1591
-        [EnumMember(Value = "duplicate in source")]
+        [EnumMember(Value = "duplicate_in_source")]
         #pragma warning disable CS1591
-        DuplicateInSource,
+        Duplicate_in_source,
         #pragma warning restore CS1591
-        [EnumMember(Value = "link and update")]
+        [EnumMember(Value = "link_and_update")]
         #pragma warning disable CS1591
-        LinkAndUpdate,
+        Link_and_update,
         #pragma warning restore CS1591
         [EnumMember(Value = "update")]
         #pragma warning disable CS1591

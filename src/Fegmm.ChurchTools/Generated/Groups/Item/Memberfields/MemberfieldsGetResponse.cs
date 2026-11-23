@@ -22,6 +22,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields
 #else
         public List<global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse.MemberfieldsGetResponse_data> Data { get; set; }
 #endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_meta Meta { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse"/> and sets the default values.
         /// </summary>
@@ -48,6 +56,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse.MemberfieldsGetResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse.MemberfieldsGetResponse_data.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_meta>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,6 +67,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse.MemberfieldsGetResponse_data>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.MemberfieldsGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The message property</summary>
+        /// <summary>Localized warning text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }
@@ -25,14 +25,8 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
         /// <summary>The severity property</summary>
         public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_severity? Severity { get; set; }
         /// <summary>The type property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Type { get; set; }
-#nullable restore
-#else
-        public string Type { get; set; }
-#endif
-        /// <summary>The years property</summary>
+        public global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_type? Type { get; set; }
+        /// <summary>Years without a linked accounting period. A year can occur more than once for different clients.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Years { get; set; }
@@ -67,7 +61,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
             {
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "severity", n => { Severity = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_severity>(); } },
-                { "type", n => { Type = n.GetStringValue(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_type>(); } },
                 { "years", n => { Years = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
@@ -80,7 +74,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("message", Message);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_severity>("severity", Severity);
-            writer.WriteStringValue("type", Type);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Preview.PreviewGetResponse_data_warnings_type>("type", Type);
             writer.WriteCollectionOfPrimitiveValues<int?>("years", Years);
             writer.WriteAdditionalData(AdditionalData);
         }

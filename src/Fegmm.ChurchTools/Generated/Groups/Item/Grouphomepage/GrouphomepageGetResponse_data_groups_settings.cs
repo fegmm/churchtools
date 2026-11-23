@@ -18,26 +18,23 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public bool? AllowChildRegistration { get; set; }
         /// <summary>The allowOtherRegistration property</summary>
         public bool? AllowOtherRegistration { get; set; }
-        /// <summary>The allowSameemailRegistration property</summary>
-        public bool? AllowSameemailRegistration { get; set; }
+        /// <summary>The allowSameEmailRegistration property</summary>
+        public bool? AllowSameEmailRegistration { get; set; }
         /// <summary>The allowSpouseRegistration property</summary>
         public bool? AllowSpouseRegistration { get; set; }
+        /// <summary>Controls email verification for anonymous group signups.</summary>
+        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings_emailVerificationMode? EmailVerificationMode { get; set; }
+        /// <summary>Use `allowSameEmailRegistration` instead.</summary>
+        [Obsolete("")]
+        public bool? GrouphomepageGetResponseDataGroupsSettingsAllowSameemailRegistration { get; set; }
         /// <summary>The hideContactLeader property</summary>
         public bool? HideContactLeader { get; set; }
         /// <summary>The hideLogin property</summary>
         public bool? HideLogin { get; set; }
         /// <summary>The showStreet property</summary>
         public bool? ShowStreet { get; set; }
-        /// <summary>The signUpEmailRequiredForAll property</summary>
-        public bool? SignUpEmailRequiredForAll { get; set; }
-        /// <summary>The signUpNotificationSent property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SignUpNotificationSent { get; set; }
-#nullable restore
-#else
-        public string SignUpNotificationSent { get; set; }
-#endif
+        /// <summary>Last signup-notification timestamp, or null.</summary>
+        public DateTimeOffset? SignUpNotificationSent { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings"/> and sets the default values.
         /// </summary>
@@ -65,13 +62,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             {
                 { "allowChildRegistration", n => { AllowChildRegistration = n.GetBoolValue(); } },
                 { "allowOtherRegistration", n => { AllowOtherRegistration = n.GetBoolValue(); } },
-                { "allowSameemailRegistration", n => { AllowSameemailRegistration = n.GetBoolValue(); } },
+                { "allowSameEmailRegistration", n => { AllowSameEmailRegistration = n.GetBoolValue(); } },
                 { "allowSpouseRegistration", n => { AllowSpouseRegistration = n.GetBoolValue(); } },
+                { "emailVerificationMode", n => { EmailVerificationMode = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings_emailVerificationMode>(); } },
+                { "allowSameemailRegistration", n => { GrouphomepageGetResponseDataGroupsSettingsAllowSameemailRegistration = n.GetBoolValue(); } },
                 { "hideContactLeader", n => { HideContactLeader = n.GetBoolValue(); } },
                 { "hideLogin", n => { HideLogin = n.GetBoolValue(); } },
                 { "showStreet", n => { ShowStreet = n.GetBoolValue(); } },
-                { "signUpEmailRequiredForAll", n => { SignUpEmailRequiredForAll = n.GetBoolValue(); } },
-                { "signUpNotificationSent", n => { SignUpNotificationSent = n.GetStringValue(); } },
+                { "signUpNotificationSent", n => { SignUpNotificationSent = n.GetDateTimeOffsetValue(); } },
             };
         }
         /// <summary>
@@ -83,13 +81,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allowChildRegistration", AllowChildRegistration);
             writer.WriteBoolValue("allowOtherRegistration", AllowOtherRegistration);
-            writer.WriteBoolValue("allowSameemailRegistration", AllowSameemailRegistration);
+            writer.WriteBoolValue("allowSameEmailRegistration", AllowSameEmailRegistration);
             writer.WriteBoolValue("allowSpouseRegistration", AllowSpouseRegistration);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_settings_emailVerificationMode>("emailVerificationMode", EmailVerificationMode);
+            writer.WriteBoolValue("allowSameemailRegistration", GrouphomepageGetResponseDataGroupsSettingsAllowSameemailRegistration);
             writer.WriteBoolValue("hideContactLeader", HideContactLeader);
             writer.WriteBoolValue("hideLogin", HideLogin);
             writer.WriteBoolValue("showStreet", ShowStreet);
-            writer.WriteBoolValue("signUpEmailRequiredForAll", SignUpEmailRequiredForAll);
-            writer.WriteStringValue("signUpNotificationSent", SignUpNotificationSent);
+            writer.WriteDateTimeOffsetValue("signUpNotificationSent", SignUpNotificationSent);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

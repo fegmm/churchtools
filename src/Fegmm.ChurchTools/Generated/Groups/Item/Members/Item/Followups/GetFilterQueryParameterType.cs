@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Item.Followups
 {
+    /// <summary>Date filters refer to effectiveDueDate and require doneDate=null. due-unspecified selects no current due date. done includes both completed and dismissed follow-ups. Multiple filters are combined with OR; no filters leaves all states eligible.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum GetFilterQueryParameterType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "done")]
         #pragma warning disable CS1591

@@ -3,14 +3,13 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Sync.Externalsystems.Item.Fieldmappings.Item
 {
+    /// <summary>Side of synchronization: `master` is ChurchTools and `es` is the configured external system.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum WithDomainTypeGetResponse_data_entries_propertyMappingsMasterToES_system
-    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "externalSystem")]
+        [EnumMember(Value = "es")]
         #pragma warning disable CS1591
-        ExternalSystem,
+        Es,
         #pragma warning restore CS1591
         [EnumMember(Value = "master")]
         #pragma warning disable CS1591

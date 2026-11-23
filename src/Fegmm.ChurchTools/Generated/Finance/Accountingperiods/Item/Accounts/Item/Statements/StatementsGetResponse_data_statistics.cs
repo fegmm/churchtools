@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Stateme
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The all property</summary>
+        /// <summary>Sum of open, booked and ignored movements.</summary>
         public int? All { get; set; }
-        /// <summary>The booked property</summary>
+        /// <summary>Number of booked movements.</summary>
         public int? Booked { get; set; }
-        /// <summary>The ignored property</summary>
+        /// <summary>Number of ignored movements.</summary>
         public int? Ignored { get; set; }
-        /// <summary>The open property</summary>
+        /// <summary>Number of open movements.</summary>
         public int? Open { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Accounts.Item.Statements.StatementsGetResponse_data_statistics"/> and sets the default values.

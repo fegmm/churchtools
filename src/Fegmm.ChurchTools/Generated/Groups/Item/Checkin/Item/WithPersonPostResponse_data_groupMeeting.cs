@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 {
+    /// <summary>
+    /// One dated occurrence of a group meeting, used to record attendance, guest counts and feedback. It is separate from the group itself and its memberships. No independent end time is stored. Cancellation and completion are separate flags; completion locks check-in changes.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithPersonPostResponse_data_groupMeeting : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Map of person IDs to attendance status</summary>
+        /// <summary>Optional map from person IDs to attendance states, returned with include=attendances. Visibility and group-history permissions affect which people are included.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_attendances? Attendances { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_attendances Attendances { get; set; }
 #endif
-        /// <summary>The comment property</summary>
+        /// <summary>Meeting notes; null when no text is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -30,23 +31,32 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The dateFrom property</summary>
+        /// <summary>Deprecated compatibility value equal to startDate.</summary>
         [Obsolete("")]
         public DateTimeOffset? DateFrom { get; set; }
-        /// <summary>The dateTo property</summary>
+        /// <summary>Deprecated compatibility value equal to startDate.</summary>
         [Obsolete("")]
         public DateTimeOffset? DateTo { get; set; }
-        /// <summary>End of the group meeting</summary>
+        /// <summary>Compatibility metadata describing legacy date fields.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>Legacy compatibility value equal to startDate; this is not an actual end time.</summary>
+        [Obsolete("")]
         public DateTimeOffset? EndDate { get; set; }
-        /// <summary>The groupId property</summary>
+        /// <summary>ID of the group this meeting belongs to.</summary>
         public int? GroupId { get; set; }
-        /// <summary>The hasEditingStarted property</summary>
+        /// <summary>Whether attendance editing has started. Check-in and bulk attendance changes set this flag; resetting attendance clears it. This does not mean the meeting is completed.</summary>
         public bool? HasEditingStarted { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>ID of this meeting; distinct from the group ID.</summary>
         public int? Id { get; set; }
-        /// <summary>The isCanceled property</summary>
+        /// <summary>Whether the meeting was canceled. Canceling retains the meeting record.</summary>
         public bool? IsCanceled { get; set; }
-        /// <summary>The isCompleted property</summary>
+        /// <summary>Whether attendance and feedback have been marked as completed. Attendance changes through check-in endpoints are rejected while this is true.</summary>
         public bool? IsCompleted { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -56,9 +66,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_meta Meta { get; set; }
 #endif
-        /// <summary>The numGuests property</summary>
+        /// <summary>Additional guest headcount entered for the meeting, or null when unspecified. This does not create person or attendance records.</summary>
         public int? NumGuests { get; set; }
-        /// <summary>The pollResult property</summary>
+        /// <summary>Recorded feedback fields and answers for this meeting. The group selects a feedback template through settings.groupMeeting.templateId.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_pollResult>? PollResult { get; set; }
@@ -68,7 +78,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 #endif
         /// <summary>Start of the group meeting</summary>
         public DateTimeOffset? StartDate { get; set; }
-        /// <summary>The statistics property</summary>
+        /// <summary>Counts by attendance status. These are calculated for the meeting and are separate from numGuests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_statistics? Statistics { get; set; }
@@ -105,6 +115,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
                 { "comment", n => { Comment = n.GetStringValue(); } },
                 { "dateFrom", n => { DateFrom = n.GetDateTimeOffsetValue(); } },
                 { "dateTo", n => { DateTo = n.GetDateTimeOffsetValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_Deprecated>(global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_Deprecated.CreateFromDiscriminatorValue); } },
                 { "endDate", n => { EndDate = n.GetDateTimeOffsetValue(); } },
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
                 { "hasEditingStarted", n => { HasEditingStarted = n.GetBoolValue(); } },
@@ -129,6 +140,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
             writer.WriteStringValue("comment", Comment);
             writer.WriteDateTimeOffsetValue("dateFrom", DateFrom);
             writer.WriteDateTimeOffsetValue("dateTo", DateTo);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPersonPostResponse_data_groupMeeting_Deprecated>("@deprecated", Deprecated);
             writer.WriteDateTimeOffsetValue("endDate", EndDate);
             writer.WriteIntValue("groupId", GroupId);
             writer.WriteBoolValue("hasEditingStarted", HasEditingStarted);

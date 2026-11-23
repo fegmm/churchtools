@@ -14,17 +14,15 @@ namespace Fegmm.ChurchTools.Permissions.Global
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The editMasterdata property</summary>
-        public bool? EditMasterdata { get; set; }
         /// <summary>The view property</summary>
         public bool? View { get; set; }
         /// <summary>The viewQuery property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<double?>? ViewQuery { get; set; }
+        public List<int?>? ViewQuery { get; set; }
 #nullable restore
 #else
-        public List<double?> ViewQuery { get; set; }
+        public List<int?> ViewQuery { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.Global.GlobalGetResponse_data_churchreport"/> and sets the default values.
@@ -51,9 +49,8 @@ namespace Fegmm.ChurchTools.Permissions.Global
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "edit masterdata", n => { EditMasterdata = n.GetBoolValue(); } },
                 { "view", n => { View = n.GetBoolValue(); } },
-                { "view query", n => { ViewQuery = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
+                { "view query", n => { ViewQuery = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -63,9 +60,8 @@ namespace Fegmm.ChurchTools.Permissions.Global
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("edit masterdata", EditMasterdata);
             writer.WriteBoolValue("view", View);
-            writer.WriteCollectionOfPrimitiveValues<double?>("view query", ViewQuery);
+            writer.WriteCollectionOfPrimitiveValues<int?>("view query", ViewQuery);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

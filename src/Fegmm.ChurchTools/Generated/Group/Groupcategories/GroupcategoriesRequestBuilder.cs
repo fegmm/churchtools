@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
     public partial class GroupcategoriesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.groupcategories.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the group category returned by GET /group/groupcategories.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("groupCategoryId", position);
+                return new global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.groupcategories.item collection</summary>
+        /// <param name="position">ID of the group category returned by GET /group/groupcategories.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("groupCategoryId", position);
                 return new global::Fegmm.ChurchTools.Group.Groupcategories.Item.WithGroupCategoryItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,12 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
         {
         }
         /// <summary>
-        /// GET Group Categories
+        /// Returns all group categories configured in this ChurchTools installation. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse?> GetAsGroupcategoriesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +75,19 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET Group Categories
+        /// Returns all group categories configured in this ChurchTools installation. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsGroupcategoriesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,15 +99,21 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Group Category
+        /// Creates a group category as shared master data. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse?> PostAsGroupcategoriesPostResponseAsync(global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -100,15 +125,22 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Group Category
+        /// Creates a group category as shared master data. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsGroupcategoriesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,10 +153,15 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Groupcategories.Groupcategories403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Groupcategories.GroupcategoriesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// GET Group Categories
+        /// Returns all group categories configured in this ChurchTools installation. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,7 +180,7 @@ namespace Fegmm.ChurchTools.Group.Groupcategories
             return requestInfo;
         }
         /// <summary>
-        /// Create Group Category
+        /// Creates a group category as shared master data. Categories organize groups by theme, for example worship services or community activities. A group references its category through information.groupCategoryId. Its group type separately defines shared settings and membership roles.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply name, color and sortKey. description is optional; omitted, null or blank input is stored as null. Text fields are trimmed. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -33,11 +33,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates
         {
         }
         /// <summary>
-        /// Deletes all tax rates of the given accounting period. Accounts that referenced one of the deleted tax rates have their `taxRateId` unset. Returns 400 if any tax rate is still referenced by a transaction; no deletions are performed in that case.
+        /// Deletes all tax rates whose receiving accounts belong to this accounting period. Requires finance “edit masterdata”. The operation first clears the default taxRateId of every account in the period, then deletes its tax rates in one transaction. References from transactions prevent deletion and return 400. An unknown or empty period succeeds without changes. Unlike single deletion, this operation does not support dry_run.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -51,11 +52,12 @@ namespace Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Accountingperiods.Item.Taxrates.Taxrates403Error.CreateFromDiscriminatorValue },
             };
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes all tax rates of the given accounting period. Accounts that referenced one of the deleted tax rates have their `taxRateId` unset. Returns 400 if any tax rate is still referenced by a transaction; no deletions are performed in that case.
+        /// Deletes all tax rates whose receiving accounts belong to this accounting period. Requires finance “edit masterdata”. The operation first clears the default taxRateId of every account in the period, then deletes its tax rates in one transaction. References from transactions prevent deletion and return 400. An unknown or empty period succeeds without changes. Unlike single deletion, this operation does not support dry_run.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

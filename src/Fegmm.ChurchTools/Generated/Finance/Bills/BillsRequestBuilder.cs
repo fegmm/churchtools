@@ -59,59 +59,77 @@ namespace Fegmm.ChurchTools.Finance.Bills
         {
         }
         /// <summary>
-        /// Create new bill
+        /// Registers an existing uploaded file as a supporting document. Exactly one booking link is required. The linked transaction, all split components, or the account movement behind a suggestion must belong to accountingPeriodId. Ordinary and split transactions must be mutable and pass booking authorization. The submitting person must be visible. Returns the stored bill including file download metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a supporting document for exactly one ordinary transaction, split transaction or booking suggestion. Exactly one of the three link IDs must be non-null.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse?> PostAsBillsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse?> PostAsBillsPostResponseAsync(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse> PostAsBillsPostResponseAsync(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse> PostAsBillsPostResponseAsync(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Bills.Bills400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Bills.Bills403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Bills.Bills404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new bill
+        /// Registers an existing uploaded file as a supporting document. Exactly one booking link is required. The linked transaction, all split components, or the account movement behind a suggestion must belong to accountingPeriodId. Ordinary and split transactions must be mutable and pass booking authorization. The submitting person must be visible. Returns the stored bill including file download metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a supporting document for exactly one ordinary transaction, split transaction or booking suggestion. Exactly one of the three link IDs must be non-null.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Bills.Bills404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsBillsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse?> PostAsync(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse?> PostAsync(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse> PostAsync(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse> PostAsync(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Bills.BillsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Bills.Bills400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Bills.Bills403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Finance.Bills.Bills404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Bills.BillsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Bills.BillsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new bill
+        /// Registers an existing uploaded file as a supporting document. Exactly one booking link is required. The linked transaction, all split components, or the account movement behind a suggestion must belong to accountingPeriodId. Ordinary and split transactions must be mutable and pass booking authorization. The submitting person must be visible. Returns the stored bill including file download metadata.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Registers a supporting document for exactly one ordinary transaction, split transaction or booking suggestion. Exactly one of the three link IDs must be non-null.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(UntypedNode body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -129,73 +147,6 @@ namespace Fegmm.ChurchTools.Finance.Bills
         public global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder(rawUrl, RequestAdapter);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember1"/>, <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember2"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class BillsPostRequestBody : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember1? BillsPostRequestBodyMember1 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember1 BillsPostRequestBodyMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember2? BillsPostRequestBodyMember2 { get; set; }
-#nullable restore
-#else
-            public global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember2 BillsPostRequestBodyMember2 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Fegmm.ChurchTools.Finance.Bills.BillsRequestBuilder.BillsPostRequestBody();
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(BillsPostRequestBodyMember1 != null)
-                {
-                    return BillsPostRequestBodyMember1.GetFieldDeserializers();
-                }
-                else if(BillsPostRequestBodyMember2 != null)
-                {
-                    return BillsPostRequestBodyMember2.GetFieldDeserializers();
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(BillsPostRequestBodyMember1 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember1>(null, BillsPostRequestBodyMember1);
-                }
-                else if(BillsPostRequestBodyMember2 != null)
-                {
-                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Bills.BillsPostRequestBodyMember2>(null, BillsPostRequestBodyMember2);
-                }
-            }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

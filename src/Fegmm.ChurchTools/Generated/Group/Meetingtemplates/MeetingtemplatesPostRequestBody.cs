@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Name used to select this feedback template in group settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The template property</summary>
+        /// <summary>Ordered feedback fields and section headings. An empty array defines a form with no fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostRequestBody_template>? Template { get; set; }

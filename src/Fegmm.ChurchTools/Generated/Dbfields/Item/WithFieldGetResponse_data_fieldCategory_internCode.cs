@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Dbfields.Item
 {
-    /// <summary>The intern code of the field category the field belongs to. This is used to define the category of the field.</summary>
+    /// <summary>Field category: f_address (person address/contact), f_church (person church information), f_category (person categories), f_group (group data), f_dep (departments), f_growpath (person growth-path data), or f_datasecurity (person privacy information). These are category codes, not entity IDs.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum WithFieldGetResponse_data_fieldCategory_internCode
     {

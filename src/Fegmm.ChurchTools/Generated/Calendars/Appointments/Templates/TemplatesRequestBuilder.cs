@@ -59,11 +59,12 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
         {
         }
         /// <summary>
-        /// get all appointment templates
+        /// Returns all saved appointment templates and their reusable defaults.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse?> GetAsTemplatesGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -74,14 +75,19 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// get all appointment templates
+        /// Returns all saved appointment templates and their reusable defaults.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTemplatesGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,15 +99,22 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new appointment template
+        /// Stores reusable defaults for future appointments. Requires permission to edit calendar entry templates for the selected calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Save reusable appointment defaults without creating appointments or their linked resources.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse?> PostAsTemplatesPostResponseAsync(global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -113,15 +126,24 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create new appointment template
+        /// Stores reusable defaults for future appointments. Requires permission to edit calendar entry templates for the selected calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Save reusable appointment defaults without creating appointments or their linked resources.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTemplatesPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,10 +156,16 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Calendars.Appointments.Templates.Templates404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse>(requestInfo, global::Fegmm.ChurchTools.Calendars.Appointments.Templates.TemplatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// get all appointment templates
+        /// Returns all saved appointment templates and their reusable defaults.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,10 +184,10 @@ namespace Fegmm.ChurchTools.Calendars.Appointments.Templates
             return requestInfo;
         }
         /// <summary>
-        /// Create new appointment template
+        /// Stores reusable defaults for future appointments. Requires permission to edit calendar entry templates for the selected calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Save reusable appointment defaults without creating appointments or their linked resources.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

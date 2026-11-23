@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
     public partial class NewsletterIntegrationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.newsletterIntegrations.item collection</summary>
-        /// <param name="position">Newsletter provider name.</param>
+        /// <param name="position">Provider spelling stored in the mapping returned by GET /groups/{groupId}/newsletter-integrations. Canonical names are MailChimp, Mailjet and CleverReach; legacy/disabled mappings may have other stored names.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.Item.WithProviderItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.Item.WithProviderItemRequestBuilder this[string position]
         {
@@ -46,11 +46,13 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
         {
         }
         /// <summary>
-        /// Get newsletter integrations configured for a group.
+        /// Returns stored links to external newsletter lists, including disabled/unavailable providers. Requires visibility of the group and members plus the global churchgroup permission administer groups. This request does not contact newsletter providers or refresh list names/status. The unpaginated list has no defined order; meta.count is the number of mappings. An accessible group without mappings returns an empty list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse?> GetAsNewsletterIntegrationsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +63,21 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get newsletter integrations configured for a group.
+        /// Returns stored links to external newsletter lists, including disabled/unavailable providers. Requires visibility of the group and members plus the global churchgroup permission administer groups. This request does not contact newsletter providers or refresh list names/status. The unpaginated list has no defined order; meta.count is the number of mappings. An accessible group without mappings returns an empty list.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsNewsletterIntegrationsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,51 +89,74 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a newsletter integration mapping for a group.
+        /// Creates a stored mapping and immediately starts synchronizing eligible active, non-archived members with email addresses. This request can create an external list, subscribe contacts and send confirmation emails. Requires visibility of the group and members plus the global churchgroup permission administer groups. Select an active provider and use exactly one of listId or createListName. A provider/list pair can belong to only one group. existingMembersHandling controls initial consent handling; optInRequired is retained for later sync. A successful response confirms the mapping was created, but individual contact synchronization can fail and is tracked separately. External provider operations cannot be undone by a local database rollback.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Connects one existing or newly created external list to the path group and immediately synchronizes eligible existing members. Exactly one non-null listId/createListName is required.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse?> PostAsNewsletterIntegrationsPostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse?> PostAsNewsletterIntegrationsPostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse> PostAsNewsletterIntegrationsPostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse> PostAsNewsletterIntegrationsPostResponseAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a newsletter integration mapping for a group.
+        /// Creates a stored mapping and immediately starts synchronizing eligible active, non-archived members with email addresses. This request can create an external list, subscribe contacts and send confirmation emails. Requires visibility of the group and members plus the global churchgroup permission administer groups. Select an active provider and use exactly one of listId or createListName. A provider/list pair can belong to only one group. existingMembersHandling controls initial consent handling; optInRequired is retained for later sync. A successful response confirms the mapping was created, but individual contact synchronization can fail and is tracked separately. External provider operations cannot be undone by a local database rollback.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Connects one existing or newly created external list to the path group and immediately synchronizes eligible existing members. Exactly one non-null listId/createListName is required.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsNewsletterIntegrationsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse?> PostAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse?> PostAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse> PostAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse> PostAsync(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrations404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse>(requestInfo, global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get newsletter integrations configured for a group.
+        /// Returns stored links to external newsletter lists, including disabled/unavailable providers. Requires visibility of the group and members plus the global churchgroup permission administer groups. This request does not contact newsletter providers or refresh list names/status. The unpaginated list has no defined order; meta.count is the number of mappings. An accessible group without mappings returns an empty list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -143,18 +175,18 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
             return requestInfo;
         }
         /// <summary>
-        /// Create a newsletter integration mapping for a group.
+        /// Creates a stored mapping and immediately starts synchronizing eligible active, non-archived members with email addresses. This request can create an external list, subscribe contacts and send confirmation emails. Requires visibility of the group and members plus the global churchgroup permission administer groups. Select an active provider and use exactly one of listId or createListName. A provider/list pair can belong to only one group. existingMembersHandling controls initial consent handling; optInRequired is retained for later sync. A successful response confirms the mapping was created, but individual contact synchronization can fail and is tracked separately. External provider operations cannot be undone by a local database rollback.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Connects one existing or newly created external list to the path group and immediately synchronizes eligible existing members. Exactly one non-null listId/createListName is required.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -172,6 +204,73 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations
         public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember2"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class NewsletterIntegrationsPostRequestBody : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember1? NewsletterIntegrationsPostRequestBodyMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember1 NewsletterIntegrationsPostRequestBodyMember1 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember2"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember2? NewsletterIntegrationsPostRequestBodyMember2 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember2 NewsletterIntegrationsPostRequestBodyMember2 { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsRequestBuilder.NewsletterIntegrationsPostRequestBody();
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                if(NewsletterIntegrationsPostRequestBodyMember1 != null)
+                {
+                    return NewsletterIntegrationsPostRequestBodyMember1.GetFieldDeserializers();
+                }
+                else if(NewsletterIntegrationsPostRequestBodyMember2 != null)
+                {
+                    return NewsletterIntegrationsPostRequestBodyMember2.GetFieldDeserializers();
+                }
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(NewsletterIntegrationsPostRequestBodyMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember1>(null, NewsletterIntegrationsPostRequestBodyMember1);
+                }
+                else if(NewsletterIntegrationsPostRequestBodyMember2 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.NewsletterIntegrationsPostRequestBodyMember2>(null, NewsletterIntegrationsPostRequestBodyMember2);
+                }
+            }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

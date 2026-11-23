@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 {
     /// <summary>
-    /// Piece of meta information about a person, like is this person using two factor authentication or does she want service remind mails.
+    /// One stored person preference, identified by module namespace and attribute key. Read endpoints include stored settings beyond the write allowlist. This is not a person master-data field.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithAttributeGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The attribute property</summary>
+        /// <summary>Setting key within the module namespace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Attribute { get; set; }
@@ -23,9 +23,15 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 #else
         public string Attribute { get; set; }
 #endif
-        /// <summary>The module property</summary>
-        public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_module? Module { get; set; }
-        /// <summary>Mixed content. Each setting has its own type.</summary>
+        /// <summary>Stored namespace. Read results are not restricted to the modules writable through this API.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Module { get; set; }
+#nullable restore
+#else
+        public string Module { get; set; }
+#endif
+        /// <summary>Decoded stored value. Serialized arrays/booleans retain their JSON type; un-serialized numeric values can be strings when read from storage. The type depends on the setting and may differ from the immediate PUT response.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data.WithAttributeGetResponse_data_value? Value { get; set; }
@@ -59,7 +65,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "attribute", n => { Attribute = n.GetStringValue(); } },
-                { "module", n => { Module = n.GetEnumValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_module>(); } },
+                { "module", n => { Module = n.GetStringValue(); } },
                 { "value", n => { Value = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data.WithAttributeGetResponse_data_value>(global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data.WithAttributeGetResponse_data_value.CreateFromDiscriminatorValue); } },
             };
         }
@@ -71,20 +77,20 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("attribute", Attribute);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_module>("module", Module);
+            writer.WriteStringValue("module", Module);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data.WithAttributeGetResponse_data_value>("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember1"/>, <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember2"/>, <see cref="int"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember1"/>, <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember2"/>, <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember3"/>, <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithAttributeGetResponse_data_value : IComposedTypeWrapper, IParsable
         {
             /// <summary>Composed type representation for type <see cref="bool"/></summary>
             public bool? Boolean { get; set; }
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -109,6 +115,14 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
 #else
             public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember2 WithAttributeGetResponseDataValueMember2 { get; set; }
 #endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember3? WithAttributeGetResponseDataValueMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember3 WithAttributeGetResponseDataValueMember3 { get; set; }
+#endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
             /// </summary>
@@ -123,9 +137,9 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
                 {
                     result.Boolean = booleanValue;
                 }
-                else if(parseNode.GetIntValue() is int integerValue)
+                else if(parseNode.GetDoubleValue() is double doubleValue)
                 {
-                    result.Integer = integerValue;
+                    result.Double = doubleValue;
                 }
                 else if(parseNode.GetStringValue() is string stringValue)
                 {
@@ -147,6 +161,10 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
                 {
                     return WithAttributeGetResponseDataValueMember2.GetFieldDeserializers();
                 }
+                else if(WithAttributeGetResponseDataValueMember3 != null)
+                {
+                    return WithAttributeGetResponseDataValueMember3.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -164,13 +182,17 @@ namespace Fegmm.ChurchTools.Persons.Item.Settings.Item.Item
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember2>(null, WithAttributeGetResponseDataValueMember2);
                 }
+                else if(WithAttributeGetResponseDataValueMember3 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Item.Settings.Item.Item.WithAttributeGetResponse_data_valueMember3>(null, WithAttributeGetResponseDataValueMember3);
+                }
                 else if(Boolean != null)
                 {
                     writer.WriteBoolValue(null, Boolean);
                 }
-                else if(Integer != null)
+                else if(Double != null)
                 {
-                    writer.WriteIntValue(null, Integer);
+                    writer.WriteDoubleValue(null, Double);
                 }
                 else if(String != null)
                 {

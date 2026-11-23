@@ -15,16 +15,48 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The error property</summary>
+        /// <summary>The args property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Error { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_args>? Args { get; set; }
 #nullable restore
 #else
-        public string Error { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_args> Args { get; set; }
+#endif
+        /// <summary>The errors property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_errors>? Errors { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_errors> Errors { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
-        public override string Message { get => base.Message; }
+        public override string Message { get => MessageEscaped ?? string.Empty; }
+        /// <summary>The message property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageEscaped { get; set; }
+#nullable restore
+#else
+        public string MessageEscaped { get; set; }
+#endif
+        /// <summary>The messageKey property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MessageKey { get; set; }
+#nullable restore
+#else
+        public string MessageKey { get; set; }
+#endif
+        /// <summary>The translatedMessage property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TranslatedMessage { get; set; }
+#nullable restore
+#else
+        public string TranslatedMessage { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error"/> and sets the default values.
         /// </summary>
@@ -50,7 +82,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "error", n => { Error = n.GetStringValue(); } },
+                { "args", n => { Args = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_args>(global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_args.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_errors>(global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_errors.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "message", n => { MessageEscaped = n.GetStringValue(); } },
+                { "messageKey", n => { MessageKey = n.GetStringValue(); } },
+                { "translatedMessage", n => { TranslatedMessage = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -60,7 +96,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("error", Error);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_args>("args", Args);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Checkin.Item.WithPerson403Error_errors>("errors", Errors);
+            writer.WriteStringValue("message", MessageEscaped);
+            writer.WriteStringValue("messageKey", MessageKey);
+            writer.WriteStringValue("translatedMessage", TranslatedMessage);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

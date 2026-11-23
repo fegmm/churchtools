@@ -7,14 +7,13 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item
 {
+    /// <summary>
+    /// People in the query result who are not current members; only the none source-state key is valid.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
+    public partial class WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly : IParsable
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The none property</summary>
+        /// <summary>Action definition for a source membership state. An empty object requests no action.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly_none? None { get; set; }
@@ -22,13 +21,6 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly_none None { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly"/> and sets the default values.
-        /// </summary>
-        public WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -58,7 +50,6 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet_process_queryResultOnly_none>("none", None);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -14,6 +14,46 @@ namespace Fegmm.ChurchTools.Placeholders.Email
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Further nested placeholder menu entries.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items_items>? Items { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items_items> Items { get; set; }
+#endif
+        /// <summary>Translated label shown for a selectable placeholder</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Label { get; set; }
+#nullable restore
+#else
+        public string Label { get; set; }
+#endif
+        /// <summary>Optional shorter label shown in nested placeholder menus</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MenuLabel { get; set; }
+#nullable restore
+#else
+        public string MenuLabel { get; set; }
+#endif
+        /// <summary>Translated name of a placeholder menu group</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>Placeholder expression to insert into a template</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Placeholder { get; set; }
+#nullable restore
+#else
+        public string Placeholder { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items"/> and sets the default values.
         /// </summary>
@@ -39,6 +79,11 @@ namespace Fegmm.ChurchTools.Placeholders.Email
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "items", n => { Items = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items_items>(global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items_items.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "label", n => { Label = n.GetStringValue(); } },
+                { "menuLabel", n => { MenuLabel = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "placeholder", n => { Placeholder = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -48,6 +93,11 @@ namespace Fegmm.ChurchTools.Placeholders.Email
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Placeholders.Email.EmailGetResponse_data_items_items_items>("items", Items);
+            writer.WriteStringValue("label", Label);
+            writer.WriteStringValue("menuLabel", MenuLabel);
+            writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("placeholder", Placeholder);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -16,8 +16,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The count property</summary>
         public int? Count { get; set; }
-        /// <summary>The totalCheckedIn property</summary>
-        public int? TotalCheckedIn { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members.MembersGetResponse_meta"/> and sets the default values.
         /// </summary>
@@ -44,7 +42,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "count", n => { Count = n.GetIntValue(); } },
-                { "totalCheckedIn", n => { TotalCheckedIn = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -55,7 +52,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Meetings.Item.Members
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("count", Count);
-            writer.WriteIntValue("totalCheckedIn", TotalCheckedIn);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

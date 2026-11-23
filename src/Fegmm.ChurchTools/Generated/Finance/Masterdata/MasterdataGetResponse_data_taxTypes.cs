@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// Tax types group tax rates by their accounting purpose, for example input tax or output tax. The percentage and receiving ledger account are configured on each tax rate.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data_taxTypes : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -24,7 +25,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_taxTypes_meta Meta { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Unique name, trimmed before storage. Omitted, null or blank becomes null, including on update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -32,7 +33,7 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Required for creation and update; there is no API default.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_data_taxTypes"/> and sets the default values.

@@ -45,10 +45,11 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         {
         }
         /// <summary>
-        /// Delete the specified agenda template. Use the `dryRun` query parameter to check if the template can be deleted without actually deleting it.
+        /// Deletes an unlocked agenda template. Previously copied event agendas retain their independent content. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar. Passing `dryRun`=`true` still deletes the template; this endpoint does not offer a deletion preview.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error">When receiving a 400 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaItemRequestBuilder.WithAgendaItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,14 +60,21 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
-            await RequestAdapter.SendNoContentAsync(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified agenda template.
+        /// Returns one agenda template with its complete ordered item list. An ID belonging to an event agenda is not a template and returns `404`. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse?> GetAsWithAgendaGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -77,14 +85,23 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the specified agenda template.
+        /// Returns one agenda template with its complete ordered item list. An ID belonging to an event agenda is not a template and returns `404`. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithAgendaGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,15 +113,23 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified agenda template.
+        /// Updates the template metadata and, when supplied, replaces its complete item list. Existing item IDs may be supplied once each to retain those items. The template must be unlocked. Requires a super administrator or &quot;edit agenda templates&quot; for the template&apos;s existing calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Update an existing template. The optional items array replaces the complete list.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse?> PutAsWithAgendaPutResponseAsync(global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -116,15 +141,22 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaPutResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the specified agenda template.
+        /// Updates the template metadata and, when supplied, replaces its complete item list. Existing item IDs may be supplied once each to retain those items. The template must be unlocked. Requires a super administrator or &quot;edit agenda templates&quot; for the template&apos;s existing calendar.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Update an existing template. The optional items array replaces the complete list.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PutAsWithAgendaPutResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -137,10 +169,15 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPutRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda400Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgenda404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse>(requestInfo, global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete the specified agenda template. Use the `dryRun` query parameter to check if the template can be deleted without actually deleting it.
+        /// Deletes an unlocked agenda template. Previously copied event agendas retain their independent content. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar. Passing `dryRun`=`true` still deletes the template; this endpoint does not offer a deletion preview.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -155,11 +192,11 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
-        /// Get the specified agenda template.
+        /// Returns one agenda template with its complete ordered item list. An ID belonging to an event agenda is not a template and returns `404`. Visibility requires a super administrator or one of &quot;view agenda&quot;, &quot;edit agenda&quot; or &quot;edit agenda templates&quot; for the template calendar. Template responses use the Agenda schema: name is the stored template name, item start values are `null` and `startTimes` objects are empty.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -178,10 +215,10 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the specified agenda template.
+        /// Updates the template metadata and, when supplied, replaces its complete item list. Existing item IDs may be supplied once each to retain those items. The template must be unlocked. Requires a super administrator or &quot;edit agenda templates&quot; for the template&apos;s existing calendar.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Input schema for creating or updating an agenda template</param>
+        /// <param name="body">Update an existing template. The optional items array replaces the complete list.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -209,12 +246,13 @@ namespace Fegmm.ChurchTools.Agendatemplates.Item
             return new global::Fegmm.ChurchTools.Agendatemplates.Item.WithAgendaItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Delete the specified agenda template. Use the `dryRun` query parameter to check if the template can be deleted without actually deleting it.
+        /// Deletes an unlocked agenda template. Previously copied event agendas retain their independent content. Requires a super administrator or &quot;edit agenda templates&quot; for the template calendar. Passing `dryRun`=`true` still deletes the template; this endpoint does not offer a deletion preview.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithAgendaItemRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>If true, only checks whether the template can be deleted without actually deleting it.</summary>
+            /// <summary>Accepted but ignored. Both `false` and `true` execute deletion; this parameter does not provide a dry run.</summary>
+            [Obsolete("")]
             [QueryParameter("dryRun")]
             public bool? DryRun { get; set; }
         }

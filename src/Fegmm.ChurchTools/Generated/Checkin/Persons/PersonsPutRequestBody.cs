@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Checkin.Persons
 {
+    /// <summary>
+    /// Admits an existing person to a group and updates the group’s configured person fields. This is not a general person update or an attendance check-in.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PersonsPutRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The group property</summary>
+        /// <summary>Membership to create before a separate attendance check-in. The group’s default role and normal active membership status are used; the origin is check-in. No meeting attendance or label printing is performed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutRequestBody_group? Group { get; set; }
@@ -22,9 +23,9 @@ namespace Fegmm.ChurchTools.Checkin.Persons
 #else
         public global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutRequestBody_group Group { get; set; }
 #endif
-        /// <summary>The personId property</summary>
+        /// <summary>Existing person to admit to the group. A current membership causes a conflict instead of being updated.</summary>
         public int? PersonId { get; set; }
-        /// <summary>The tagId property</summary>
+        /// <summary>Optional person-tag ID. Omitted/null behaves as 0 and normally adds no tag. Nonexistent IDs are silently ignored; use a tag belonging to the person domain.</summary>
         public int? TagId { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Checkin.Persons.PersonsPutRequestBody"/> and sets the default values.

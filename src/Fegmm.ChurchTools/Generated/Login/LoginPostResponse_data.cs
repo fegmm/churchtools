@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Login
 {
+    /// <summary>
+    /// Result of the password step. Only success completes the login; totp and twoFactorSetup require further requests using the same browser session.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class LoginPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The location property</summary>
+        /// <summary>Suggested navigation location. Pending TOTP uses ?q=twofactor and pending setup uses ?q=twofactorforce. Normal login may return a relative or absolute location, or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Location { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Login
 #else
         public string Location { get; set; }
 #endif
-        /// <summary>The message property</summary>
+        /// <summary>Human-readable status text; success is localized, while pending two-factor messages are currently fixed English text. Use status for branching.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }
@@ -30,16 +31,10 @@ namespace Fegmm.ChurchTools.Login
 #else
         public string Message { get; set; }
 #endif
-        /// <summary>The personId property</summary>
+        /// <summary>Authenticated person ID, also returned before two-factor verification. Pass it to the TOTP step.</summary>
         public int? PersonId { get; set; }
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        /// <summary>success: session login completed; totp: submit /login/totp; twoFactorSetup: initialize and activate /login/twofactor/setup.</summary>
+        public global::Fegmm.ChurchTools.Login.LoginPostResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Login.LoginPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -68,7 +63,7 @@ namespace Fegmm.ChurchTools.Login
                 { "location", n => { Location = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Login.LoginPostResponse_data_status>(); } },
             };
         }
         /// <summary>
@@ -81,7 +76,7 @@ namespace Fegmm.ChurchTools.Login
             writer.WriteStringValue("location", Location);
             writer.WriteStringValue("message", Message);
             writer.WriteIntValue("personId", PersonId);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Login.LoginPostResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

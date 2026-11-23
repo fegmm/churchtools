@@ -7,16 +7,17 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Cashdiscounts
 {
+    /// <summary>
+    /// A cash discount defines a percentage for early-payment discounts and the ledger account to which the discount is posted. Its accounting period is determined by that account.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CashdiscountsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountId property</summary>
+        /// <summary>ID of the existing ledger account receiving this amount. It also determines the accounting period.</summary>
         public int? AccountId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Trimmed description. Supply a nonblank value because the stored model requires a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -24,8 +25,8 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The rate property</summary>
-        public float? Rate { get; set; }
+        /// <summary>Whole percentage points: 2 means 2%. This endpoint currently accepts only integers and does not validate a percentage range.</summary>
+        public int? Rate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Cashdiscounts.CashdiscountsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -53,7 +54,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
             {
                 { "accountId", n => { AccountId = n.GetIntValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
-                { "rate", n => { Rate = n.GetFloatValue(); } },
+                { "rate", n => { Rate = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -65,7 +66,7 @@ namespace Fegmm.ChurchTools.Finance.Cashdiscounts
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accountId", AccountId);
             writer.WriteStringValue("note", Note);
-            writer.WriteFloatValue("rate", Rate);
+            writer.WriteIntValue("rate", Rate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Translations.Item.Languages
     public partial class LanguagesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.translations.item.languages.item collection</summary>
-        /// <param name="position">The language id to delete</param>
+        /// <param name="position">Numeric language ID from GET /languages.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Item.Languages.Item.WithLanguageItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Translations.Item.Languages.Item.WithLanguageItemRequestBuilder this[int position]
         {
@@ -28,7 +28,7 @@ namespace Fegmm.ChurchTools.Translations.Item.Languages
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.translations.item.languages.item collection</summary>
-        /// <param name="position">The language id to delete</param>
+        /// <param name="position">Numeric language ID from GET /languages.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Item.Languages.Item.WithLanguageItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Translations.Item.Languages.Item.WithLanguageItemRequestBuilder this[string position]

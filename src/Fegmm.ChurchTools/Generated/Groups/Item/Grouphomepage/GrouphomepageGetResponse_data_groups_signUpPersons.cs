@@ -22,7 +22,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons_person Person { get; set; }
 #endif
-        /// <summary>Specifies whether this person is already in the group (IN_GROUP), in pending state for the group (REQUESTED), or selected by the user to be added into the group (CLICKED). Otherwise NOT_CLICKED.</summary>
+        /// <summary>Existing membership/request status, or NOT_CLICKED for an eligible person not yet requested. CLICKED is a client state and is not returned.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepageGetResponse_data_groups_signUpPersons"/> and sets the default values.

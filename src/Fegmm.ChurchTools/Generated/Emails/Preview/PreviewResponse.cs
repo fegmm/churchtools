@@ -7,11 +7,12 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Emails.Preview
 {
+    /// <summary>
+    /// Flat rendering result; no data wrapper. The subject property is present only when the request included subject.
+    /// </summary>
     [Obsolete("This class is obsolete. Use PreviewPostResponse instead.")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class PreviewResponse : global::Fegmm.ChurchTools.Emails.Preview.PreviewPostResponse, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

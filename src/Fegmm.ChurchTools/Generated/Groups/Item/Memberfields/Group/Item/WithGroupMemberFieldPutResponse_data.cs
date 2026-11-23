@@ -7,20 +7,29 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 {
+    /// <summary>
+    /// A group-specific membership field definition. Values belong to a person’s membership in this group, rather than to the person globally.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithGroupMemberFieldPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default value stored for this member field. For select-like fields this is the selected option id; multiselect values are comma-separated option ids.</summary>
+        /// <summary>Normalized default: string for scalar field types, an array of option-ID strings for multiselect, or null when unset. Checkbox defaults are strings 0/1, numeric defaults are strings, and date/datetime defaults are formatted date strings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue? DefaultValue { get; set; }
 #nullable restore
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue DefaultValue { get; set; }
+#endif
+        /// <summary>Compatibility mapping returned by the serializer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_Deprecated Deprecated { get; set; }
 #endif
         /// <summary>Use `name` instead.</summary>
         [Obsolete("")]
@@ -31,7 +40,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string FieldName { get; set; }
 #endif
-        /// <summary>The intern code of the field type the field belongs to. This is used to define the type of the field.</summary>
+        /// <summary>Input/storage type. select and radioselect use one option, multiselect uses multiple options. text and textarea require a configured length when created. api identifies an application-specific field type.</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_fieldTypeCode? FieldTypeCode { get; set; }
         /// <summary>Numeric id of the field type.</summary>
         public int? FieldTypeId { get; set; }
@@ -123,6 +132,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "defaultValue", n => { DefaultValue = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue.CreateFromDiscriminatorValue); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_Deprecated>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "fieldName", n => { FieldName = n.GetStringValue(); } },
                 { "fieldTypeCode", n => { FieldTypeCode = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_fieldTypeCode>(); } },
                 { "fieldTypeId", n => { FieldTypeId = n.GetIntValue(); } },
@@ -149,6 +159,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue>("defaultValue", DefaultValue);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteStringValue("fieldName", FieldName);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_fieldTypeCode>("fieldTypeCode", FieldTypeCode);
             writer.WriteIntValue("fieldTypeId", FieldTypeId);
@@ -168,22 +179,34 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="int"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_defaultValueMember1"/>, <see cref="string"/>, List&lt;string&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithGroupMemberFieldPutResponse_data_defaultValue : IComposedTypeWrapper, IParsable
         {
-            /// <summary>Composed type representation for type <see cref="bool"/></summary>
-            public bool? Boolean { get; set; }
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
+            /// <summary>Composed type representation for type List&lt;string&gt;</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public List<string>? String { get; set; }
+#nullable restore
+#else
+            public List<string> String { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_defaultValueMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_defaultValueMember1? WithGroupMemberFieldPutResponseDataDefaultValueMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_defaultValueMember1 WithGroupMemberFieldPutResponseDataDefaultValueMember1 { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            public string? String { get; set; }
+            public string? WithGroupMemberFieldPutResponseDataDefaultValueString { get; set; }
 #nullable restore
 #else
-            public string String { get; set; }
+            public string WithGroupMemberFieldPutResponseDataDefaultValueString { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -195,15 +218,11 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data.WithGroupMemberFieldPutResponse_data_defaultValue();
-                if(parseNode.GetBoolValue() is bool booleanValue)
+                if(parseNode.GetStringValue() is string withGroupMemberFieldPutResponseDataDefaultValueStringValue)
                 {
-                    result.Boolean = booleanValue;
+                    result.WithGroupMemberFieldPutResponseDataDefaultValueString = withGroupMemberFieldPutResponseDataDefaultValueStringValue;
                 }
-                else if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else if(parseNode.GetStringValue() is string stringValue)
+                else if(parseNode.GetCollectionOfPrimitiveValues<string>()?.AsList() is List<string> stringValue)
                 {
                     result.String = stringValue;
                 }
@@ -215,6 +234,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
+                if(WithGroupMemberFieldPutResponseDataDefaultValueMember1 != null)
+                {
+                    return WithGroupMemberFieldPutResponseDataDefaultValueMember1.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -224,17 +247,17 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Boolean != null)
+                if(WithGroupMemberFieldPutResponseDataDefaultValueMember1 != null)
                 {
-                    writer.WriteBoolValue(null, Boolean);
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPutResponse_data_defaultValueMember1>(null, WithGroupMemberFieldPutResponseDataDefaultValueMember1);
                 }
-                else if(Integer != null)
+                else if(WithGroupMemberFieldPutResponseDataDefaultValueString != null)
                 {
-                    writer.WriteIntValue(null, Integer);
+                    writer.WriteStringValue(null, WithGroupMemberFieldPutResponseDataDefaultValueString);
                 }
                 else if(String != null)
                 {
-                    writer.WriteStringValue(null, String);
+                    writer.WriteCollectionOfPrimitiveValues<string>(null, String);
                 }
             }
         }

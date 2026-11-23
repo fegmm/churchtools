@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
 {
+    /// <summary>
+    /// Queue acknowledgment, not execution results. No allowed targets still produces a GUID/group and zero queued jobs.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class EnqueuePostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The jobGroup property</summary>
+        /// <summary>Queue group formed from the resolved domain, job key and GUID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JobGroup { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
 #else
         public string JobGroup { get; set; }
 #endif
-        /// <summary>The jobGuid property</summary>
+        /// <summary>Identifier shared by all chunks and their job logs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? JobGuid { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
 #else
         public string JobGuid { get; set; }
 #endif
-        /// <summary>The numberOfQueuedJobs property</summary>
+        /// <summary>Number of queued chunks, not number of affected objects. Normally up to 50 IDs per chunk; group/delete uses up to 5.</summary>
         public int? NumberOfQueuedJobs { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostResponse_data"/> and sets the default values.

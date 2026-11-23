@@ -7,30 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Jobs
 {
+    /// <summary>
+    /// Persisted background-job summary. The identifier is a string generated when scheduling, not an integer database ID. Execution arguments and log entries are not included.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class JobsGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The createdDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreatedDate { get; set; }
-#nullable restore
-#else
-        public string CreatedDate { get; set; }
-#endif
-        /// <summary>The domainId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainId { get; set; }
-#nullable restore
-#else
-        public string DomainId { get; set; }
-#endif
-        /// <summary>The domainType property</summary>
+        /// <summary>Scheduling timestamp.</summary>
+        public DateTimeOffset? CreatedDate { get; set; }
+        /// <summary>ID of the associated business object.</summary>
+        public int? DomainId { get; set; }
+        /// <summary>Kind of business object associated with the job.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainType { get; set; }
@@ -38,7 +27,7 @@ namespace Fegmm.ChurchTools.Jobs
 #else
         public string DomainType { get; set; }
 #endif
-        /// <summary>The identifier property</summary>
+        /// <summary>Opaque identifier returned when the job was scheduled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get; set; }
@@ -46,15 +35,11 @@ namespace Fegmm.ChurchTools.Jobs
 #else
         public string Identifier { get; set; }
 #endif
-        /// <summary>The modifiedDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ModifiedDate { get; set; }
-#nullable restore
-#else
-        public string ModifiedDate { get; set; }
-#endif
-        /// <summary>The name property</summary>
+        /// <summary>Whether the job was scheduled as a dry run.</summary>
+        public bool? IsDryRun { get; set; }
+        /// <summary>Last status-update timestamp.</summary>
+        public DateTimeOffset? ModifiedDate { get; set; }
+        /// <summary>Registered worker job name; an extensible key, not localized display text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -62,14 +47,8 @@ namespace Fegmm.ChurchTools.Jobs
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The status property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Status { get; set; }
-#nullable restore
-#else
-        public string Status { get; set; }
-#endif
+        /// <summary>Stored background-job status. The status-update endpoint accepts all values; the list filter accepts only `IN_PROGRESS`, `DONE`, and `ERROR`.</summary>
+        public global::Fegmm.ChurchTools.Jobs.JobsGetResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Jobs.JobsGetResponse_data"/> and sets the default values.
         /// </summary>
@@ -95,13 +74,14 @@ namespace Fegmm.ChurchTools.Jobs
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "createdDate", n => { CreatedDate = n.GetStringValue(); } },
-                { "domainId", n => { DomainId = n.GetStringValue(); } },
+                { "createdDate", n => { CreatedDate = n.GetDateTimeOffsetValue(); } },
+                { "domainId", n => { DomainId = n.GetIntValue(); } },
                 { "domainType", n => { DomainType = n.GetStringValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
-                { "modifiedDate", n => { ModifiedDate = n.GetStringValue(); } },
+                { "isDryRun", n => { IsDryRun = n.GetBoolValue(); } },
+                { "modifiedDate", n => { ModifiedDate = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetStringValue(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Jobs.JobsGetResponse_data_status>(); } },
             };
         }
         /// <summary>
@@ -111,13 +91,14 @@ namespace Fegmm.ChurchTools.Jobs
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("createdDate", CreatedDate);
-            writer.WriteStringValue("domainId", DomainId);
+            writer.WriteDateTimeOffsetValue("createdDate", CreatedDate);
+            writer.WriteIntValue("domainId", DomainId);
             writer.WriteStringValue("domainType", DomainType);
             writer.WriteStringValue("identifier", Identifier);
-            writer.WriteStringValue("modifiedDate", ModifiedDate);
+            writer.WriteBoolValue("isDryRun", IsDryRun);
+            writer.WriteDateTimeOffsetValue("modifiedDate", ModifiedDate);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("status", Status);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Jobs.JobsGetResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

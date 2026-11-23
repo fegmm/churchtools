@@ -8,18 +8,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Splittransactions
 {
+    /// <summary>
+    /// Input for a grouped booking. At least one child is needed; child amounts must sum exactly to amount. All children must share one debit or one credit account, with no account used on both sides. Parent and child notes may be null. A single child is saved as an ordinary transaction and yields HTTP 204.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class SplittransactionsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Value is in currency&apos;s smallest denomination (e.g. cents).</summary>
+        /// <summary>Total gross amount in minor currency units, equal to the sum of submitted child amounts.</summary>
         public int? Amount { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>Document date applied to all children.</summary>
         public Date? DocumentDate { get; set; }
-        /// <summary>The documentNumber property</summary>
+        /// <summary>Parent number. Required unless the period generates numbers; omission or null then generates a number, including on update. Multi-child bookings receive suffixes -1, -2, and so on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DocumentNumber { get; set; }
@@ -27,17 +28,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
 #else
         public string DocumentNumber { get; set; }
 #endif
-        /// <summary>The id property</summary>
-        public int? Id { get; set; }
-        /// <summary>The meta property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_meta? Meta { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_meta Meta { get; set; }
-#endif
-        /// <summary>The note property</summary>
+        /// <summary>Parent note; trimmed, with an empty result stored as null. For single-child conversion this replaces the child note.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -45,7 +36,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The splitChildren property</summary>
+        /// <summary>Complete replacement list. Existing IDs keep/update rows; omitted previous rows are deleted. Omit id to create a new child.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_splitChildren>? SplitChildren { get; set; }
@@ -81,8 +72,6 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
                 { "amount", n => { Amount = n.GetIntValue(); } },
                 { "documentDate", n => { DocumentDate = n.GetDateValue(); } },
                 { "documentNumber", n => { DocumentNumber = n.GetStringValue(); } },
-                { "id", n => { Id = n.GetIntValue(); } },
-                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_meta>(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_meta.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "splitChildren", n => { SplitChildren = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_splitChildren>(global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_splitChildren.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -97,8 +86,6 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions
             writer.WriteIntValue("amount", Amount);
             writer.WriteDateValue("documentDate", DocumentDate);
             writer.WriteStringValue("documentNumber", DocumentNumber);
-            writer.WriteIntValue("id", Id);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_meta>("meta", Meta);
             writer.WriteStringValue("note", Note);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Finance.Splittransactions.SplittransactionsPostRequestBody_splitChildren>("splitChildren", SplitChildren);
             writer.WriteAdditionalData(AdditionalData);

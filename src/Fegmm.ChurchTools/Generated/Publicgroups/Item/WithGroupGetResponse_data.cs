@@ -7,24 +7,41 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Publicgroups.Item
 {
+    /// <summary>
+    /// Single public-group response, including eligible signup persons.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithGroupGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allowWaitinglist property</summary>
+        /// <summary>If true, group sign is allowed even if group is full.</summary>
         public bool? AllowWaitinglist { get; set; }
-        /// <summary>The autoAccept property</summary>
+        /// <summary>If true, group sign up requests will be accepted automatically.</summary>
         public bool? AutoAccept { get; set; }
-        /// <summary>The canSignUp property</summary>
+        /// <summary>Indicates if the current user (either logged in or not) can sign up. This summarizes the information in signUpConditions.</summary>
         public bool? CanSignUp { get; set; }
-        /// <summary>The currentMemberCount property</summary>
+        /// <summary>Direct active, non-hidden hierarchy child IDs. These are not re-filtered against displayed groups and can reference a group excluded by page depth/public eligibility.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? Children { get; set; }
+#nullable restore
+#else
+        public List<int?> Children { get; set; }
+#endif
+        /// <summary>Occupied seats, accounting for membership status and role seat-counting rules; not necessarily the number of membership rows.</summary>
         public int? CurrentMemberCount { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>Compatibility aliases emitted by the transformer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_Deprecated? Deprecated { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_Deprecated Deprecated { get; set; }
+#endif
+        /// <summary>The public group ID.</summary>
         public int? Id { get; set; }
-        /// <summary>The information property</summary>
+        /// <summary>General information about the group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information? Information { get; set; }
@@ -32,9 +49,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information Information { get; set; }
 #endif
-        /// <summary>The maxMemberCount property</summary>
+        /// <summary>Maximum number of members until the group is considered as full.</summary>
         public int? MaxMemberCount { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Name of the group, e.g. to be displayed as title.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -42,15 +59,15 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The requestedPlacesCount property</summary>
+        /// <summary>Use `requestedSeatsCount` instead.</summary>
         [Obsolete("")]
         public int? RequestedPlacesCount { get; set; }
-        /// <summary>The requestedSeatsCount property</summary>
+        /// <summary>Number of requested seats</summary>
         public int? RequestedSeatsCount { get; set; }
-        /// <summary>The requestedWaitinglistPlacesCount property</summary>
+        /// <summary>Use `requestedWaitinglistSeatsCount` instead.</summary>
         [Obsolete("")]
         public int? RequestedWaitinglistPlacesCount { get; set; }
-        /// <summary>The requestedWaitinglistSeatsCount property</summary>
+        /// <summary>Number of requested seats with waiting list position</summary>
         public int? RequestedWaitinglistSeatsCount { get; set; }
         /// <summary>The settings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,7 +77,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_settings Settings { get; set; }
 #endif
-        /// <summary>The signUpConditions property</summary>
+        /// <summary>The showPublicCannotViewGroup property</summary>
+        public bool? ShowPublicCannotViewGroup { get; set; }
+        /// <summary>Specifies conditions required to sign up in this group. Not all conditions apply to any user, e.g. some of the conditions only apply to users that are not logged in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions? SignUpConditions { get; set; }
@@ -68,7 +87,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions SignUpConditions { get; set; }
 #endif
-        /// <summary>The signUpHeadline property</summary>
+        /// <summary>Whether a normal signup occupies a seat, based on its assigned role and membership status.</summary>
+        public bool? SignUpCountsTowardsSeats { get; set; }
+        /// <summary>Text which can be displayed as a headline for the sign up section</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SignUpHeadline { get; set; }
@@ -76,7 +97,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public string SignUpHeadline { get; set; }
 #endif
-        /// <summary>The signUpPersons property</summary>
+        /// <summary>Only returned by the single-public-group detail endpoint, not by a homepage list. Eligible persons depend on the signed-in user and signup settings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons>? SignUpPersons { get; set; }
@@ -84,7 +105,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
 #else
         public List<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons> SignUpPersons { get; set; }
 #endif
-        /// <summary>The waitinglistMaxPersons property</summary>
+        /// <summary>Maximum number of persons on the waiting list.</summary>
         public int? WaitinglistMaxPersons { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data"/> and sets the default values.
@@ -114,7 +135,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
                 { "allowWaitinglist", n => { AllowWaitinglist = n.GetBoolValue(); } },
                 { "autoAccept", n => { AutoAccept = n.GetBoolValue(); } },
                 { "canSignUp", n => { CanSignUp = n.GetBoolValue(); } },
+                { "children", n => { Children = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "currentMemberCount", n => { CurrentMemberCount = n.GetIntValue(); } },
+                { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "information", n => { Information = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information.CreateFromDiscriminatorValue); } },
                 { "maxMemberCount", n => { MaxMemberCount = n.GetIntValue(); } },
@@ -124,7 +147,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
                 { "requestedWaitinglistPlacesCount", n => { RequestedWaitinglistPlacesCount = n.GetIntValue(); } },
                 { "requestedWaitinglistSeatsCount", n => { RequestedWaitinglistSeatsCount = n.GetIntValue(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_settings>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_settings.CreateFromDiscriminatorValue); } },
+                { "showPublicCannotViewGroup", n => { ShowPublicCannotViewGroup = n.GetBoolValue(); } },
                 { "signUpConditions", n => { SignUpConditions = n.GetObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions.CreateFromDiscriminatorValue); } },
+                { "signUpCountsTowardsSeats", n => { SignUpCountsTowardsSeats = n.GetBoolValue(); } },
                 { "signUpHeadline", n => { SignUpHeadline = n.GetStringValue(); } },
                 { "signUpPersons", n => { SignUpPersons = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons>(global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "waitinglistMaxPersons", n => { WaitinglistMaxPersons = n.GetIntValue(); } },
@@ -140,7 +165,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             writer.WriteBoolValue("allowWaitinglist", AllowWaitinglist);
             writer.WriteBoolValue("autoAccept", AutoAccept);
             writer.WriteBoolValue("canSignUp", CanSignUp);
+            writer.WriteCollectionOfPrimitiveValues<int?>("children", Children);
             writer.WriteIntValue("currentMemberCount", CurrentMemberCount);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_Deprecated>("@deprecated", Deprecated);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_information>("information", Information);
             writer.WriteIntValue("maxMemberCount", MaxMemberCount);
@@ -150,7 +177,9 @@ namespace Fegmm.ChurchTools.Publicgroups.Item
             writer.WriteIntValue("requestedWaitinglistPlacesCount", RequestedWaitinglistPlacesCount);
             writer.WriteIntValue("requestedWaitinglistSeatsCount", RequestedWaitinglistSeatsCount);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_settings>("settings", Settings);
+            writer.WriteBoolValue("showPublicCannotViewGroup", ShowPublicCannotViewGroup);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpConditions>("signUpConditions", SignUpConditions);
+            writer.WriteBoolValue("signUpCountsTowardsSeats", SignUpCountsTowardsSeats);
             writer.WriteStringValue("signUpHeadline", SignUpHeadline);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.WithGroupGetResponse_data_signUpPersons>("signUpPersons", SignUpPersons);
             writer.WriteIntValue("waitinglistMaxPersons", WaitinglistMaxPersons);

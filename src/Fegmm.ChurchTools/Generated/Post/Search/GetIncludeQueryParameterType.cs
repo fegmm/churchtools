@@ -12,6 +12,10 @@ namespace Fegmm.ChurchTools.Post.Search
         #pragma warning disable CS1591
         Comments,
         #pragma warning restore CS1591
+        [EnumMember(Value = "hasSeen")]
+        #pragma warning disable CS1591
+        HasSeen,
+        #pragma warning restore CS1591
         [EnumMember(Value = "linkings")]
         #pragma warning disable CS1591
         Linkings,

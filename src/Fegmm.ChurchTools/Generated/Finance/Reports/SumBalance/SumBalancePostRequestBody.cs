@@ -12,9 +12,9 @@ namespace Fegmm.ChurchTools.Finance.Reports.SumBalance
     public partial class SumBalancePostRequestBody : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>ID of the accounting period to report on</summary>
+        /// <summary>Accounting period owning the accounts. Requires finance edit masterdata or explicit view/edit permission for this period.</summary>
         public int? AccountingPeriodId { get; set; }
-        /// <summary>Optional account type IDs to include</summary>
+        /// <summary>Accepted by the shared validator but ignored by the sum-balance report.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AccountTypes { get; set; }
@@ -24,13 +24,13 @@ namespace Fegmm.ChurchTools.Finance.Reports.SumBalance
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Output format for the selected financial report</summary>
+        /// <summary>PDF creates a file and returns its URL with HTTP 201. CSV/XLSX return the file directly with HTTP 200. Accept: text/html overrides this selection.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.SumBalance.SumBalancePostRequestBody_format? Format { get; set; }
-        /// <summary>Month number for the summed balance report</summary>
+        /// <summary>Calendar month in the year of the accounting period’s start date. The report includes month totals and cumulative totals from January.</summary>
         public int? Month { get; set; }
-        /// <summary>Group accounts by account group in the report</summary>
+        /// <summary>Include account-group grouping/columns in the report.</summary>
         public bool? ShowAccountGroups { get; set; }
-        /// <summary>Include accounts without transactions</summary>
+        /// <summary>Include zero-value accounts according to the selected report’s balance/activity calculation.</summary>
         public bool? ShowEmptyAccounts { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Reports.SumBalance.SumBalancePostRequestBody"/> and sets the default values.
@@ -38,6 +38,7 @@ namespace Fegmm.ChurchTools.Finance.Reports.SumBalance
         public SumBalancePostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Fegmm.ChurchTools.Finance.Reports.SumBalance.SumBalancePostRequestBody_format.Pdf;
             ShowAccountGroups = false;
             ShowEmptyAccounts = false;
         }

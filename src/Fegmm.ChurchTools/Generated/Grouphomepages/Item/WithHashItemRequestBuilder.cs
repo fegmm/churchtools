@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         {
         }
         /// <summary>
-        /// Returns the group homepage identified by its random hash. The response contains the page settings, available filter definitions including their options, and the public groups that should be displayed on the page. The optional depth query parameter can limit how many hierarchy levels below the homepage&apos;s parent group are included.
+        /// Public page settings, filter catalogs and eligible descendant groups for a group homepage hash. Anonymous access is supported, but signup eligibility and the public-group feature check can depend on whether the caller is signed in. Only enabled homepages are returned. Descendants are loaded through active, non-hidden hierarchy edges, sorted by the page’s configured field/direction, then filtered for public-page eligibility. The parent group itself is not included. An omitted depth uses the stored setting; depth=0 loads no groups, a positive depth limits hierarchy levels, and negative values currently traverse without a depth bound. The override does not change data.depth. Filter options include entire master-data catalogs, even for hidden filters and values unused by these groups. Group notes/places remain in the API even if their corresponding UI display settings hide them. No signup-person list is included here.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse?> GetAsWithHashGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashItemRequestBuilder.WithHashItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,14 +50,21 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the group homepage identified by its random hash. The response contains the page settings, available filter definitions including their options, and the public groups that should be displayed on the page. The optional depth query parameter can limit how many hierarchy levels below the homepage&apos;s parent group are included.
+        /// Public page settings, filter catalogs and eligible descendant groups for a group homepage hash. Anonymous access is supported, but signup eligibility and the public-group feature check can depend on whether the caller is signed in. Only enabled homepages are returned. Descendants are loaded through active, non-hidden hierarchy edges, sorted by the page’s configured field/direction, then filtered for public-page eligibility. The parent group itself is not included. An omitted depth uses the stored setting; depth=0 loads no groups, a positive depth limits hierarchy levels, and negative values currently traverse without a depth bound. The override does not change data.depth. Filter options include entire master-data catalogs, even for hidden filters and values unused by these groups. Group notes/places remain in the API even if their corresponding UI display settings hide them. No signup-person list is included here.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsWithHashGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,10 +76,15 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Grouphomepages.Item.WithHash404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashResponse>(requestInfo, global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the group homepage identified by its random hash. The response contains the page settings, available filter definitions including their options, and the public groups that should be displayed on the page. The optional depth query parameter can limit how many hierarchy levels below the homepage&apos;s parent group are included.
+        /// Public page settings, filter catalogs and eligible descendant groups for a group homepage hash. Anonymous access is supported, but signup eligibility and the public-group feature check can depend on whether the caller is signed in. Only enabled homepages are returned. Descendants are loaded through active, non-hidden hierarchy edges, sorted by the page’s configured field/direction, then filtered for public-page eligibility. The parent group itself is not included. An omitted depth uses the stored setting; depth=0 loads no groups, a positive depth limits hierarchy levels, and negative values currently traverse without a depth bound. The override does not change data.depth. Filter options include entire master-data catalogs, even for hidden filters and values unused by these groups. Group notes/places remain in the API even if their corresponding UI display settings hide them. No signup-person list is included here.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,12 +112,12 @@ namespace Fegmm.ChurchTools.Grouphomepages.Item
             return new global::Fegmm.ChurchTools.Grouphomepages.Item.WithHashItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the group homepage identified by its random hash. The response contains the page settings, available filter definitions including their options, and the public groups that should be displayed on the page. The optional depth query parameter can limit how many hierarchy levels below the homepage&apos;s parent group are included.
+        /// Public page settings, filter catalogs and eligible descendant groups for a group homepage hash. Anonymous access is supported, but signup eligibility and the public-group feature check can depend on whether the caller is signed in. Only enabled homepages are returned. Descendants are loaded through active, non-hidden hierarchy edges, sorted by the page’s configured field/direction, then filtered for public-page eligibility. The parent group itself is not included. An omitted depth uses the stored setting; depth=0 loads no groups, a positive depth limits hierarchy levels, and negative values currently traverse without a depth bound. The override does not change data.depth. Filter options include entire master-data catalogs, even for hidden filters and values unused by these groups. Group notes/places remain in the API even if their corresponding UI display settings hide them. No signup-person list is included here.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithHashItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>Optional hierarchy depth to load below the group homepage&apos;s parent group. If omitted, the stored depth setting of the group homepage is used.</summary>
+            /// <summary>Optional hierarchy-depth override. 0 gives no descendants, positive values limit levels, negative values currently act as unbounded. Omitted uses the stored depth.</summary>
             [QueryParameter("depth")]
             public int? Depth { get; set; }
         }

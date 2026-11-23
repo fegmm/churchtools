@@ -15,7 +15,7 @@ namespace Fegmm.ChurchTools.Followups.Item.Postpone
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A simple date in ISO format, e.g. &apos;2022-10-19&apos;</summary>
+        /// <summary>New effective date, strictly after today in server date handling. The original `dueDate` is retained.</summary>
         public Date? DueDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Followups.Item.Postpone.PostponePostRequestBody"/> and sets the default values.

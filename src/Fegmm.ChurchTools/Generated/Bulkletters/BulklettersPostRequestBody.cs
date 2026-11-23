@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Bulkletters
 {
+    /// <summary>
+    /// Creates a mail-merge job using an HTML template and selected person IDs. Requires edit bulkletter permission and visibility of the template. Successful creation only schedules rendering.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BulklettersPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>HTML content of the bulkletter, may contain placeholders.</summary>
+        /// <summary>HTML inserted into the template’s {{content}} slot. Supports person/group placeholders. Non-empty; the literal string 0 is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Content { get; set; }
@@ -22,13 +23,13 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string Content { get; set; }
 #endif
-        /// <summary>If `true`, persons that belong to the same household will receive a single letter (sent to the head of household).</summary>
+        /// <summary>Group persons by identical street, address addition, postal code, city and country. Only persons with street, postal code and city are grouped. The first person returned for each address represents it; this is not a family-relationship or household-head calculation.</summary>
         public bool? GroupByHousehold { get; set; }
-        /// <summary>Optional ID of a group the bulkletter is linked to. `null` if no group is set.</summary>
+        /// <summary>Optional group used as placeholder context, not as a restriction on personIds.</summary>
         public int? GroupId { get; set; }
         /// <summary>ID of the HTML template used to render the bulkletter.</summary>
         public int? HtmlTemplateId { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Job name. Non-empty; the literal string 0 is rejected by the current validator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -36,7 +37,7 @@ namespace Fegmm.ChurchTools.Bulkletters
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>IDs of the persons that should receive the bulkletter.</summary>
+        /// <summary>Person IDs to render. Duplicate IDs are resolved through the person lookup; unknown IDs do not create recipient rows.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? PersonIds { get; set; }

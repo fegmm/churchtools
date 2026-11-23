@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Devices.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A device can be a smartphone or tablet running the ChurchTools app.</summary>
+        /// <summary>One app-device registration belonging to a person. deviceId identifies the registration; pushId is the delivery token. Reading devices does not extend their lifetime.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Item.Devices.Item.WithDeviceGetResponse_data? Data { get; set; }

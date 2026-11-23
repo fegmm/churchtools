@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
 {
-    /// <summary>Submission status</summary>
+    /// <summary>Local workflow state. Accounts are editable in draft, rejected and response. pending means queued/in progress, not accepted by DRV.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SubmissionsPostResponse_data_status
     {
@@ -30,6 +30,10 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions
         [EnumMember(Value = "rejected")]
         #pragma warning disable CS1591
         Rejected,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "response")]
+        #pragma warning disable CS1591
+        Response,
         #pragma warning restore CS1591
         [EnumMember(Value = "sent")]
         #pragma warning disable CS1591

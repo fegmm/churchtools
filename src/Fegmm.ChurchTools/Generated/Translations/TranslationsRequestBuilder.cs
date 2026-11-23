@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Translations
             get => new global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.translations.item collection</summary>
-        /// <param name="position">The key id to delete</param>
+        /// <param name="position">Numeric translation-key ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Item.WithKeyItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Translations.Item.WithKeyItemRequestBuilder this[int position]
         {
@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Translations
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.translations.item collection</summary>
-        /// <param name="position">The key id to delete</param>
+        /// <param name="position">Numeric translation-key ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.Item.WithKeyItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Translations.Item.WithKeyItemRequestBuilder this[string position]
@@ -65,11 +65,13 @@ namespace Fegmm.ChurchTools.Translations
         {
         }
         /// <summary>
-        /// The response is a list of the translations
+        /// Returns non-deleted translation keys with matching non-deleted language entries. updated_by_church and needs_check filter language entries; omit either to include both boolean states. The returned translations map contains the matching entries, and keys without any match are omitted. The list is unpaginated, has no guaranteed order and returns meta.count, not page metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.TranslationsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Translations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Translations403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse?> GetAsTranslationsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Translations.TranslationsRequestBuilder.TranslationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -80,14 +82,21 @@ namespace Fegmm.ChurchTools.Translations
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.TranslationsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Translations.Translations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Translations.Translations403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.TranslationsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.TranslationsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response is a list of the translations
+        /// Returns non-deleted translation keys with matching non-deleted language entries. updated_by_church and needs_check filter language entries; omit either to include both boolean states. The returned translations map contains the matching entries, and keys without any match are omitted. The list is unpaginated, has no guaranteed order and returns meta.count, not page metadata.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Translations.TranslationsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Translations400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Translations.Translations403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTranslationsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -99,10 +108,15 @@ namespace Fegmm.ChurchTools.Translations
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.TranslationsResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.TranslationsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Translations.Translations400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Translations.Translations403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Translations.TranslationsResponse>(requestInfo, global::Fegmm.ChurchTools.Translations.TranslationsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The response is a list of the translations
+        /// Returns non-deleted translation keys with matching non-deleted language entries. updated_by_church and needs_check filter language entries; omit either to include both boolean states. The returned translations map contains the matching entries, and keys without any match are omitted. The list is unpaginated, has no guaranteed order and returns meta.count, not page metadata.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,7 +144,7 @@ namespace Fegmm.ChurchTools.Translations
             return new global::Fegmm.ChurchTools.Translations.TranslationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The response is a list of the translations
+        /// Returns non-deleted translation keys with matching non-deleted language entries. updated_by_church and needs_check filter language entries; omit either to include both boolean states. The returned translations map contains the matching entries, and keys without any match are omitted. The list is unpaginated, has no guaranteed order and returns meta.count, not page metadata.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TranslationsRequestBuilderGetQueryParameters 

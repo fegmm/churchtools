@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Masterdata
 {
+    /// <summary>
+    /// Reference catalogs for People &amp; Groups. These are definitions such as role/status types, not memberships or person records. Each array is returned in full without pagination or per-object visibility filtering.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ageGroups property</summary>
+        /// <summary>Age-range classifications for groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? AgeGroups { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public UntypedNode AgeGroups { get; set; }
 #endif
-        /// <summary>The campuses property</summary>
+        /// <summary>Profiles of type campus only, ordered by sortKey; church profiles are excluded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_campuses>? Campuses { get; set; }
@@ -30,7 +31,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_campuses> Campuses { get; set; }
 #endif
-        /// <summary>The commentViewers property</summary>
+        /// <summary>Visibility categories for person comments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_commentViewers>? CommentViewers { get; set; }
@@ -38,15 +39,15 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_commentViewers> CommentViewers { get; set; }
 #endif
-        /// <summary>The contactLabels property</summary>
+        /// <summary>Labels for contact information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? ContactLabels { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_contactLabels>? ContactLabels { get; set; }
 #nullable restore
 #else
-        public UntypedNode ContactLabels { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_contactLabels> ContactLabels { get; set; }
 #endif
-        /// <summary>The departments property</summary>
+        /// <summary>Department definitions used in person/group organization.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_departments>? Departments { get; set; }
@@ -54,7 +55,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_departments> Departments { get; set; }
 #endif
-        /// <summary>The groupCategories property</summary>
+        /// <summary>Categories used to organize groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? GroupCategories { get; set; }
@@ -62,7 +63,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public UntypedNode GroupCategories { get; set; }
 #endif
-        /// <summary>The groupMeetingTemplates property</summary>
+        /// <summary>Reusable meeting feedback form definitions, not meeting dates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? GroupMeetingTemplates { get; set; }
@@ -70,7 +71,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public UntypedNode GroupMeetingTemplates { get; set; }
 #endif
-        /// <summary>The groupStatuses property</summary>
+        /// <summary>Lifecycle status definitions for groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_groupStatuses>? GroupStatuses { get; set; }
@@ -78,7 +79,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_groupStatuses> GroupStatuses { get; set; }
 #endif
-        /// <summary>The groupTypes property</summary>
+        /// <summary>Group-type definitions controlling available group features.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? GroupTypes { get; set; }
@@ -86,15 +87,15 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public UntypedNode GroupTypes { get; set; }
 #endif
-        /// <summary>The growPaths property</summary>
+        /// <summary>Growth-path definitions associated with membership roles.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? GrowPaths { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_growPaths>? GrowPaths { get; set; }
 #nullable restore
 #else
-        public UntypedNode GrowPaths { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_growPaths> GrowPaths { get; set; }
 #endif
-        /// <summary>The relationshipTypes property</summary>
+        /// <summary>Person relationship definitions, including directional labels.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_relationshipTypes>? RelationshipTypes { get; set; }
@@ -102,7 +103,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_relationshipTypes> RelationshipTypes { get; set; }
 #endif
-        /// <summary>The roles property</summary>
+        /// <summary>Membership role definitions across group types, ordered by role type and sortKey. Group-specific role settings are returned elsewhere.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? Roles { get; set; }
@@ -110,15 +111,15 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public UntypedNode Roles { get; set; }
 #endif
-        /// <summary>The sexes property</summary>
+        /// <summary>Sex/gender master-data choices.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Sexes { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_sexes>? Sexes { get; set; }
 #nullable restore
 #else
-        public UntypedNode Sexes { get; set; }
+        public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_sexes> Sexes { get; set; }
 #endif
-        /// <summary>The statuses property</summary>
+        /// <summary>Person status definitions; distinct from group status and membership workflow state.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_statuses>? Statuses { get; set; }
@@ -126,7 +127,7 @@ namespace Fegmm.ChurchTools.Person.Masterdata
 #else
         public List<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_statuses> Statuses { get; set; }
 #endif
-        /// <summary>The targetGroups property</summary>
+        /// <summary>Audience classifications for groups.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public UntypedNode? TargetGroups { get; set; }
@@ -162,16 +163,16 @@ namespace Fegmm.ChurchTools.Person.Masterdata
                 { "ageGroups", n => { AgeGroups = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "campuses", n => { Campuses = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_campuses>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_campuses.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "commentViewers", n => { CommentViewers = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_commentViewers>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_commentViewers.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "contactLabels", n => { ContactLabels = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "contactLabels", n => { ContactLabels = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_contactLabels>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_contactLabels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "departments", n => { Departments = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_departments>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_departments.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "groupCategories", n => { GroupCategories = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "groupMeetingTemplates", n => { GroupMeetingTemplates = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "groupStatuses", n => { GroupStatuses = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_groupStatuses>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_groupStatuses.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "groupTypes", n => { GroupTypes = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "growPaths", n => { GrowPaths = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "growPaths", n => { GrowPaths = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_growPaths>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_growPaths.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "relationshipTypes", n => { RelationshipTypes = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_relationshipTypes>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_relationshipTypes.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "roles", n => { Roles = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "sexes", n => { Sexes = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "sexes", n => { Sexes = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_sexes>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_sexes.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "statuses", n => { Statuses = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_statuses>(global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_statuses.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "targetGroups", n => { TargetGroups = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
@@ -186,16 +187,16 @@ namespace Fegmm.ChurchTools.Person.Masterdata
             writer.WriteObjectValue<UntypedNode>("ageGroups", AgeGroups);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_campuses>("campuses", Campuses);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_commentViewers>("commentViewers", CommentViewers);
-            writer.WriteObjectValue<UntypedNode>("contactLabels", ContactLabels);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_contactLabels>("contactLabels", ContactLabels);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_departments>("departments", Departments);
             writer.WriteObjectValue<UntypedNode>("groupCategories", GroupCategories);
             writer.WriteObjectValue<UntypedNode>("groupMeetingTemplates", GroupMeetingTemplates);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_groupStatuses>("groupStatuses", GroupStatuses);
             writer.WriteObjectValue<UntypedNode>("groupTypes", GroupTypes);
-            writer.WriteObjectValue<UntypedNode>("growPaths", GrowPaths);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_growPaths>("growPaths", GrowPaths);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_relationshipTypes>("relationshipTypes", RelationshipTypes);
             writer.WriteObjectValue<UntypedNode>("roles", Roles);
-            writer.WriteObjectValue<UntypedNode>("sexes", Sexes);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_sexes>("sexes", Sexes);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Person.Masterdata.MasterdataGetResponse_data_statuses>("statuses", Statuses);
             writer.WriteObjectValue<UntypedNode>("targetGroups", TargetGroups);
             writer.WriteAdditionalData(AdditionalData);

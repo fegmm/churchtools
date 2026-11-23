@@ -33,11 +33,13 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable
         {
         }
         /// <summary>
-        /// Checks whether the given document number is still available (i.e. not yet used by another transaction) within the given accounting period. Returns status `200` if the document number is available and status `409` if it is already in use. The response has no body.
+        /// Checks whether an ordinary transaction row in the accounting period uses document_number. Returns HTTP 200 without a body when available and HTTP 409 without a body when occupied. Includes synced and cancellation rows and performs a database string comparison. It does not normalize split-parent or copy suffixes as the next-number suggestion does, and does not reserve the number. Requires visibility of the accounting period.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.Documentnumberavailable400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.Documentnumberavailable403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.DocumentnumberavailableRequestBuilder.DocumentnumberavailableRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +50,15 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.Documentnumberavailable400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.Documentnumberavailable403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Checks whether the given document number is still available (i.e. not yet used by another transaction) within the given accounting period. Returns status `200` if the document number is available and status `409` if it is already in use. The response has no body.
+        /// Checks whether an ordinary transaction row in the accounting period uses document_number. Returns HTTP 200 without a body when available and HTTP 409 without a body when occupied. Includes synced and cancellation rows and performs a database string comparison. It does not normalize split-parent or copy suffixes as the next-number suggestion does, and does not reserve the number. Requires visibility of the accounting period.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,7 +73,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "text/plain;q=0.9");
+            requestInfo.Headers.TryAdd("Accept", "application/json, text/plain;q=0.9");
             return requestInfo;
         }
         /// <summary>
@@ -79,7 +86,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable
             return new global::Fegmm.ChurchTools.Finance.Transactions.Documentnumberavailable.DocumentnumberavailableRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Checks whether the given document number is still available (i.e. not yet used by another transaction) within the given accounting period. Returns status `200` if the document number is available and status `409` if it is already in use. The response has no body.
+        /// Checks whether an ordinary transaction row in the accounting period uses document_number. Returns HTTP 200 without a body when available and HTTP 409 without a body when occupied. Includes synced and cancellation rows and performs a database string comparison. It does not normalize split-parent or copy suffixes as the next-number suggestion does, and does not reserve the number. Requires visibility of the accounting period.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DocumentnumberavailableRequestBuilderGetQueryParameters 

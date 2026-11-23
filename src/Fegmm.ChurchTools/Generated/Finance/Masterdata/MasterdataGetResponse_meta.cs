@@ -7,36 +7,37 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Masterdata
 {
+    /// <summary>
+    /// Counts of the returned collections, without pagination. allowedClients is the configured client limit, not the number of remaining slots.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MasterdataGetResponse_meta : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountClassesCount property</summary>
+        /// <summary>Number of returned accountClasses entries.</summary>
         public int? AccountClassesCount { get; set; }
-        /// <summary>The accountGroupsCount property</summary>
+        /// <summary>Number of returned accountGroups entries.</summary>
         public int? AccountGroupsCount { get; set; }
-        /// <summary>The accountingPeriodCount property</summary>
+        /// <summary>Number of returned accountingPeriod entries.</summary>
         public int? AccountingPeriodCount { get; set; }
-        /// <summary>The accountsCount property</summary>
+        /// <summary>Number of returned accounts entries.</summary>
         public int? AccountsCount { get; set; }
-        /// <summary>The accountTypesCount property</summary>
+        /// <summary>Number of returned accountTypes entries.</summary>
         public int? AccountTypesCount { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allowedClients property</summary>
+        /// <summary>Configured allowedclients value; defaults to 5.</summary>
         public int? AllowedClients { get; set; }
-        /// <summary>The cashDiscountsCount property</summary>
+        /// <summary>Number of returned cashDiscounts entries.</summary>
         public int? CashDiscountsCount { get; set; }
-        /// <summary>The clientsCount property</summary>
+        /// <summary>Number of returned clients entries.</summary>
         public int? ClientsCount { get; set; }
-        /// <summary>The costCentersCount property</summary>
+        /// <summary>Number of returned costCenters entries.</summary>
         public int? CostCentersCount { get; set; }
-        /// <summary>The taxRatesCount property</summary>
+        /// <summary>Number of returned taxRates entries.</summary>
         public int? TaxRatesCount { get; set; }
-        /// <summary>The taxTypesCount property</summary>
+        /// <summary>Number of returned taxTypes entries.</summary>
         public int? TaxTypesCount { get; set; }
-        /// <summary>The transactionPurposesCount property</summary>
+        /// <summary>Number of returned transactionPurposes entries.</summary>
         public int? TransactionPurposesCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Masterdata.MasterdataGetResponse_meta"/> and sets the default values.

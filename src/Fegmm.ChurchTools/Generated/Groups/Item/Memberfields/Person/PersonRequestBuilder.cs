@@ -16,15 +16,28 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Person
     public partial class PersonRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.memberfields.person.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
-        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithPersonFieldItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithPersonFieldItemRequestBuilder this[string position]
+        /// <param name="position">ID of the underlying global person field (dbField.id), not the group-field configuration row ID.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder"/></returns>
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("personFieldId", position);
-                return new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithPersonFieldItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("fieldId", position);
+                return new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.memberfields.person.item collection</summary>
+        /// <param name="position">ID of the underlying global person field (dbField.id), not the group-field configuration row ID.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("fieldId", position);
+                return new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item.WithFieldItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>

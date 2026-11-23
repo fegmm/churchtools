@@ -33,12 +33,15 @@ namespace Fegmm.ChurchTools.Agendas.Send
         {
         }
         /// <summary>
-        /// An agenda can be sent to multiple people at once. Recipients can be participants of one of the events, whereby the user sending the mail MUST see the service groups, or the user can add additional recipients from the list of people the user can see. To send a mail the user MUST see the agenda.
+        /// Deprecated compatibility endpoint for `POST /events/send`. Recipients are filtered to selected participants in visible service groups or other selected people the sender may view and the response reports the effective scope. `sendCopyToMe` can add the sender. Events do not have to share an agenda. Agenda links are included for events whose agenda the sender may view.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendas.Send.SendPostResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Legacy agenda-email request. Prefer `POST /events/send` with EventMailCreate.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send422Error">When receiving a 422 status code</exception>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,15 +54,24 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendas.Send.SendPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendas.Send.SendPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendas.Send.Send400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendas.Send.Send403Error.CreateFromDiscriminatorValue },
+                { "422", global::Fegmm.ChurchTools.Agendas.Send.Send422Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendas.Send.SendPostResponse>(requestInfo, global::Fegmm.ChurchTools.Agendas.Send.SendPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// An agenda can be sent to multiple people at once. Recipients can be participants of one of the events, whereby the user sending the mail MUST see the service groups, or the user can add additional recipients from the list of people the user can see. To send a mail the user MUST see the agenda.
+        /// Deprecated compatibility endpoint for `POST /events/send`. Recipients are filtered to selected participants in visible service groups or other selected people the sender may view and the response reports the effective scope. `sendCopyToMe` can add the sender. Events do not have to share an agenda. Agenda links are included for events whose agenda the sender may view.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Agendas.Send.SendResponse"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Legacy agenda-email request. Prefer `POST /events/send` with EventMailCreate.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Agendas.Send.Send422Error">When receiving a 422 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsSendPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,13 +84,19 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendas.Send.SendResponse>(requestInfo, global::Fegmm.ChurchTools.Agendas.Send.SendResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Agendas.Send.Send400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Agendas.Send.Send403Error.CreateFromDiscriminatorValue },
+                { "422", global::Fegmm.ChurchTools.Agendas.Send.Send422Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Agendas.Send.SendResponse>(requestInfo, global::Fegmm.ChurchTools.Agendas.Send.SendResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// An agenda can be sent to multiple people at once. Recipients can be participants of one of the events, whereby the user sending the mail MUST see the service groups, or the user can add additional recipients from the list of people the user can see. To send a mail the user MUST see the agenda.
+        /// Deprecated compatibility endpoint for `POST /events/send`. Recipients are filtered to selected participants in visible service groups or other selected people the sender may view and the response reports the effective scope. `sendCopyToMe` can add the sender. Events do not have to share an agenda. Agenda links are included for events whose agenda the sender may view.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Legacy agenda-email request. Prefer `POST /events/send` with EventMailCreate.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

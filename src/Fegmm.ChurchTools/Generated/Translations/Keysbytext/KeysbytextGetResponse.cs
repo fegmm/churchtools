@@ -17,10 +17,18 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Data { get; set; }
+        public UntypedNode? Data { get; set; }
 #nullable restore
 #else
-        public List<string> Data { get; set; }
+        public UntypedNode Data { get; set; }
+#endif
+        /// <summary>The meta property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse_meta? Meta { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse_meta Meta { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse"/> and sets the default values.
@@ -47,7 +55,8 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse_meta>(global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse_meta.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +66,8 @@ namespace Fegmm.ChurchTools.Translations.Keysbytext
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("data", Data);
+            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Translations.Keysbytext.KeysbytextGetResponse_meta>("meta", Meta);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

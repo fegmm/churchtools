@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 {
+    /// <summary>
+    /// Create a service-planning event for one occurrence. This is a separate ChurchTools resource linked to the calendar appointment; existing events must not be submitted again.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AppointmentsPostRequestBody_events : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The adminIds property</summary>
+        /// <summary>Person IDs of the event administrators.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? AdminIds { get; set; }
@@ -22,9 +23,17 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<int?> AdminIds { get; set; }
 #endif
-        /// <summary>The eventTemplateId property</summary>
+        /// <summary>The description property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>Optional service-planning event template to apply.</summary>
         public int? EventTemplateId { get; set; }
-        /// <summary>The facts property</summary>
+        /// <summary>Event fact values keyed by configured fact ID. Allowed values depend on the fact’s number or select type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_facts? Facts { get; set; }
@@ -32,7 +41,8 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_facts Facts { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Use `description` instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -48,7 +58,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
 #else
         public List<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_services> Services { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Exact UTC start of an occurrence in the resulting appointment; seconds are discarded. A duplicate event or a date outside the series produces 422.</summary>
         public DateTimeOffset? StartDate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events"/> and sets the default values.
@@ -76,6 +86,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "adminIds", n => { AdminIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "eventTemplateId", n => { EventTemplateId = n.GetIntValue(); } },
                 { "facts", n => { Facts = n.GetObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_facts>(global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_facts.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
@@ -91,6 +102,7 @@ namespace Fegmm.ChurchTools.Calendars.Item.Appointments
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<int?>("adminIds", AdminIds);
+            writer.WriteStringValue("description", Description);
             writer.WriteIntValue("eventTemplateId", EventTemplateId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Calendars.Item.Appointments.AppointmentsPostRequestBody_events_facts>("facts", Facts);
             writer.WriteStringValue("note", Note);

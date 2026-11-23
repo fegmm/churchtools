@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Checkin.Item
 {
     /// <summary>
-    /// Map of person IDs to attendance status
+    /// Optional map from person IDs to attendance states, returned with include=attendances. Visibility and group-history permissions affect which people are included.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithPersonPostResponse_data_groupMeeting_attendances : IAdditionalDataHolder, IParsable

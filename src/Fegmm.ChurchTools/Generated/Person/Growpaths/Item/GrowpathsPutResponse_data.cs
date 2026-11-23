@@ -7,13 +7,24 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Person.Growpaths.Item
 {
+    /// <summary>
+    /// A growth-path stage used to classify a person’s progress through group participation. Group-type roles and concrete group roles reference its ID. Person calculation selects the matching stage with the highest sortKey; this catalog is not a per-person activity history.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class GrowpathsPutResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Stored display color key. Create/update accept CTColor values; existing rows serialize the stored string.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Color { get; set; }
+#nullable restore
+#else
+        public string Color { get; set; }
+#endif
+        /// <summary>Stage ID referenced by roles and the calculated person growPathId.</summary>
+        public int? Id { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,7 +33,15 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #else
         public global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The nameTranslated property</summary>
+        /// <summary>Stored stage name or translation key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
+        /// <summary>Display name translated for the current language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameTranslated { get; set; }
@@ -30,6 +49,8 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
 #else
         public string NameTranslated { get; set; }
 #endif
+        /// <summary>Display order and priority for person-stage calculation. The highest matching sort key wins; equal keys have no explicit tie-breaker.</summary>
+        public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse_data"/> and sets the default values.
         /// </summary>
@@ -55,8 +76,12 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "color", n => { Color = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetIntValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse_data_meta>(global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse_data_meta.CreateFromDiscriminatorValue); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
+                { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -66,8 +91,12 @@ namespace Fegmm.ChurchTools.Person.Growpaths.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("color", Color);
+            writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Person.Growpaths.Item.GrowpathsPutResponse_data_meta>("meta", Meta);
+            writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
+            writer.WriteIntValue("sortKey", SortKey);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

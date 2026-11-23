@@ -7,18 +7,19 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Accountgroups
 {
+    /// <summary>
+    /// Account groups collect individual ledger accounts within one account class. isCashAssetAccount identifies groups of cash or bank accounts.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class AccountgroupsPostRequestBody : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
-        /// <summary>The accountClassId property</summary>
+        /// <summary>Existing parent account class, obtainable from /finance/accountclasses.</summary>
         public int? AccountClassId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The isCashAssetAccount property</summary>
+        /// <summary>Whether accounts in this group represent cash or bank assets.</summary>
         public bool? IsCashAssetAccount { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>Unique account-group name, trimmed before storage. Supply a nonblank name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -26,7 +27,7 @@ namespace Fegmm.ChurchTools.Finance.Accountgroups
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The sortKey property</summary>
+        /// <summary>Ascending display order. Omission resets it to 0, including on update.</summary>
         public int? SortKey { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Accountgroups.AccountgroupsPostRequestBody"/> and sets the default values.

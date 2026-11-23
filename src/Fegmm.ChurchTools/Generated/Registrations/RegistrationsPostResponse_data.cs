@@ -7,21 +7,16 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Registrations
 {
+    /// <summary>
+    /// Pending self-registration.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class RegistrationsPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The configId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ConfigId { get; set; }
-#nullable restore
-#else
-        public string ConfigId { get; set; }
-#endif
+        /// <summary>Configuration GUID, despite the `configId` property name.</summary>
+        public Guid? ConfigId { get; set; }
         /// <summary>The email property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +33,8 @@ namespace Fegmm.ChurchTools.Registrations
 #else
         public string FirstName { get; set; }
 #endif
+        /// <summary>The guid property</summary>
+        public Guid? Guid { get; set; }
         /// <summary>The lastName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,15 +43,15 @@ namespace Fegmm.ChurchTools.Registrations
 #else
         public string LastName { get; set; }
 #endif
-        /// <summary>The password property</summary>
+        /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Password { get; set; }
+        public global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_meta? Meta { get; set; }
 #nullable restore
 #else
-        public string Password { get; set; }
+        public global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The possibleMatches property</summary>
+        /// <summary>Only included after confirmation when active persons share the default email address; omitted when there are no matches.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_possibleMatches>? PossibleMatches { get; set; }
@@ -95,11 +92,12 @@ namespace Fegmm.ChurchTools.Registrations
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "configId", n => { ConfigId = n.GetStringValue(); } },
+                { "configId", n => { ConfigId = n.GetGuidValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
+                { "guid", n => { Guid = n.GetGuidValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
-                { "password", n => { Password = n.GetStringValue(); } },
+                { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_meta>(global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_meta.CreateFromDiscriminatorValue); } },
                 { "possibleMatches", n => { PossibleMatches = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_possibleMatches>(global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_possibleMatches.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "redirectAfterRegistration", n => { RedirectAfterRegistration = n.GetStringValue(); } },
             };
@@ -111,11 +109,12 @@ namespace Fegmm.ChurchTools.Registrations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("configId", ConfigId);
+            writer.WriteGuidValue("configId", ConfigId);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("firstName", FirstName);
+            writer.WriteGuidValue("guid", Guid);
             writer.WriteStringValue("lastName", LastName);
-            writer.WriteStringValue("password", Password);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_meta>("meta", Meta);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrations.RegistrationsPostResponse_data_possibleMatches>("possibleMatches", PossibleMatches);
             writer.WriteStringValue("redirectAfterRegistration", RedirectAfterRegistration);
             writer.WriteAdditionalData(AdditionalData);

@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Servicegroups
     public partial class ServicegroupsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.servicegroups.item collection</summary>
-        /// <param name="position">ID of the service group</param>
+        /// <param name="position">ID of a service group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupItemRequestBuilder this[int position]
         {
@@ -30,7 +30,7 @@ namespace Fegmm.ChurchTools.Servicegroups
             }
         }
         /// <summary>Gets an item from the Fegmm.ChurchTools.servicegroups.item collection</summary>
-        /// <param name="position">ID of the service group</param>
+        /// <param name="position">ID of a service group</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::Fegmm.ChurchTools.Servicegroups.Item.WithServiceGroupItemRequestBuilder this[string position]
@@ -58,6 +58,9 @@ namespace Fegmm.ChurchTools.Servicegroups
         public ServicegroupsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/servicegroups", rawUrl)
         {
         }
+        /// <summary>
+        /// Returns all service groups as an unpaginated list, sorted by `sortKey` and then name, both ascending.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.ServicegroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -73,6 +76,9 @@ namespace Fegmm.ChurchTools.Servicegroups
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Servicegroups.ServicegroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Returns all service groups as an unpaginated list, sorted by `sortKey` and then name, both ascending.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,6 +95,64 @@ namespace Fegmm.ChurchTools.Servicegroups
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Creates a reusable service group master-data record. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostResponse"/></returns>
+        /// <param name="body">Create a category that organizes service roles.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Servicegroups.Servicegroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Servicegroups.Servicegroups403Error">When receiving a 403 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostResponse?> PostAsServicegroupsPostResponseAsync(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostResponse> PostAsServicegroupsPostResponseAsync(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Servicegroups.Servicegroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Servicegroups.Servicegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Creates a reusable service group master-data record. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse"/></returns>
+        /// <param name="body">Create a category that organizes service roles.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Servicegroups.Servicegroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Servicegroups.Servicegroups403Error">When receiving a 403 status code</exception>
+        [Obsolete("This method is obsolete. Use PostAsServicegroupsPostResponseAsync instead.")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse?> PostAsync(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse> PostAsync(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Servicegroups.Servicegroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Servicegroups.Servicegroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Servicegroups.ServicegroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Returns all service groups as an unpaginated list, sorted by `sortKey` and then name, both ascending.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,6 +170,28 @@ namespace Fegmm.ChurchTools.Servicegroups
             return requestInfo;
         }
         /// <summary>
+        /// Creates a reusable service group master-data record. Requires the &quot;edit masterdata&quot; permission for the service planning domain.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Create a category that organizes service roles.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Fegmm.ChurchTools.Servicegroups.ServicegroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
+        }
+        /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Servicegroups.ServicegroupsRequestBuilder"/></returns>
@@ -120,6 +206,14 @@ namespace Fegmm.ChurchTools.Servicegroups
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ServicegroupsRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        {
+        }
+        /// <summary>
+        /// Configuration for the request such as headers, query parameters, and middleware options.
+        /// </summary>
+        [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ServicegroupsRequestBuilderPostRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
         {
         }
     }

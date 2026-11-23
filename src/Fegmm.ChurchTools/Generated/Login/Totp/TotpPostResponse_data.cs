@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Login.Totp
 {
+    /// <summary>
+    /// Two-factor completion result. The legacy disabled-two-factor branch returns only status and does not complete login.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TotpPostResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The redirectTo property</summary>
+        /// <summary>Suggested post-login navigation target from the pending session or external-link completion. Can be relative, absolute or empty. Absent in the legacy disabled-two-factor branch.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RedirectTo { get; set; }
@@ -23,7 +24,13 @@ namespace Fegmm.ChurchTools.Login.Totp
         public string RedirectTo { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::Fegmm.ChurchTools.Login.Totp.TotpPostResponse_data_status? Status { get; set; }
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Status { get; set; }
+#nullable restore
+#else
+        public string Status { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Login.Totp.TotpPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -50,7 +57,7 @@ namespace Fegmm.ChurchTools.Login.Totp
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "redirectTo", n => { RedirectTo = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Login.Totp.TotpPostResponse_data_status>(); } },
+                { "status", n => { Status = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -61,7 +68,7 @@ namespace Fegmm.ChurchTools.Login.Totp
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("redirectTo", RedirectTo);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Login.Totp.TotpPostResponse_data_status>("status", Status);
+            writer.WriteStringValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

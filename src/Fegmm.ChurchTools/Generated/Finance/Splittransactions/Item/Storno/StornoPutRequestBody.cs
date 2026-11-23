@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The note property</summary>
+        /// <summary>Cancellation reason; trimmed before being added to parent and child notes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }

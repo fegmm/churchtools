@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
 {
+    /// <summary>
+    /// Current user’s internal permission values toward a target person. Combines grants over the target person’s non-archived groups, including pending/waiting/to-delete memberships in the target group selection. This is not the target person’s own permissions or a full authorization decision.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class WithPersonGetResponse_data : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
@@ -22,7 +23,7 @@ namespace Fegmm.ChurchTools.Permissions.Internal.Persons.Item
 #else
         public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse_data_churchdb Churchdb { get; set; }
 #endif
-        /// <summary>The churchservice property</summary>
+        /// <summary>Only present when the service module and its person-related definitions are active.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.Internal.Persons.Item.WithPersonGetResponse_data_churchservice? Churchservice { get; set; }

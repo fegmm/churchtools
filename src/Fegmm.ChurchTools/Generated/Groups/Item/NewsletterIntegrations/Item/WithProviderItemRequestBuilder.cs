@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.Item
     public partial class WithProviderItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.groups.item.newsletterIntegrations.item.item collection</summary>
-        /// <param name="position">Provider-specific list identifier.</param>
+        /// <param name="position">External list ID from the stored mapping; this is not the ChurchTools mapping record ID.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.Item.Item.WithListItemRequestBuilder"/></returns>
         public global::Fegmm.ChurchTools.Groups.Item.NewsletterIntegrations.Item.Item.WithListItemRequestBuilder this[string position]
         {

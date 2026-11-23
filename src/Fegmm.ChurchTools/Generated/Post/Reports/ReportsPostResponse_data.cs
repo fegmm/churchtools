@@ -33,10 +33,10 @@ namespace Fegmm.ChurchTools.Post.Reports
         /// <summary>The reporter property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Reporter { get; set; }
+        public global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_reporter? Reporter { get; set; }
 #nullable restore
 #else
-        public UntypedNode Reporter { get; set; }
+        public global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_reporter Reporter { get; set; }
 #endif
         /// <summary>The status property</summary>
         public global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_status? Status { get; set; }
@@ -67,7 +67,7 @@ namespace Fegmm.ChurchTools.Post.Reports
             {
                 { "comment", n => { Comment = n.GetStringValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_meta>(global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_meta.CreateFromDiscriminatorValue); } },
-                { "reporter", n => { Reporter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "reporter", n => { Reporter = n.GetObjectValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_reporter>(global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_reporter.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_status>(); } },
             };
         }
@@ -80,7 +80,7 @@ namespace Fegmm.ChurchTools.Post.Reports
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("comment", Comment);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_meta>("meta", Meta);
-            writer.WriteObjectValue<UntypedNode>("reporter", Reporter);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_reporter>("reporter", Reporter);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Post.Reports.ReportsPostResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

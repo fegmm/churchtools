@@ -18,14 +18,27 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
     public partial class TargetgroupsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Fegmm.ChurchTools.group.targetgroups.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the target audience returned by GET /group/targetgroups.</param>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder"/></returns>
-        public global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder this[string position]
+        public global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder this[int position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
                 urlTplParams.Add("targetGroupId", position);
+                return new global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
+        /// <summary>Gets an item from the Fegmm.ChurchTools.group.targetgroups.item collection</summary>
+        /// <param name="position">ID of the target audience returned by GET /group/targetgroups.</param>
+        /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder"/></returns>
+        [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
+        public global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder this[string position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                if (!string.IsNullOrWhiteSpace(position)) urlTplParams.Add("targetGroupId", position);
                 return new global::Fegmm.ChurchTools.Group.Targetgroups.Item.WithTargetGroupItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
@@ -46,11 +59,12 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
         {
         }
         /// <summary>
-        /// Get target groups
+        /// Returns all target audiences configured in this ChurchTools installation. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse?> GetAsTargetgroupsGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -61,14 +75,19 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get target groups
+        /// Returns all target audiences configured in this ChurchTools installation. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsTargetgroupsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,12 +99,21 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Creates a target audience as shared master data. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply both name and sortKey. Use an integer sortKey to control display order. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse?> PostAsTargetgroupsPostResponseAsync(global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -97,12 +125,22 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
+        /// <summary>
+        /// Creates a target audience as shared master data. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply both name and sortKey. Use an integer sortKey to control display order. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
+        /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups400Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsTargetgroupsPostResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -115,10 +153,15 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups400Error.CreateFromDiscriminatorValue },
+                { "403", global::Fegmm.ChurchTools.Group.Targetgroups.Targetgroups403Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse>(requestInfo, global::Fegmm.ChurchTools.Group.Targetgroups.TargetgroupsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get target groups
+        /// Returns all target audiences configured in this ChurchTools installation. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires authentication, but no master-data editing permission. There are no filter or pagination parameters. Results are ordered by sortKey ascending and then by the stored name ascending; meta.count is the number of returned records. IDs and labels are installation-specific; discover them before assigning them to groups.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -136,6 +179,9 @@ namespace Fegmm.ChurchTools.Group.Targetgroups
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
+        /// <summary>
+        /// Creates a target audience as shared master data. A target audience describes whom a group is intended for, such as families or students. A group references one audience through information.targetGroupId. This endpoint returns audience labels, not people or groups.Requires the churchgroup permission &quot;edit masterdata&quot;. Supply both name and sortKey. Use an integer sortKey to control display order. Returns the created record with its generated ID and translated display name. Creating this record does not create or assign any groups.
+        /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Fegmm.ChurchTools.Persons.Item.Events
 {
-    /// <summary>status of chat room</summary>
+    /// <summary>Room lifecycle status. `STARTING` awaits confirmation from the central chat service.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum EventsGetResponse_data_chatStatus
     {

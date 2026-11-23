@@ -44,6 +44,8 @@ namespace Fegmm.ChurchTools.Externalposts
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Externalposts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Externalposts404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse?> GetAsExternalpostsGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Externalposts.ExternalpostsRequestBuilder.ExternalpostsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,7 +56,12 @@ namespace Fegmm.ChurchTools.Externalposts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Externalposts.Externalposts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Externalposts.Externalposts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.ExternalpostsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a list of external posts. The posts are sorted by the `createdDate` field descending.
@@ -62,6 +69,8 @@ namespace Fegmm.ChurchTools.Externalposts
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Externalposts.ExternalpostsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Externalposts403Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Fegmm.ChurchTools.Externalposts.Externalposts404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsExternalpostsGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -73,7 +82,12 @@ namespace Fegmm.ChurchTools.Externalposts
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.ExternalpostsResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.ExternalpostsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::Fegmm.ChurchTools.Externalposts.Externalposts403Error.CreateFromDiscriminatorValue },
+                { "404", global::Fegmm.ChurchTools.Externalposts.Externalposts404Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Externalposts.ExternalpostsResponse>(requestInfo, global::Fegmm.ChurchTools.Externalposts.ExternalpostsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Get a list of external posts. The posts are sorted by the `createdDate` field descending.

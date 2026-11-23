@@ -9,26 +9,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class GrouphomepagePutResponse : IAdditionalDataHolder, IParsable
+    public partial class GrouphomepagePutResponse : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Public group homepage settings, filter definitions, and all public groups displayed on the page.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse_data? Data { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse_data Data { get; set; }
-#endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse"/> and sets the default values.
-        /// </summary>
-        public GrouphomepagePutResponse()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -47,7 +30,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse_data>(global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,8 +39,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Grouphomepage
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Grouphomepage.GrouphomepagePutResponse_data>("data", Data);
-            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

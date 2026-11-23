@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -14,11 +15,16 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Output format for the selected financial report</summary>
+        /// <summary>Last document date to include. Omission or null defaults to the corresponding accounting-period boundary. The final endDate must be on or after startDate.</summary>
+        public Date? EndDate { get; set; }
+        /// <summary>PDF creates a file and returns its URL with HTTP 201. CSV/XLSX return the file directly with HTTP 200. Accept: text/html overrides this selection.</summary>
         public global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_format? Format { get; set; }
-        /// <summary>Include rebooking transactions in the statement</summary>
+        /// <summary>Include transactions classified as internal rebookings in the cost-center report.</summary>
         public bool? IncludeRebookings { get; set; }
-        /// <summary>Deprecated alias for `format`</summary>
+        /// <summary>First document date to include. Omission or null defaults to the corresponding accounting-period boundary. The final endDate must be on or after startDate.</summary>
+        public Date? StartDate { get; set; }
+        /// <summary>Legacy alias for format.</summary>
+        [Obsolete("")]
         public global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_type? Type { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody"/> and sets the default values.
@@ -26,7 +32,9 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item
         public WithCostCenterPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            Format = global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_format.Pdf;
             IncludeRebookings = false;
+            Type = global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_type.Pdf;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -46,8 +54,10 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "endDate", n => { EndDate = n.GetDateValue(); } },
                 { "format", n => { Format = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_format>(); } },
                 { "includeRebookings", n => { IncludeRebookings = n.GetBoolValue(); } },
+                { "startDate", n => { StartDate = n.GetDateValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_type>(); } },
             };
         }
@@ -58,8 +68,10 @@ namespace Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateValue("endDate", EndDate);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_format>("format", Format);
             writer.WriteBoolValue("includeRebookings", IncludeRebookings);
+            writer.WriteDateValue("startDate", StartDate);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Reports.Statement.Costcenters.Item.WithCostCenterPostRequestBody_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

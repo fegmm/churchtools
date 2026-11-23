@@ -14,13 +14,13 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>Reusable feedback form for group meetings. A group selects a template through settings.groupMeeting.templateId. The template defines form fields; a meeting&apos;s pollResult contains fields with the recorded answers. A template is not a meeting date, calendar event or attendance list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Data { get; set; }
+        public global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse_data? Data { get; set; }
 #nullable restore
 #else
-        public UntypedNode Data { get; set; }
+        public global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse_data Data { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse"/> and sets the default values.
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse_data>(global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse_data.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace Fegmm.ChurchTools.Group.Meetingtemplates
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("data", Data);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Group.Meetingtemplates.MeetingtemplatesPostResponse_data>("data", Data);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

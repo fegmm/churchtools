@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 {
     /// <summary>
-    /// Request body for partially updating a group member field.
+    /// Partial membership field update. Omitted fields are preserved. options, when supplied, replaces the full list and can modify stored member selections. Field type cannot be changed.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithGroupMemberFieldPatchRequestBody : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default value for the field. Select and radioselect fields accept an option id or option name. Multiselect fields accept a comma-separated string or an array of option ids/names. The stored response value is normalized to option ids for select-like fields.</summary>
+        /// <summary>Default value, validated according to fieldTypeCode. Checkbox accepts booleans and supported boolean strings; number accepts numbers or numeric strings. Date/datetime require date/Zulu date-time strings. Text and textarea accept up to 4000 characters; api accepts up to 255. Select/radioselect accept an option name or ID; multiselect accepts an array, comma-separated string or JSON-encoded array of option names/IDs. Responses normalize scalar values to strings and multiselect values to arrays of option-ID strings. Null clears the default.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody.WithGroupMemberFieldPatchRequestBody_defaultValue? DefaultValue { get; set; }
@@ -23,7 +23,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody.WithGroupMemberFieldPatchRequestBody_defaultValue DefaultValue { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Internal field name shown to administrators.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -31,7 +31,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The nameInSignupForm property</summary>
+        /// <summary>Optional field name shown in the signup form. Null or text identical to the internal name/note is stored as null, allowing the internal text to be used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NameInSignupForm { get; set; }
@@ -39,7 +39,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string NameInSignupForm { get; set; }
 #endif
-        /// <summary>The note property</summary>
+        /// <summary>Internal field description.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }
@@ -47,7 +47,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string Note { get; set; }
 #endif
-        /// <summary>The noteInSignupForm property</summary>
+        /// <summary>Optional field description shown in the signup form. Null or text identical to the internal name/note is stored as null, allowing the internal text to be used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NoteInSignupForm { get; set; }
@@ -55,15 +55,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string NoteInSignupForm { get; set; }
 #endif
-        /// <summary>Full replacement list for select-like field options. Existing options should be sent with their numeric id; new options omit `id` or use null.</summary>
+        /// <summary>Full replacement list. Retain numeric IDs of existing choices; omitted choices are deleted and removed from member values. [] removes all choices. Current backend behavior for null rebuilds existing labels with new IDs, which also clears selections using the previous IDs; preserve the list by omitting options instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_options>? Options { get; set; }
 #nullable restore
 #else
-        public List<string> Options { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_options> Options { get; set; }
 #endif
-        /// <summary>The referenceName property</summary>
+        /// <summary>Machine-readable key, unique within this group. Changing it changes the key used by reference-name clients; existing numeric field IDs remain unchanged.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReferenceName { get; set; }
@@ -71,13 +71,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
 #else
         public string ReferenceName { get; set; }
 #endif
-        /// <summary>The requiredInRegistrationForm property</summary>
+        /// <summary>Whether this field is mandatory in the signup form.</summary>
         public bool? RequiredInRegistrationForm { get; set; }
-        /// <summary>The securityLevel property</summary>
+        /// <summary>Security level required to see and edit this field.</summary>
         public int? SecurityLevel { get; set; }
-        /// <summary>The sortKey property</summary>
+        /// <summary>Sort order among group member fields. Defaults to 0.</summary>
         public int? SortKey { get; set; }
-        /// <summary>The useInRegistrationForm property</summary>
+        /// <summary>Whether this field is shown in the signup form.</summary>
         public bool? UseInRegistrationForm { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody"/> and sets the default values.
@@ -109,7 +109,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
                 { "nameInSignupForm", n => { NameInSignupForm = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "noteInSignupForm", n => { NoteInSignupForm = n.GetStringValue(); } },
-                { "options", n => { Options = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "options", n => { Options = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_options>(global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_options.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "referenceName", n => { ReferenceName = n.GetStringValue(); } },
                 { "requiredInRegistrationForm", n => { RequiredInRegistrationForm = n.GetBoolValue(); } },
                 { "securityLevel", n => { SecurityLevel = n.GetIntValue(); } },
@@ -129,7 +129,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             writer.WriteStringValue("nameInSignupForm", NameInSignupForm);
             writer.WriteStringValue("note", Note);
             writer.WriteStringValue("noteInSignupForm", NoteInSignupForm);
-            writer.WriteCollectionOfPrimitiveValues<string>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_options>("options", Options);
             writer.WriteStringValue("referenceName", ReferenceName);
             writer.WriteBoolValue("requiredInRegistrationForm", RequiredInRegistrationForm);
             writer.WriteIntValue("securityLevel", SecurityLevel);
@@ -138,11 +138,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_defaultValueMember2"/>, <see cref="string"/>, List&lt;global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_defaultValueMember1&gt;
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_defaultValueMember2"/>, <see cref="string"/>, List&lt;global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_defaultValueMember1&gt;
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithGroupMemberFieldPatchRequestBody_defaultValue : IComposedTypeWrapper, IParsable
         {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="double"/></summary>
+            public double? Double { get; set; }
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -177,7 +181,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody.WithGroupMemberFieldPatchRequestBody_defaultValue();
-                if(parseNode.GetStringValue() is string stringValue)
+                if(parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                else if(parseNode.GetDoubleValue() is double doubleValue)
+                {
+                    result.Double = doubleValue;
+                }
+                else if(parseNode.GetStringValue() is string stringValue)
                 {
                     result.String = stringValue;
                 }
@@ -209,6 +221,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item
                 if(WithGroupMemberFieldPatchRequestBodyDefaultValueMember2 != null)
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Memberfields.Group.Item.WithGroupMemberFieldPatchRequestBody_defaultValueMember2>(null, WithGroupMemberFieldPatchRequestBodyDefaultValueMember2);
+                }
+                else if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+                else if(Double != null)
+                {
+                    writer.WriteDoubleValue(null, Double);
                 }
                 else if(String != null)
                 {

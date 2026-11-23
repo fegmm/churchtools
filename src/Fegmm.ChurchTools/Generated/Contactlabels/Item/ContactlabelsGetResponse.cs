@@ -14,7 +14,7 @@ namespace Fegmm.ChurchTools.Contactlabels.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Master Data for Contact Labels. Used to label E-Mail Adresses.</summary>
+        /// <summary>Shared label for person email addresses. Renaming a label changes its display wherever that label is used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Contactlabels.Item.ContactlabelsGetResponse_data? Data { get; set; }

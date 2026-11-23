@@ -8,24 +8,24 @@ using System;
 namespace Fegmm.ChurchTools.Events.Facts
 {
     /// <summary>
-    /// Fact entry for an event
+    /// A fact definition describes a metric or selection (for example attendance or service type). An event fact stores one value for that definition on a service-planning event. `eventId` identifies the event, not its calendar appointment; `factId` identifies the reusable definition from /facts. Values are returned as numbers for numeric facts and strings for select facts. Definitions and events are referenced by ID, not embedded.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FactsGetResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The Deprecated property</summary>
+        /// <summary>Legacy response marker identifying the metadata replacements.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Deprecated { get; set; }
+        public string? Deprecated { get; private set; }
 #nullable restore
 #else
-        public string Deprecated { get; set; }
+        public string Deprecated { get; private set; }
 #endif
-        /// <summary>The eventId property</summary>
+        /// <summary>Service-planning event ID. This is not the calendar appointment ID.</summary>
         public int? EventId { get; set; }
-        /// <summary>The factId property</summary>
+        /// <summary>ID of the fact definition from /facts; the same `factId` can have different values on different events.</summary>
         public int? FactId { get; set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -35,13 +35,13 @@ namespace Fegmm.ChurchTools.Events.Facts
 #else
         public global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        /// <summary>Last modification timestamp.</summary>
         [Obsolete("")]
         public DateTimeOffset? ModifiedDate { get; set; }
-        /// <summary>The modifiedPid property</summary>
+        /// <summary>ID of the person who last modified the value.</summary>
         [Obsolete("")]
         public int? ModifiedPid { get; set; }
-        /// <summary>The value property</summary>
+        /// <summary>Numeric facts are serialized as JSON numbers, select facts as their stored option text. A legacy empty stored value is returned as `null`; new values cannot be `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data.FactsGetResponse_data_value? Value { get; set; }
@@ -90,7 +90,6 @@ namespace Fegmm.ChurchTools.Events.Facts
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("@deprecated", Deprecated);
             writer.WriteIntValue("eventId", EventId);
             writer.WriteIntValue("factId", FactId);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_meta>("meta", Meta);
@@ -100,13 +99,21 @@ namespace Fegmm.ChurchTools.Events.Facts
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>
+        /// Composed type wrapper for classes <see cref="double"/>, <see cref="global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_valueMember1"/>, <see cref="string"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FactsGetResponse_data_value : IComposedTypeWrapper, IParsable
         {
             /// <summary>Composed type representation for type <see cref="double"/></summary>
             public double? Double { get; set; }
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_valueMember1"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_valueMember1? FactsGetResponseDataValueMember1 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_valueMember1 FactsGetResponseDataValueMember1 { get; set; }
+#endif
             /// <summary>Composed type representation for type <see cref="string"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,6 +148,10 @@ namespace Fegmm.ChurchTools.Events.Facts
             /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
             public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
             {
+                if(FactsGetResponseDataValueMember1 != null)
+                {
+                    return FactsGetResponseDataValueMember1.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -150,7 +161,11 @@ namespace Fegmm.ChurchTools.Events.Facts
             public virtual void Serialize(ISerializationWriter writer)
             {
                 if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Double != null)
+                if(FactsGetResponseDataValueMember1 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Events.Facts.FactsGetResponse_data_valueMember1>(null, FactsGetResponseDataValueMember1);
+                }
+                else if(Double != null)
                 {
                     writer.WriteDoubleValue(null, Double);
                 }

@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace Fegmm.ChurchTools.Finance.Bills
 {
+    /// <summary>
+    /// File attached to a bill. This embedded representation has no file ID; use its fileUrl to download the document.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BillsPostResponse_data_file : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The domainId property</summary>
+        /// <summary>Bill ID stored as a file-domain string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DomainId { get; set; }
@@ -23,14 +24,8 @@ namespace Fegmm.ChurchTools.Finance.Bills
         public string DomainId { get; set; }
 #endif
         /// <summary>The domainType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? DomainType { get; set; }
-#nullable restore
-#else
-        public string DomainType { get; set; }
-#endif
-        /// <summary>The filename property</summary>
+        public global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse_data_file_domainType? DomainType { get; set; }
+        /// <summary>Stored filename, or null when unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Filename { get; set; }
@@ -46,7 +41,7 @@ namespace Fegmm.ChurchTools.Finance.Bills
 #else
         public string FileUrl { get; set; }
 #endif
-        /// <summary>The imageUrl property</summary>
+        /// <summary>Image preview URL when available; otherwise null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageUrl { get; set; }
@@ -54,7 +49,7 @@ namespace Fegmm.ChurchTools.Finance.Bills
 #else
         public string ImageUrl { get; set; }
 #endif
-        /// <summary>The meta property</summary>
+        /// <summary>File modification metadata. Creation metadata is not serialized.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse_data_file_meta? Meta { get; set; }
@@ -96,7 +91,7 @@ namespace Fegmm.ChurchTools.Finance.Bills
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "domainId", n => { DomainId = n.GetStringValue(); } },
-                { "domainType", n => { DomainType = n.GetStringValue(); } },
+                { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse_data_file_domainType>(); } },
                 { "fileUrl", n => { FileUrl = n.GetStringValue(); } },
                 { "filename", n => { Filename = n.GetStringValue(); } },
                 { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
@@ -112,7 +107,7 @@ namespace Fegmm.ChurchTools.Finance.Bills
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domainId", DomainId);
-            writer.WriteStringValue("domainType", DomainType);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Bills.BillsPostResponse_data_file_domainType>("domainType", DomainType);
             writer.WriteStringValue("filename", Filename);
             writer.WriteStringValue("fileUrl", FileUrl);
             writer.WriteStringValue("imageUrl", ImageUrl);
