@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
 {
     /// <summary>
-    /// One writable option-table column. Names are API keys; `bezeichnung`, `sortkey`, `kuerzel` and `securitylevel_id` are mapped to `name`, `sortKey`, `shorty` and `securityLevel`. Audit columns are omitted.
+    /// One writable option-table column. Names are API keys; `bezeichnung`, `sortkey`, `kuerzel` and `securitylevel_id` are mapped to `name`, `sortKey`, `shorty` and `securityLevel`. Audit columns and the `deletable` flag are omitted.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MetadataGetResponse_data : IAdditionalDataHolder, IParsable

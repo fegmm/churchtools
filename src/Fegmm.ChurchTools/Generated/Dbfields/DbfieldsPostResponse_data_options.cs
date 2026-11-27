@@ -23,6 +23,10 @@ namespace Fegmm.ChurchTools.Dbfields
 #else
         public global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse_data_options.DbfieldsPostResponse_data_options_id Id { get; set; }
 #endif
+        /// <summary>Whether a privacy agreement option can be deleted if it has no blocking references. Omitted for options without this flag.</summary>
+        public bool? IsDeletable { get; private set; }
+        /// <summary>`false` for built-in consent recorder options whose names cannot be changed. Omitted for other options.</summary>
+        public bool? IsNameEditable { get; private set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +63,8 @@ namespace Fegmm.ChurchTools.Dbfields
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "id", n => { Id = n.GetObjectValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse_data_options.DbfieldsPostResponse_data_options_id>(global::Fegmm.ChurchTools.Dbfields.DbfieldsPostResponse_data_options.DbfieldsPostResponse_data_options_id.CreateFromDiscriminatorValue); } },
+                { "isDeletable", n => { IsDeletable = n.GetBoolValue(); } },
+                { "isNameEditable", n => { IsNameEditable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sortKey", n => { SortKey = n.GetIntValue(); } },
             };

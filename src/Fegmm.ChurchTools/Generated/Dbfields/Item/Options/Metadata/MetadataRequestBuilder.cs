@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
         {
         }
         /// <summary>
-        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -58,7 +58,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,7 +84,7 @@ namespace Fegmm.ChurchTools.Dbfields.Item.Options.Metadata
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse>(requestInfo, global::Fegmm.ChurchTools.Dbfields.Item.Options.Metadata.MetadataResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Audit columns are omitted. Use this operation only for fields backed by a table.
+        /// Describes the actual SQL columns of the selected field’s backing option table as API properties. Use this operation only for fields backed by a table.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
