@@ -28,6 +28,14 @@ namespace Fegmm.ChurchTools.Finance.Donators
 #else
         public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination Pagination { get; set; }
 #endif
+        /// <summary>Household counts for the current search before receipt filtering or pagination, except for `archived`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_receiptCounts? ReceiptCounts { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_receiptCounts ReceiptCounts { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta"/> and sets the default values.
         /// </summary>
@@ -57,6 +65,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "incompleteCount", n => { IncompleteCount = n.GetIntValue(); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination.CreateFromDiscriminatorValue); } },
+                { "receiptCounts", n => { ReceiptCounts = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_receiptCounts>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_receiptCounts.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -70,6 +79,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             writer.WriteIntValue("count", Count);
             writer.WriteIntValue("incompleteCount", IncompleteCount);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_pagination>("pagination", Pagination);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_meta_receiptCounts>("receiptCounts", ReceiptCounts);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

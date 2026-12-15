@@ -37,6 +37,10 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
         public int? DonatorId { get; set; }
         /// <summary>The donatorSpouseId property</summary>
         public int? DonatorSpouseId { get; set; }
+        /// <summary>Signature approval for email captured at creation, independent of later template changes.</summary>
+        public bool? EmailApproved { get; set; }
+        /// <summary>Last email dispatch of this document; emailed documents are excluded from batch downloads.</summary>
+        public DateTimeOffset? SentDate { get; set; }
         /// <summary>Stored or newly generated receipt type. Requested watermarking does not change the stored type in this response.</summary>
         public global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type? Type { get; set; }
         /// <summary>
@@ -69,6 +73,8 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
                 { "coverLetter", n => { CoverLetter = n.GetStringValue(); } },
                 { "donatorId", n => { DonatorId = n.GetIntValue(); } },
                 { "donatorSpouseId", n => { DonatorSpouseId = n.GetIntValue(); } },
+                { "emailApproved", n => { EmailApproved = n.GetBoolValue(); } },
+                { "sentDate", n => { SentDate = n.GetDateTimeOffsetValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type>(); } },
             };
         }
@@ -84,6 +90,8 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
             writer.WriteStringValue("coverLetter", CoverLetter);
             writer.WriteIntValue("donatorId", DonatorId);
             writer.WriteIntValue("donatorSpouseId", DonatorSpouseId);
+            writer.WriteBoolValue("emailApproved", EmailApproved);
+            writer.WriteDateTimeOffsetValue("sentDate", SentDate);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsGetResponse_data_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -15,6 +15,8 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Expected current version when confirming signatureType. A stale version returns 409. Content changes reset the signature decision; metadata changes do not.</summary>
+        public int? ContentVersion { get; set; }
         /// <summary>Replace HTML source when nonempty and truthy; null/omission and the string 0 preserve existing content. Empty string fails validation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -43,6 +45,8 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Confirms the signature of a donation-receipt-letter template. Requires contentVersion and cannot accompany content changes.</summary>
+        public global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchRequestBody_signatureType? SignatureType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -68,11 +72,13 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "contentVersion", n => { ContentVersion = n.GetIntValue(); } },
                 { "html", n => { Html = n.GetStringValue(); } },
                 { "htmlFileId", n => { HtmlFileId = n.GetIntValue(); } },
                 { "isGlobal", n => { IsGlobal = n.GetBoolValue(); } },
                 { "mjml", n => { Mjml = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "signatureType", n => { SignatureType = n.GetEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchRequestBody_signatureType>(); } },
             };
         }
         /// <summary>
@@ -82,11 +88,13 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("contentVersion", ContentVersion);
             writer.WriteStringValue("html", Html);
             writer.WriteIntValue("htmlFileId", HtmlFileId);
             writer.WriteBoolValue("isGlobal", IsGlobal);
             writer.WriteStringValue("mjml", Mjml);
             writer.WriteStringValue("name", Name);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchRequestBody_signatureType>("signatureType", SignatureType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

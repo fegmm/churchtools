@@ -578,6 +578,8 @@ namespace Fegmm.ChurchTools.Config
 #endif
         /// <summary>The max_uploadfile_size_kb property</summary>
         public int? MaxUploadfileSizeKb { get; set; }
+        /// <summary>Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.</summary>
+        public bool? PersonDuplicateNameMatchingEnabled { get; set; }
         /// <summary>The post_active property</summary>
         public bool? PostActive { get; set; }
         /// <summary>The post_edit_time_limited property</summary>
@@ -594,6 +596,8 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string PostEmailSummaryDefaultWeekdays { get; set; }
 #endif
+        /// <summary>Installation default for post summaries sent to people without a ChurchTools account.</summary>
+        public bool? PostEmailSummaryWithoutAccount { get; set; }
         /// <summary>The post_featured_groups property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -642,6 +646,8 @@ namespace Fegmm.ChurchTools.Config
         public bool? PrivacyPolicyFieldsMandatoryApi { get; set; }
         /// <summary>The privacy_policy_internal property</summary>
         public bool? PrivacyPolicyInternal { get; set; }
+        /// <summary>Minimum age for self-registration and independent privacy consent.</summary>
+        public int? PrivacyPolicyMinimumAge { get; set; }
         /// <summary>The rss_widget_link property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -730,6 +736,13 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string WelcomeSubtext { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Config.ConfigPutRequestBody"/> and sets the default values.
+        /// </summary>
+        public ConfigPutRequestBody()
+        {
+            PersonDuplicateNameMatchingEnabled = true;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -866,11 +879,13 @@ namespace Fegmm.ChurchTools.Config
                 { "mail_smtp_args_username", n => { MailSmtpArgsUsername = n.GetStringValue(); } },
                 { "matomo_uri", n => { MatomoUri = n.GetStringValue(); } },
                 { "max_uploadfile_size_kb", n => { MaxUploadfileSizeKb = n.GetIntValue(); } },
+                { "person_duplicate_name_matching_enabled", n => { PersonDuplicateNameMatchingEnabled = n.GetBoolValue(); } },
                 { "post_active", n => { PostActive = n.GetBoolValue(); } },
                 { "post_edit_time_limited", n => { PostEditTimeLimited = n.GetBoolValue(); } },
                 { "post_email_summary_default_enabled", n => { PostEmailSummaryDefaultEnabled = n.GetBoolValue(); } },
                 { "post_email_summary_default_filter", n => { PostEmailSummaryDefaultFilter = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody_post_email_summary_default_filter>(); } },
                 { "post_email_summary_default_weekdays", n => { PostEmailSummaryDefaultWeekdays = n.GetStringValue(); } },
+                { "post_email_summary_without_account", n => { PostEmailSummaryWithoutAccount = n.GetBoolValue(); } },
                 { "post_featured_groups", n => { PostFeaturedGroups = n.GetStringValue(); } },
                 { "post_inmenu", n => { PostInmenu = n.GetBoolValue(); } },
                 { "post_name", n => { PostName = n.GetStringValue(); } },
@@ -883,6 +898,7 @@ namespace Fegmm.ChurchTools.Config
                 { "privacy_policy_fields_mandatory", n => { PrivacyPolicyFieldsMandatory = n.GetBoolValue(); } },
                 { "privacy_policy_fields_mandatory_api", n => { PrivacyPolicyFieldsMandatoryApi = n.GetBoolValue(); } },
                 { "privacy_policy_internal", n => { PrivacyPolicyInternal = n.GetBoolValue(); } },
+                { "privacy_policy_minimum_age", n => { PrivacyPolicyMinimumAge = n.GetIntValue(); } },
                 { "rss_widget_link", n => { RssWidgetLink = n.GetStringValue(); } },
                 { "send_data_security_mails", n => { SendDataSecurityMails = n.GetBoolValue(); } },
                 { "show_remember_me", n => { ShowRememberMe = n.GetBoolValue(); } },
@@ -1024,11 +1040,13 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteStringValue("mail_smtp_args_username", MailSmtpArgsUsername);
             writer.WriteStringValue("matomo_uri", MatomoUri);
             writer.WriteIntValue("max_uploadfile_size_kb", MaxUploadfileSizeKb);
+            writer.WriteBoolValue("person_duplicate_name_matching_enabled", PersonDuplicateNameMatchingEnabled);
             writer.WriteBoolValue("post_active", PostActive);
             writer.WriteBoolValue("post_edit_time_limited", PostEditTimeLimited);
             writer.WriteBoolValue("post_email_summary_default_enabled", PostEmailSummaryDefaultEnabled);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigPutRequestBody_post_email_summary_default_filter>("post_email_summary_default_filter", PostEmailSummaryDefaultFilter);
             writer.WriteStringValue("post_email_summary_default_weekdays", PostEmailSummaryDefaultWeekdays);
+            writer.WriteBoolValue("post_email_summary_without_account", PostEmailSummaryWithoutAccount);
             writer.WriteStringValue("post_featured_groups", PostFeaturedGroups);
             writer.WriteBoolValue("post_inmenu", PostInmenu);
             writer.WriteStringValue("post_name", PostName);
@@ -1041,6 +1059,7 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteBoolValue("privacy_policy_fields_mandatory", PrivacyPolicyFieldsMandatory);
             writer.WriteBoolValue("privacy_policy_fields_mandatory_api", PrivacyPolicyFieldsMandatoryApi);
             writer.WriteBoolValue("privacy_policy_internal", PrivacyPolicyInternal);
+            writer.WriteIntValue("privacy_policy_minimum_age", PrivacyPolicyMinimumAge);
             writer.WriteStringValue("rss_widget_link", RssWidgetLink);
             writer.WriteBoolValue("send_data_security_mails", SendDataSecurityMails);
             writer.WriteBoolValue("show_remember_me", ShowRememberMe);

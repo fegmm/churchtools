@@ -906,16 +906,14 @@ namespace Fegmm.ChurchTools.Config
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_darkmode? FeatureDarkmode { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_dynamic_groups? FeatureDynamicGroups { get; set; }
-        /// <summary>The feature_eubp property</summary>
-        public bool? FeatureEubp { get; set; }
         /// <summary>The feature_event_fact_widget property</summary>
         public bool? FeatureEventFactWidget { get; set; }
-        /// <summary>The feature_finance_donators_datatable property</summary>
-        public bool? FeatureFinanceDonatorsDatatable { get; set; }
         /// <summary>The feature_flags_ui property</summary>
         public bool? FeatureFlagsUi { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group? FeatureGroup { get; set; }
+        /// <summary>Enables post summary emails and related settings for group members without an account.</summary>
+        public bool? FeatureGuestPostSummary { get; set; }
         /// <summary>Deprecated compatibility flag that is always true.</summary>
         [Obsolete("")]
         public bool? FeatureMarkdownGroup { get; set; }
@@ -936,10 +934,16 @@ namespace Fegmm.ChurchTools.Config
 #endif
         /// <summary>The feature_permission_new property</summary>
         public bool? FeaturePermissionNew { get; set; }
-        /// <summary>The feature_person_probe_filter property</summary>
-        public bool? FeaturePersonProbeFilter { get; set; }
+        /// <summary>Enables configurable person fields for additional duplicate suggestions and matching identifiers in comparison cards. Name-based detection and mobile layout improvements remain available independently.</summary>
+        public bool? FeaturePersonDuplicateIdentifiers { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
         public global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts? FeaturePosts { get; set; }
+        /// <summary>The feature_probe_automations property</summary>
+        public bool? FeatureProbeAutomations { get; set; }
+        /// <summary>The feature_probe_filters property</summary>
+        public bool? FeatureProbeFilters { get; set; }
+        /// <summary>The feature_probe_routines property</summary>
+        public bool? FeatureProbeRoutines { get; set; }
         /// <summary>The feature_resource_quantity property</summary>
         public bool? FeatureResourceQuantity { get; set; }
         /// <summary>This is a string that can only be true or false.</summary>
@@ -1266,6 +1270,8 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string Package { get; set; }
 #endif
+        /// <summary>Includes name-based duplicate suggestions alongside matching person fields. Only effective when `feature_person_duplicate_identifiers` is enabled. Marked duplicate relationships are unaffected.</summary>
+        public bool? PersonDuplicateNameMatchingEnabled { get; set; }
         /// <summary>The post_active property</summary>
         public bool? PostActive { get; set; }
         /// <summary>The post_edit_time_limited property</summary>
@@ -1282,6 +1288,8 @@ namespace Fegmm.ChurchTools.Config
 #else
         public string PostEmailSummaryDefaultWeekdays { get; set; }
 #endif
+        /// <summary>Installation default for post summaries sent to people without a ChurchTools account.</summary>
+        public bool? PostEmailSummaryWithoutAccount { get; set; }
         /// <summary>The post_featured_groups property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1334,6 +1342,8 @@ namespace Fegmm.ChurchTools.Config
         public bool? PrivacyPolicyFieldsMandatoryApi { get; set; }
         /// <summary>The privacy_policy_internal property</summary>
         public bool? PrivacyPolicyInternal { get; set; }
+        /// <summary>Minimum age for self-registration and independent privacy consent.</summary>
+        public int? PrivacyPolicyMinimumAge { get; set; }
         /// <summary>The privacy_policy_relationships property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1663,9 +1673,15 @@ namespace Fegmm.ChurchTools.Config
         {
             AdditionalData = new Dictionary<string, object>();
             FeatureAdventSearch = false;
-            FeaturePersonProbeFilter = false;
+            FeaturePersonDuplicateIdentifiers = false;
+            FeatureProbeAutomations = false;
+            FeatureProbeFilters = false;
+            FeatureProbeRoutines = false;
             FeatureResourceQuantity = false;
             FeatureResourceSettings = false;
+            PersonDuplicateNameMatchingEnabled = true;
+            PostEmailSummaryWithoutAccount = false;
+            PrivacyPolicyMinimumAge = 16;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -1858,19 +1874,21 @@ namespace Fegmm.ChurchTools.Config
                 { "feature_custommodule", n => { FeatureCustommodule = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_custommodule>(); } },
                 { "feature_darkmode", n => { FeatureDarkmode = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_darkmode>(); } },
                 { "feature_dynamic_groups", n => { FeatureDynamicGroups = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_dynamic_groups>(); } },
-                { "feature_eubp", n => { FeatureEubp = n.GetBoolValue(); } },
                 { "feature_event_fact_widget", n => { FeatureEventFactWidget = n.GetBoolValue(); } },
-                { "feature_finance_donators_datatable", n => { FeatureFinanceDonatorsDatatable = n.GetBoolValue(); } },
                 { "feature_flags_ui", n => { FeatureFlagsUi = n.GetBoolValue(); } },
                 { "feature_group", n => { FeatureGroup = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group>(); } },
+                { "feature_guest_post_summary", n => { FeatureGuestPostSummary = n.GetBoolValue(); } },
                 { "feature_markdown_group", n => { FeatureMarkdownGroup = n.GetBoolValue(); } },
                 { "feature_mobile_groups", n => { FeatureMobileGroups = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_mobile_groups>(); } },
                 { "feature_newsfeed_comment_reactions", n => { FeatureNewsfeedCommentReactions = n.GetBoolValue(); } },
                 { "feature_newsfeed_seen", n => { FeatureNewsfeedSeen = n.GetBoolValue(); } },
                 { "feature_org_chart_groups", n => { FeatureOrgChartGroups = n.GetStringValue(); } },
                 { "feature_permission_new", n => { FeaturePermissionNew = n.GetBoolValue(); } },
-                { "feature_person_probe_filter", n => { FeaturePersonProbeFilter = n.GetBoolValue(); } },
+                { "feature_person_duplicate_identifiers", n => { FeaturePersonDuplicateIdentifiers = n.GetBoolValue(); } },
                 { "feature_posts", n => { FeaturePosts = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts>(); } },
+                { "feature_probe_automations", n => { FeatureProbeAutomations = n.GetBoolValue(); } },
+                { "feature_probe_filters", n => { FeatureProbeFilters = n.GetBoolValue(); } },
+                { "feature_probe_routines", n => { FeatureProbeRoutines = n.GetBoolValue(); } },
                 { "feature_resource_quantity", n => { FeatureResourceQuantity = n.GetBoolValue(); } },
                 { "feature_resource_settings", n => { FeatureResourceSettings = n.GetBoolValue(); } },
                 { "feature_resources_app", n => { FeatureResourcesApp = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_resources_app>(); } },
@@ -1941,11 +1959,13 @@ namespace Fegmm.ChurchTools.Config
                 { "orderstatus", n => { Orderstatus = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_orderstatus>(); } },
                 { "orderstatus_since_date", n => { OrderstatusSinceDate = n.GetDateTimeOffsetValue(); } },
                 { "package", n => { Package = n.GetStringValue(); } },
+                { "person_duplicate_name_matching_enabled", n => { PersonDuplicateNameMatchingEnabled = n.GetBoolValue(); } },
                 { "post_active", n => { PostActive = n.GetBoolValue(); } },
                 { "post_edit_time_limited", n => { PostEditTimeLimited = n.GetBoolValue(); } },
                 { "post_email_summary_default_enabled", n => { PostEmailSummaryDefaultEnabled = n.GetBoolValue(); } },
                 { "post_email_summary_default_filter", n => { PostEmailSummaryDefaultFilter = n.GetEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_post_email_summary_default_filter>(); } },
                 { "post_email_summary_default_weekdays", n => { PostEmailSummaryDefaultWeekdays = n.GetStringValue(); } },
+                { "post_email_summary_without_account", n => { PostEmailSummaryWithoutAccount = n.GetBoolValue(); } },
                 { "post_featured_groups", n => { PostFeaturedGroups = n.GetStringValue(); } },
                 { "post_inmenu", n => { PostInmenu = n.GetBoolValue(); } },
                 { "post_name", n => { PostName = n.GetStringValue(); } },
@@ -1960,6 +1980,7 @@ namespace Fegmm.ChurchTools.Config
                 { "privacy_policy_fields_mandatory", n => { PrivacyPolicyFieldsMandatory = n.GetBoolValue(); } },
                 { "privacy_policy_fields_mandatory_api", n => { PrivacyPolicyFieldsMandatoryApi = n.GetBoolValue(); } },
                 { "privacy_policy_internal", n => { PrivacyPolicyInternal = n.GetBoolValue(); } },
+                { "privacy_policy_minimum_age", n => { PrivacyPolicyMinimumAge = n.GetIntValue(); } },
                 { "privacy_policy_relationships", n => { PrivacyPolicyRelationships = n.GetStringValue(); } },
                 { "profile", n => { Profile = n.GetStringValue(); } },
                 { "public_channel_registry", n => { PublicChannelRegistry = n.GetStringValue(); } },
@@ -2189,19 +2210,21 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_custommodule>("feature_custommodule", FeatureCustommodule);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_darkmode>("feature_darkmode", FeatureDarkmode);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_dynamic_groups>("feature_dynamic_groups", FeatureDynamicGroups);
-            writer.WriteBoolValue("feature_eubp", FeatureEubp);
             writer.WriteBoolValue("feature_event_fact_widget", FeatureEventFactWidget);
-            writer.WriteBoolValue("feature_finance_donators_datatable", FeatureFinanceDonatorsDatatable);
             writer.WriteBoolValue("feature_flags_ui", FeatureFlagsUi);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_group>("feature_group", FeatureGroup);
+            writer.WriteBoolValue("feature_guest_post_summary", FeatureGuestPostSummary);
             writer.WriteBoolValue("feature_markdown_group", FeatureMarkdownGroup);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_mobile_groups>("feature_mobile_groups", FeatureMobileGroups);
             writer.WriteBoolValue("feature_newsfeed_comment_reactions", FeatureNewsfeedCommentReactions);
             writer.WriteBoolValue("feature_newsfeed_seen", FeatureNewsfeedSeen);
             writer.WriteStringValue("feature_org_chart_groups", FeatureOrgChartGroups);
             writer.WriteBoolValue("feature_permission_new", FeaturePermissionNew);
-            writer.WriteBoolValue("feature_person_probe_filter", FeaturePersonProbeFilter);
+            writer.WriteBoolValue("feature_person_duplicate_identifiers", FeaturePersonDuplicateIdentifiers);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_posts>("feature_posts", FeaturePosts);
+            writer.WriteBoolValue("feature_probe_automations", FeatureProbeAutomations);
+            writer.WriteBoolValue("feature_probe_filters", FeatureProbeFilters);
+            writer.WriteBoolValue("feature_probe_routines", FeatureProbeRoutines);
             writer.WriteBoolValue("feature_resource_quantity", FeatureResourceQuantity);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_feature_resources_app>("feature_resources_app", FeatureResourcesApp);
             writer.WriteBoolValue("feature_resource_settings", FeatureResourceSettings);
@@ -2272,11 +2295,13 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_orderstatus>("orderstatus", Orderstatus);
             writer.WriteDateTimeOffsetValue("orderstatus_since_date", OrderstatusSinceDate);
             writer.WriteStringValue("package", Package);
+            writer.WriteBoolValue("person_duplicate_name_matching_enabled", PersonDuplicateNameMatchingEnabled);
             writer.WriteBoolValue("post_active", PostActive);
             writer.WriteBoolValue("post_edit_time_limited", PostEditTimeLimited);
             writer.WriteBoolValue("post_email_summary_default_enabled", PostEmailSummaryDefaultEnabled);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Config.ConfigGetResponse_post_email_summary_default_filter>("post_email_summary_default_filter", PostEmailSummaryDefaultFilter);
             writer.WriteStringValue("post_email_summary_default_weekdays", PostEmailSummaryDefaultWeekdays);
+            writer.WriteBoolValue("post_email_summary_without_account", PostEmailSummaryWithoutAccount);
             writer.WriteStringValue("post_featured_groups", PostFeaturedGroups);
             writer.WriteBoolValue("post_inmenu", PostInmenu);
             writer.WriteStringValue("post_name", PostName);
@@ -2291,6 +2316,7 @@ namespace Fegmm.ChurchTools.Config
             writer.WriteBoolValue("privacy_policy_fields_mandatory", PrivacyPolicyFieldsMandatory);
             writer.WriteBoolValue("privacy_policy_fields_mandatory_api", PrivacyPolicyFieldsMandatoryApi);
             writer.WriteBoolValue("privacy_policy_internal", PrivacyPolicyInternal);
+            writer.WriteIntValue("privacy_policy_minimum_age", PrivacyPolicyMinimumAge);
             writer.WriteStringValue("privacy_policy_relationships", PrivacyPolicyRelationships);
             writer.WriteStringValue("profile", Profile);
             writer.WriteStringValue("public_channel_registry", PublicChannelRegistry);

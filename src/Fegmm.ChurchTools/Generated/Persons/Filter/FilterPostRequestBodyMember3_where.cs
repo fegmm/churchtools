@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Persons.Filter
 {
     /// <summary>
-    /// Optional ProbeExpression evaluated against each membership.
+    /// Optional group-domain ProbeExpression.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FilterPostRequestBodyMember3_where : IAdditionalDataHolder, IParsable

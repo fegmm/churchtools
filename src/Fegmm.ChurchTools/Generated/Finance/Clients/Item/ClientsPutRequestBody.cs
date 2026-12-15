@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Finance.Clients.Item
 {
     /// <summary>
-    /// Replacement finance-client data. name and sortKey are required; omitted optional fields are cleared, including contact, DATEV and euBP fields.
+    /// A finance client is the organizational entity whose books are kept separately, for example a congregation or a charitable organization. Each client owns accounting periods, and those periods own its accounts and cost centers. It is unrelated to an OAuth application client.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ClientsPutRequestBody : IAdditionalDataHolder, IParsable
@@ -39,6 +39,8 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
 #else
         public global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber DatevConsultantNumber { get; set; }
 #endif
+        /// <summary>Revoke the tax-office confirmation. Confirmation is only possible through the dedicated endpoint. Omission preserves the current confirmation on update.</summary>
+        public bool? DonationReceiptTaxOfficeConfirmed { get; set; }
         /// <summary>Optional valid email address. Use null or omit to clear it; an empty string is not accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,6 +129,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
                 { "city", n => { City = n.GetStringValue(); } },
                 { "datevClientNumber", n => { DatevClientNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber>(global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber.CreateFromDiscriminatorValue); } },
                 { "datevConsultantNumber", n => { DatevConsultantNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber>(global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber.CreateFromDiscriminatorValue); } },
+                { "donationReceiptTaxOfficeConfirmed", n => { DonationReceiptTaxOfficeConfirmed = n.GetBoolValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eubpBusinessName", n => { EubpBusinessName = n.GetStringValue(); } },
                 { "eubpBusinessNumber", n => { EubpBusinessNumber = n.GetStringValue(); } },
@@ -148,6 +151,7 @@ namespace Fegmm.ChurchTools.Finance.Clients.Item
             writer.WriteStringValue("city", City);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevClientNumber>("datevClientNumber", DatevClientNumber);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.Item.ClientsPutRequestBody.ClientsPutRequestBody_datevConsultantNumber>("datevConsultantNumber", DatevConsultantNumber);
+            writer.WriteBoolValue("donationReceiptTaxOfficeConfirmed", DonationReceiptTaxOfficeConfirmed);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("eubpBusinessName", EubpBusinessName);
             writer.WriteStringValue("eubpBusinessNumber", EubpBusinessNumber);

@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Permissions.AssignmentTargets
         public int? All { get; set; }
         /// <summary>The count property</summary>
         public int? Count { get; set; }
-        /// <summary>Returned when statistics, authorization filtering or permission-count ordering is requested</summary>
+        /// <summary>Returned when statistics, cleanup or authorization filtering, or permission-count ordering is requested</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Permissions.AssignmentTargets.AssignmentTargetsGetResponse_meta_counts? Counts { get; set; }

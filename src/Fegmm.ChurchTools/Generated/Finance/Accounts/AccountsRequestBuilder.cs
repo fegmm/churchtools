@@ -83,7 +83,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts
         {
         }
         /// <summary>
-        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. meta.count is the number returned. Balances and preceding-period budgets are calculated by default.
+        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. Balances and preceding-period budgets are calculated only with `calculate_balance=true`. This changes the previous default: clients requiring calculated values must now opt in explicitly.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounts.AccountsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -108,7 +108,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounts.AccountsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounts.AccountsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. meta.count is the number returned. Balances and preceding-period budgets are calculated by default.
+        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. Balances and preceding-period budgets are calculated only with `calculate_balance=true`. This changes the previous default: clients requiring calculated values must now opt in explicitly.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Accounts.AccountsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -193,7 +193,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Accounts.AccountsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Accounts.AccountsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. meta.count is the number returned. Balances and preceding-period budgets are calculated by default.
+        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. Balances and preceding-period budgets are calculated only with `calculate_balance=true`. This changes the previous default: clients requiring calculated values must now opt in explicitly.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -243,7 +243,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts
             return new global::Fegmm.ChurchTools.Finance.Accounts.AccountsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. meta.count is the number returned. Balances and preceding-period budgets are calculated by default.
+        /// A ledger account belongs to one accounting period and one account group. The group links it to an account class and account type. Transactions post amounts between an account and a contra account. Amounts and budgets use integer minor currency units, for example cents. Returns an unpaginated list filtered by finance master-data permission, accounting-period permissions or access through cost centers and transaction purposes. Accounts are sorted by number across all selected periods, without a separate period sort. Balances and preceding-period budgets are calculated only with `calculate_balance=true`. This changes the previous default: clients requiring calculated values must now opt in explicitly.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountsRequestBuilderGetQueryParameters 
@@ -251,7 +251,7 @@ namespace Fegmm.ChurchTools.Finance.Accounts
             /// <summary>One accounting period or an array of period IDs. Use accounting_period_id[]=1&amp;accounting_period_id[]=2 for multiple periods. Omit to search all visible periods.</summary>
             [QueryParameter("accounting_period_id")]
             public int? AccountingPeriodId { get; set; }
-            /// <summary>Calculate current balances and budgets from the previous period. False skips these calculations; returned zero or null values do not indicate calculated balances.</summary>
+            /// <summary>Calculate current balances and budgets from the previous period. If omitted or `false`, these calculations are skipped; returned zero or null values do not indicate calculated balances. Stored account budgets and other master-data fields are still returned.</summary>
             [QueryParameter("calculate_balance")]
             public bool? CalculateBalance { get; set; }
         }

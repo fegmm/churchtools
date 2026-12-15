@@ -33,10 +33,10 @@ namespace Fegmm.ChurchTools.Persons.Filter
         {
         }
         /// <summary>
-        /// Evaluates a logical expression of probes against all persons the current user may view. Probe evaluation honors person security levels, and the matching persons are returned as a paginated collection.
+        /// Evaluates a logical expression of probes against persons the current user may view.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Filter.FilterPostResponse"/></returns>
-        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions.</param>
+        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions. Any node can have a label and description. These annotations do not affect matching.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Persons.Filter.Filter400Error">When receiving a 400 status code</exception>
@@ -60,10 +60,10 @@ namespace Fegmm.ChurchTools.Persons.Filter
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Filter.FilterPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Filter.FilterPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Evaluates a logical expression of probes against all persons the current user may view. Probe evaluation honors person security levels, and the matching persons are returned as a paginated collection.
+        /// Evaluates a logical expression of probes against persons the current user may view.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Filter.FilterResponse"/></returns>
-        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions.</param>
+        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions. Any node can have a label and description. These annotations do not affect matching.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Fegmm.ChurchTools.Persons.Filter.Filter400Error">When receiving a 400 status code</exception>
@@ -88,10 +88,10 @@ namespace Fegmm.ChurchTools.Persons.Filter
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Filter.FilterResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Filter.FilterResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Evaluates a logical expression of probes against all persons the current user may view. Probe evaluation honors person security levels, and the matching persons are returned as a paginated collection.
+        /// Evaluates a logical expression of probes against persons the current user may view.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions.</param>
+        /// <param name="body">A probe invocation, traversal, or logical combination of probe expressions. Any node can have a label and description. These annotations do not affect matching.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -202,7 +202,7 @@ namespace Fegmm.ChurchTools.Persons.Filter
             }
         }
         /// <summary>
-        /// Evaluates a logical expression of probes against all persons the current user may view. Probe evaluation honors person security levels, and the matching persons are returned as a paginated collection.
+        /// Evaluates a logical expression of probes against persons the current user may view.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FilterRequestBuilderPostQueryParameters 

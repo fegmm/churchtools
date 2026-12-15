@@ -46,6 +46,8 @@ namespace Fegmm.ChurchTools.Groups.Item
 #else
         public string DefaultPostPlaceholderText { get; set; }
 #endif
+        /// <summary>Whether to send this group&apos;s post summaries to people without a ChurchTools account. `null` inherits the installation default.</summary>
+        public bool? DefaultPostSummaryWithoutAccount { get; set; }
         /// <summary>The defaultPostVisibility property</summary>
         public global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_defaultPostVisibility? DefaultPostVisibility { get; set; }
         /// <summary>Rule set for dynamic group update.</summary>
@@ -172,6 +174,7 @@ namespace Fegmm.ChurchTools.Groups.Item
                 { "defaultPostCommentsActive", n => { DefaultPostCommentsActive = n.GetBoolValue(); } },
                 { "defaultPostNotificationScope", n => { DefaultPostNotificationScope = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_defaultPostNotificationScope>(); } },
                 { "defaultPostPlaceholderText", n => { DefaultPostPlaceholderText = n.GetStringValue(); } },
+                { "defaultPostSummaryWithoutAccount", n => { DefaultPostSummaryWithoutAccount = n.GetBoolValue(); } },
                 { "defaultPostVisibility", n => { DefaultPostVisibility = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_defaultPostVisibility>(); } },
                 { "dynamicGroupRuleSet", n => { DynamicGroupRuleSet = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet>(global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dynamicGroupStatus", n => { DynamicGroupStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupStatus>(); } },
@@ -223,6 +226,7 @@ namespace Fegmm.ChurchTools.Groups.Item
             writer.WriteBoolValue("defaultPostCommentsActive", DefaultPostCommentsActive);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_defaultPostNotificationScope>("defaultPostNotificationScope", DefaultPostNotificationScope);
             writer.WriteStringValue("defaultPostPlaceholderText", DefaultPostPlaceholderText);
+            writer.WriteBoolValue("defaultPostSummaryWithoutAccount", DefaultPostSummaryWithoutAccount);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_defaultPostVisibility>("defaultPostVisibility", DefaultPostVisibility);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupRuleSet>("dynamicGroupRuleSet", DynamicGroupRuleSet);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchResponse_data_settings_dynamicGroupStatus>("dynamicGroupStatus", DynamicGroupStatus);

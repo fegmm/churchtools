@@ -117,6 +117,14 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public UntypedNode Logo { get; set; }
 #endif
+        /// <summary>Church or campus profile GUIDs assigned to this network profile.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<Guid?>? MemberProfileGuids { get; set; }
+#nullable restore
+#else
+        public List<Guid?> MemberProfileGuids { get; set; }
+#endif
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,8 +157,14 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public string Phone { get; set; }
 #endif
-        /// <summary>church: Church profile for this installation; campus: one specific campus profile</summary>
-        public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_profileType? ProfileType { get; set; }
+        /// <summary>church: Church profile for this installation; campus: one specific campus profile; network: Church network profile for this installation</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProfileType { get; set; }
+#nullable restore
+#else
+        public string ProfileType { get; set; }
+#endif
         /// <summary>Use `serviceBanner_new` instead.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -292,11 +306,12 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
                 { "isPublished", n => { IsPublished = n.GetBoolValue(); } },
                 { "isRegistrationOpen", n => { IsRegistrationOpen = n.GetBoolValue(); } },
                 { "logo", n => { Logo = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "memberProfileGuids", n => { MemberProfileGuids = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_meta>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_meta.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nameTranslated", n => { NameTranslated = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
-                { "profileType", n => { ProfileType = n.GetEnumValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_profileType>(); } },
+                { "profileType", n => { ProfileType = n.GetStringValue(); } },
                 { "serviceBanner", n => { ServiceBanner = n.GetStringValue(); } },
                 { "serviceBanner_new", n => { ServiceBannerNew = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "services", n => { Services = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_services>(global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_services.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -335,11 +350,12 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             writer.WriteBoolValue("isPublished", IsPublished);
             writer.WriteBoolValue("isRegistrationOpen", IsRegistrationOpen);
             writer.WriteObjectValue<UntypedNode>("logo", Logo);
+            writer.WriteCollectionOfPrimitiveValues<Guid?>("memberProfileGuids", MemberProfileGuids);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_meta>("meta", Meta);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("nameTranslated", NameTranslated);
             writer.WriteStringValue("phone", Phone);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_profileType>("profileType", ProfileType);
+            writer.WriteStringValue("profileType", ProfileType);
             writer.WriteStringValue("serviceBanner", ServiceBanner);
             writer.WriteObjectValue<UntypedNode>("serviceBanner_new", ServiceBannerNew);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigPatchResponse_data_campuses_campus_services>("services", Services);

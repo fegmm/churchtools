@@ -59,7 +59,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Excludes documents already sent by email, including retrieved documents. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -86,7 +86,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Excludes documents already sent by email, including retrieved documents. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -114,7 +114,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
+        /// Queues missing originals from January 1 of the year following the accounting period&apos;s end date. Requires view and edit permission, complete donor information and a confirmed cover-letter signature. Poll data.statusUrl before downloading the combined files.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -143,7 +143,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
+        /// Queues missing originals from January 1 of the year following the accounting period&apos;s end date. Requires view and edit permission, complete donor information and a confirmed cover-letter signature. Poll data.statusUrl before downloading the combined files.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -192,7 +192,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return requestInfo;
         }
         /// <summary>
-        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Excludes documents already sent by email, including retrieved documents. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -211,7 +211,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             return requestInfo;
         }
         /// <summary>
-        /// Queues ORIGINAL receipts for all donor households selected through the caller’s visible accounts. Requires accounting-period visibility and valid cover-letter/attachment template identifiers. A period already marked as having generated receipts is rejected. The period is marked when jobs are queued, before they finish. Returns HTTP 202 with job information, or HTTP 200 with total=0 and null job information when there are no households. Poll data.statusUrl before downloading the combined files.
+        /// Queues missing originals from January 1 of the year following the accounting period&apos;s end date. Requires view and edit permission, complete donor information and a confirmed cover-letter signature. Poll data.statusUrl before downloading the combined files.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -260,7 +260,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
         {
         }
         /// <summary>
-        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
+        /// Builds combined PDF download files from stored ORIGINAL receipts for the caller’s visible donor households, sorted by postcode, street, last name and first name. Excludes documents already sent by email, including retrieved documents. Requires accounting-period visibility. An active receipt job group normally returns HTTP 400; receipts must already exist. twofiles returns separate coverLetters and attachments URLs. onefile returns one coverLetters URL containing each household’s letter and attachment. Early-generated batch receipts receive a DRAFT watermark.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ReceiptsRequestBuilderGetQueryParameters 

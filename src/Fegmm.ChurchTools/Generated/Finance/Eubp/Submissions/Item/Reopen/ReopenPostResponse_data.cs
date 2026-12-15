@@ -41,7 +41,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Reopen
 #else
         public string CompanyNumber { get; set; }
 #endif
-        /// <summary>Delivery deadline for the audit data Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date. Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
+        /// <summary>Delivery deadline for the audit data. Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
         public DateTimeOffset? DeliveryDate { get; set; }
         /// <summary>URL to download the generated export ZIP file</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -103,7 +103,7 @@ namespace Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Reopen
 #else
         public List<global::Fegmm.ChurchTools.Finance.Eubp.Submissions.Item.Reopen.ReopenPostResponse_data_periods> Periods { get; set; }
 #endif
-        /// <summary>Reference date for the audit (Stichtag der Prüfung) Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date. Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
+        /// <summary>Reference date for the audit (Stichtag der Prüfung). Serialized as an ISO timestamp including timezone, even though creation accepts a calendar date.</summary>
         public DateTimeOffset? ReferenceDate { get; set; }
         /// <summary>Timestamp when submission was sent</summary>
         public DateTimeOffset? SentDate { get; set; }

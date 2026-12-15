@@ -60,5 +60,9 @@ namespace Fegmm.ChurchTools.Pollfornews
         #pragma warning disable CS1591
         Routine,
         #pragma warning restore CS1591
+        [EnumMember(Value = "song")]
+        #pragma warning disable CS1591
+        Song,
+        #pragma warning restore CS1591
     }
 }

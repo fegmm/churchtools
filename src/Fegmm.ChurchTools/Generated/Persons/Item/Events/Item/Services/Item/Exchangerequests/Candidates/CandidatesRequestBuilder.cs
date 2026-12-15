@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
         {
         }
         /// <summary>
-        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected. Assignments are excluded if either person has an absence overlapping the event they would take over, including all-day absences on their final day.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -60,7 +60,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected. Assignments are excluded if either person has an absence overlapping the event they would take over, including all-day absences on their final day.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -88,7 +88,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangereque
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Events.Item.Services.Item.Exchangerequests.Candidates.CandidatesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected.
+        /// Returns an unpaginated list of assignments for the same reusable service as the source assignment. Requires the current user to be assigned to the source. Candidates have valid assignments with a non-`null` name, an event starting after midnight today, and a person other than `personId`. Hidden-person visibility is respected. Assignments are excluded if either person has an absence overlapping the event they would take over, including all-day absences on their final day.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

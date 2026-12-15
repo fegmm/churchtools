@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DatevexportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/datevexport?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", pathParameters)
+        public DatevexportRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/datevexport?accounting_period_id={accounting_period_id}{&account_ids%5B%5D*,cost_center_ids%5B%5D*,created_pid*,donator_ids%5B%5D*,end_date*,exclude_ids%5B%5D*,include_ids%5B%5D*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DatevexportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/datevexport?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", rawUrl)
+        public DatevexportRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions/datevexport?accounting_period_id={accounting_period_id}{&account_ids%5B%5D*,cost_center_ids%5B%5D*,created_pid*,donator_ids%5B%5D*,end_date*,exclude_ids%5B%5D*,include_ids%5B%5D*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,order_by*,order_direction*,query*,start_date*}", rawUrl)
         {
         }
         /// <summary>
@@ -96,11 +96,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
             /// <summary>Filter by account/contra account. All transactions match, where either account or contra account is in the list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("account_ids")]
+            [QueryParameter("account_ids%5B%5D")]
             public int?[]? AccountIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("account_ids")]
+            [QueryParameter("account_ids%5B%5D")]
             public int?[] AccountIds { get; set; }
 #endif
             /// <summary>ID of accounting period to get master data for</summary>
@@ -109,11 +109,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
             /// <summary>Filter by cost centers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("cost_center_ids")]
+            [QueryParameter("cost_center_ids%5B%5D")]
             public int?[]? CostCenterIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("cost_center_ids")]
+            [QueryParameter("cost_center_ids%5B%5D")]
             public int?[] CostCenterIds { get; set; }
 #endif
             /// <summary>Filter by person ID. Get all transactions the person has created. But only show those the user can see.</summary>
@@ -122,11 +122,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
             /// <summary>Person IDs matching either donor or spouse, including donors of the original booking when matching cancellations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("donator_ids")]
+            [QueryParameter("donator_ids%5B%5D")]
             public int?[]? DonatorIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("donator_ids")]
+            [QueryParameter("donator_ids%5B%5D")]
             public int?[] DonatorIds { get; set; }
 #endif
             /// <summary>Inclusive upper bound for documentDate.</summary>
@@ -135,21 +135,21 @@ namespace Fegmm.ChurchTools.Finance.Transactions.Datevexport
             /// <summary>Filter by ids to exclude.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("exclude_ids")]
+            [QueryParameter("exclude_ids%5B%5D")]
             public int?[]? ExcludeIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("exclude_ids")]
+            [QueryParameter("exclude_ids%5B%5D")]
             public int?[] ExcludeIds { get; set; }
 #endif
             /// <summary>Filter by ids to include.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include_ids")]
+            [QueryParameter("include_ids%5B%5D")]
             public int?[]? IncludeIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include_ids")]
+            [QueryParameter("include_ids%5B%5D")]
             public int?[] IncludeIds { get; set; }
 #endif
             /// <summary>Currently, either true or false selects bookings with a positive donor ID. Omit this parameter to include both donations and other bookings.</summary>

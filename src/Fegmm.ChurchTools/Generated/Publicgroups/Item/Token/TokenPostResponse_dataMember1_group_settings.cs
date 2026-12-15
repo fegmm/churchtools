@@ -46,6 +46,8 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
 #else
         public string DefaultPostPlaceholderText { get; set; }
 #endif
+        /// <summary>Whether to send this group&apos;s post summaries to people without a ChurchTools account. `null` inherits the installation default.</summary>
+        public bool? DefaultPostSummaryWithoutAccount { get; set; }
         /// <summary>The defaultPostVisibility property</summary>
         public global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_defaultPostVisibility? DefaultPostVisibility { get; set; }
         /// <summary>Rule set for dynamic group update.</summary>
@@ -172,6 +174,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
                 { "defaultPostCommentsActive", n => { DefaultPostCommentsActive = n.GetBoolValue(); } },
                 { "defaultPostNotificationScope", n => { DefaultPostNotificationScope = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_defaultPostNotificationScope>(); } },
                 { "defaultPostPlaceholderText", n => { DefaultPostPlaceholderText = n.GetStringValue(); } },
+                { "defaultPostSummaryWithoutAccount", n => { DefaultPostSummaryWithoutAccount = n.GetBoolValue(); } },
                 { "defaultPostVisibility", n => { DefaultPostVisibility = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_defaultPostVisibility>(); } },
                 { "dynamicGroupRuleSet", n => { DynamicGroupRuleSet = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_dynamicGroupRuleSet>(global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_dynamicGroupRuleSet.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dynamicGroupStatus", n => { DynamicGroupStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_dynamicGroupStatus>(); } },
@@ -223,6 +226,7 @@ namespace Fegmm.ChurchTools.Publicgroups.Item.Token
             writer.WriteBoolValue("defaultPostCommentsActive", DefaultPostCommentsActive);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_defaultPostNotificationScope>("defaultPostNotificationScope", DefaultPostNotificationScope);
             writer.WriteStringValue("defaultPostPlaceholderText", DefaultPostPlaceholderText);
+            writer.WriteBoolValue("defaultPostSummaryWithoutAccount", DefaultPostSummaryWithoutAccount);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_defaultPostVisibility>("defaultPostVisibility", DefaultPostVisibility);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_dynamicGroupRuleSet>("dynamicGroupRuleSet", DynamicGroupRuleSet);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Publicgroups.Item.Token.TokenPostResponse_dataMember1_group_settings_dynamicGroupStatus>("dynamicGroupStatus", DynamicGroupStatus);

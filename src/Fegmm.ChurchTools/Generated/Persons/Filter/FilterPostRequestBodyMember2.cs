@@ -21,6 +21,22 @@ namespace Fegmm.ChurchTools.Persons.Filter
 #else
         public List<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_children> Children { get; set; }
 #endif
+        /// <summary>User-authored note explaining why the condition is used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>User-authored name for the condition or block.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Label { get; set; }
+#nullable restore
+#else
+        public string Label { get; set; }
+#endif
         /// <summary>The operator property</summary>
         public global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_operator? Operator { get; set; }
         /// <summary>
@@ -42,6 +58,8 @@ namespace Fegmm.ChurchTools.Persons.Filter
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "children", n => { Children = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_children>(global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_children.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "label", n => { Label = n.GetStringValue(); } },
                 { "operator", n => { Operator = n.GetEnumValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_operator>(); } },
             };
         }
@@ -53,6 +71,8 @@ namespace Fegmm.ChurchTools.Persons.Filter
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_children>("children", Children);
+            writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("label", Label);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember2_operator>("operator", Operator);
         }
     }

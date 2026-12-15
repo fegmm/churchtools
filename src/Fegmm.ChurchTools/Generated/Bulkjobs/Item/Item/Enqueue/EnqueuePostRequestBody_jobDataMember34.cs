@@ -32,7 +32,7 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue
 #else
         public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Enqueue.EnqueuePostRequestBody_jobDataMember34_fields Fields { get; set; }
 #endif
-        /// <summary>Target group ID; must be a JSON integer before action validation starts.</summary>
+        /// <summary>Target group ID.</summary>
         public int? GroupId { get; set; }
         /// <summary>Notify leaders; execution defaults to true.</summary>
         public bool? InformLeader { get; set; }

@@ -58,6 +58,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item
         public int? Id { get; set; }
         /// <summary>Whether the field is enabled for normal use.</summary>
         public bool? IsActive { get; set; }
+        /// <summary>Uses a person text, textarea or number field for automatic duplicate detection. Equal nonempty values in any configured field match regardless of names or differences in other fields. Missing or differing values do not prevent matches based on similar names.</summary>
+        public bool? IsAvailableInDuplicateMerge { get; set; }
         /// <summary>Whether routines may use this field.</summary>
         public bool? IsAvailableInRoutines { get; set; }
         /// <summary>Whether the field is marked as basic information; current updates reset it to false.</summary>
@@ -137,6 +139,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item
         public WithFieldPutResponse_data_dbField()
         {
             AdditionalData = new Dictionary<string, object>();
+            IsAvailableInDuplicateMerge = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -165,6 +168,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item
                 { "hideInFrontend", n => { HideInFrontend = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isAvailableInDuplicateMerge", n => { IsAvailableInDuplicateMerge = n.GetBoolValue(); } },
                 { "isAvailableInRoutines", n => { IsAvailableInRoutines = n.GetBoolValue(); } },
                 { "isBasicInfo", n => { IsBasicInfo = n.GetBoolValue(); } },
                 { "isNewPersonField", n => { IsNewPersonField = n.GetBoolValue(); } },
@@ -200,6 +204,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Memberfields.Person.Item
             writer.WriteBoolValue("hideInFrontend", HideInFrontend);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isAvailableInDuplicateMerge", IsAvailableInDuplicateMerge);
             writer.WriteBoolValue("isAvailableInRoutines", IsAvailableInRoutines);
             writer.WriteBoolValue("isBasicInfo", IsBasicInfo);
             writer.WriteBoolValue("isNewPersonField", IsNewPersonField);

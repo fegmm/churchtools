@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Permissions.Locked
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Whether the current person belongs to the installation’s authorized contact-person list. This is distinct from permission-administration rights.</summary>
         public bool? IsCurrentUserAuthorizedPerson { get; set; }
-        /// <summary>All stored locks ordered by authId and dataId, including any locks for inactive or obsolete definitions.</summary>
+        /// <summary>Stored locks ordered by authId and dataId. When groupId is supplied, only locks for the two group-post creation permissions are returned. Otherwise includes locks for inactive or obsolete definitions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse_data_permissions>? Permissions { get; set; }

@@ -84,7 +84,7 @@ namespace Fegmm.ChurchTools.Config
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Config.ConfigResponse>(requestInfo, global::Fegmm.ChurchTools.Config.ConfigResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Change the ChurchTools-Config
+        /// Updating only `person_duplicate_name_matching_enabled` requires &quot;edit masterdata&quot; permission in `churchdb`.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -129,7 +129,7 @@ namespace Fegmm.ChurchTools.Config
             return requestInfo;
         }
         /// <summary>
-        /// Change the ChurchTools-Config
+        /// Updating only `person_duplicate_name_matching_enabled` requires &quot;edit masterdata&quot; permission in `churchdb`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -21,6 +21,7 @@ using Fegmm.ChurchTools.Dbfields;
 using Fegmm.ChurchTools.Dbfieldtypes;
 using Fegmm.ChurchTools.Departments;
 using Fegmm.ChurchTools.Domainobjects;
+using Fegmm.ChurchTools.DonationReceiptAccess;
 using Fegmm.ChurchTools.Dynamicgroups;
 using Fegmm.ChurchTools.Emails;
 using Fegmm.ChurchTools.Evangelischetermine;
@@ -225,6 +226,11 @@ namespace Fegmm.ChurchTools
         public global::Fegmm.ChurchTools.Domainobjects.DomainobjectsRequestBuilder Domainobjects
         {
             get => new global::Fegmm.ChurchTools.Domainobjects.DomainobjectsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The donationReceiptAccess property</summary>
+        public global::Fegmm.ChurchTools.DonationReceiptAccess.DonationReceiptAccessRequestBuilder DonationReceiptAccess
+        {
+            get => new global::Fegmm.ChurchTools.DonationReceiptAccess.DonationReceiptAccessRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The dynamicgroups property</summary>
         public global::Fegmm.ChurchTools.Dynamicgroups.DynamicgroupsRequestBuilder Dynamicgroups

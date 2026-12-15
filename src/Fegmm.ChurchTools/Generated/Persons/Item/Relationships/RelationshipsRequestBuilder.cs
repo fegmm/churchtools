@@ -106,7 +106,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new relationship between the specified person and another person.
+        /// Create a new relationship between the specified person and another person. `otherPersonId` must differ from the path parameter `personId`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -133,7 +133,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new relationship between the specified person and another person.
+        /// Create a new relationship between the specified person and another person. `otherPersonId` must differ from the path parameter `personId`.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Persons.Item.Relationships.RelationshipsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -180,7 +180,7 @@ namespace Fegmm.ChurchTools.Persons.Item.Relationships
             return requestInfo;
         }
         /// <summary>
-        /// Create a new relationship between the specified person and another person.
+        /// Create a new relationship between the specified person and another person. `otherPersonId` must differ from the path parameter `personId`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

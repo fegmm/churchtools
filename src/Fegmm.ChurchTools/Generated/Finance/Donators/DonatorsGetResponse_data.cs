@@ -25,12 +25,32 @@ namespace Fegmm.ChurchTools.Finance.Donators
 #else
         public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated Deprecated { get; set; }
 #endif
+        /// <summary>Recipient access locked after three incorrect postcode attempts.</summary>
+        public bool? DonationReceiptAccessLocked { get; set; }
         /// <summary>Creation timestamp of the selected stored receipt, or null if no receipt exists.</summary>
         public DateTimeOffset? DonationReceiptCreatedDate { get; set; }
+        /// <summary>Signature approval captured when the stored receipt was generated.</summary>
+        public bool? DonationReceiptEmailApproved { get; set; }
+        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        public DateTimeOffset? DonationReceiptPaperDeliveryDate { get; set; }
+        /// <summary>Address used for the latest email dispatch.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DonationReceiptRecipientEmail { get; set; }
+#nullable restore
+#else
+        public string DonationReceiptRecipientEmail { get; set; }
+#endif
+        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        public DateTimeOffset? DonationReceiptRetrievedDate { get; set; }
+        /// <summary>A timestamp in Zulu time format, e.g. &apos;2022-10-19T12:00:00Z&apos;</summary>
+        public DateTimeOffset? DonationReceiptSentDate { get; set; }
         /// <summary>Indicator if all necessary data for a donation receipt is available.</summary>
         public bool? HasAllDonatorData { get; set; }
         /// <summary>Indicator if a donation receipt is available.</summary>
         public bool? HasDonationReceipt { get; set; }
+        /// <summary>At least one donor in this household currently has a valid email address.</summary>
+        public bool? HasDonationReceiptEmail { get; set; }
         /// <summary>Presence of first name, last name, street, postcode and city for the single donor or, for a pair, the person with the smaller ID. These are presence flags, not validated addresses.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,9 +109,16 @@ namespace Fegmm.ChurchTools.Finance.Donators
             {
                 { "count", n => { Count = n.GetIntValue(); } },
                 { "@deprecated", n => { Deprecated = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated.CreateFromDiscriminatorValue); } },
+                { "donationReceiptAccessLocked", n => { DonationReceiptAccessLocked = n.GetBoolValue(); } },
                 { "donationReceiptCreatedDate", n => { DonationReceiptCreatedDate = n.GetDateTimeOffsetValue(); } },
+                { "donationReceiptEmailApproved", n => { DonationReceiptEmailApproved = n.GetBoolValue(); } },
+                { "donationReceiptPaperDeliveryDate", n => { DonationReceiptPaperDeliveryDate = n.GetDateTimeOffsetValue(); } },
+                { "donationReceiptRecipientEmail", n => { DonationReceiptRecipientEmail = n.GetStringValue(); } },
+                { "donationReceiptRetrievedDate", n => { DonationReceiptRetrievedDate = n.GetDateTimeOffsetValue(); } },
+                { "donationReceiptSentDate", n => { DonationReceiptSentDate = n.GetDateTimeOffsetValue(); } },
                 { "hasAllDonatorData", n => { HasAllDonatorData = n.GetBoolValue(); } },
                 { "hasDonationReceipt", n => { HasDonationReceipt = n.GetBoolValue(); } },
+                { "hasDonationReceiptEmail", n => { HasDonationReceiptEmail = n.GetBoolValue(); } },
                 { "hasDonatorData", n => { HasDonatorData = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData.CreateFromDiscriminatorValue); } },
                 { "isDonationReceiptOutdated", n => { IsDonationReceiptOutdated = n.GetBoolValue(); } },
                 { "lastDonationAmount", n => { LastDonationAmount = n.GetIntValue(); } },
@@ -112,9 +139,16 @@ namespace Fegmm.ChurchTools.Finance.Donators
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("count", Count);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_Deprecated>("@deprecated", Deprecated);
+            writer.WriteBoolValue("donationReceiptAccessLocked", DonationReceiptAccessLocked);
             writer.WriteDateTimeOffsetValue("donationReceiptCreatedDate", DonationReceiptCreatedDate);
+            writer.WriteBoolValue("donationReceiptEmailApproved", DonationReceiptEmailApproved);
+            writer.WriteDateTimeOffsetValue("donationReceiptPaperDeliveryDate", DonationReceiptPaperDeliveryDate);
+            writer.WriteStringValue("donationReceiptRecipientEmail", DonationReceiptRecipientEmail);
+            writer.WriteDateTimeOffsetValue("donationReceiptRetrievedDate", DonationReceiptRetrievedDate);
+            writer.WriteDateTimeOffsetValue("donationReceiptSentDate", DonationReceiptSentDate);
             writer.WriteBoolValue("hasAllDonatorData", HasAllDonatorData);
             writer.WriteBoolValue("hasDonationReceipt", HasDonationReceipt);
+            writer.WriteBoolValue("hasDonationReceiptEmail", HasDonationReceiptEmail);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData>("hasDonatorData", HasDonatorData);
             writer.WriteBoolValue("isDonationReceiptOutdated", IsDonationReceiptOutdated);
             writer.WriteIntValue("lastDonationAmount", LastDonationAmount);

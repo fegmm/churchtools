@@ -96,7 +96,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", pathParameters)
+        public TransactionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids%5B%5D*,cost_center_ids%5B%5D*,created_pid*,donator_ids%5B%5D*,end_date*,exclude_ids%5B%5D*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids%5B%5D*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", pathParameters)
         {
         }
         /// <summary>
@@ -104,7 +104,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", rawUrl)
+        public TransactionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/transactions{?account_ids%5B%5D*,cost_center_ids%5B%5D*,created_pid*,donator_ids%5B%5D*,end_date*,exclude_ids%5B%5D*,exclude_paybacks*,exclude_stornos*,ignoreDonationConstraint*,include%5B%5D*,include_ids%5B%5D*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", rawUrl)
         {
         }
         /// <summary>
@@ -290,7 +290,7 @@ namespace Fegmm.ChurchTools.Finance.Transactions
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Finance.Transactions.TransactionsRequestBuilder.TransactionsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/transactions?accounting_period_id={accounting_period_id}{&account_ids*,cost_center_ids*,created_pid*,donator_ids*,end_date*,exclude_ids*,exclude_paybacks*,exclude_stornos*,include%5B%5D*,include_ids*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, "{+baseurl}/finance/transactions?accounting_period_id={accounting_period_id}{&account_ids%5B%5D*,cost_center_ids%5B%5D*,created_pid*,donator_ids%5B%5D*,end_date*,exclude_ids%5B%5D*,exclude_paybacks*,exclude_stornos*,include%5B%5D*,include_ids%5B%5D*,is_donation*,is_immutable*,is_income*,is_waiver_of_reimbursement_of_expenses*,limit*,order_by*,order_direction*,page*,query*,start_date*}", PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
@@ -357,11 +357,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Filter by account/contra account. All transactions match, where either account or contra account is in the list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("account_ids")]
+            [QueryParameter("account_ids%5B%5D")]
             public int?[]? AccountIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("account_ids")]
+            [QueryParameter("account_ids%5B%5D")]
             public int?[] AccountIds { get; set; }
 #endif
             /// <summary>ID of accounting period to get master data for</summary>
@@ -370,11 +370,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Filter by cost centers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("cost_center_ids")]
+            [QueryParameter("cost_center_ids%5B%5D")]
             public int?[]? CostCenterIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("cost_center_ids")]
+            [QueryParameter("cost_center_ids%5B%5D")]
             public int?[] CostCenterIds { get; set; }
 #endif
             /// <summary>Filter by person ID. Get all transactions the person has created. But only show those the user can see.</summary>
@@ -383,11 +383,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Person IDs matching either donor or spouse, including the original donation referenced by a cancellation booking. Subject to the donor-filter permission described above.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("donator_ids")]
+            [QueryParameter("donator_ids%5B%5D")]
             public int?[]? DonatorIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("donator_ids")]
+            [QueryParameter("donator_ids%5B%5D")]
             public int?[] DonatorIds { get; set; }
 #endif
             /// <summary>Inclusive upper bound for documentDate.</summary>
@@ -396,11 +396,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Filter by ids to exclude.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("exclude_ids")]
+            [QueryParameter("exclude_ids%5B%5D")]
             public int?[]? ExcludeIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("exclude_ids")]
+            [QueryParameter("exclude_ids%5B%5D")]
             public int?[] ExcludeIds { get; set; }
 #endif
             /// <summary>Exclude donor-linked bookings debiting a donation account and crediting a non-donation account (donation repayments).</summary>
@@ -433,11 +433,11 @@ namespace Fegmm.ChurchTools.Finance.Transactions
             /// <summary>Filter by ids to include.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("include_ids")]
+            [QueryParameter("include_ids%5B%5D")]
             public int?[]? IncludeIds { get; set; }
 #nullable restore
 #else
-            [QueryParameter("include_ids")]
+            [QueryParameter("include_ids%5B%5D")]
             public int?[] IncludeIds { get; set; }
 #endif
             /// <summary>Currently, either true or false selects bookings with a positive donor ID. Omit this parameter to include both donations and other bookings.</summary>

@@ -12,14 +12,6 @@ namespace Fegmm.ChurchTools.Persons.Filter
     public partial class FilterPostRequestBodyMember3_data : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>The groupId property</summary>
-        public int? GroupId { get; set; }
-        /// <summary>The groupMemberStatus property</summary>
-        public global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data_groupMemberStatus? GroupMemberStatus { get; set; }
-        /// <summary>The groupTypeId property</summary>
-        public int? GroupTypeId { get; set; }
-        /// <summary>The groupTypeRoleId property</summary>
-        public int? GroupTypeRoleId { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -38,10 +30,6 @@ namespace Fegmm.ChurchTools.Persons.Filter
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "groupId", n => { GroupId = n.GetIntValue(); } },
-                { "groupMemberStatus", n => { GroupMemberStatus = n.GetEnumValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data_groupMemberStatus>(); } },
-                { "groupTypeId", n => { GroupTypeId = n.GetIntValue(); } },
-                { "groupTypeRoleId", n => { GroupTypeRoleId = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -51,10 +39,6 @@ namespace Fegmm.ChurchTools.Persons.Filter
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("groupId", GroupId);
-            writer.WriteEnumValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data_groupMemberStatus>("groupMemberStatus", GroupMemberStatus);
-            writer.WriteIntValue("groupTypeId", GroupTypeId);
-            writer.WriteIntValue("groupTypeRoleId", GroupTypeRoleId);
         }
     }
 }

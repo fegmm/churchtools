@@ -71,8 +71,9 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #else
         public global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_meta Meta { get; set; }
 #endif
-        /// <summary>The minimumAge property</summary>
-        public int? MinimumAge { get; set; }
+        /// <summary>Use `config.privacy_policy_minimum_age` instead.</summary>
+        [Obsolete("")]
+        public int? MinimumAge { get; private set; }
         /// <summary>Shows the registration entry point and permits numeric-ID public reads.</summary>
         public bool? ShowButton { get; set; }
         /// <summary>Administrators only. Status assigned to newly created persons.</summary>
@@ -162,7 +163,6 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
             writer.WriteBoolValue("isActive", IsActive);
             writer.WriteBoolValue("isComplete", IsComplete);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Registrationconfig.Item.RegistrationconfigGetResponse_data_meta>("meta", Meta);
-            writer.WriteIntValue("minimumAge", MinimumAge);
             writer.WriteBoolValue("showButton", ShowButton);
             writer.WriteIntValue("statusId", StatusId);
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);

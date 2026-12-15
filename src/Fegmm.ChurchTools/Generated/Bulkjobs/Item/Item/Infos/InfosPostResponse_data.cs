@@ -8,14 +8,14 @@ using System;
 namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos
 {
     /// <summary>
-    /// Permission-preview result. Targets without permission are omitted.
+    /// Read-only action preview. Inaccessible or deleted targets are omitted.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InfosPostResponse_data : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Allowed IDs in original order, with duplicates retained and native bulk IDs cast to integers.</summary>
+        /// <summary>Allowed IDs in original order, with duplicates retained and identifiers normalized by the selected action.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AllowedDomainObjectIdentifiers { get; set; }
@@ -23,6 +23,16 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos
 #else
         public List<string> AllowedDomainObjectIdentifiers { get; set; }
 #endif
+        /// <summary>Request field paths that must be supplied before checking targets.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? MissingInput { get; set; }
+#nullable restore
+#else
+        public List<string> MissingInput { get; set; }
+#endif
+        /// <summary>Missing input takes precedence; allowed requires at least one checked target.</summary>
+        public global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos.InfosPostResponse_data_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos.InfosPostResponse_data"/> and sets the default values.
         /// </summary>
@@ -49,6 +59,8 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "allowedDomainObjectIdentifiers", n => { AllowedDomainObjectIdentifiers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "missingInput", n => { MissingInput = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos.InfosPostResponse_data_status>(); } },
             };
         }
         /// <summary>
@@ -59,6 +71,8 @@ namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("allowedDomainObjectIdentifiers", AllowedDomainObjectIdentifiers);
+            writer.WriteCollectionOfPrimitiveValues<string>("missingInput", MissingInput);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos.InfosPostResponse_data_status>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

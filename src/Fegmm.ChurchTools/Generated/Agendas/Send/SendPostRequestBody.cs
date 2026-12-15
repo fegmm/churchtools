@@ -25,7 +25,28 @@ namespace Fegmm.ChurchTools.Agendas.Send
 #else
         public string Body { get; set; }
 #endif
-        /// <summary>Events used to resolve participating recipients and message links. Every supplied event must exist. Events are not required to share an agenda.</summary>
+        /// <summary>Intended recipient count confirmed by the sender, excluding a sender-only copy. If the count no longer matches the deliverable recipients, nothing is queued.</summary>
+        public int? ConfirmedDispatchRecipientCount { get; set; }
+        /// <summary>IDs of the deliverable recipients shown to the sender, excluding a sender-only copy. If the set changes, nothing is queued.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? ConfirmedDispatchRecipientIds { get; set; }
+#nullable restore
+#else
+        public List<int?> ConfirmedDispatchRecipientIds { get; set; }
+#endif
+        /// <summary>Confirmation token returned by the event email preview. If the deliverable intended recipients change, nothing is queued, even when their count stays the same.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ConfirmedDispatchRecipientToken { get; set; }
+#nullable restore
+#else
+        public string ConfirmedDispatchRecipientToken { get; set; }
+#endif
+        /// <summary>Ignored. Event emails do not include a dispatch notice.</summary>
+        [Obsolete("")]
+        public bool? DispatchNotice { get; set; }
+        /// <summary>Events used to resolve participating recipients and message links. Every supplied event must be visible to the sender. Events are not required to share an agenda.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? EventIds { get; set; }
@@ -88,6 +109,10 @@ namespace Fegmm.ChurchTools.Agendas.Send
             {
                 { "appendAgendaButton", n => { AppendAgendaButton = n.GetBoolValue(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
+                { "confirmedDispatchRecipientCount", n => { ConfirmedDispatchRecipientCount = n.GetIntValue(); } },
+                { "confirmedDispatchRecipientIds", n => { ConfirmedDispatchRecipientIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "confirmedDispatchRecipientToken", n => { ConfirmedDispatchRecipientToken = n.GetStringValue(); } },
+                { "dispatchNotice", n => { DispatchNotice = n.GetBoolValue(); } },
                 { "eventIds", n => { EventIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "files", n => { Files = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "recipients", n => { Recipients = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
@@ -104,6 +129,10 @@ namespace Fegmm.ChurchTools.Agendas.Send
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("appendAgendaButton", AppendAgendaButton);
             writer.WriteStringValue("body", Body);
+            writer.WriteIntValue("confirmedDispatchRecipientCount", ConfirmedDispatchRecipientCount);
+            writer.WriteCollectionOfPrimitiveValues<int?>("confirmedDispatchRecipientIds", ConfirmedDispatchRecipientIds);
+            writer.WriteStringValue("confirmedDispatchRecipientToken", ConfirmedDispatchRecipientToken);
+            writer.WriteBoolValue("dispatchNotice", DispatchNotice);
             writer.WriteCollectionOfPrimitiveValues<int?>("eventIds", EventIds);
             writer.WriteCollectionOfPrimitiveValues<int?>("files", Files);
             writer.WriteCollectionOfPrimitiveValues<int?>("recipients", Recipients);

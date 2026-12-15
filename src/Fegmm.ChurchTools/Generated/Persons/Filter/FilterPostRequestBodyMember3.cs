@@ -22,6 +22,22 @@ namespace Fegmm.ChurchTools.Persons.Filter
 #else
         public global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data Data { get; set; }
 #endif
+        /// <summary>User-authored note explaining why the condition is used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
+        /// <summary>User-authored name for the condition or block.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Label { get; set; }
+#nullable restore
+#else
+        public string Label { get; set; }
+#endif
         /// <summary>The quantifier property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,7 +54,7 @@ namespace Fegmm.ChurchTools.Persons.Filter
 #else
         public string Traversal { get; set; }
 #endif
-        /// <summary>Optional ProbeExpression evaluated against each membership.</summary>
+        /// <summary>Optional group-domain ProbeExpression.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_where? Where { get; set; }
@@ -72,6 +88,8 @@ namespace Fegmm.ChurchTools.Persons.Filter
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data>(global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data.CreateFromDiscriminatorValue); } },
+                { "description", n => { Description = n.GetStringValue(); } },
+                { "label", n => { Label = n.GetStringValue(); } },
                 { "quantifier", n => { Quantifier = n.GetStringValue(); } },
                 { "traversal", n => { Traversal = n.GetStringValue(); } },
                 { "where", n => { Where = n.GetObjectValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_where>(global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_where.CreateFromDiscriminatorValue); } },
@@ -85,6 +103,8 @@ namespace Fegmm.ChurchTools.Persons.Filter
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_data>("data", Data);
+            writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("label", Label);
             writer.WriteStringValue("quantifier", Quantifier);
             writer.WriteStringValue("traversal", Traversal);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Persons.Filter.FilterPostRequestBodyMember3_where>("where", Where);

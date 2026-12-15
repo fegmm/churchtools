@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Bulkjobs.Item.Item.Infos
 {
     /// <summary>
-    /// Context for action-based operations. Membership actions commonly require `groupId`.
+    /// Optional configuration context. Concrete membership validation and permissions always use the selected membership&apos;s actual group.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InfosPostRequestBody_actionContext : IAdditionalDataHolder, IParsable

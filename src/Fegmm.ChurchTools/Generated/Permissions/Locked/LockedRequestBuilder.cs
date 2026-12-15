@@ -21,7 +21,7 @@ namespace Fegmm.ChurchTools.Permissions.Locked
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LockedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/locked", pathParameters)
+        public LockedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/locked{?groupId*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,52 +29,56 @@ namespace Fegmm.ChurchTools.Permissions.Locked
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LockedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/locked", rawUrl)
+        public LockedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/permissions/locked{?groupId*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists all stored permission locks, ordered by permission ID and selection ID. Requires administer persons in churchcore, but the caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
+        /// Lists all stored permission locks, ordered by permission ID and selection ID. Without groupId, requires &quot;administer persons&quot; in churchcore. With groupId, returns only locks for group-post creation permissions (10130 and 10131); callers may instead have &quot;+admin posts&quot;, &quot;edit group&quot;, or &quot;edit groups of grouptype&quot; for that group. The group-type permission does not apply to hidden groups. The caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Locked.Locked400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Permissions.Locked.Locked403Error">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse?> GetAsLockedGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse?> GetAsLockedGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse> GetAsLockedGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse> GetAsLockedGetResponseAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Permissions.Locked.Locked400Error.CreateFromDiscriminatorValue },
                 { "403", global::Fegmm.ChurchTools.Permissions.Locked.Locked403Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Locked.LockedGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all stored permission locks, ordered by permission ID and selection ID. Requires administer persons in churchcore, but the caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
+        /// Lists all stored permission locks, ordered by permission ID and selection ID. Without groupId, requires &quot;administer persons&quot; in churchcore. With groupId, returns only locks for group-post creation permissions (10130 and 10131); callers may instead have &quot;+admin posts&quot;, &quot;edit group&quot;, or &quot;edit groups of grouptype&quot; for that group. The group-type permission does not apply to hidden groups. The caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Permissions.Locked.Locked400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Permissions.Locked.Locked403Error">When receiving a 403 status code</exception>
         [Obsolete("This method is obsolete. Use GetAsLockedGetResponseAsync instead.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse?> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse> GetAsync(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Permissions.Locked.Locked400Error.CreateFromDiscriminatorValue },
                 { "403", global::Fegmm.ChurchTools.Permissions.Locked.Locked403Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
@@ -135,17 +139,17 @@ namespace Fegmm.ChurchTools.Permissions.Locked
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse>(requestInfo, global::Fegmm.ChurchTools.Permissions.Locked.LockedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists all stored permission locks, ordered by permission ID and selection ID. Requires administer persons in churchcore, but the caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
+        /// Lists all stored permission locks, ordered by permission ID and selection ID. Without groupId, requires &quot;administer persons&quot; in churchcore. With groupId, returns only locks for group-post creation permissions (10130 and 10131); callers may instead have &quot;+admin posts&quot;, &quot;edit group&quot;, or &quot;edit groups of grouptype&quot; for that group. The group-type permission does not apply to hidden groups. The caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -185,11 +189,21 @@ namespace Fegmm.ChurchTools.Permissions.Locked
             return new global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Lists all stored permission locks, ordered by permission ID and selection ID. Without groupId, requires &quot;administer persons&quot; in churchcore. With groupId, returns only locks for group-post creation permissions (10130 and 10131); callers may instead have &quot;+admin posts&quot;, &quot;edit group&quot;, or &quot;edit groups of grouptype&quot; for that group. The group-type permission does not apply to hidden groups. The caller need not be an authorized contact person. A lock restricts assigning or removing the selected permission across assignment domains; it does not revoke existing grants or disable their use. Only authorized persons may change locked assignments. Locks can refer to global or group-internal permission keys. The response includes whether the current person is on the installation’s authorized-person list. Stored locks are returned without filtering inactive/obsolete definitions, and the result is not paginated.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class LockedRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Restrict the result and authorization check to group-post permissions.</summary>
+            [QueryParameter("groupId")]
+            public int? GroupId { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class LockedRequestBuilderGetRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class LockedRequestBuilderGetRequestConfiguration : RequestConfiguration<global::Fegmm.ChurchTools.Permissions.Locked.LockedRequestBuilder.LockedRequestBuilderGetQueryParameters>
         {
         }
         /// <summary>

@@ -21,6 +21,8 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
         public DateTimeOffset? EndDate { get; set; }
         /// <summary>True when title is replaced by the translated unknown-appointment label.</summary>
         public bool? IsAnonymized { get; set; }
+        /// <summary>Number of resource units reserved by the conflicting booking.</summary>
+        public int? Quantity { get; set; }
         /// <summary>The startDate property</summary>
         public DateTimeOffset? StartDate { get; set; }
         /// <summary>Booking status: 1 = pending approval, 2 = approved, 3 = rejected. Rejected bookings are excluded from conflict checks.</summary>
@@ -61,6 +63,7 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
                 { "bookingId", n => { BookingId = n.GetIntValue(); } },
                 { "endDate", n => { EndDate = n.GetDateTimeOffsetValue(); } },
                 { "isAnonymized", n => { IsAnonymized = n.GetBoolValue(); } },
+                { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
                 { "statusId", n => { StatusId = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -76,6 +79,7 @@ namespace Fegmm.ChurchTools.Bookings.Conflicts
             writer.WriteIntValue("bookingId", BookingId);
             writer.WriteDateTimeOffsetValue("endDate", EndDate);
             writer.WriteBoolValue("isAnonymized", IsAnonymized);
+            writer.WriteIntValue("quantity", Quantity);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteIntValue("statusId", StatusId);
             writer.WriteStringValue("title", Title);

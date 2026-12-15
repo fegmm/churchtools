@@ -60,6 +60,14 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
         public int? Id { get; set; }
         /// <summary>The isPublished property</summary>
         public bool? IsPublished { get; set; }
+        /// <summary>Church or campus profile GUIDs assigned to this network profile.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<Guid?>? MemberProfileGuids { get; set; }
+#nullable restore
+#else
+        public List<Guid?> MemberProfileGuids { get; set; }
+#endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -189,6 +197,7 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
                 { "groups", n => { Groups = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "isPublished", n => { IsPublished = n.GetBoolValue(); } },
+                { "memberProfileGuids", n => { MemberProfileGuids = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "services", n => { Services = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutRequestBody_services>(global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutRequestBody_services.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -220,6 +229,7 @@ namespace Fegmm.ChurchTools.Profiles.Campuses.Item
             writer.WriteCollectionOfPrimitiveValues<int?>("groups", Groups);
             writer.WriteIntValue("id", Id);
             writer.WriteBoolValue("isPublished", IsPublished);
+            writer.WriteCollectionOfPrimitiveValues<Guid?>("memberProfileGuids", MemberProfileGuids);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("phone", Phone);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Profiles.Campuses.Item.CampusesPutRequestBody_services>("services", Services);

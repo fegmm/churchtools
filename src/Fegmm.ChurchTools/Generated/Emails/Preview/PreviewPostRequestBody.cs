@@ -23,8 +23,18 @@ namespace Fegmm.ChurchTools.Emails.Preview
 #else
         public List<string> Content { get; set; }
 #endif
+        /// <summary>Render a dispatch notice for at least two intended recipients when the installation&apos;s marketing footer is disabled. Exclude sender-only copies from the count.</summary>
+        public int? DispatchNoticeRecipientCount { get; set; }
         /// <summary>Optional HTML template. All literal {{body}} tokens are replaced with the concatenated content before placeholders are resolved. If the template has no HTML file, content is used directly.</summary>
         public int? EmailTemplateId { get; set; }
+        /// <summary>Resolve event email recipients using the same visibility and email checks as an event send with a confirmed recipient count. Takes precedence over dispatchNoticeRecipientCount.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody_eventDispatchNotice? EventDispatchNotice { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody_eventDispatchNotice EventDispatchNotice { get; set; }
+#endif
         /// <summary>Optional visible group providing group and membership placeholders. Template access can also be granted through permission to view this group’s automatic emails.</summary>
         public int? GroupId { get; set; }
         /// <summary>ID of the person used to render person placeholders</summary>
@@ -65,7 +75,9 @@ namespace Fegmm.ChurchTools.Emails.Preview
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "content", n => { Content = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "dispatchNoticeRecipientCount", n => { DispatchNoticeRecipientCount = n.GetIntValue(); } },
                 { "emailTemplateId", n => { EmailTemplateId = n.GetIntValue(); } },
+                { "eventDispatchNotice", n => { EventDispatchNotice = n.GetObjectValue<global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody_eventDispatchNotice>(global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody_eventDispatchNotice.CreateFromDiscriminatorValue); } },
                 { "groupId", n => { GroupId = n.GetIntValue(); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
@@ -80,7 +92,9 @@ namespace Fegmm.ChurchTools.Emails.Preview
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("content", Content);
+            writer.WriteIntValue("dispatchNoticeRecipientCount", DispatchNoticeRecipientCount);
             writer.WriteIntValue("emailTemplateId", EmailTemplateId);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Emails.Preview.PreviewPostRequestBody_eventDispatchNotice>("eventDispatchNotice", EventDispatchNotice);
             writer.WriteIntValue("groupId", GroupId);
             writer.WriteIntValue("personId", PersonId);
             writer.WriteStringValue("subject", Subject);

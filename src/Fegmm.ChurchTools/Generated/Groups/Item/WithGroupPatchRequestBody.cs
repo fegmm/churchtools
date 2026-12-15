@@ -16,6 +16,8 @@ namespace Fegmm.ChurchTools.Groups.Item
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>ID of the appointment this group is linked to. Set to `null` to unlink the group. Omit `startDate` to keep the stored start date; `startDate: null` clears it.</summary>
         public int? AppointmentId { get; set; }
+        /// <summary>Whether to send this group&apos;s post summaries to people without a ChurchTools account. `null` inherits the installation default.</summary>
+        public bool? DefaultPostSummaryWithoutAccount { get; set; }
         /// <summary>The groupTypeId property</summary>
         public int? GroupTypeId { get; set; }
         /// <summary>Actual start of the appointment occurrence as a UTC timestamp, including the time. Required when linking to a repeating appointment or an appointment with additional dates, unless retaining an existing occurrence of the same appointment. For single appointments, omission or `null` selects their start automatically. To remove the link, set `appointmentId` to `null`.</summary>
@@ -54,6 +56,7 @@ namespace Fegmm.ChurchTools.Groups.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "appointmentId", n => { AppointmentId = n.GetIntValue(); } },
+                { "defaultPostSummaryWithoutAccount", n => { DefaultPostSummaryWithoutAccount = n.GetBoolValue(); } },
                 { "groupTypeId", n => { GroupTypeId = n.GetIntValue(); } },
                 { "startDate", n => { StartDate = n.GetDateTimeOffsetValue(); } },
                 { "statusesCountedTowardsSeats", n => { StatusesCountedTowardsSeats = n.GetCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats>()?.AsList(); } },
@@ -67,6 +70,7 @@ namespace Fegmm.ChurchTools.Groups.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("appointmentId", AppointmentId);
+            writer.WriteBoolValue("defaultPostSummaryWithoutAccount", DefaultPostSummaryWithoutAccount);
             writer.WriteIntValue("groupTypeId", GroupTypeId);
             writer.WriteDateTimeOffsetValue("startDate", StartDate);
             writer.WriteCollectionOfEnumValues<global::Fegmm.ChurchTools.Groups.Item.WithGroupPatchRequestBody_statusesCountedTowardsSeats>("statusesCountedTowardsSeats", StatusesCountedTowardsSeats);

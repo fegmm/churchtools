@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -39,6 +40,10 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
 #else
         public string DatevConsultantNumber { get; set; }
 #endif
+        /// <summary>The donationReceiptTaxOfficeConfirmedDate property</summary>
+        public Date? DonationReceiptTaxOfficeConfirmedDate { get; private set; }
+        /// <summary>Person who confirmed the tax-office notification.</summary>
+        public int? DonationReceiptTaxOfficeConfirmedPid { get; private set; }
         /// <summary>Optional valid email address. Use null or omit to clear it; an empty string is not accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -145,6 +150,8 @@ namespace Fegmm.ChurchTools.Finance.Masterdata
                 { "city", n => { City = n.GetStringValue(); } },
                 { "datevClientNumber", n => { DatevClientNumber = n.GetStringValue(); } },
                 { "datevConsultantNumber", n => { DatevConsultantNumber = n.GetStringValue(); } },
+                { "donationReceiptTaxOfficeConfirmedDate", n => { DonationReceiptTaxOfficeConfirmedDate = n.GetDateValue(); } },
+                { "donationReceiptTaxOfficeConfirmedPid", n => { DonationReceiptTaxOfficeConfirmedPid = n.GetIntValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eubpBusinessName", n => { EubpBusinessName = n.GetStringValue(); } },
                 { "eubpBusinessNumber", n => { EubpBusinessNumber = n.GetStringValue(); } },

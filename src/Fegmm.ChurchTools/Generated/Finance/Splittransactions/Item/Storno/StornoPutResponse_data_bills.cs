@@ -28,6 +28,8 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
+        /// <summary>Server classification of the receipt: true for an accepted electronic invoice (including warnings), false for an ordinary receipt, and null for legacy or unclassified receipts.</summary>
+        public bool? IsValidElectronicInvoice { get; private set; }
         /// <summary>The meta property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +76,7 @@ namespace Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno
                 { "accountingPeriodId", n => { AccountingPeriodId = n.GetIntValue(); } },
                 { "file", n => { File = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno.StornoPutResponse_data_bills_file>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno.StornoPutResponse_data_bills_file.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
+                { "isValidElectronicInvoice", n => { IsValidElectronicInvoice = n.GetBoolValue(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno.StornoPutResponse_data_bills_meta>(global::Fegmm.ChurchTools.Finance.Splittransactions.Item.Storno.StornoPutResponse_data_bills_meta.CreateFromDiscriminatorValue); } },
                 { "splitTransactionId", n => { SplitTransactionId = n.GetIntValue(); } },
                 { "submittedDate", n => { SubmittedDate = n.GetDateValue(); } },

@@ -32,6 +32,14 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
 #else
         public string DonationReceiptLetterTemplateId { get; set; }
 #endif
+        /// <summary>Limit creation to these donor households in the period. An empty selection never queues the entire period.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DonatorCoupleIds { get; set; }
+#nullable restore
+#else
+        public List<string> DonatorCoupleIds { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Finance.Donators.Receipts.ReceiptsPostRequestBody"/> and sets the default values.
         /// </summary>
@@ -60,6 +68,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
                 { "accounting_period_id", n => { AccountingPeriodId = n.GetIntValue(); } },
                 { "donation_receipt_attachment_template_id", n => { DonationReceiptAttachmentTemplateId = n.GetStringValue(); } },
                 { "donation_receipt_letter_template_id", n => { DonationReceiptLetterTemplateId = n.GetStringValue(); } },
+                { "donator_couple_ids", n => { DonatorCoupleIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -72,6 +81,7 @@ namespace Fegmm.ChurchTools.Finance.Donators.Receipts
             writer.WriteIntValue("accounting_period_id", AccountingPeriodId);
             writer.WriteStringValue("donation_receipt_attachment_template_id", DonationReceiptAttachmentTemplateId);
             writer.WriteStringValue("donation_receipt_letter_template_id", DonationReceiptLetterTemplateId);
+            writer.WriteCollectionOfPrimitiveValues<string>("donator_couple_ids", DonatorCoupleIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

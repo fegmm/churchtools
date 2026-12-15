@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Permissions.AssignmentTargets
 {
     /// <summary>
-    /// Returned when statistics, authorization filtering or permission-count ordering is requested
+    /// Returned when statistics, cleanup or authorization filtering, or permission-count ordering is requested
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AssignmentTargetsGetResponse_meta_counts : IAdditionalDataHolder, IParsable

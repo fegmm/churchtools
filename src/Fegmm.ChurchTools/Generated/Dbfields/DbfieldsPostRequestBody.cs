@@ -21,6 +21,8 @@ namespace Fegmm.ChurchTools.Dbfields
         public global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode? FieldCategoryInternCode { get; set; }
         /// <summary>Whether the field is enabled for normal use.</summary>
         public bool? IsActive { get; set; }
+        /// <summary>Enables automatic duplicate detection using this field. May only be enabled for person fields of type text, textarea or number. Defaults to false on creation; updates preserve the existing setting when omitted.</summary>
+        public bool? IsAvailableInDuplicateMerge { get; set; }
         /// <summary>Whether routines may use this field.</summary>
         public bool? IsAvailableInRoutines { get; set; }
         /// <summary>Whether the field is available on new-person forms; primarily relevant to person categories.</summary>
@@ -86,6 +88,7 @@ namespace Fegmm.ChurchTools.Dbfields
                 { "deleteOnArchive", n => { DeleteOnArchive = n.GetBoolValue(); } },
                 { "fieldCategoryInternCode", n => { FieldCategoryInternCode = n.GetEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode>(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
+                { "isAvailableInDuplicateMerge", n => { IsAvailableInDuplicateMerge = n.GetBoolValue(); } },
                 { "isAvailableInRoutines", n => { IsAvailableInRoutines = n.GetBoolValue(); } },
                 { "isNewPersonField", n => { IsNewPersonField = n.GetBoolValue(); } },
                 { "length", n => { Length = n.GetIntValue(); } },
@@ -107,6 +110,7 @@ namespace Fegmm.ChurchTools.Dbfields
             writer.WriteBoolValue("deleteOnArchive", DeleteOnArchive);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Dbfields.DbfieldsPostRequestBody_fieldCategoryInternCode>("fieldCategoryInternCode", FieldCategoryInternCode);
             writer.WriteBoolValue("isActive", IsActive);
+            writer.WriteBoolValue("isAvailableInDuplicateMerge", IsAvailableInDuplicateMerge);
             writer.WriteBoolValue("isAvailableInRoutines", IsAvailableInRoutines);
             writer.WriteBoolValue("isNewPersonField", IsNewPersonField);
             writer.WriteIntValue("length", Length);

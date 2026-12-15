@@ -40,7 +40,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DonatorsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*}", pathParameters)
+        public DonatorsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*,receipt_filter*}", pathParameters)
         {
         }
         /// <summary>
@@ -48,11 +48,11 @@ namespace Fegmm.ChurchTools.Finance.Donators
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DonatorsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*}", rawUrl)
+        public DonatorsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/finance/donators?accounting_period_id={accounting_period_id}{&limit*,only_incomplete*,order_by*,order_direction*,page*,query*,receipt_filter*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. Receipt counts are independent of the active receipt filter and page.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. Receipt counts are independent of the active receipt filter and page.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -103,7 +103,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse>(requestInfo, global::Fegmm.ChurchTools.Finance.Donators.DonatorsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. Receipt counts are independent of the active receipt filter and page.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -131,7 +131,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             return new global::Fegmm.ChurchTools.Finance.Donators.DonatorsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. meta.incompleteCount counts incomplete households after applying the current filters, before pagination. Ordering has no additional tie-breaker.
+        /// Returns paginated donation/payback aggregates for one accounting period. Both accounts of each contributing transaction must be visible in the period. Requires explicit view or edit access to the complete accounting period; group-only access is insufficient. Completeness and name search use the single donor or the lower-ID person of a pair. Receipt counts are independent of the active receipt filter and page.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DonatorsRequestBuilderGetQueryParameters 
@@ -186,6 +186,20 @@ namespace Fegmm.ChurchTools.Finance.Donators
             [QueryParameter("query")]
             public string Query { get; set; }
 #endif
+            /// <summary>Filter households by missing address information or receipt delivery state. Sent includes retrieved email receipts.</summary>
+            [Obsolete("This property is deprecated, use ReceiptFilterAsGetReceiptFilterQueryParameterType instead")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("receipt_filter")]
+            public string? ReceiptFilter { get; set; }
+#nullable restore
+#else
+            [QueryParameter("receipt_filter")]
+            public string ReceiptFilter { get; set; }
+#endif
+            /// <summary>Filter households by missing address information or receipt delivery state. Sent includes retrieved email receipts.</summary>
+            [QueryParameter("receipt_filter")]
+            public global::Fegmm.ChurchTools.Finance.Donators.GetReceipt_filterQueryParameterType? ReceiptFilterAsGetReceiptFilterQueryParameterType { get; set; }
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

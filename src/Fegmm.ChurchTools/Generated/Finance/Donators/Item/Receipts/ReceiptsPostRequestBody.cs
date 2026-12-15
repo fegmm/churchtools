@@ -16,6 +16,22 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
         public int? AccountingPeriodId { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The donation_receipt_attachment_template_id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DonationReceiptAttachmentTemplateId { get; set; }
+#nullable restore
+#else
+        public string DonationReceiptAttachmentTemplateId { get; set; }
+#endif
+        /// <summary>The donation_receipt_letter_template_id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DonationReceiptLetterTemplateId { get; set; }
+#nullable restore
+#else
+        public string DonationReceiptLetterTemplateId { get; set; }
+#endif
         /// <summary>DRAFT creates temporary PDFs, ORIGINAL creates persistent files, and DUPLICATE marks a copy. On reads this parameter chooses watermarking, not which stored record is selected.</summary>
         public global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsPostRequestBody_type? Type { get; set; }
         /// <summary>
@@ -45,6 +61,8 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "accounting_period_id", n => { AccountingPeriodId = n.GetIntValue(); } },
+                { "donation_receipt_attachment_template_id", n => { DonationReceiptAttachmentTemplateId = n.GetStringValue(); } },
+                { "donation_receipt_letter_template_id", n => { DonationReceiptLetterTemplateId = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsPostRequestBody_type>(); } },
             };
         }
@@ -56,6 +74,8 @@ namespace Fegmm.ChurchTools.Finance.Donators.Item.Receipts
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("accounting_period_id", AccountingPeriodId);
+            writer.WriteStringValue("donation_receipt_attachment_template_id", DonationReceiptAttachmentTemplateId);
+            writer.WriteStringValue("donation_receipt_letter_template_id", DonationReceiptLetterTemplateId);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Finance.Donators.Item.Receipts.ReceiptsPostRequestBody_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }

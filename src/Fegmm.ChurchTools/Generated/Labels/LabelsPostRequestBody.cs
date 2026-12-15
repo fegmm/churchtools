@@ -16,7 +16,7 @@ namespace Fegmm.ChurchTools.Labels
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Combine selected visible spouses linked by relationship type 2 into one label. Their addresses need not match. Birthday sorting always disables this option.</summary>
         public bool? CombineSpouses { get; set; }
-        /// <summary>Selected person IDs. Prefer an array of integers; legacy comma-separated strings and a single integer are also accepted. Duplicate IDs do not duplicate labels. Empty selection yields no persons; nonexistent or invisible persons are omitted.</summary>
+        /// <summary>Selected person IDs. Send an array of integers, even for one person. Comma-separated strings and single integers are deprecated. Duplicate IDs do not duplicate labels. Empty selection yields no persons; nonexistent or invisible persons are omitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Labels.LabelsPostRequestBody.LabelsPostRequestBody_personIds? PersonIds { get; set; }
@@ -24,7 +24,7 @@ namespace Fegmm.ChurchTools.Labels
 #else
         public global::Fegmm.ChurchTools.Labels.LabelsPostRequestBody.LabelsPostRequestBody_personIds PersonIds { get; set; }
 #endif
-        /// <summary>name sorts by surname/given name; postal by country/postal code/street/name; birthday by month/day/year/name. Birthday sorting forces separate labels. Unrecognized values currently retain initial name order.</summary>
+        /// <summary>name sorts by surname/given name; postal by country/postal code/street/name; birthday by month/day/year/name. Birthday sorting forces separate labels.</summary>
         public global::Fegmm.ChurchTools.Labels.LabelsPostRequestBody_sortpolicy? Sortpolicy { get; set; }
         /// <summary>A4 sheet layout: Avery3475 has 24 labels (70×36 mm), Herma4425 has 10 (105×57 mm), Herma4677 has 21 (63.5×38.1 mm).</summary>
         public global::Fegmm.ChurchTools.Labels.LabelsPostRequestBody_type? Type { get; set; }
@@ -34,6 +34,7 @@ namespace Fegmm.ChurchTools.Labels
         public LabelsPostRequestBody()
         {
             AdditionalData = new Dictionary<string, object>();
+            CombineSpouses = false;
             Sortpolicy = global::Fegmm.ChurchTools.Labels.LabelsPostRequestBody_sortpolicy.Postal;
         }
         /// <summary>

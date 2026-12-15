@@ -20,6 +20,14 @@ namespace Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query
         public global::Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query.QueryPostResponse_data_targets_domainType? DomainType { get; set; }
         /// <summary>The personCount property</summary>
         public int? PersonCount { get; set; }
+        /// <summary>Up to three reached person IDs in ascending numeric order</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<int?>? PreviewPersonIds { get; set; }
+#nullable restore
+#else
+        public List<int?> PreviewPersonIds { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query.QueryPostResponse_data_targets"/> and sets the default values.
         /// </summary>
@@ -48,6 +56,7 @@ namespace Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query
                 { "domainId", n => { DomainId = n.GetIntValue(); } },
                 { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query.QueryPostResponse_data_targets_domainType>(); } },
                 { "personCount", n => { PersonCount = n.GetIntValue(); } },
+                { "previewPersonIds", n => { PreviewPersonIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -60,6 +69,7 @@ namespace Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query
             writer.WriteIntValue("domainId", DomainId);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Permissions.AssignmentTargets.PersonSummary.Query.QueryPostResponse_data_targets_domainType>("domainType", DomainType);
             writer.WriteIntValue("personCount", PersonCount);
+            writer.WriteCollectionOfPrimitiveValues<int?>("previewPersonIds", PreviewPersonIds);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

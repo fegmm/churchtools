@@ -15,6 +15,8 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Version of the cover letter content used for signature confirmation.</summary>
+        public int? ContentVersion { get; set; }
         /// <summary>Template purpose: email for group-member emails, bulkletter for mail-merged letters, groupmember-document for membership documents, and donation-receipt-letter/attachment for donation receipt output.</summary>
         public global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_domainType? DomainType { get; set; }
         /// <summary>ID of the stored HTML content file, or `null` if no HTML content is stored.</summary>
@@ -49,6 +51,8 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
 #else
         public UntypedNode Owner { get; set; }
 #endif
+        /// <summary>Confirmed signature type for this cover letter version; null means unconfirmed or not a cover letter.</summary>
+        public global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_signatureType? SignatureType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data"/> and sets the default values.
         /// </summary>
@@ -75,6 +79,7 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "contentVersion", n => { ContentVersion = n.GetIntValue(); } },
                 { "domainType", n => { DomainType = n.GetEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_domainType>(); } },
                 { "htmlFileId", n => { HtmlFileId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -83,6 +88,7 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
                 { "mjmlFileId", n => { MjmlFileId = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner", n => { Owner = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "signatureType", n => { SignatureType = n.GetEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_signatureType>(); } },
             };
         }
         /// <summary>
@@ -92,6 +98,7 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("contentVersion", ContentVersion);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_domainType>("domainType", DomainType);
             writer.WriteIntValue("htmlFileId", HtmlFileId);
             writer.WriteIntValue("id", Id);
@@ -100,6 +107,7 @@ namespace Fegmm.ChurchTools.Htmltemplates.Item
             writer.WriteIntValue("mjmlFileId", MjmlFileId);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<UntypedNode>("owner", Owner);
+            writer.WriteEnumValue<global::Fegmm.ChurchTools.Htmltemplates.Item.WithTemplatePatchResponse_data_signatureType>("signatureType", SignatureType);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

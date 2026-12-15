@@ -39,6 +39,8 @@ namespace Fegmm.ChurchTools.Finance.Clients
 #else
         public global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevConsultantNumber DatevConsultantNumber { get; set; }
 #endif
+        /// <summary>Revoke the tax-office confirmation. Confirmation is only possible through the dedicated endpoint. Omission preserves the current confirmation on update.</summary>
+        public bool? DonationReceiptTaxOfficeConfirmed { get; set; }
         /// <summary>Optional valid email address. Use null or omit to clear it; an empty string is not accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,6 +129,7 @@ namespace Fegmm.ChurchTools.Finance.Clients
                 { "city", n => { City = n.GetStringValue(); } },
                 { "datevClientNumber", n => { DatevClientNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevClientNumber>(global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevClientNumber.CreateFromDiscriminatorValue); } },
                 { "datevConsultantNumber", n => { DatevConsultantNumber = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevConsultantNumber>(global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevConsultantNumber.CreateFromDiscriminatorValue); } },
+                { "donationReceiptTaxOfficeConfirmed", n => { DonationReceiptTaxOfficeConfirmed = n.GetBoolValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "eubpBusinessName", n => { EubpBusinessName = n.GetStringValue(); } },
                 { "eubpBusinessNumber", n => { EubpBusinessNumber = n.GetStringValue(); } },
@@ -148,6 +151,7 @@ namespace Fegmm.ChurchTools.Finance.Clients
             writer.WriteStringValue("city", City);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevClientNumber>("datevClientNumber", DatevClientNumber);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Clients.ClientsPostRequestBody.ClientsPostRequestBody_datevConsultantNumber>("datevConsultantNumber", DatevConsultantNumber);
+            writer.WriteBoolValue("donationReceiptTaxOfficeConfirmed", DonationReceiptTaxOfficeConfirmed);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("eubpBusinessName", EubpBusinessName);
             writer.WriteStringValue("eubpBusinessNumber", EubpBusinessNumber);

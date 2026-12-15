@@ -15,6 +15,16 @@ namespace Fegmm.ChurchTools.Emails.Preview
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Intended recipient count resolved for an event email preview.</summary>
+        public int? DispatchNoticeRecipientCount { get; set; }
+        /// <summary>Opaque confirmation token for the deliverable intended recipients of an event email preview.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DispatchNoticeRecipientToken { get; set; }
+#nullable restore
+#else
+        public string DispatchNoticeRecipientToken { get; set; }
+#endif
         /// <summary>Rendered email preview HTML</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,6 +66,8 @@ namespace Fegmm.ChurchTools.Emails.Preview
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "dispatchNoticeRecipientCount", n => { DispatchNoticeRecipientCount = n.GetIntValue(); } },
+                { "dispatchNoticeRecipientToken", n => { DispatchNoticeRecipientToken = n.GetStringValue(); } },
                 { "html", n => { Html = n.GetStringValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
             };
@@ -67,6 +79,8 @@ namespace Fegmm.ChurchTools.Emails.Preview
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("dispatchNoticeRecipientCount", DispatchNoticeRecipientCount);
+            writer.WriteStringValue("dispatchNoticeRecipientToken", DispatchNoticeRecipientToken);
             writer.WriteStringValue("html", Html);
             writer.WriteStringValue("subject", Subject);
             writer.WriteAdditionalData(AdditionalData);

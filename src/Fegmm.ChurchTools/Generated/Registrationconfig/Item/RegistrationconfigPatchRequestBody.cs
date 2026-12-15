@@ -49,7 +49,8 @@ namespace Fegmm.ChurchTools.Registrationconfig.Item
 #endif
         /// <summary>The isActive property</summary>
         public bool? IsActive { get; set; }
-        /// <summary>The minimumAge property</summary>
+        /// <summary>Ignored on update. Use `privacy_policy_minimum_age` in `PUT /config` instead; changing it requires superadmin privileges.</summary>
+        [Obsolete("")]
         public int? MinimumAge { get; set; }
         /// <summary>The showButton property</summary>
         public bool? ShowButton { get; set; }

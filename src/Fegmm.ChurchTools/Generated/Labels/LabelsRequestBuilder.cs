@@ -39,12 +39,13 @@ namespace Fegmm.ChurchTools.Labels
         {
         }
         /// <summary>
-        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission. Input is currently read without the shared request validator, so malformed input can cause server errors.
+        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Labels.LabelsPostResponse"/></returns>
         /// <param name="body">Creates an address-label PDF for the selected visible persons. Uses stored person fields and relationship data at generation time.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels404Error">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -60,18 +61,20 @@ namespace Fegmm.ChurchTools.Labels
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Labels.Labels400Error.CreateFromDiscriminatorValue },
                 { "403", global::Fegmm.ChurchTools.Labels.Labels403Error.CreateFromDiscriminatorValue },
                 { "404", global::Fegmm.ChurchTools.Labels.Labels404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Labels.LabelsPostResponse>(requestInfo, global::Fegmm.ChurchTools.Labels.LabelsPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission. Input is currently read without the shared request validator, so malformed input can cause server errors.
+        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Labels.LabelsResponse"/></returns>
         /// <param name="body">Creates an address-label PDF for the selected visible persons. Uses stored person fields and relationship data at generation time.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels400Error">When receiving a 400 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::Fegmm.ChurchTools.Labels.Labels404Error">When receiving a 404 status code</exception>
         [Obsolete("This method is obsolete. Use PostAsLabelsPostResponseAsync instead.")]
@@ -88,13 +91,14 @@ namespace Fegmm.ChurchTools.Labels
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::Fegmm.ChurchTools.Labels.Labels400Error.CreateFromDiscriminatorValue },
                 { "403", global::Fegmm.ChurchTools.Labels.Labels403Error.CreateFromDiscriminatorValue },
                 { "404", global::Fegmm.ChurchTools.Labels.Labels404Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Labels.LabelsResponse>(requestInfo, global::Fegmm.ChurchTools.Labels.LabelsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission. Input is currently read without the shared request validator, so malformed input can cause server errors.
+        /// Generates and stores a PDF of address labels, returning an absolute download URL. Labels use the configured German address formatter and one of three A4 layouts. Only visible selected persons are included; individual printable fields are checked against security levels. Incomplete addresses are still included. With combineSpouses=true, selected visible spouses may share a label even when their addresses differ; the first spouse with a complete address is preferred. Birthday sorting forces separate labels. PDF files are scheduled to expire after one day. The generation handler checks person visibility but has no explicit create print labels permission check; the labels file-download handler checks that permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Creates an address-label PDF for the selected visible persons. Uses stored person fields and relationship data at generation time.</param>

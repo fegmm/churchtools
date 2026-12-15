@@ -15,7 +15,7 @@ namespace Fegmm.ChurchTools.Labels.Totals
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Selected person IDs. Prefer an array of integers; legacy comma-separated strings and a single integer are also accepted. Duplicate IDs do not duplicate labels. Empty selection yields no persons; nonexistent or invisible persons are omitted.</summary>
+        /// <summary>Selected person IDs. Send an array of integers, even for one person. Comma-separated strings and single integers are deprecated. Duplicate IDs do not duplicate labels. Empty selection yields no persons; nonexistent or invisible persons are omitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Labels.Totals.TotalsPostRequestBody.TotalsPostRequestBody_personIds? PersonIds { get; set; }

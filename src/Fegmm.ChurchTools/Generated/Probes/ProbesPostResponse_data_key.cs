@@ -8,6 +8,14 @@ namespace Fegmm.ChurchTools.Probes
     public enum ProbesPostResponse_data_key
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "probe-group-field")]
+        #pragma warning disable CS1591
+        ProbeGroupField,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "probe-group-hierarchy")]
+        #pragma warning disable CS1591
+        ProbeGroupHierarchy,
+        #pragma warning restore CS1591
         [EnumMember(Value = "probe-group-meeting-attendance")]
         #pragma warning disable CS1591
         ProbeGroupMeetingAttendance,
@@ -20,17 +28,13 @@ namespace Fegmm.ChurchTools.Probes
         #pragma warning disable CS1591
         ProbeGroupMembershipField,
         #pragma warning restore CS1591
-        [EnumMember(Value = "probe-person-avatar")]
+        [EnumMember(Value = "probe-group-tags")]
         #pragma warning disable CS1591
-        ProbePersonAvatar,
+        ProbeGroupTags,
         #pragma warning restore CS1591
         [EnumMember(Value = "probe-person-donations")]
         #pragma warning disable CS1591
         ProbePersonDonations,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "probe-person-email")]
-        #pragma warning disable CS1591
-        ProbePersonEmail,
         #pragma warning restore CS1591
         [EnumMember(Value = "probe-person-field")]
         #pragma warning disable CS1591

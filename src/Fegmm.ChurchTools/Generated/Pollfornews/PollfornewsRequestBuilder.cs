@@ -33,7 +33,7 @@ namespace Fegmm.ChurchTools.Pollfornews
         {
         }
         /// <summary>
-        /// This endpoint returns the identifiers of changed entities since the last call.
+        /// This endpoint returns the identifiers of changed entities since the last call. Changes to songs or their arrangements are reported with domain type `song` and the song ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Pollfornews.PollfornewsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace Fegmm.ChurchTools.Pollfornews
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Pollfornews.PollfornewsGetResponse>(requestInfo, global::Fegmm.ChurchTools.Pollfornews.PollfornewsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns the identifiers of changed entities since the last call.
+        /// This endpoint returns the identifiers of changed entities since the last call. Changes to songs or their arrangements are reported with domain type `song` and the song ID.
         /// </summary>
         /// <returns>A <see cref="global::Fegmm.ChurchTools.Pollfornews.PollfornewsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace Fegmm.ChurchTools.Pollfornews
             return await RequestAdapter.SendAsync<global::Fegmm.ChurchTools.Pollfornews.PollfornewsResponse>(requestInfo, global::Fegmm.ChurchTools.Pollfornews.PollfornewsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint returns the identifiers of changed entities since the last call.
+        /// This endpoint returns the identifiers of changed entities since the last call. Changes to songs or their arrangements are reported with domain type `song` and the song ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +98,7 @@ namespace Fegmm.ChurchTools.Pollfornews
             return new global::Fegmm.ChurchTools.Pollfornews.PollfornewsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This endpoint returns the identifiers of changed entities since the last call.
+        /// This endpoint returns the identifiers of changed entities since the last call. Changes to songs or their arrangements are reported with domain type `song` and the song ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PollfornewsRequestBuilderGetQueryParameters 
