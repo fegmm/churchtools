@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.MigrationPreview
 {
     /// <summary>
-    /// Version 1 definition. Conditions are person-domain ProbeExpressions. Rules are ordered; the first match wins and an unknown result blocks later rules, preserving current membership. Rule IDs must be unique. Membership roles must belong to the target group&apos;s type. Cyclic group dependencies are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.
+    /// Version 1 definition. Conditions are person-domain ProbeExpressions. Rules are ordered; the first match wins and an unknown result blocks later rules, preserving current membership. Rule IDs must be unique. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MigrationPreviewGetResponse_data_definitionMember1 : IParsable

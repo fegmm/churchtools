@@ -59,6 +59,8 @@ namespace Fegmm.ChurchTools.Finance.Donators
 #else
         public global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData HasDonatorData { get; set; }
 #endif
+        /// <summary>At least one included donation waives reimbursement of expenses. Originals require a handwritten signature and cannot be emailed.</summary>
+        public bool? HasExpenseDonation { get; set; }
         /// <summary>True if the stored receipt predates the tracked last modification or has a different net sum. False when no receipt exists.</summary>
         public bool? IsDonationReceiptOutdated { get; set; }
         /// <summary>Amount for the selected latest donation in minor currency units; a payback fallback is negative. Equal document dates have no transaction-ID tie-breaker.</summary>
@@ -120,6 +122,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
                 { "hasDonationReceipt", n => { HasDonationReceipt = n.GetBoolValue(); } },
                 { "hasDonationReceiptEmail", n => { HasDonationReceiptEmail = n.GetBoolValue(); } },
                 { "hasDonatorData", n => { HasDonatorData = n.GetObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData>(global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData.CreateFromDiscriminatorValue); } },
+                { "hasExpenseDonation", n => { HasExpenseDonation = n.GetBoolValue(); } },
                 { "isDonationReceiptOutdated", n => { IsDonationReceiptOutdated = n.GetBoolValue(); } },
                 { "lastDonationAmount", n => { LastDonationAmount = n.GetIntValue(); } },
                 { "lastDonationDate", n => { LastDonationDate = n.GetDateTimeOffsetValue(); } },
@@ -150,6 +153,7 @@ namespace Fegmm.ChurchTools.Finance.Donators
             writer.WriteBoolValue("hasDonationReceipt", HasDonationReceipt);
             writer.WriteBoolValue("hasDonationReceiptEmail", HasDonationReceiptEmail);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Finance.Donators.DonatorsGetResponse_data_hasDonatorData>("hasDonatorData", HasDonatorData);
+            writer.WriteBoolValue("hasExpenseDonation", HasExpenseDonation);
             writer.WriteBoolValue("isDonationReceiptOutdated", IsDonationReceiptOutdated);
             writer.WriteIntValue("lastDonationAmount", LastDonationAmount);
             writer.WriteDateTimeOffsetValue("lastDonationDate", LastDonationDate);

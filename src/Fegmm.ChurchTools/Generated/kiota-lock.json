@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "6E2CCBF78DDD312D023F6659587E4EA67A419A7CC972A742897E3C14B70165AE11EB8515D21B284D90D790C05AD83916C86D9C43DDD710800773704AA93B76A8",
+  "descriptionHash": "8EACD9E03E2797F0FC94560783FF253B4FAE5D556B2CF897CFB87CBB891BBC12972A2F154FC15F7947F71343DC8D98D4A0F60A1F991FDA4644A6BA5E79E1E54E",
   "descriptionLocation": "../../../openapi.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "ChurchToolsClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Fegmm.ChurchTools",
