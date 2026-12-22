@@ -18,7 +18,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item
         public int? AutomationId { get; set; }
         /// <summary>The definitionRevision property</summary>
         public int? DefinitionRevision { get; set; }
-        /// <summary>Version 1 definition. Conditions are person-domain ProbeExpressions. Rules are ordered; the first match wins and an unknown result blocks later rules, preserving current membership. Rule IDs must be unique. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.</summary>
+        /// <summary>Version 1 definition. Conditions are person-domain ProbeExpressions. One rule determines the actions for matching and non-matching persons. An unknown result preserves the current membership. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_definitionSnapshot? DefinitionSnapshot { get; set; }

@@ -20,14 +20,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
 #else
         public string Operation { get; set; }
 #endif
-        /// <summary>Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_definitionSnapshot_rules_whenAbsentMember2_values? Values { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_definitionSnapshot_rules_whenAbsentMember2_values Values { get; set; }
-#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -47,7 +39,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "operation", n => { Operation = n.GetStringValue(); } },
-                { "values", n => { Values = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_definitionSnapshot_rules_whenAbsentMember2_values>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_definitionSnapshot_rules_whenAbsentMember2_values.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +49,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("operation", Operation);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_definitionSnapshot_rules_whenAbsentMember2_values>("values", Values);
         }
     }
 }

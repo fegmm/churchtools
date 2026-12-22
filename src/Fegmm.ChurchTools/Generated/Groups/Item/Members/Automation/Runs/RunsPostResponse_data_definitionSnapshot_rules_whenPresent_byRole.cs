@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
 {
     /// <summary>
-    /// Keys are current role IDs from the target group&apos;s group type. These override byStatus and default, without evaluating a self-membership probe. A keep effect may specify groupCondition, evaluated on the target group for each reconciliation batch. A false condition falls back to byStatus or default; an unknown condition preserves the membership. Ignored for persons excluded by the archived/deceased scope toggles.
+    /// Keys are current role IDs from the target group&apos;s group type. These override byStatus and default, without evaluating a self-membership probe. A retain effect without assignments may specify groupCondition, evaluated on the target group for each reconciliation batch. A false condition falls back to byStatus or default; an unknown condition preserves the membership. Ignored for persons excluded by the archived/deceased scope toggles.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RunsPostResponse_data_definitionSnapshot_rules_whenPresent_byRole : IAdditionalDataHolder, IParsable

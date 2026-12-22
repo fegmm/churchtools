@@ -25,7 +25,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item
 #else
         public string Error { get; set; }
 #endif
-        /// <summary>Number of matching persons whose membership creation was blocked because they are archived.</summary>
+        /// <summary>People skipped because creation was blocked for an archived person or the resulting membership dates were invalid.</summary>
         public int? Errors { get; set; }
         /// <summary>The evaluated property</summary>
         public int? Evaluated { get; set; }
@@ -39,7 +39,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item
         public int? NoMatch { get; set; }
         /// <summary>The planned property</summary>
         public int? Planned { get; set; }
-        /// <summary>Rule matches (including unchanged memberships) and planned changes take priority over other diagnostics; not an exhaustive change list.</summary>
+        /// <summary>Counts only persons whose rule condition was evaluated, excluding those filtered out by scope.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_rules>? Rules { get; set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_rules> Rules { get; set; }
+#endif
+        /// <summary>Planned changes come first, then person-level errors, matches and contributing rules (including unchanged retention), then other diagnostics.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_samples>? Samples { get; set; }
@@ -87,6 +95,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item
                 { "matched", n => { Matched = n.GetIntValue(); } },
                 { "noMatch", n => { NoMatch = n.GetIntValue(); } },
                 { "planned", n => { Planned = n.GetIntValue(); } },
+                { "rules", n => { Rules = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_rules>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_rules.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "samples", n => { Samples = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_samples>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_samples.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "unchanged", n => { Unchanged = n.GetIntValue(); } },
                 { "unknown", n => { Unknown = n.GetIntValue(); } },
@@ -109,6 +118,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item
             writer.WriteIntValue("matched", Matched);
             writer.WriteIntValue("noMatch", NoMatch);
             writer.WriteIntValue("planned", Planned);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_rules>("rules", Rules);
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.Item.WithRunGetResponse_data_summaryMember1_samples>("samples", Samples);
             writer.WriteIntValue("unchanged", Unchanged);
             writer.WriteIntValue("unknown", Unknown);

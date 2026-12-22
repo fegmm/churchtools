@@ -36,7 +36,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Effect when no target-group membership exists.</summary>
+        /// <summary>Effect when the person matches and has no membership at the start of planning. `add` requests admission, `update` only contributes assignments if another rule creates the membership, `remove` vetoes admission and `pass` does nothing. Version 1 accepts only one rule.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules.AutomationGetResponse_data_definition_rules_whenAbsent? WhenAbsent { get; set; }
@@ -44,7 +44,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules.AutomationGetResponse_data_definition_rules_whenAbsent WhenAbsent { get; set; }
 #endif
-        /// <summary>Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent and by whenNoMatch for persons without a matching rule or outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.</summary>
+        /// <summary>Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent for matches and whenNoMatch for non-matches or persons outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenNoMatch? WhenNoMatch { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenNoMatch WhenNoMatch { get; set; }
+#endif
+        /// <summary>Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent for matches and whenNoMatch for non-matches or persons outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenPresent? WhenPresent { get; set; }
@@ -74,6 +82,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "whenAbsent", n => { WhenAbsent = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules.AutomationGetResponse_data_definition_rules_whenAbsent>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules.AutomationGetResponse_data_definition_rules_whenAbsent.CreateFromDiscriminatorValue); } },
+                { "whenNoMatch", n => { WhenNoMatch = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenNoMatch>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenNoMatch.CreateFromDiscriminatorValue); } },
                 { "whenPresent", n => { WhenPresent = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenPresent>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenPresent.CreateFromDiscriminatorValue); } },
             };
         }
@@ -88,6 +97,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules.AutomationGetResponse_data_definition_rules_whenAbsent>("whenAbsent", WhenAbsent);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenNoMatch>("whenNoMatch", WhenNoMatch);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenPresent>("whenPresent", WhenPresent);
         }
         /// <summary>
@@ -174,7 +184,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
             }
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember2"/>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember3"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationGetResponse_data_definition_rules_whenAbsent : IComposedTypeWrapper, IParsable
@@ -194,6 +204,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #nullable restore
 #else
             public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember2 AutomationGetResponseDataDefinitionRulesWhenAbsentMember2 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember3? AutomationGetResponseDataDefinitionRulesWhenAbsentMember3 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember3 AutomationGetResponseDataDefinitionRulesWhenAbsentMember3 { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -221,6 +239,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 {
                     return AutomationGetResponseDataDefinitionRulesWhenAbsentMember2.GetFieldDeserializers();
                 }
+                else if(AutomationGetResponseDataDefinitionRulesWhenAbsentMember3 != null)
+                {
+                    return AutomationGetResponseDataDefinitionRulesWhenAbsentMember3.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -237,6 +259,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 else if(AutomationGetResponseDataDefinitionRulesWhenAbsentMember2 != null)
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember2>(null, AutomationGetResponseDataDefinitionRulesWhenAbsentMember2);
+                }
+                else if(AutomationGetResponseDataDefinitionRulesWhenAbsentMember3 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationGetResponse_data_definition_rules_whenAbsentMember3>(null, AutomationGetResponseDataDefinitionRulesWhenAbsentMember3);
                 }
             }
         }

@@ -8,12 +8,12 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 {
     /// <summary>
-    /// Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent and by whenNoMatch for persons without a matching rule or outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.
+    /// Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent for matches and whenNoMatch for non-matches or persons outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AutomationPostRequestBody_definition_rules_whenPresent : IParsable
     {
-        /// <summary>Keys are current role IDs from the target group&apos;s group type. These override byStatus and default, without evaluating a self-membership probe. A keep effect may specify groupCondition, evaluated on the target group for each reconciliation batch. A false condition falls back to byStatus or default; an unknown condition preserves the membership. Ignored for persons excluded by the archived/deceased scope toggles.</summary>
+        /// <summary>Keys are current role IDs from the target group&apos;s group type. These override byStatus and default, without evaluating a self-membership probe. A retain effect without assignments may specify groupCondition, evaluated on the target group for each reconciliation batch. A false condition falls back to byStatus or default; an unknown condition preserves the membership. Ignored for persons excluded by the archived/deceased scope toggles.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_byRole? ByRole { get; set; }
@@ -29,7 +29,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_byStatus ByStatus { get; set; }
 #endif
-        /// <summary>Effect on an owned existing membership; removal deletes the membership.</summary>
+        /// <summary>`pass` makes no assignment. `update` assigns values without requiring membership. `retain` requires continued membership and may assign values. `ifUnclaimed: true` limits an update or removal to memberships no rule retains. A conditional update must assign at least one property or custom field. It overrides conditional removal and merges with ordinary updates in rule order. Unconditional `remove` overrides retention.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent.AutomationPostRequestBody_definition_rules_whenPresent_default? Default { get; set; }
@@ -72,7 +72,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent.AutomationPostRequestBody_definition_rules_whenPresent_default>("default", Default);
         }
         /// <summary>
-        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember3"/>
+        /// Composed type wrapper for classes <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember1"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember2"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember3"/>, <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember4"/>
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationPostRequestBody_definition_rules_whenPresent_default : IComposedTypeWrapper, IParsable
@@ -100,6 +100,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #nullable restore
 #else
             public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember3 AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember3 { get; set; }
+#endif
+            /// <summary>Composed type representation for type <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember4? AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4 { get; set; }
+#nullable restore
+#else
+            public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember4 AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4 { get; set; }
 #endif
             /// <summary>
             /// Creates a new instance of the appropriate class based on discriminator value
@@ -131,6 +139,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 {
                     return AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember3.GetFieldDeserializers();
                 }
+                else if(AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4 != null)
+                {
+                    return AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4.GetFieldDeserializers();
+                }
                 return new Dictionary<string, Action<IParseNode>>();
             }
             /// <summary>
@@ -151,6 +163,10 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 else if(AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember3 != null)
                 {
                     writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember3>(null, AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember3);
+                }
+                else if(AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4 != null)
+                {
+                    writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules_whenPresent_defaultMember4>(null, AutomationPostRequestBodyDefinitionRulesWhenPresentDefaultMember4);
                 }
             }
         }

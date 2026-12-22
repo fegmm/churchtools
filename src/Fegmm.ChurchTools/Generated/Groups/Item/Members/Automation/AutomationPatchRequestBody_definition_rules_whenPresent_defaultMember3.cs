@@ -12,6 +12,8 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
     public partial class AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3 : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The ifUnclaimed property</summary>
+        public bool? IfUnclaimed { get; set; }
         /// <summary>The operation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -20,6 +22,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #else
         public string Operation { get; set; }
 #endif
+        /// <summary>Omitted values preserve current values on update and use normal defaults on creation. Null explicitly empties a nullable value; {default: true} restores its configured default. Role and status cannot be null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3_values? Values { get; set; }
+#nullable restore
+#else
+        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3_values Values { get; set; }
+#endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3"/> and sets the default values.
+        /// </summary>
+        public AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3()
+        {
+            IfUnclaimed = false;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -38,7 +55,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "ifUnclaimed", n => { IfUnclaimed = n.GetBoolValue(); } },
                 { "operation", n => { Operation = n.GetStringValue(); } },
+                { "values", n => { Values = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3_values>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3_values.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -48,7 +67,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("ifUnclaimed", IfUnclaimed);
             writer.WriteStringValue("operation", Operation);
+            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPatchRequestBody_definition_rules_whenPresent_defaultMember3_values>("values", Values);
         }
     }
 }

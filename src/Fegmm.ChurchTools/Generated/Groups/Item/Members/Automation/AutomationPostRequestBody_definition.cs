@@ -8,7 +8,7 @@ using System;
 namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 {
     /// <summary>
-    /// Version 1 definition. Conditions are person-domain ProbeExpressions. Rules are ordered; the first match wins and an unknown result blocks later rules, preserving current membership. Rule IDs must be unique. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.
+    /// Version 1 definition. Conditions are person-domain ProbeExpressions. One rule determines the actions for matching and non-matching persons. An unknown result preserves the current membership. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AutomationPostRequestBody_definition : IParsable
@@ -39,14 +39,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_scope Scope { get; set; }
 #endif
-        /// <summary>Policy for owned existing memberships. The current role&apos;s effect takes precedence over the current status&apos;s effect, then default. Used by whenPresent and by whenNoMatch for persons without a matching rule or outside scope; whenNoMatch never creates a membership. Persons excluded by the archived/deceased inclusion toggles bypass role overrides and use the status effect or default.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_whenNoMatch? WhenNoMatch { get; set; }
-#nullable restore
-#else
-        public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_whenNoMatch WhenNoMatch { get; set; }
-#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,7 +61,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
                 { "rules", n => { Rules = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "schemaVersion", n => { SchemaVersion = n.GetIntValue(); } },
                 { "scope", n => { Scope = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_scope>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_scope.CreateFromDiscriminatorValue); } },
-                { "whenNoMatch", n => { WhenNoMatch = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_whenNoMatch>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_whenNoMatch.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,7 +74,6 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
             writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_rules>("rules", Rules);
             writer.WriteIntValue("schemaVersion", SchemaVersion);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_scope>("scope", Scope);
-            writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostRequestBody_definition_whenNoMatch>("whenNoMatch", WhenNoMatch);
         }
     }
 }

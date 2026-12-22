@@ -8,17 +8,21 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
     public enum RunsPostResponse_data_summaryMember1_samples_reason
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "create")]
+        [EnumMember(Value = "add")]
         #pragma warning disable CS1591
-        Create,
+        Add,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "error")]
+        #pragma warning disable CS1591
+        Error,
         #pragma warning restore CS1591
         [EnumMember(Value = "excluded")]
         #pragma warning disable CS1591
         Excluded,
         #pragma warning restore CS1591
-        [EnumMember(Value = "no-match")]
+        [EnumMember(Value = "remove")]
         #pragma warning disable CS1591
-        NoMatch,
+        Remove,
         #pragma warning restore CS1591
         [EnumMember(Value = "unchanged")]
         #pragma warning disable CS1591

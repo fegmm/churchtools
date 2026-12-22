@@ -30,6 +30,14 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
 #else
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_before Before { get; set; }
 #endif
+        /// <summary>Rules that determined the membership decision, in priority order. May include a non-match action even when scope skipped evaluation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ContributingRuleIds { get; set; }
+#nullable restore
+#else
+        public List<string> ContributingRuleIds { get; set; }
+#endif
         /// <summary>Machine-readable code when processing this person fails.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,13 +54,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
         public int? PersonId { get; set; }
         /// <summary>The reason property</summary>
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_reason? Reason { get; set; }
-        /// <summary>The ruleId property</summary>
+        /// <summary>Results of evaluated rules. Empty when the scope prevented evaluation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? RuleId { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_ruleOutcomes>? RuleOutcomes { get; set; }
 #nullable restore
 #else
-        public string RuleId { get; set; }
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_ruleOutcomes> RuleOutcomes { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples"/> and sets the default values.
@@ -81,12 +89,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
             {
                 { "after", n => { After = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_after>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_after.CreateFromDiscriminatorValue); } },
                 { "before", n => { Before = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_before>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_before.CreateFromDiscriminatorValue); } },
+                { "contributingRuleIds", n => { ContributingRuleIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "errorCode", n => { ErrorCode = n.GetStringValue(); } },
                 { "operation", n => { Operation = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_operation>(); } },
                 { "outcome", n => { Outcome = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_outcome>(); } },
                 { "personId", n => { PersonId = n.GetIntValue(); } },
                 { "reason", n => { Reason = n.GetEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_reason>(); } },
-                { "ruleId", n => { RuleId = n.GetStringValue(); } },
+                { "ruleOutcomes", n => { RuleOutcomes = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_ruleOutcomes>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_ruleOutcomes.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -98,12 +107,13 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_after>("after", After);
             writer.WriteObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples.RunsPostResponse_data_summaryMember1_samples_before>("before", Before);
+            writer.WriteCollectionOfPrimitiveValues<string>("contributingRuleIds", ContributingRuleIds);
             writer.WriteStringValue("errorCode", ErrorCode);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_operation>("operation", Operation);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_outcome>("outcome", Outcome);
             writer.WriteIntValue("personId", PersonId);
             writer.WriteEnumValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_reason>("reason", Reason);
-            writer.WriteStringValue("ruleId", RuleId);
+            writer.WriteCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs.RunsPostResponse_data_summaryMember1_samples_ruleOutcomes>("ruleOutcomes", RuleOutcomes);
             writer.WriteAdditionalData(AdditionalData);
         }
         /// <summary>

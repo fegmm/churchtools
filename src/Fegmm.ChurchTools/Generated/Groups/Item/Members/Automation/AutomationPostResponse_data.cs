@@ -14,7 +14,15 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Version 1 definition. Conditions are person-domain ProbeExpressions. Rules are ordered; the first match wins and an unknown result blocks later rules, preserving current membership. Rule IDs must be unique. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.</summary>
+        /// <summary>Non-blocking warnings computed from the current definition. A matching rule that can delete an existing membership without vetoing creation may cause repeated admissions and deletions. Review its `whenAbsent` action. No migration acknowledgement is required for these warnings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_configurationWarnings>? ConfigurationWarnings { get; private set; }
+#nullable restore
+#else
+        public List<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_configurationWarnings> ConfigurationWarnings { get; private set; }
+#endif
+        /// <summary>Version 1 definition. Conditions are person-domain ProbeExpressions. One rule determines the actions for matching and non-matching persons. An unknown result preserves the current membership. Membership roles must belong to the target group&apos;s type. Conditions can read the target group&apos;s current memberships. Dependency cycles involving multiple groups are rejected. Exclusions and unowned existing memberships are preserved regardless of the selected effect.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_definition? Definition { get; set; }
@@ -79,6 +87,7 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "configurationWarnings", n => { ConfigurationWarnings = n.GetCollectionOfObjectValues<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_configurationWarnings>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_configurationWarnings.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "definition", n => { Definition = n.GetObjectValue<global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_definition>(global::Fegmm.ChurchTools.Groups.Item.Members.Automation.AutomationPostResponse_data_definition.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },

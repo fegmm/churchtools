@@ -8,9 +8,9 @@ namespace Fegmm.ChurchTools.Groups.Item.Members.Automation.Runs
     public enum RunsPostResponse_data_summaryMember1_samples_operation
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "create")]
+        [EnumMember(Value = "add")]
         #pragma warning disable CS1591
-        Create,
+        Add,
         #pragma warning restore CS1591
         [EnumMember(Value = "openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464")]
         #pragma warning disable CS1591
